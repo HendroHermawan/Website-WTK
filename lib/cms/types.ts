@@ -1,0 +1,112 @@
+import type { ProjectCategory, GalleryFrame } from "@/data/projects";
+
+export type PublishStatus = "draft" | "published";
+
+export interface CmsProject {
+  id: string;
+  slug: string;
+  indexCode: string;
+  sortOrder: number;
+  title: string;
+  clientName: string;
+  sector: string;
+  category: ProjectCategory;
+  year: string;
+  summary: string;
+  overview: string;
+  backgroundChallenge: string[];
+  creativeStrategy: {
+    headline: string;
+    points: string[];
+  };
+  visualExploration: {
+    summary: string;
+    pillars: { label: string; detail: string }[];
+    images: { src: string; alt: string; caption: string }[];
+  };
+  finalOutcome: {
+    summary: string;
+    highlights: { label: string; value: string }[];
+  };
+  deliverables: string[];
+  coverImageUrl: string;
+  coverAlt: string;
+  aspect: "16/10" | "4/5";
+  gallery: GalleryFrame[];
+  featured: boolean;
+  isDemo: boolean;
+  seoTitle: string;
+  seoDescription: string;
+  seoOgImage: string;
+  status: PublishStatus;
+  updatedAt?: string;
+}
+
+export interface CmsService {
+  id: string;
+  indexCode: string;
+  sortOrder: number;
+  title: string;
+  summary: string;
+  deliverables: string[];
+  status: PublishStatus;
+  updatedAt?: string;
+}
+
+export interface CmsJournalArticle {
+  id: string;
+  slug: string;
+  indexCode: string;
+  category: string;
+  publishedLabel: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  body: string[];
+  coverImageUrl: string;
+  coverAlt: string;
+  seoTitle: string;
+  seoDescription: string;
+  seoOgImage: string;
+  status: PublishStatus;
+  updatedAt?: string;
+}
+
+export interface CmsSiteSettings {
+  legalName: string;
+  shortName: string;
+  tagline: string;
+  email: string;
+  phone: string;
+  address: string;
+  operatingHours: string;
+  socials: { label: string; href: string }[];
+  seoSiteTitle: string;
+  seoTitleTemplate: string;
+  seoDefaultDescription: string;
+  seoDefaultOgImage: string;
+  canonicalUrl: string;
+  updatedAt?: string;
+}
+
+export interface CmsMediaAsset {
+  id: string;
+  fileName: string;
+  storagePath: string;
+  publicUrl: string;
+  altText: string;
+  mimeType: string;
+  sizeBytes: number;
+  createdAt?: string;
+}
+
+export interface CmsInquiry {
+  id: string;
+  fullName: string;
+  email: string;
+  company: string;
+  services: string[];
+  projectBrief: string;
+  status: "new" | "reviewed" | "archived";
+  createdAt?: string;
+}

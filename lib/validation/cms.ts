@@ -1,0 +1,173 @@
+import { z } from "zod";
+
+const slugRegex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export const publishStatusSchema = z.enum(["draft", "published"]);
+
+export const projectCategorySchema = z.enum([
+  "Branding",
+  "Graphic Design",
+  "Photography",
+  "Videography",
+  "Illustration",
+  "Digital Campaign",
+]);
+
+export const projectSchema = z.object({
+  id: z.string().optional(),
+  slug: z
+    .string()
+    .trim()
+    .min(2, "Slug must be at least 2 characters")
+    .max(120)
+    .regex(slugRegex, "Slug may only contain lowercase letters, numbers, and hyphens"),
+  indexCode: z.string().trim().min(1).max(10).default("01"),
+  sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
+  title: z.string().trim().min(2, "Project title is required").max(160),
+  clientName: z.string().trim().min(2, "Client name is required").max(120),
+  sector: z.string().trim().max(120).default(""),
+  category: projectCategorySchema,
+  year: z.string().trim().min(4).max(10),
+  summary: z.string().trim().min(10, "Summary must be at least 10 characters").max(600),
+  overview: z.string().trim().max(1500).default(""),
+  backgroundChallenge: z.array(z.string().trim().min(1)).default([]),
+  creativeStrategy: z
+    .object({
+      headline: z.string().trim().max(240).default(""),
+      points: z.array(z.string().trim().min(1)).default([]),
+    })
+    .default({ headline: "", points: [] }),
+  visualExploration: z
+    .object({
+      summary: z.string().trim().max(1000).default(""),
+      pillars: z
+        .array(
+          z.object({
+            label: z.string().trim().min(1).max(80),
+            detail: z.string().trim().min(1).max(300),
+          })
+        )
+        .default([]),
+      images: z
+        .array(
+          z.object({
+            src: z.string().trim().min(1),
+            alt: z.string().trim().default(""),
+            caption: z.string().trim().default(""),
+          })
+        )
+        .default([]),
+    })
+    .default({ summary: "", pillars: [], images: [] }),
+  finalOutcome: z
+    .object({
+      summary: z.string().trim().max(1200).default(""),
+      highlights: z
+        .array(
+          z.object({
+            label: z.string().trim().min(1).max(80),
+            value: z.string().trim().min(1).max(120),
+          })
+        )
+        .default([]),
+    })
+    .default({ summary: "", highlights: [] }),
+  deliverables: z.array(z.string().trim().min(1)).default([]),
+  coverImageUrl: z.string().trim().min(1, "Cover image URL is required"),
+  coverAlt: z.string().trim().max(240).default(""),
+  aspect: z.enum(["16/10", "4/5"]).default("16/10"),
+  gallery: z
+    .array(
+      z.object({
+        src: z.string().trim().min(1),
+        alt: z.string().trim().default(""),
+        caption: z.string().trim().default(""),
+        layout: z.enum(["full", "wide", "narrow", "half"]).default("half"),
+      })
+    )
+    .default([]),
+  featured: z.boolean().default(false),
+  isDemo: z.boolean().default(false),
+  seoTitle: z.string().trim().max(160).default(""),
+  seoDescription: z.string().trim().max(320).default(""),
+  seoOgImage: z.string().trim().max(500).default(""),
+  status: publishStatusSchema.default("draft"),
+});
+
+export const serviceSchema = z.object({
+  id: z.string().optional(),
+  indexCode: z.string().trim().min(1).max(10),
+  sortOrder: z.coerce.number().int().min(0).max(999).default(0),
+  title: z.string().trim().min(2, "Service title is required").max(120),
+  summary: z.string().trim().min(10, "Summary is required").max(500),
+  deliverables: z.array(z.string().trim().min(1)).default([]),
+  status: publishStatusSchema.default("published"),
+});
+
+export const journalArticleSchema = z.object({
+  id: z.string().optional(),
+  slug: z
+    .string()
+    .trim()
+    .min(2)
+    .max(120)
+    .regex(slugRegex, "Slug may only contain lowercase letters, numbers, and hyphens"),
+  indexCode: z.string().trim().min(1).max(10).default("01"),
+  category: z.string().trim().min(2).max(80),
+  publishedLabel: z.string().trim().max(80).default(""),
+  readTime: z.string().trim().max(40).default("4 min read"),
+  title: z.string().trim().min(4, "Article title is required").max(180),
+  excerpt: z.string().trim().min(10).max(500),
+  body: z.array(z.string().trim().min(1)).min(1, "Article body requires at least one paragraph"),
+  coverImageUrl: z.string().trim().min(1, "Cover image is required"),
+  coverAlt: z.string().trim().max(240).default(""),
+  seoTitle: z.string().trim().max(160).default(""),
+  seoDescription: z.string().trim().max(320).default(""),
+  seoOgImage: z.string().trim().max(500).default(""),
+  status: publishStatusSchema.default("draft"),
+});
+
+export const siteSettingsSchema = z.object({
+  legalName: z.string().trim().min(2).max(160),
+  shortName: z.string().trim().min(1).max(30),
+  tagline: z.string().trim().max(160),
+  email: z.string().trim().min(3).max(160),
+  phone: z.string().trim().max(80),
+  address: z.string().trim().max(300),
+  operatingHours: z.string().trim().max(120),
+  socials: z
+    .array(
+      z.object({
+        label: z.string().trim().min(1).max(60),
+        href: z.string().trim().min(1).max(300),
+      })
+    )
+    .default([]),
+  seoSiteTitle: z.string().trim().min(2).max(160),
+  seoTitleTemplate: z.string().trim().min(2).max(160),
+  seoDefaultDescription: z.string().trim().min(10).max(320),
+  seoDefaultOgImage: z.string().trim().max(500),
+  canonicalUrl: z.string().trim().max(300),
+});
+
+export const inquirySchema = z.object({
+  fullName: z.string().trim().min(2, "Full name is required").max(120),
+  email: z.string().trim().email("Valid email address is required").max(160),
+  company: z.string().trim().max(120).optional().default(""),
+  services: z.array(z.string().trim().max(80)).max(10).optional().default([]),
+  projectBrief: z
+    .string()
+    .trim()
+    .min(10, "Please provide a brief overview (at least 10 characters)")
+    .max(3000),
+  website: z.string().max(0).optional(), // Honeypot field for spam protection
+});
+
+export const ALLOWED_IMAGE_MIMES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif",
+] as const;
+
+export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB

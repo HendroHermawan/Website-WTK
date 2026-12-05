@@ -1,0 +1,66 @@
+import { NextResponse } from "next/server";
+import { inquirySchema } from "@/lib/validation/cms";
+import { createSupabasePublicClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json();
+    const parsed = inquirySchema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          error: "Invalid inquiry input",
+          details: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 }
+      );
+    }
+
+    // Honeypot check
+    if (parsed.data.website && parsed.data.website.length > 0) {
+      return NextResponse.json({ ok: true, mode: "filtered" }, { status: 200 });
+    }
+
+    if (!isSupabaseConfigured()) {
+      return NextResponse.json(
+        {
+          ok: true,
+          mode: "demo",
+          message:
+            "Inquiry validated in DEMO mode. Connect Supabase to persist inquiries.",
+        },
+        { status: 200 }
+      );
+    }
+
+    const supabase = createSupabasePublicClient();
+    if (!supabase) {
+      return NextResponse.json({ ok: true, mode: "demo" }, { status: 200 });
+    }
+
+    const { error } = await supabase.from("inquiries").insert({
+      full_name: parsed.data.fullName,
+      email: parsed.data.email,
+      company: parsed.data.company,
+      services: parsed.data.services,
+      project_brief: parsed.data.projectBrief,
+      status: "new",
+    });
+
+    if (error) {
+      return NextResponse.json(
+        { error: "Failed to save inquiry to database." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({ ok: true, mode: "supabase" }, { status: 201 });
+  } catch {
+    return NextResponse.json(
+      { error: "Malformed request payload." },
+      { status: 400 }
+    );
+  }
+}
