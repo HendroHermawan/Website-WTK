@@ -11,8 +11,15 @@ import { CreativeApproachSection } from "@/components/sections/CreativeApproachS
 import { FeaturedJournalSection } from "@/components/sections/FeaturedJournalSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { InquiryModal } from "@/components/ui/InquiryModal";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 
-export function HomepageClient() {
+interface HomepageClientProps {
+  locale?: Locale;
+}
+
+export function HomepageClient({
+  locale = DEFAULT_LOCALE,
+}: HomepageClientProps) {
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [inquirySession, setInquirySession] = useState(0);
   const [preselectedService, setPreselectedService] = useState<
@@ -27,19 +34,28 @@ export function HomepageClient() {
 
   return (
     <>
-      <SiteHeader onOpenInquiry={openInquiry} />
+      <SiteHeader locale={locale} onOpenInquiry={openInquiry} />
 
       <main id="main-content" className="flex-1">
-        <HeroSection onOpenInquiry={() => openInquiry()} />
-        <SelectedWorksSection />
-        <AboutStudioSection onOpenInquiry={() => openInquiry()} />
-        <ServicesSection onSelectService={(service) => openInquiry(service)} />
-        <CreativeApproachSection />
-        <FeaturedJournalSection />
-        <ContactCtaSection onOpenInquiry={() => openInquiry()} />
+        <HeroSection locale={locale} onOpenInquiry={() => openInquiry()} />
+        <SelectedWorksSection locale={locale} />
+        <AboutStudioSection
+          locale={locale}
+          onOpenInquiry={() => openInquiry()}
+        />
+        <ServicesSection
+          locale={locale}
+          onSelectService={(service) => openInquiry(service)}
+        />
+        <CreativeApproachSection locale={locale} />
+        <FeaturedJournalSection locale={locale} />
+        <ContactCtaSection
+          locale={locale}
+          onOpenInquiry={() => openInquiry()}
+        />
       </main>
 
-      <SiteFooter />
+      <SiteFooter locale={locale} />
 
       <InquiryModal
         key={inquirySession}

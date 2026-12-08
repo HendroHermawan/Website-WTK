@@ -9,18 +9,26 @@ import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
 import { SubtleParallax } from "@/components/motion/SubtleParallax";
 import type { CaseStudyProject } from "@/data/projects";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
 interface CaseStudyClientProps {
+  locale?: Locale;
   project: CaseStudyProject;
   nextProject: CaseStudyProject;
 }
 
 export function CaseStudyClient({
+  locale = DEFAULT_LOCALE,
   project,
   nextProject,
 }: CaseStudyClientProps) {
+  const dict = getDictionary(locale);
+  const categoryLabel = dict.workPage.categoryLabels[project.category];
+  const nextCategoryLabel = dict.workPage.categoryLabels[nextProject.category];
+
   return (
-    <PageShell>
+    <PageShell locale={locale}>
       {({ openInquiry }) => (
         <article>
           {/* 01 — PROJECT OVERVIEW & HERO */}
@@ -34,20 +42,20 @@ export function CaseStudyClient({
                 className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5"
               >
                 <Link
-                  href="/work"
+                  href={`/${locale}/work`}
                   className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary transition-colors hover:text-ink"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-                  <span>Back to All Works</span>
+                  <span>{dict.caseStudy.backToWorks}</span>
                 </Link>
 
                 <div className="flex items-center gap-3">
                   <span className="text-meta text-ink-muted">
-                    CASE STUDY {project.index}
+                    {dict.caseStudy.caseStudyLabel} {project.index}
                   </span>
                   {project.isDemo ? (
                     <span className="border border-border bg-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink">
-                      DEMO DATA
+                      {dict.caseStudy.demoDataBadge}
                     </span>
                   ) : null}
                 </div>
@@ -62,7 +70,7 @@ export function CaseStudyClient({
                     transition={{ duration: 0.55, delay: 0.04 }}
                     className="text-meta text-accent"
                   >
-                    {project.category} — {project.year}
+                    {categoryLabel} — {project.year}
                   </motion.p>
                   <motion.h1
                     initial={{ opacity: 0, y: 20 }}
@@ -98,25 +106,33 @@ export function CaseStudyClient({
                 className="mt-12 grid grid-cols-2 gap-6 border-y border-border py-6 md:grid-cols-4"
               >
                 <div>
-                  <p className="text-meta text-ink-muted">Client</p>
+                  <p className="text-meta text-ink-muted">
+                    {dict.caseStudy.clientLabel}
+                  </p>
                   <p className="mt-2 text-sm font-medium text-ink">
                     {project.client}
                   </p>
                 </div>
                 <div>
-                  <p className="text-meta text-ink-muted">Category</p>
+                  <p className="text-meta text-ink-muted">
+                    {dict.caseStudy.categoryLabel}
+                  </p>
                   <p className="mt-2 text-sm font-medium text-ink">
-                    {project.category}
+                    {categoryLabel}
                   </p>
                 </div>
                 <div>
-                  <p className="text-meta text-ink-muted">Sector</p>
+                  <p className="text-meta text-ink-muted">
+                    {dict.caseStudy.sectorLabel}
+                  </p>
                   <p className="mt-2 text-sm font-medium text-ink">
                     {project.sector}
                   </p>
                 </div>
                 <div>
-                  <p className="text-meta text-ink-muted">Year</p>
+                  <p className="text-meta text-ink-muted">
+                    {dict.caseStudy.yearLabel}
+                  </p>
                   <p className="mt-2 text-sm font-medium text-ink">
                     {project.year}
                   </p>
@@ -151,10 +167,10 @@ export function CaseStudyClient({
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-4">
                     <p className="text-meta text-ink-muted">
-                      01 / BACKGROUND &amp; CHALLENGE
+                      {dict.caseStudy.bgIndex}
                     </p>
                     <h2 className="mt-4 text-editorial-h2 text-ink">
-                      Understanding the context.
+                      {dict.caseStudy.bgHeading}
                     </h2>
                   </div>
                   <div className="space-y-6 lg:col-span-7 lg:col-start-6">
@@ -183,7 +199,7 @@ export function CaseStudyClient({
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
                   <div className="lg:col-span-4">
                     <p className="text-meta text-ink-muted">
-                      02 / CREATIVE STRATEGY
+                      {dict.caseStudy.strategyIndex}
                     </p>
                     <h2 className="mt-4 text-editorial-h2 text-ink">
                       {project.creativeStrategy.headline}
@@ -219,10 +235,10 @@ export function CaseStudyClient({
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-4">
                     <p className="text-meta text-ink-muted">
-                      03 / VISUAL EXPLORATION
+                      {dict.caseStudy.explorationIndex}
                     </p>
                     <h2 className="mt-4 text-editorial-h2 text-ink">
-                      Materiality, grid, and visual craft.
+                      {dict.caseStudy.explorationHeading}
                     </h2>
                   </div>
                   <div className="lg:col-span-7 lg:col-start-6">
@@ -274,10 +290,10 @@ export function CaseStudyClient({
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
                   <div className="lg:col-span-4">
                     <p className="text-meta text-ink-muted">
-                      04 / FINAL OUTCOME
+                      {dict.caseStudy.outcomeIndex}
                     </p>
                     <h2 className="mt-4 text-editorial-h2 text-ink">
-                      Deliverables &amp; lasting impact.
+                      {dict.caseStudy.outcomeHeading}
                     </h2>
                   </div>
 
@@ -301,7 +317,7 @@ export function CaseStudyClient({
 
                     <div className="mt-8">
                       <p className="text-meta text-ink-muted">
-                        Scope &amp; Deliverables
+                        {dict.caseStudy.deliverablesLabel}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {project.deliverables.map((item) => (
@@ -326,13 +342,16 @@ export function CaseStudyClient({
               <Reveal>
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
                   <div>
-                    <p className="text-meta text-ink-muted">05 / GALLERY</p>
+                    <p className="text-meta text-ink-muted">
+                      {dict.caseStudy.galleryIndex}
+                    </p>
                     <h2 className="mt-3 text-editorial-h2 text-ink">
-                      Selected Frames
+                      {dict.caseStudy.galleryHeading}
                     </h2>
                   </div>
                   <p className="text-meta text-ink-muted">
-                    {String(project.gallery.length).padStart(2, "0")} PLATES
+                    {String(project.gallery.length).padStart(2, "0")}{" "}
+                    {dict.caseStudy.platesLabel}
                   </p>
                 </div>
               </Reveal>
@@ -387,11 +406,11 @@ export function CaseStudyClient({
                 <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-border pt-10 sm:flex-row sm:items-center">
                   <div>
                     <p className="text-meta text-ink-muted">
-                      INTERESTED IN THIS DISCIPLINE?
+                      {dict.caseStudy.interestedEyebrow}
                     </p>
                     <p className="mt-2 text-lg font-medium text-ink">
-                      Let&apos;s discuss how WTK can craft a similar{" "}
-                      {project.category.toLowerCase()} engagement for your team.
+                      {dict.caseStudy.interestedCopyPrefix}{" "}
+                      {categoryLabel.toLowerCase()}.
                     </p>
                   </div>
                   <button
@@ -399,7 +418,7 @@ export function CaseStudyClient({
                     onClick={() => openInquiry()}
                     className="group inline-flex shrink-0 items-center gap-2 border border-ink bg-ink px-6 py-3.5 text-sm font-medium text-bg transition-all duration-200 hover:bg-transparent hover:text-ink active:scale-[0.98]"
                   >
-                    <span>Start a Similar Project</span>
+                    <span>{dict.caseStudy.similarProjectBtn}</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </div>
@@ -411,20 +430,20 @@ export function CaseStudyClient({
           <section className="bg-dark-bg py-20 text-dark-ink md:py-28">
             <Container>
               <Link
-                href={`/work/${nextProject.slug}`}
+                href={`/${locale}/work/${nextProject.slug}`}
                 data-cursor="Next"
                 className="group grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center"
               >
                 <div className="lg:col-span-7">
                   <p className="text-meta text-dark-muted">
-                    NEXT CASE STUDY — {nextProject.index} /{" "}
-                    {nextProject.category}
+                    {dict.caseStudy.nextLabel} — {nextProject.index} /{" "}
+                    {nextCategoryLabel}
                   </p>
                   <h2 className="mt-4 text-display-l text-dark-ink transition-colors group-hover:text-dark-muted">
                     {nextProject.title}
                   </h2>
                   <p className="mt-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-dark-ink">
-                    <span>Explore Case Study</span>
+                    <span>{dict.caseStudy.exploreNext}</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </p>
                 </div>

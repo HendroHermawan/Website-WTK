@@ -6,25 +6,37 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
-import { PROJECTS } from "@/data/homepage-work-bridge";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getDictionary, getLocalizedProjects } from "@/lib/i18n/dictionaries";
 
-export function SelectedWorksSection() {
-  const featuredProjects = PROJECTS.filter((p) => p.featured);
+interface SelectedWorksSectionProps {
+  locale?: Locale;
+}
+
+export function SelectedWorksSection({
+  locale = DEFAULT_LOCALE,
+}: SelectedWorksSectionProps) {
+  const dict = getDictionary(locale);
+  const allProjects = getLocalizedProjects(locale);
+  const featuredProjects = allProjects.filter((p) => p.featured);
 
   return (
     <section id="work" className="scroll-mt-24 py-20 md:py-28 lg:py-36">
       <Container>
         <Reveal>
           <SectionHeader
-            indexLabel="01 / SELECTED WORKS"
-            title="Curated work shaped by clarity and craft."
-            description="Selected commissions across brand identity, editorial print, photography, and digital campaigns."
+            indexLabel={dict.selectedWorks.indexLabel}
+            title={dict.selectedWorks.title}
+            description={dict.selectedWorks.description}
             action={
               <Link
-                href="/work"
+                href={`/${locale}/work`}
                 className="group inline-flex items-center gap-2 border-b border-ink pb-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent"
               >
-                <span>View All Works ({String(PROJECTS.length).padStart(2, "0")})</span>
+                <span>
+                  {dict.selectedWorks.viewAll} (
+                  {String(allProjects.length).padStart(2, "0")})
+                </span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             }
@@ -48,7 +60,7 @@ export function SelectedWorksSection() {
                 className={`${spanClass} ${isOffset ? "lg:mt-20" : ""}`}
               >
                 <Link
-                  href={`/work/${project.slug}`}
+                  href={`/${locale}/work/${project.slug}`}
                   data-cursor="View"
                   className="group block focus-visible:outline-none"
                 >
@@ -76,7 +88,8 @@ export function SelectedWorksSection() {
                   {/* Metadata Hairline Row with Animated Sweep */}
                   <div className="editorial-rule-hover mt-5 flex items-center justify-between border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                     <span>
-                      {project.index} / {project.category}
+                      {project.index} /{" "}
+                      {dict.workPage.categoryLabels[project.category]}
                     </span>
                     <span>{project.year}</span>
                   </div>

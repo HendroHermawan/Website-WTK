@@ -381,14 +381,17 @@ export function AdminDashboardClient({
                 {adminEmail}
               </span>
             ) : null}
-            <a
-              href="/api/admin/backup"
+            <button
+              type="button"
+              onClick={() => {
+                window.location.assign("/api/admin/backup");
+              }}
               aria-label="Export JSON Backup"
               className="inline-flex items-center gap-1.5 border border-border px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink hover:border-ink sm:px-3"
             >
               <Download className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Export Backup</span>
-            </a>
+            </button>
             <Link
               href="/"
               className="inline-flex items-center gap-1 border border-border px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-secondary hover:border-ink hover:text-ink sm:px-3"

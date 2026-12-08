@@ -3,13 +3,21 @@
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
-import { CONTACT_CTA_CONTENT, SITE_INFO } from "@/data/homepage";
+import { SITE_INFO } from "@/data/homepage";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
 interface ContactCtaSectionProps {
+  locale?: Locale;
   onOpenInquiry: () => void;
 }
 
-export function ContactCtaSection({ onOpenInquiry }: ContactCtaSectionProps) {
+export function ContactCtaSection({
+  locale = DEFAULT_LOCALE,
+  onOpenInquiry,
+}: ContactCtaSectionProps) {
+  const dict = getDictionary(locale);
+
   return (
     <section
       id="contact"
@@ -20,13 +28,13 @@ export function ContactCtaSection({ onOpenInquiry }: ContactCtaSectionProps) {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-9">
               <p className="text-meta text-dark-muted">
-                {CONTACT_CTA_CONTENT.eyebrow}
+                {dict.contactCta.eyebrow}
               </p>
               <h2 className="mt-6 text-display-l max-w-[18ch] text-dark-ink">
-                {CONTACT_CTA_CONTENT.headline}
+                {dict.contactCta.headline}
               </h2>
               <p className="mt-6 max-w-[50ch] text-base leading-relaxed text-dark-muted">
-                {CONTACT_CTA_CONTENT.subcopy}
+                {dict.contactCta.subcopy}
               </p>
             </div>
 
@@ -36,7 +44,7 @@ export function ContactCtaSection({ onOpenInquiry }: ContactCtaSectionProps) {
                 onClick={onOpenInquiry}
                 className="group inline-flex items-center gap-3 border border-dark-ink bg-dark-ink px-7 py-4 text-sm font-medium text-dark-bg transition-all duration-200 hover:bg-transparent hover:text-dark-ink active:scale-[0.98]"
               >
-                <span>{CONTACT_CTA_CONTENT.buttonLabel}</span>
+                <span>{dict.contactCta.buttonLabel}</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
               <a

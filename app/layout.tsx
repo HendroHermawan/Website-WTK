@@ -22,11 +22,11 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ),
   title: {
-    default: "PT Warna Timur Kreasindo (WTK) — Creative Design Studio",
+    default: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
     template: "%s — PT Warna Timur Kreasindo (WTK)",
   },
   description:
-    "PT Warna Timur Kreasindo (WTK) is a creative design studio transforming ideas into compelling visual experiences, brands, and communication.",
+    "PT Warna Timur Kreasindo (WTK) is a creative innovation space transforming ideas into compelling visual experiences, brands, and communication.",
   keywords: [
     "PT Warna Timur Kreasindo",
     "WTK",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PT Warna Timur Kreasindo (WTK) — Creative Design Studio",
+    title: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
     description:
       "We transform ideas into compelling visual experiences, brands and communication.",
     images: ["/images/hero-studio.jpg"],

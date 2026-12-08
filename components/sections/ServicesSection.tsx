@@ -6,13 +6,19 @@ import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/motion/Reveal";
-import { SERVICES_LIST } from "@/data/homepage";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
 interface ServicesSectionProps {
+  locale?: Locale;
   onSelectService: (serviceTitle: string) => void;
 }
 
-export function ServicesSection({ onSelectService }: ServicesSectionProps) {
+export function ServicesSection({
+  locale = DEFAULT_LOCALE,
+  onSelectService,
+}: ServicesSectionProps) {
+  const dict = getDictionary(locale);
   const [openIndex, setOpenIndex] = useState<string>("01");
 
   return (
@@ -23,26 +29,26 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
       <Container>
         <Reveal>
           <SectionHeader
-            indexLabel="03 / SERVICES"
-            title="Six integrated disciplines under one roof."
-            description="From foundational brand architecture to visual production and digital campaigns, each discipline operates with cohesive art direction."
+            indexLabel={dict.servicesSection.indexLabel}
+            title={dict.servicesSection.title}
+            description={dict.servicesSection.description}
             action={
-              <span className="text-meta text-ink-muted">06 CAPABILITIES</span>
+              <span className="text-meta text-ink-muted">
+                {dict.servicesSection.countLabel}
+              </span>
             }
           />
         </Reveal>
 
         <div className="mt-14 border-t border-border lg:mt-16">
-          {SERVICES_LIST.map((service) => {
+          {dict.servicesSection.items.map((service) => {
             const isOpen = openIndex === service.index;
 
             return (
               <div key={service.index} className="border-b border-border">
                 <button
                   type="button"
-                  onClick={() =>
-                    setOpenIndex(isOpen ? "" : service.index)
-                  }
+                  onClick={() => setOpenIndex(isOpen ? "" : service.index)}
                   aria-expanded={isOpen}
                   className="group grid w-full grid-cols-12 items-center gap-4 py-6 text-left transition-colors md:py-8"
                 >
@@ -90,7 +96,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                             {service.summary}
                           </p>
                           <p className="mt-4 text-meta text-ink-muted lg:mt-0">
-                            Key Deliverables
+                            {dict.servicesSection.deliverablesLabel}
                           </p>
                           <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                             {service.deliverables.map((item) => (
@@ -111,7 +117,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                             onClick={() => onSelectService(service.title)}
                             className="group inline-flex items-center gap-2 border border-ink px-5 py-3 text-xs font-medium uppercase tracking-[0.06em] text-ink transition-colors hover:bg-ink hover:text-bg"
                           >
-                            <span>Inquire about {service.title}</span>
+                            <span>
+                              {dict.servicesSection.inquirePrefix}{" "}
+                              {service.title}
+                            </span>
                             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </button>
                         </div>

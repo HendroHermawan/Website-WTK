@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PROJECTS } from "@/data/projects";
+import { LOCALES } from "@/lib/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (
@@ -8,27 +9,46 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const now = new Date();
 
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/work`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-  ];
-
-  const projectRoutes: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
-    url: `${baseUrl}/work/${project.slug}`,
+  const homeRoutes: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
+    url: `${baseUrl}/${locale}`,
     lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
+    changeFrequency: "weekly",
+    priority: 1,
+    alternates: {
+      languages: {
+        id: `${baseUrl}/id`,
+        en: `${baseUrl}/en`,
+      },
+    },
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const workRoutes: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
+    url: `${baseUrl}/${locale}/work`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.9,
+    alternates: {
+      languages: {
+        id: `${baseUrl}/id/work`,
+        en: `${baseUrl}/en/work`,
+      },
+    },
+  }));
+
+  const projectRoutes: MetadataRoute.Sitemap = LOCALES.flatMap((locale) =>
+    PROJECTS.map((project) => ({
+      url: `${baseUrl}/${locale}/work/${project.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          id: `${baseUrl}/id/work/${project.slug}`,
+          en: `${baseUrl}/en/work/${project.slug}`,
+        },
+      },
+    }))
+  );
+
+  return [...homeRoutes, ...workRoutes, ...projectRoutes];
 }

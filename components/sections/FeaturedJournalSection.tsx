@@ -8,9 +8,18 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
-import { JOURNAL_ARTICLES, type JournalArticle } from "@/data/homepage";
+import type { JournalArticle } from "@/data/homepage";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export function FeaturedJournalSection() {
+interface FeaturedJournalSectionProps {
+  locale?: Locale;
+}
+
+export function FeaturedJournalSection({
+  locale = DEFAULT_LOCALE,
+}: FeaturedJournalSectionProps) {
+  const dict = getDictionary(locale);
   const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(
     null
   );
@@ -39,19 +48,19 @@ export function FeaturedJournalSection() {
       <Container>
         <Reveal>
           <SectionHeader
-            indexLabel="05 / FEATURED JOURNAL"
-            title="Perspectives on branding, craft, and visual culture."
-            description="Essays, studio notes, and creative insights from the team at PT Warna Timur Kreasindo."
+            indexLabel={dict.journal.indexLabel}
+            title={dict.journal.title}
+            description={dict.journal.description}
             action={
               <span className="text-meta text-ink-muted">
-                EDITORIAL INSIGHTS
+                {dict.journal.actionLabel}
               </span>
             }
           />
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-3 lg:mt-16">
-          {JOURNAL_ARTICLES.map((article, idx) => (
+          {dict.journal.articles.map((article, idx) => (
             <Reveal key={article.id} delay={idx * 0.08}>
               <article
                 onClick={() => setActiveArticle(article)}
@@ -64,7 +73,7 @@ export function FeaturedJournalSection() {
                 tabIndex={0}
                 role="button"
                 data-cursor="Read"
-                aria-label={`Read article preview: ${article.title}`}
+                aria-label={`${dict.journal.readLabel}: ${article.title}`}
                 className="group flex h-full cursor-pointer flex-col focus-visible:outline-none"
               >
                 <div className="aspect-[4/3] w-full">
@@ -93,7 +102,7 @@ export function FeaturedJournalSection() {
 
                 <div className="mt-auto pt-6">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors group-hover:text-accent">
-                    <span>Read Insight</span>
+                    <span>{dict.journal.readLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </div>
@@ -129,7 +138,7 @@ export function FeaturedJournalSection() {
             >
               <div className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-bg/95 px-6 py-4 backdrop-blur-sm sm:px-8">
                 <span className="text-meta text-ink-muted">
-                  Journal — {activeArticle.category} • {activeArticle.readTime}
+                  {activeArticle.category} • {activeArticle.readTime}
                 </span>
                 <button
                   type="button"
@@ -167,8 +176,7 @@ export function FeaturedJournalSection() {
                 </div>
 
                 <div className="mt-10 border-t border-border pt-5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-                  Full journal archive &amp; dedicated article pages will follow
-                  upon homepage design approval.
+                  {dict.journal.modalNote}
                 </div>
               </div>
             </motion.div>

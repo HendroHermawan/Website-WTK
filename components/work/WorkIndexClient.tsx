@@ -10,23 +10,32 @@ import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import {
-  PROJECTS,
   PROJECT_CATEGORIES,
   type ProjectCategory,
 } from "@/data/projects";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getDictionary, getLocalizedProjects } from "@/lib/i18n/dictionaries";
 
-export function WorkIndexClient() {
+interface WorkIndexClientProps {
+  locale?: Locale;
+}
+
+export function WorkIndexClient({
+  locale = DEFAULT_LOCALE,
+}: WorkIndexClientProps) {
+  const dict = getDictionary(locale);
+  const projects = getLocalizedProjects(locale);
   const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>(
     "All"
   );
 
   const filteredProjects =
     activeCategory === "All"
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeCategory);
+      ? projects
+      : projects.filter((project) => project.category === activeCategory);
 
   return (
-    <PageShell>
+    <PageShell locale={locale}>
       {({ openInquiry }) => (
         <>
           {/* Editorial Page Header */}
@@ -39,10 +48,10 @@ export function WorkIndexClient() {
                 className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5"
               >
                 <p className="text-meta text-ink-muted">
-                  PORTFOLIO ARCHIVE — PT WARNA TIMUR KREASINDO
+                  {dict.workPage.eyebrow}
                 </p>
                 <span className="border border-border bg-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary">
-                  DEMO CASE STUDIES
+                  {dict.workPage.demoBadge}
                 </span>
               </motion.div>
 
@@ -58,7 +67,7 @@ export function WorkIndexClient() {
                     }}
                     className="text-display-xl text-ink"
                   >
-                    Selected Works.
+                    {dict.workPage.title}
                   </motion.h1>
                 </div>
                 <motion.div
@@ -72,12 +81,10 @@ export function WorkIndexClient() {
                   className="lg:col-span-5"
                 >
                   <p className="text-editorial-lead max-w-[42ch] text-ink-secondary">
-                    A curated body of work spanning branding, editorial design,
-                    photography, film, illustration, and digital campaigns.
+                    {dict.workPage.lead}
                   </p>
                   <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-                    Note: Entries below use clearly labeled DEMO data until
-                    official WTK client projects are supplied.
+                    {dict.workPage.demoNote}
                   </p>
                 </motion.div>
               </div>
@@ -93,8 +100,12 @@ export function WorkIndexClient() {
                     const isActive = activeCategory === category;
                     const count =
                       category === "All"
-                        ? PROJECTS.length
-                        : PROJECTS.filter((p) => p.category === category).length;
+                        ? projects.length
+                        : projects.filter((p) => p.category === category).length;
+                    const displayLabel =
+                      category === "All"
+                        ? dict.workPage.allLabel
+                        : dict.workPage.categoryLabels[category];
 
                     return (
                       <button
@@ -120,7 +131,7 @@ export function WorkIndexClient() {
                             className="absolute inset-0 bg-ink"
                           />
                         ) : null}
-                        <span className="relative z-10">{category}</span>
+                        <span className="relative z-10">{displayLabel}</span>
                         <span
                           className={`relative z-10 ${
                             isActive ? "text-dark-muted" : "text-ink-muted"
@@ -134,8 +145,10 @@ export function WorkIndexClient() {
                 </div>
 
                 <p className="text-meta hidden text-ink-muted xl:block">
-                  SHOWING {String(filteredProjects.length).padStart(2, "0")} OF{" "}
-                  {String(PROJECTS.length).padStart(2, "0")}
+                  {dict.workPage.showingPrefix}{" "}
+                  {String(filteredProjects.length).padStart(2, "0")}{" "}
+                  {dict.workPage.ofLabel}{" "}
+                  {String(projects.length).padStart(2, "0")}
                 </p>
               </div>
             </Container>
@@ -169,7 +182,7 @@ export function WorkIndexClient() {
                       className={`${colSpanClass} ${isOffset ? "lg:mt-16" : ""}`}
                     >
                       <Link
-                        href={`/work/${project.slug}`}
+                        href={`/${locale}/work/${project.slug}`}
                         data-cursor="View"
                         className="group block focus-visible:outline-none"
                       >
@@ -189,7 +202,6 @@ export function WorkIndexClient() {
                             imageClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
                           />
 
-                          {/* Subtle Hover Overlay Cue */}
                           <div className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/12" />
 
                           {project.isDemo ? (
@@ -199,15 +211,16 @@ export function WorkIndexClient() {
                           ) : null}
 
                           <span className="pointer-events-none absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 bg-bg/95 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink opacity-0 translate-y-2 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                            <span>View Case Study</span>
+                            <span>{dict.workPage.viewCaseStudy}</span>
                             <ArrowUpRight className="h-3 w-3" />
                           </span>
                         </div>
 
-                        {/* Metadata Row with Animated Hairline Sweep */}
+                        {/* Metadata Row */}
                         <div className="editorial-rule-hover mt-5 flex items-center justify-between border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                           <span>
-                            {project.index} / {project.category}
+                            {project.index} /{" "}
+                            {dict.workPage.categoryLabels[project.category]}
                           </span>
                           <span>{project.year}</span>
                         </div>
@@ -238,7 +251,10 @@ export function WorkIndexClient() {
             </Container>
           </section>
 
-          <ContactCtaSection onOpenInquiry={() => openInquiry()} />
+          <ContactCtaSection
+            locale={locale}
+            onOpenInquiry={() => openInquiry()}
+          />
         </>
       )}
     </PageShell>

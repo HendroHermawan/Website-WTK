@@ -1,0 +1,15 @@
+services:
+  wtk-web:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.example
+    restart: unless-stopped
+    env_file:
+      - ../.env.production
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -51,7 +51,7 @@ export interface JournalArticle {
 export const SITE_INFO = {
   legalName: "PT Warna Timur Kreasindo",
   shortName: "WTK",
-  tagline: "Creative Design Studio",
+  tagline: "Creative Innovation Space",
   email: "hello@[placeholder-wtk-domain].com",
   phone: "+62 [Placeholder Phone]",
   location: "[Placeholder Studio Address], Indonesia",
@@ -72,7 +72,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: "PT WARNA TIMUR KREASINDO — CREATIVE DESIGN STUDIO",
+  eyebrow: "PT WARNA TIMUR KREASINDO — CREATIVE INNOVATION SPACE",
   headlineLines: ["Creative Ideas.", "Meaningful Impact."],
   subheadline:
     "We transform ideas into compelling visual experiences, brands and communication.",
