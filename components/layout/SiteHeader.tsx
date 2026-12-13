@@ -36,13 +36,19 @@ export function SiteHeader({
   const [pastHero, setPastHero] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isHomepage =
-    pathname === "/" || pathname === "/id" || pathname === "/en";
+  const isDarkHeroPage =
+    pathname === "/" ||
+    pathname === "/id" ||
+    pathname === "/en" ||
+    pathname === "/showreel" ||
+    pathname === "/id/showreel" ||
+    pathname === "/en/showreel";
 
   const navItems = [
     { index: "01", label: dict.nav.home, href: `/${locale}` },
     { index: "02", label: dict.nav.studio, href: `/${locale}/studio` },
     { index: "03", label: dict.nav.services, href: `/${locale}/services` },
+    { index: "04", label: "Showreel", href: `/${locale}/showreel` },
   ];
 
   const { scrollYProgress } = useScroll();
@@ -54,7 +60,7 @@ export function SiteHeader({
 
   useEffect(() => {
     const handleScroll = () => {
-      const threshold = isHomepage
+      const threshold = isDarkHeroPage
         ? Math.max(window.innerHeight * 0.78, 420)
         : 24;
       setPastHero(window.scrollY > threshold);
@@ -62,9 +68,9 @@ export function SiteHeader({
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isHomepage]);
+  }, [isDarkHeroPage]);
 
-  const overDark = isHomepage && !pastHero && !mobileOpen;
+  const overDark = isDarkHeroPage && !pastHero && !mobileOpen;
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";

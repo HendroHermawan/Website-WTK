@@ -629,12 +629,16 @@
           "layout": "half"
         }
       ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=D3-e9gXYQ9k"
+      ],
       "featured": false,
       "isDemo": false,
       "seoTitle": "Corporate Film, Brand Activation & Event Production (Videography)",
       "seoDescription": "Video production, brand activation films, corporate profiles, and live event visuals for leading national brands and institutions.",
       "seoOgImage": "/images/wtk/portfolio/event-01.jpg",
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-13T12:00:22.130Z"
     }
   ],
   "services": [
@@ -650,12 +654,11 @@
         "Typography & Color Architecture",
         "Comprehensive Brand Guidelines"
       ],
-      "status": "published",
       "images": [
-        "/images/wtk/portfolio/bni-backdrop.jpg",
-        "/images/wtk/portfolio/bni-golf-1.jpg",
-        "/images/wtk/portfolio/bni-golf-2.jpg"
-      ]
+        "/images/wtk/portfolio/bni-backdrop.jpg"
+      ],
+      "status": "published",
+      "updatedAt": "2026-12-13T11:57:38.992Z"
     },
     {
       "id": "demo-service-2",
@@ -669,12 +672,11 @@
         "Presentation & Corporate Decks",
         "Environmental & Exhibition Graphics"
       ],
-      "status": "published",
       "images": [
-        "/images/wtk/portfolio/graphic-corp-id.jpg",
-        "/images/wtk/portfolio/graphic-brochure-front.jpg",
-        "/images/wtk/portfolio/graphic-brochure-inside.jpg"
-      ]
+        "/images/wtk/portfolio/graphic-corp-id.jpg"
+      ],
+      "status": "published",
+      "updatedAt": "2026-12-13T11:57:38.287Z"
     },
     {
       "id": "demo-service-3",
@@ -688,12 +690,11 @@
         "Corporate & Architectural Documentation",
         "Post-Production & Color Grading"
       ],
-      "status": "published",
       "images": [
-        "/images/wtk/portfolio/industrial-1.jpg",
-        "/images/wtk/portfolio/industrial-2.jpg",
-        "/images/wtk/portfolio/industrial-3.jpg"
-      ]
+        "/images/wtk/portfolio/industrial-1.jpg"
+      ],
+      "status": "published",
+      "updatedAt": "2026-12-13T11:57:40.739Z"
     },
     {
       "id": "demo-service-4",
@@ -707,12 +708,11 @@
         "Motion Direction & Editing",
         "Social & Digital Cutdowns"
       ],
-      "status": "published",
       "images": [
-        "/images/wtk/portfolio/event-01.jpg",
-        "/images/wtk/portfolio/event-02.jpg",
-        "/images/wtk/portfolio/event-03.jpg"
-      ]
+        "/images/wtk/portfolio/event-01.jpg"
+      ],
+      "status": "published",
+      "updatedAt": "2026-12-13T11:57:42.027Z"
     },
     {
       "id": "demo-service-5",
@@ -726,12 +726,11 @@
         "Iconography & Visual Metaphors",
         "Packaging & Print Illustrations"
       ],
-      "status": "published",
       "images": [
-        "/images/wtk/portfolio/buma-booth-1.jpg",
-        "/images/wtk/portfolio/buma-backdrop.jpg",
-        "/images/wtk/portfolio/buma-fleet.jpg"
-      ]
+        "/images/wtk/portfolio/buma-booth-1.jpg"
+      ],
+      "status": "published",
+      "updatedAt": "2026-12-13T11:57:31.827Z"
     },
     {
       "id": "demo-service-6",
@@ -745,12 +744,11 @@
         "Digital Launch Collateral",
         "Content Strategy & Performance Assets"
       ],
-      "status": "published",
       "images": [
-        "/images/wtk/portfolio/event-melodi-1.jpg",
-        "/images/wtk/portfolio/event-melodi-2.jpg",
         "/images/wtk/portfolio/event-anc-1.jpg"
-      ]
+      ],
+      "status": "published",
+      "updatedAt": "2026-12-13T11:57:30.851Z"
     }
   ],
   "journal": [

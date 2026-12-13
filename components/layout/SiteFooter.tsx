@@ -21,6 +21,7 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
     { label: dict.nav.home, href: `/${locale}` },
     { label: dict.nav.studio, href: `/${locale}/studio` },
     { label: dict.nav.services, href: `/${locale}/services` },
+    { label: "Showreel", href: `/${locale}/showreel` },
     { label: "Contact", href: `/${locale}/contact` },
   ];
 
@@ -44,9 +45,9 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
               <Image
                 src="/images/wtk/logo/wtk-logo-white-letter.png"
                 alt="PT Warna Timur Kreasindo (WTK)"
-                width={168}
-                height={48}
-                className="h-10 w-auto object-contain"
+                width={280}
+                height={80}
+                className="h-16 w-auto object-contain sm:h-20"
               />
             </Link>
             <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-dark-muted">
