@@ -88,14 +88,13 @@ export function ShowreelPageClient() {
                   </span>
                 </div>
                 <h1 className="text-display-xl mt-7 text-dark-ink">
-                  {locale === "id"
-                    ? "FILM, MOTION & SHOWREEL."
-                    : "FILM, MOTION & SHOWREEL."}
+                  {hp.showreelHeadline || "FILM, MOTION & SHOWREEL."}
                 </h1>
                 <p className="text-editorial-lead mt-6 max-w-[54ch] text-dark-muted">
-                  {locale === "id"
-                    ? "Kumpulan produksi corporate film, brand activation, event opener, dan motion visual yang dikerjakan oleh PT Warna Timur Kreasindo."
-                    : "A curated reel of corporate films, brand activations, event openers, and motion visual productions by PT Warna Timur Kreasindo."}
+                  {hp.showreelDescription ||
+                    (locale === "id"
+                      ? "Kumpulan produksi corporate film, brand activation, event opener, dan motion visual yang dikerjakan oleh PT Warna Timur Kreasindo."
+                      : "A curated reel of corporate films, brand activations, event openers, and motion visual productions by PT Warna Timur Kreasindo.")}
                 </p>
               </Reveal>
 

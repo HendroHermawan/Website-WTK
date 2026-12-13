@@ -6,10 +6,14 @@ import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { SERVICES_LIST, SITE_INFO } from "@/data/homepage";
-import { useCmsSettings } from "@/components/cms/CmsLiveProvider";
+import {
+  useCmsHomepage,
+  useCmsSettings,
+} from "@/components/cms/CmsLiveProvider";
 
 export function ContactPageClient() {
   const cmsSettings = useCmsSettings();
+  const hp = useCmsHomepage();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -70,7 +74,8 @@ export function ContactPageClient() {
                 </span>
               </div>
               <h1 className="text-display-xl mt-7 max-w-[14ch] text-ink">
-                HAVE A GOOD IDEA? LET&apos;S MAKE IT HAPPEN.
+                {hp.contactHeadline ||
+                  "HAVE A GOOD IDEA? LET'S MAKE IT HAPPEN."}
               </h1>
             </Reveal>
 

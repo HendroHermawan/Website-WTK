@@ -6,7 +6,10 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
-import { useCmsServices } from "@/components/cms/CmsLiveProvider";
+import {
+  useCmsHomepage,
+  useCmsServices,
+} from "@/components/cms/CmsLiveProvider";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
@@ -20,6 +23,7 @@ export function ServicesSection({
 }: ServicesSectionProps) {
   const dict = getDictionary(locale);
   const liveServices = useCmsServices();
+  const hp = useCmsHomepage();
 
   return (
     <section
@@ -34,10 +38,10 @@ export function ServicesSection({
                 {dict.disciplines.eyebrow}
               </p>
               <h2 className="text-display-l mt-3 text-ink">
-                {dict.disciplines.headline}
+                {hp.servicesHeadline || dict.disciplines.headline}
               </h2>
               <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
-                {dict.disciplines.description}
+                {hp.servicesDescription || dict.disciplines.description}
               </p>
             </div>
 

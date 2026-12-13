@@ -151,6 +151,24 @@ export const homepageContentSchema = z.object({
   studioImageUrl: z.string().trim().min(1),
   studioPageImageUrl: z.string().trim().max(500).optional(),
   studioPhilosophyHeading: z.string().trim().max(240).optional(),
+  servicesHeadline: z.string().trim().max(160).optional(),
+  servicesDescription: z.string().trim().max(500).optional(),
+  processHeadline: z.string().trim().max(160).optional(),
+  processDescription: z.string().trim().max(500).optional(),
+  processSteps: z
+    .array(
+      z.object({
+        index: z.string().trim().min(1).max(10),
+        phase: z.string().trim().min(1).max(60),
+        title: z.string().trim().min(1).max(120),
+        description: z.string().trim().max(400),
+      })
+    )
+    .optional(),
+  showreelHeadline: z.string().trim().max(160).optional(),
+  showreelDescription: z.string().trim().max(500).optional(),
+  contactHeadline: z.string().trim().max(160).optional(),
+  footerDescription: z.string().trim().max(500).optional(),
   ctaHeadlineTop: z.string().trim().min(1).max(120),
   ctaHeadlineHighlight: z.string().trim().max(120).default(""),
   ctaSubcopy: z.string().trim().max(400).default(""),

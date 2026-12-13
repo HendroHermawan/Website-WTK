@@ -849,6 +849,9 @@ export function SimpleAdminEditor({
             <a href="#bagian-showreel" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
               4. Showreel ({showreelVideos.length})
             </a>
+            <a href="#bagian-proses" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
+              5. Proses Kerja (4 Tahap)
+            </a>
           </div>
         </div>
 
@@ -1362,6 +1365,76 @@ export function SimpleAdminEditor({
                 className="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm"
               />
             </div>
+            <div className="sm:col-span-2">
+              <label className="text-meta block text-ink-muted">
+                Judul Halaman Kontak (/contact)
+              </label>
+              <input
+                type="text"
+                value={
+                  homepage.contactHeadline ??
+                  "HAVE A GOOD IDEA? LET'S MAKE IT HAPPEN."
+                }
+                onChange={(e) =>
+                  updateHomepageField("contactHeadline", e.target.value)
+                }
+                className="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm font-semibold"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-meta block text-ink-muted">
+                Deskripsi Singkat di Footer
+              </label>
+              <textarea
+                rows={2}
+                value={
+                  homepage.footerDescription ??
+                  "PT Warna Timur Kreasindo — Creative Innovation Space transforming ideas into meaningful visual experiences, brands, and communication."
+                }
+                onChange={(e) =>
+                  updateHomepageField("footerDescription", e.target.value)
+                }
+                className="mt-1.5 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+              />
+            </div>
+            <div className="sm:col-span-2 border-t border-border/70 pt-4">
+              <label className="text-meta block text-ink-muted">
+                Link Sosial Media (Tampil di Footer)
+              </label>
+              <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {(settings.socials ?? []).map((soc, sIdx) => (
+                  <div
+                    key={`${soc.label}-${sIdx}`}
+                    className="space-y-1.5 rounded-xl border border-border bg-bg p-2.5"
+                  >
+                    <input
+                      type="text"
+                      value={soc.label}
+                      placeholder="Nama (mis. Instagram)"
+                      onChange={(e) => {
+                        const next = settings.socials.map((item, i) =>
+                          i === sIdx ? { ...item, label: e.target.value } : item
+                        );
+                        setSettings({ ...settings, socials: next });
+                      }}
+                      className="w-full rounded-lg border border-border bg-surface-elevated px-2.5 py-1.5 text-xs font-semibold"
+                    />
+                    <input
+                      type="text"
+                      value={soc.href}
+                      placeholder="https://instagram.com/..."
+                      onChange={(e) => {
+                        const next = settings.socials.map((item, i) =>
+                          i === sIdx ? { ...item, href: e.target.value } : item
+                        );
+                        setSettings({ ...settings, socials: next });
+                      }}
+                      className="w-full rounded-lg border border-border bg-surface-elevated px-2.5 py-1.5 font-mono text-[11px]"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1703,13 +1776,56 @@ export function SimpleAdminEditor({
             BAGIAN 3 — LAYANAN STUDIO (MULTI-FOTO PER BIDANG PEKERJAAN)
         ============================================================ */}
         <section id="bagian-layanan" className="scroll-mt-24 space-y-5">
-          <div>
-            <p className="text-meta text-ink-muted">
-              03 / BIDANG PEKERJAAN &amp; GALERI FOTO
-            </p>
-            <h2 className="text-editorial-h2 mt-1 text-ink">
-              Layanan Studio (Bisa Tambah Banyak Foto)
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-meta text-ink-muted">
+                03 / BIDANG PEKERJAAN &amp; GALERI FOTO
+              </p>
+              <h2 className="text-editorial-h2 mt-1 text-ink">
+                Layanan Studio (Bisa Tambah Banyak Foto)
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={handleSaveSettings}
+              disabled={busyId === "settings"}
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-bg hover:bg-ink/90 disabled:opacity-50"
+            >
+              <Save className="h-3.5 w-3.5 text-accent" />
+              <span>Simpan Judul Layanan</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 rounded-[24px] border border-border bg-surface-elevated p-5 sm:grid-cols-2">
+            <div>
+              <label className="text-meta block text-ink-muted">
+                Judul Seksi Layanan
+              </label>
+              <input
+                type="text"
+                value={homepage.servicesHeadline ?? "WHAT WE CREATE."}
+                onChange={(e) =>
+                  updateHomepageField("servicesHeadline", e.target.value)
+                }
+                className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+              />
+            </div>
+            <div>
+              <label className="text-meta block text-ink-muted">
+                Deskripsi Pengantar Layanan
+              </label>
+              <input
+                type="text"
+                value={
+                  homepage.servicesDescription ??
+                  "Six core creative disciplines built for brands, institutions, and ambitious businesses."
+                }
+                onChange={(e) =>
+                  updateHomepageField("servicesDescription", e.target.value)
+                }
+                className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -1797,6 +1913,27 @@ export function SimpleAdminEditor({
                     }
                     className="w-full rounded-xl border border-border bg-bg p-3 text-xs leading-relaxed"
                   />
+                  <div>
+                    <label className="text-meta block text-[10px] text-ink-muted">
+                      Ruang Lingkup / Deliverables (1 baris per poin)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={(svc.deliverables ?? []).join("\n")}
+                      onChange={(e) => {
+                        const list = e.target.value
+                          .split("\n")
+                          .map((d) => d.trim())
+                          .filter(Boolean);
+                        setServices((prev) =>
+                          prev.map((s) =>
+                            s.id === svc.id ? { ...s, deliverables: list } : s
+                          )
+                        );
+                      }}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg p-2.5 font-mono text-[11px] leading-relaxed"
+                    />
+                  </div>
                   <div className="flex items-center justify-between pt-1">
                     <span className="font-mono text-[11px] text-ink-muted">
                       {svcImages.length} Foto tersimpan
@@ -1842,6 +1979,49 @@ export function SimpleAdminEditor({
           </div>
 
           <div className="space-y-5 rounded-[26px] border border-border bg-surface-elevated p-5 md:p-6">
+            <div className="grid grid-cols-1 gap-3 border-b border-border/70 pb-4 sm:grid-cols-2">
+              <div>
+                <label className="text-meta block text-ink-muted">
+                  Judul Halaman Showreel
+                </label>
+                <input
+                  type="text"
+                  value={homepage.showreelHeadline ?? "FILM, MOTION & SHOWREEL."}
+                  onChange={(e) =>
+                    updateHomepageField("showreelHeadline", e.target.value)
+                  }
+                  className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                />
+              </div>
+              <div>
+                <label className="text-meta block text-ink-muted">
+                  Deskripsi Halaman Showreel
+                </label>
+                <div className="mt-1 flex gap-2">
+                  <input
+                    type="text"
+                    value={
+                      homepage.showreelDescription ??
+                      "Kumpulan produksi corporate film, brand activation, event opener, dan motion visual PT Warna Timur Kreasindo."
+                    }
+                    onChange={(e) =>
+                      updateHomepageField("showreelDescription", e.target.value)
+                    }
+                    className="flex-1 rounded-xl border border-border bg-bg px-3.5 py-2 text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSaveSettings}
+                    disabled={busyId === "settings"}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-bg hover:bg-ink/90"
+                  >
+                    <Save className="h-3.5 w-3.5 text-accent" />
+                    <span>Simpan</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <p className="text-xs leading-relaxed text-ink-secondary">
               Tambahkan video YouTube khusus untuk halaman <strong>Showreel</strong> di sini (otomatis digabungkan dengan video motion Hero dan link YouTube pada proyek Portofolio).
             </p>
@@ -1937,6 +2117,146 @@ export function SimpleAdminEditor({
                 ))}
               </div>
             ) : null}
+          </div>
+        </section>
+
+        {/* ============================================================
+            BAGIAN 5 — PROSES KERJA (FROM IDEAS TO IMPACT)
+        ============================================================ */}
+        <section id="bagian-proses" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-meta text-ink-muted">
+                05 / PROSES KREATIF (4 TAHAP)
+              </p>
+              <h2 className="text-editorial-h2 mt-1 text-ink">
+                Edit Bagian &ldquo;From Ideas to Impact&rdquo;
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={handleSaveSettings}
+              disabled={busyId === "settings"}
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-bg hover:bg-ink/90 disabled:opacity-50"
+            >
+              <Save className="h-3.5 w-3.5 text-accent" />
+              <span>
+                {busyId === "settings" ? "Menyimpan..." : "Simpan Proses Kerja"}
+              </span>
+            </button>
+          </div>
+
+          <div className="space-y-5 rounded-[26px] border border-border bg-surface-elevated p-5 md:p-6">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="text-meta block text-ink-muted">
+                  Judul Proses Kerja
+                </label>
+                <input
+                  type="text"
+                  value={homepage.processHeadline ?? "FROM IDEAS TO IMPACT."}
+                  onChange={(e) =>
+                    updateHomepageField("processHeadline", e.target.value)
+                  }
+                  className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                />
+              </div>
+              <div>
+                <label className="text-meta block text-ink-muted">
+                  Deskripsi Pengantar Proses
+                </label>
+                <input
+                  type="text"
+                  value={
+                    homepage.processDescription ??
+                    "A clear four-stage methodology aligning strategic discovery with expressive visual execution."
+                  }
+                  onChange={(e) =>
+                    updateHomepageField("processDescription", e.target.value)
+                  }
+                  className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {(
+                homepage.processSteps ?? [
+                  {
+                    index: "01",
+                    phase: "DISCOVER",
+                    title: "Understanding the challenge.",
+                    description:
+                      "Deep immersion into business objectives, audience expectations, and institutional context.",
+                  },
+                  {
+                    index: "02",
+                    phase: "STRATEGIZE",
+                    title: "Developing creative direction.",
+                    description:
+                      "Translating research into clear positioning, narrative architecture, and art direction.",
+                  },
+                  {
+                    index: "03",
+                    phase: "CREATE",
+                    title: "Turning ideas into visual experiences.",
+                    description:
+                      "Crafting brand systems, photography, films, and editorial assets with precision.",
+                  },
+                  {
+                    index: "04",
+                    phase: "DELIVER",
+                    title: "Producing meaningful results.",
+                    description:
+                      "Production-ready rollout across print, digital, spatial, and campaign touchpoints.",
+                  },
+                ]
+              ).map((step, idx, allSteps) => (
+                <div
+                  key={step.index}
+                  className="space-y-2.5 rounded-2xl border border-border bg-bg p-4"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                      {step.index}
+                    </span>
+                    <input
+                      type="text"
+                      value={step.phase}
+                      onChange={(e) => {
+                        const next = allSteps.map((s, i) =>
+                          i === idx ? { ...s, phase: e.target.value } : s
+                        );
+                        updateHomepageField("processSteps", next);
+                      }}
+                      className="flex-1 rounded-lg border border-border bg-surface-elevated px-2.5 py-1 font-mono text-xs font-semibold uppercase"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={step.title}
+                    onChange={(e) => {
+                      const next = allSteps.map((s, i) =>
+                        i === idx ? { ...s, title: e.target.value } : s
+                      );
+                      updateHomepageField("processSteps", next);
+                    }}
+                    className="w-full rounded-lg border border-border bg-surface-elevated px-3 py-1.5 text-sm font-medium"
+                  />
+                  <textarea
+                    rows={2}
+                    value={step.description}
+                    onChange={(e) => {
+                      const next = allSteps.map((s, i) =>
+                        i === idx ? { ...s, description: e.target.value } : s
+                      );
+                      updateHomepageField("processSteps", next);
+                    }}
+                    className="w-full rounded-lg border border-border bg-surface-elevated p-2.5 text-xs"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       </main>

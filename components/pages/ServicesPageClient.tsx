@@ -12,6 +12,7 @@ import { EditorialImage } from "@/components/motion/EditorialImage";
 import { CreativeApproachSection } from "@/components/sections/CreativeApproachSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import {
+  useCmsHomepage,
   useCmsServices,
   useCmsProjects,
 } from "@/components/cms/CmsLiveProvider";
@@ -219,6 +220,7 @@ export function ServicesPageClient() {
   const locale: Locale = pathname?.startsWith("/id") ? "id" : DEFAULT_LOCALE;
   const services = useCmsServices();
   const projects = useCmsProjects();
+  const hp = useCmsHomepage();
 
   // "all" shows every service with its related portfolio; selecting a service focuses directly on it + its portfolio
   const [selectedServiceId, setSelectedServiceId] = useState<string>("all");
@@ -244,12 +246,13 @@ export function ServicesPageClient() {
                   </span>
                 </div>
                 <h1 className="text-display-xl mt-7 text-ink">
-                  WHAT WE CREATE.
+                  {hp.servicesHeadline || "WHAT WE CREATE."}
                 </h1>
                 <p className="text-editorial-lead mt-6 max-w-[56ch] text-ink-secondary">
-                  {locale === "id"
-                    ? "Pilih bidang layanan di bawah untuk langsung melihat kapabilitas, galeri visual, serta portofolio pekerjaan yang telah kami tangani."
-                    : "Select any creative discipline below to immediately explore our capabilities, visual gallery, and delivered portfolio work."}
+                  {hp.servicesDescription ||
+                    (locale === "id"
+                      ? "Pilih bidang layanan di bawah untuk langsung melihat kapabilitas, galeri visual, serta portofolio pekerjaan yang telah kami tangani."
+                      : "Select any creative discipline below to immediately explore our capabilities, visual gallery, and delivered portfolio work.")}
                 </p>
               </Reveal>
 

@@ -91,6 +91,13 @@ export interface CmsShowreelVideo {
   url: string;
 }
 
+export interface CmsProcessStep {
+  index: string;
+  phase: string;
+  title: string;
+  description: string;
+}
+
 export interface CmsHomepageContent {
   heroEyebrow: string;
   heroHeadlineLine1: string;
@@ -105,6 +112,15 @@ export interface CmsHomepageContent {
   studioImageUrl: string;
   studioPageImageUrl?: string;
   studioPhilosophyHeading?: string;
+  servicesHeadline?: string;
+  servicesDescription?: string;
+  processHeadline?: string;
+  processDescription?: string;
+  processSteps?: CmsProcessStep[];
+  showreelHeadline?: string;
+  showreelDescription?: string;
+  contactHeadline?: string;
+  footerDescription?: string;
   ctaHeadlineTop: string;
   ctaHeadlineHighlight: string;
   ctaSubcopy: string;

@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SITE_INFO } from "@/data/homepage";
-import { useCmsSettings } from "@/components/cms/CmsLiveProvider";
+import {
+  useCmsHomepage,
+  useCmsSettings,
+} from "@/components/cms/CmsLiveProvider";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
@@ -16,6 +19,7 @@ interface SiteFooterProps {
 export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
   const dict = getDictionary(locale);
   const cmsSettings = useCmsSettings();
+  const hp = useCmsHomepage();
 
   const navItems = [
     { label: dict.nav.home, href: `/${locale}` },
@@ -25,15 +29,10 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
     { label: "Contact", href: `/${locale}/contact` },
   ];
 
-  const scrollToTop = () => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReduced ? "auto" : "smooth",
-    });
-  };
+  const socials =
+    cmsSettings.socials && cmsSettings.socials.length > 0
+      ? cmsSettings.socials
+      : SITE_INFO.socials;
 
   return (
     <footer className="bg-dark-bg text-dark-ink">
@@ -51,7 +50,7 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
               />
             </Link>
             <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-dark-muted">
-              {dict.footer.description}
+              {hp.footerDescription || dict.footer.description}
             </p>
           </div>
 
@@ -95,34 +94,41 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
               {dict.footer.socialHeading}
             </p>
             <ul className="mt-5 space-y-3">
-              {SITE_INFO.socials.map((social) => (
-                <li key={social.label}>
-                  <Link
-                    href="/contact"
-                    className="group inline-flex items-center gap-1.5 text-sm text-dark-ink/80 transition-colors hover:text-accent"
-                  >
-                    <span>{social.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-dark-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-                  </Link>
-                </li>
-              ))}
+              {socials.map((social) => {
+                const isExternal = social.href.startsWith("http");
+                return (
+                  <li key={social.label}>
+                    {isExternal ? (
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1.5 text-sm text-dark-ink/80 transition-colors hover:text-accent"
+                      >
+                        <span>{social.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-dark-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                      </a>
+                    ) : (
+                      <Link
+                        href={`/${locale}/contact`}
+                        className="group inline-flex items-center gap-1.5 text-sm text-dark-ink/80 transition-colors hover:text-accent"
+                      >
+                        <span>{social.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-dark-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright & Back to Top Bar */}
+        {/* Bottom Copyright Bar */}
         <div className="flex flex-col items-start justify-between gap-4 border-t border-dark-border py-6 sm:flex-row sm:items-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-dark-muted">
             © 2026 {SITE_INFO.legalName}. {dict.footer.rights}
           </p>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="group inline-flex items-center gap-2 rounded-full border border-dark-border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-dark-ink transition-colors hover:border-accent hover:text-accent"
-          >
-            <span>{dict.footer.backToTop}</span>
-            <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
-          </button>
         </div>
       </Container>
     </footer>
