@@ -821,7 +821,7 @@
     "email": "warnatimurkreasindo@gmail.com",
     "phone": "+62 8138 4333 404",
     "address": "Jl. Pandawa, Blok F No. 1, Griya PGRI Ciampea Endah, Ciampea, Kab. Bogor 16620, Indonesia",
-    "operatingHours": "Mon — Fri, 09:00 — 18:00 WIB",
+    "operatingHours": "Mon — Fri, 09:00 — 17:00 WIB",
     "socials": [
       {
         "label": "Instagram",
@@ -1002,10 +1002,6 @@
           "logo": "/api/uploads/1797167583231-nijigolf.png"
         },
         {
-          "name": "unnamed",
-          "logo": "/api/uploads/1797167583291-unnamed.jpg"
-        },
-        {
           "name": "logo",
           "logo": "/api/uploads/1797167583177-logo.png"
         },
@@ -1022,12 +1018,16 @@
           "logo": "/api/uploads/1797167583270-tirta-pakuan.png"
         },
         {
+          "name": "unnamed",
+          "logo": "/api/uploads/1797167583291-unnamed.jpg"
+        },
+        {
           "name": "ab10b87a90132b36633658c123372512",
           "logo": "/api/uploads/1797167583010-ab10b87a90132b36633658c123372512.png"
         }
       ]
     },
-    "updatedAt": "2026-12-13T13:44:18.079Z"
+    "updatedAt": "2026-12-13T17:44:05.499Z"
   },
   "media": [
     {
