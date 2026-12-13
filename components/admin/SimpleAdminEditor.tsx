@@ -36,6 +36,82 @@ const CATEGORIES = PROJECT_CATEGORIES.filter(
   (c): c is ProjectCategory => c !== "All"
 );
 
+function ImageSizeNote({
+  recommended,
+  actual,
+}: {
+  recommended: string;
+  actual?: { w: number; h: number } | null;
+}) {
+  return (
+    <div className="rounded-xl border border-border/70 bg-bg/80 px-3 py-2 text-[11px] leading-snug text-ink-secondary">
+      <div className="flex flex-wrap items-center justify-between gap-1">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+          Ukuran Ideal
+        </span>
+        <span className="font-mono font-semibold text-ink">{recommended}</span>
+      </div>
+      {actual ? (
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-1 border-t border-border/50 pt-1">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+            Foto Saat Ini
+          </span>
+          <span className="font-mono text-[11px] text-ink">
+            {actual.w} × {actual.h} px
+          </span>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function AdminPhotoBox({
+  src,
+  alt,
+  aspectClass,
+  bgClass = "bg-surface",
+  sizes = "(max-width: 768px) 100vw, 320px",
+  recommended,
+}: {
+  src: string;
+  alt: string;
+  aspectClass: string;
+  bgClass?: string;
+  sizes?: string;
+  recommended: string;
+}) {
+  const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
+
+  return (
+    <div className="space-y-2">
+      <div
+        className={`relative ${aspectClass} w-full overflow-hidden rounded-2xl ${bgClass}`}
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          unoptimized={src.startsWith("/api/uploads/")}
+          sizes={sizes}
+          onLoad={(e) => {
+            const img = e.currentTarget;
+            if (img.naturalWidth && img.naturalHeight) {
+              setDims({ w: img.naturalWidth, h: img.naturalHeight });
+            }
+          }}
+          className="object-cover"
+        />
+        {dims ? (
+          <span className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-ink/80 px-2.5 py-0.5 font-mono text-[10px] font-medium text-bg backdrop-blur-sm">
+            {dims.w} × {dims.h} px
+          </span>
+        ) : null}
+      </div>
+      <ImageSizeNote recommended={recommended} actual={dims} />
+    </div>
+  );
+}
+
 export function SimpleAdminEditor({
   mode,
   initialProjects,
@@ -563,16 +639,13 @@ export function SimpleAdminEditor({
             <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
               <div className="space-y-3 md:col-span-4">
                 <p className="text-meta text-ink-muted">FOTO UTAMA HERO</p>
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-surface">
-                  <Image
-                    src={homepage.heroImageUrl}
-                    alt="Hero WTK"
-                    fill
-                    unoptimized={homepage.heroImageUrl.startsWith("/api/uploads/")}
-                    sizes="320px"
-                    className="object-cover"
-                  />
-                </div>
+                <AdminPhotoBox
+                  src={homepage.heroImageUrl}
+                  alt="Hero WTK"
+                  aspectClass="aspect-[4/5]"
+                  sizes="320px"
+                  recommended="1200 × 1500 px (4:5 Portrait)"
+                />
                 <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
                   <Upload className="h-3.5 w-3.5" />
                   <span>
@@ -633,16 +706,13 @@ export function SimpleAdminEditor({
             <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
               <div className="space-y-3 md:col-span-4">
                 <p className="text-meta text-ink-muted">FOTO TENTANG STUDIO</p>
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface">
-                  <Image
-                    src={homepage.studioImageUrl}
-                    alt="Studio WTK"
-                    fill
-                    unoptimized={homepage.studioImageUrl.startsWith("/api/uploads/")}
-                    sizes="320px"
-                    className="object-cover"
-                  />
-                </div>
+                <AdminPhotoBox
+                  src={homepage.studioImageUrl}
+                  alt="Studio WTK"
+                  aspectClass="aspect-[16/11]"
+                  sizes="320px"
+                  recommended="1600 × 1100 px (16:11 Landscape)"
+                />
                 <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
                   <Upload className="h-3.5 w-3.5" />
                   <span>
@@ -703,16 +773,14 @@ export function SimpleAdminEditor({
             <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
               <div className="space-y-3 md:col-span-4">
                 <p className="text-meta text-ink-muted">FOTO BANNER AJAKAN (CTA)</p>
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-dark-bg">
-                  <Image
-                    src={homepage.ctaImageUrl}
-                    alt="Banner CTA WTK"
-                    fill
-                    unoptimized={homepage.ctaImageUrl.startsWith("/api/uploads/")}
-                    sizes="320px"
-                    className="object-cover"
-                  />
-                </div>
+                <AdminPhotoBox
+                  src={homepage.ctaImageUrl}
+                  alt="Banner CTA WTK"
+                  aspectClass="aspect-[16/10]"
+                  bgClass="bg-dark-bg"
+                  sizes="320px"
+                  recommended="1600 × 1000 px (16:10 Landscape)"
+                />
                 <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
                   <Upload className="h-3.5 w-3.5" />
                   <span>
@@ -876,16 +944,12 @@ export function SimpleAdminEditor({
               >
                 {/* Kiri: Preview Foto + Tombol Ganti Foto Langsung */}
                 <div className="space-y-3 md:col-span-4">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface">
-                    <Image
-                      src={project.coverImageUrl}
-                      alt={project.title}
-                      fill
-                      unoptimized={project.coverImageUrl.startsWith("/api/uploads/")}
-                      sizes="(max-width: 768px) 100vw, 320px"
-                      className="object-cover"
-                    />
-                  </div>
+                  <AdminPhotoBox
+                    src={project.coverImageUrl}
+                    alt={project.title}
+                    aspectClass="aspect-[16/10]"
+                    recommended="1600 × 1000 px (16:10 Landscape)"
+                  />
                   <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
                     <Upload className="h-3.5 w-3.5" />
                     <span>
@@ -991,9 +1055,14 @@ export function SimpleAdminEditor({
                   {/* Multi-Photo Gallery Strip for Project */}
                   <div className="rounded-2xl border border-border/70 bg-bg/70 p-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-meta text-ink-muted">
-                        Foto Galeri Tambahan ({project.gallery.length})
-                      </span>
+                      <div>
+                        <span className="text-meta block text-ink-muted">
+                          Foto Galeri Tambahan ({project.gallery.length})
+                        </span>
+                        <span className="font-mono text-[10px] text-ink-secondary">
+                          Ukuran ideal: 1600 × 1000 px atau 1200 × 900 px (Maks. 5 MB/foto)
+                        </span>
+                      </div>
                       <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold text-ink hover:bg-accent/90">
                         <Plus className="h-3 w-3" />
                         <span>
@@ -1124,16 +1193,12 @@ export function SimpleAdminEditor({
                 className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6"
               >
                 <div className="space-y-3 md:col-span-4">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-surface">
-                    <Image
-                      src={article.coverImageUrl}
-                      alt={article.title}
-                      fill
-                      unoptimized={article.coverImageUrl.startsWith("/api/uploads/")}
-                      sizes="(max-width: 768px) 100vw, 320px"
-                      className="object-cover"
-                    />
-                  </div>
+                  <AdminPhotoBox
+                    src={article.coverImageUrl}
+                    alt={article.title}
+                    aspectClass="aspect-[4/3]"
+                    recommended="1200 × 900 px (4:3 Landscape)"
+                  />
                   <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
                     <Upload className="h-3.5 w-3.5" />
                     <span>
@@ -1276,6 +1341,9 @@ export function SimpleAdminEditor({
                   </div>
 
                   {/* Multi-Photo Grid per Discipline */}
+                  <div className="rounded-xl border border-border/70 bg-bg/80 px-3 py-1.5 font-mono text-[10px] text-ink-secondary">
+                    Ukuran ideal: <strong className="text-ink">1200 × 900 px (4:3 Landscape)</strong> • Maks. 5 MB/foto
+                  </div>
                   <div className="grid grid-cols-3 gap-2">
                     {svcImages.map((imgUrl, idx) => (
                       <div
