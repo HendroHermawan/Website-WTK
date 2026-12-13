@@ -206,7 +206,7 @@ export const inquirySchema = z.object({
   projectBrief: z
     .string()
     .trim()
-    .min(10, "Please provide a brief overview (at least 10 characters)")
+    .min(2, "Mohon isi pesan singkat proyek Anda")
     .max(3000),
   website: z.string().max(0).optional(), // Honeypot field for spam protection
 });

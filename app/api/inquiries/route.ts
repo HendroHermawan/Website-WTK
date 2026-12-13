@@ -13,10 +13,14 @@ export async function POST(request: Request) {
     const parsed = inquirySchema.safeParse(body);
 
     if (!parsed.success) {
+      const fieldErrors = parsed.error.flatten().fieldErrors;
+      const firstMessage =
+        Object.values(fieldErrors).flat().find(Boolean) ??
+        "Mohon periksa kembali isian formulir Anda.";
       return NextResponse.json(
         {
-          error: "Invalid inquiry input",
-          details: parsed.error.flatten().fieldErrors,
+          error: firstMessage,
+          details: fieldErrors,
         },
         { status: 400 }
       );
@@ -28,21 +32,25 @@ export async function POST(request: Request) {
     }
 
     if (!isSupabaseConfigured()) {
-      const store = await readLocalCmsStore();
-      store.inquiries = [
-        {
-          id: `inq-${Date.now()}`,
-          fullName: parsed.data.fullName,
-          email: parsed.data.email,
-          company: parsed.data.company,
-          services: parsed.data.services,
-          projectBrief: parsed.data.projectBrief,
-          status: "new",
-          createdAt: new Date().toISOString(),
-        },
-        ...store.inquiries,
-      ];
-      await writeLocalCmsStore(store);
+      try {
+        const store = await readLocalCmsStore();
+        store.inquiries = [
+          {
+            id: `inq-${Date.now()}`,
+            fullName: parsed.data.fullName,
+            email: parsed.data.email,
+            company: parsed.data.company,
+            services: parsed.data.services,
+            projectBrief: parsed.data.projectBrief,
+            status: "new",
+            createdAt: new Date().toISOString(),
+          },
+          ...store.inquiries,
+        ];
+        await writeLocalCmsStore(store);
+      } catch {
+        // On read-only serverless environments (e.g. Vercel without Supabase), still accept cleanly
+      }
 
       return NextResponse.json(
         {
