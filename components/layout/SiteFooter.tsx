@@ -19,11 +19,10 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
 
   const navItems = [
     { label: dict.nav.home, href: `/${locale}` },
-    { label: dict.nav.studio, href: "/studio" },
-    { label: dict.nav.services, href: "/services" },
+    { label: dict.nav.studio, href: `/${locale}/studio` },
+    { label: dict.nav.services, href: `/${locale}/services` },
     { label: dict.nav.works, href: `/${locale}/work` },
-    { label: dict.nav.journal, href: "/journal" },
-    { label: "Contact", href: "/contact" },
+    { label: "Contact", href: `/${locale}/contact` },
   ];
 
   const scrollToTop = () => {

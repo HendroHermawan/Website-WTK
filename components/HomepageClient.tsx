@@ -8,7 +8,6 @@ import { AboutStudioSection } from "@/components/sections/AboutStudioSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { SelectedWorksSection } from "@/components/sections/SelectedWorksSection";
 import { CreativeApproachSection } from "@/components/sections/CreativeApproachSection";
-import { FeaturedJournalSection } from "@/components/sections/FeaturedJournalSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { InquiryModal } from "@/components/ui/InquiryModal";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
@@ -53,8 +52,6 @@ export function HomepageClient({
         <SelectedWorksSection locale={locale} />
         {/* F — Creative Process */}
         <CreativeApproachSection locale={locale} />
-        {/* G — Featured Journal */}
-        <FeaturedJournalSection locale={locale} />
         {/* H — Project Inquiry CTA */}
         <ContactCtaSection
           locale={locale}

@@ -8,10 +8,13 @@ const MIME_MAP: Record<string, string> = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".avif": "image/avif",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".mov": "video/quicktime",
 };
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ filename: string }> }
 ) {
   const { filename } = await context.params;
@@ -36,14 +39,42 @@ export async function GET(
       safeName
     );
     const data = await readFile(filePath);
+    const totalLength = data.byteLength;
+    const rangeHeader = request.headers.get("range");
+
+    if (rangeHeader && contentType.startsWith("video/")) {
+      const match = /bytes=(\d*)-(\d*)/.exec(rangeHeader);
+      if (match) {
+        const start = match[1] ? Number.parseInt(match[1], 10) : 0;
+        const end = match[2]
+          ? Math.min(Number.parseInt(match[2], 10), totalLength - 1)
+          : totalLength - 1;
+        if (start <= end && start < totalLength) {
+          const chunk = data.subarray(start, end + 1);
+          return new NextResponse(chunk, {
+            status: 206,
+            headers: {
+              "Content-Type": contentType,
+              "Content-Range": `bytes ${start}-${end}/${totalLength}`,
+              "Accept-Ranges": "bytes",
+              "Content-Length": String(chunk.byteLength),
+              "Cache-Control": "public, max-age=31536000, immutable",
+            },
+          });
+        }
+      }
+    }
+
     return new NextResponse(data, {
       status: 200,
       headers: {
         "Content-Type": contentType,
+        "Accept-Ranges": "bytes",
+        "Content-Length": String(totalLength),
         "Cache-Control": "public, max-age=31536000, immutable",
       },
     });
   } catch {
-    return NextResponse.json({ error: "Image not found" }, { status: 404 });
+    return NextResponse.json({ error: "Media not found" }, { status: 404 });
   }
 }

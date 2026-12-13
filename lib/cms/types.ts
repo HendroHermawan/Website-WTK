@@ -78,12 +78,19 @@ export interface CmsClientLogo {
   logo: string;
 }
 
+export interface CmsHeroMediaItem {
+  url: string;
+  type: "image" | "video";
+  alt?: string;
+}
+
 export interface CmsHomepageContent {
   heroEyebrow: string;
   heroHeadlineLine1: string;
   heroHeadlineLine2: string;
   heroSubheadline: string;
   heroImageUrl: string;
+  heroMedia?: CmsHeroMediaItem[];
   studioHeadlineLine1: string;
   studioHeadlineLine2: string;
   studioLead: string;

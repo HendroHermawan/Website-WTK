@@ -12,6 +12,7 @@ import {
   Check,
   Download,
   X,
+  Film,
 } from "lucide-react";
 import { PROJECT_CATEGORIES, type ProjectCategory } from "@/data/projects";
 import { DEFAULT_HOMEPAGE_CONTENT } from "@/lib/cms/demo-data";
@@ -21,6 +22,7 @@ import type {
   CmsJournalArticle,
   CmsSiteSettings,
   CmsHomepageContent,
+  CmsHeroMediaItem,
   PublishStatus,
 } from "@/lib/cms/types";
 
@@ -116,7 +118,6 @@ export function SimpleAdminEditor({
   mode,
   initialProjects,
   initialServices,
-  initialJournal,
   initialSettings,
 }: SimpleAdminEditorProps) {
   const [settings, setSettings] = useState<CmsSiteSettings>({
@@ -245,8 +246,85 @@ export function SimpleAdminEditor({
     );
     updateHomepageField("clients", nextClients);
   };
+  const heroMediaList: CmsHeroMediaItem[] =
+    homepage.heroMedia && homepage.heroMedia.length > 0
+      ? homepage.heroMedia
+      : [
+          {
+            url: homepage.heroImageUrl || DEFAULT_HOMEPAGE_CONTENT.heroImageUrl,
+            type: /\.(mp4|webm|mov)(\?|$)/i.test(homepage.heroImageUrl || "")
+              ? "video"
+              : "image",
+            alt: "Hero WTK",
+          },
+        ];
+
+  const handleAddHeroMedia = async (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    if (files.length === 0) return;
+    setBusyId("hp-heroMedia");
+    try {
+      const nextMedia: CmsHeroMediaItem[] = [...heroMediaList];
+      for (const file of files) {
+        const isVideo =
+          file.type.startsWith("video/") ||
+          /\.(mp4|webm|mov)$/i.test(file.name);
+        const url = await uploadImageFile(file, file.name);
+        if (url) {
+          nextMedia.push({
+            url,
+            type: isVideo ? "video" : "image",
+            alt: file.name.replace(/\.[^/.]+$/, ""),
+          });
+        }
+      }
+      const nextSettings: CmsSiteSettings = {
+        ...settings,
+        homepage: {
+          ...homepage,
+          heroImageUrl: nextMedia[0]?.url || homepage.heroImageUrl,
+          heroMedia: nextMedia,
+        },
+      };
+      setSettings(nextSettings);
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+      });
+      if (res.ok) {
+        notify(`${files.length} media Hero berhasil ditambahkan & tersimpan!`);
+      }
+    } finally {
+      setBusyId(null);
+      e.target.value = "";
+    }
+  };
+
+  const handleRemoveHeroMedia = async (index: number) => {
+    if (heroMediaList.length <= 1) {
+      notify("Minimal harus ada 1 foto atau video utama di Hero.");
+      return;
+    }
+    const nextMedia = heroMediaList.filter((_, i) => i !== index);
+    const nextSettings: CmsSiteSettings = {
+      ...settings,
+      homepage: {
+        ...homepage,
+        heroImageUrl: nextMedia[0]?.url || DEFAULT_HOMEPAGE_CONTENT.heroImageUrl,
+        heroMedia: nextMedia,
+      },
+    };
+    setSettings(nextSettings);
+    await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+    });
+    notify("Media Hero dihapus.");
+  };
+
   const [projects, setProjects] = useState<CmsProject[]>(initialProjects);
-  const [journal, setJournal] = useState<CmsJournalArticle[]>(initialJournal);
   const [services, setServices] = useState<CmsService[]>(initialServices);
 
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -404,61 +482,6 @@ export function SimpleAdminEditor({
       });
       setProjects((prev) => prev.filter((p) => p.id !== project.id));
       notify(`Proyek "${project.title}" dihapus.`);
-    } finally {
-      setBusyId(null);
-    }
-  };
-
-  // --- JOURNAL HANDLERS ---
-  const updateArticleField = <K extends keyof CmsJournalArticle>(
-    id: string,
-    field: K,
-    value: CmsJournalArticle[K]
-  ) => {
-    setJournal((prev) =>
-      prev.map((a) => (a.id === id ? { ...a, [field]: value } : a))
-    );
-  };
-
-  const handleArticlePhotoChange = async (
-    article: CmsJournalArticle,
-    e: ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setBusyId(`img-${article.id}`);
-    try {
-      const newUrl = await uploadImageFile(file, article.title || file.name);
-      if (!newUrl) return;
-      const updated = { ...article, coverImageUrl: newUrl };
-      updateArticleField(article.id, "coverImageUrl", newUrl);
-      const res = await fetch("/api/admin/content", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ entity: "journal", payload: updated }),
-      });
-      if (res.ok) {
-        notify("Foto artikel langsung diganti dan tersimpan!");
-      }
-    } finally {
-      setBusyId(null);
-      e.target.value = "";
-    }
-  };
-
-  const handleSaveArticle = async (article: CmsJournalArticle) => {
-    setBusyId(article.id);
-    try {
-      const res = await fetch("/api/admin/content", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ entity: "journal", payload: article }),
-      });
-      if (!res.ok) {
-        notify("Gagal menyimpan artikel. Pastikan judul, ringkasan, dan isi terisi.");
-        return;
-      }
-      notify(`Artikel "${article.title}" berhasil disimpan!`);
     } finally {
       setBusyId(null);
     }
@@ -672,11 +695,8 @@ export function SimpleAdminEditor({
             <a href="#bagian-portofolio" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
               2. Portofolio ({projects.length})
             </a>
-            <a href="#bagian-jurnal" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
-              3. Artikel Jurnal ({journal.length})
-            </a>
             <a href="#bagian-layanan" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
-              4. Layanan ({services.length})
+              3. Layanan ({services.length})
             </a>
           </div>
         </div>
@@ -708,30 +728,94 @@ export function SimpleAdminEditor({
           <div className="space-y-6">
             {/* Card A — Hero Section */}
             <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
-              <div className="space-y-3 md:col-span-4">
-                <p className="text-meta text-ink-muted">FOTO UTAMA HERO</p>
-                <AdminPhotoBox
-                  src={homepage.heroImageUrl}
-                  alt="Hero WTK"
-                  aspectClass="aspect-[4/5]"
-                  sizes="320px"
-                  recommended="1200 × 1500 px (4:5 Portrait)"
-                />
-                <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
-                  <Upload className="h-3.5 w-3.5" />
+              <div className="space-y-3 md:col-span-5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-meta text-ink-muted">
+                    FOTO &amp; VIDEO HERO FULL-SCREEN ({heroMediaList.length})
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  {heroMediaList.map((item, idx) => (
+                    <div
+                      key={`${item.url}-${idx}`}
+                      className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border bg-dark-bg"
+                    >
+                      {item.type === "video" ? (
+                        <video
+                          src={item.url}
+                          muted
+                          loop
+                          autoPlay
+                          playsInline
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <Image
+                          src={item.url}
+                          alt={item.alt || `Hero ${idx + 1}`}
+                          fill
+                          unoptimized={item.url.startsWith("/api/uploads/")}
+                          sizes="220px"
+                          className="object-cover"
+                        />
+                      )}
+                      <span className="pointer-events-none absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-full bg-ink/80 px-2 py-0.5 font-mono text-[9px] uppercase text-accent">
+                        {item.type === "video" ? (
+                          <>
+                            <Film className="h-2.5 w-2.5" />
+                            <span>Video</span>
+                          </>
+                        ) : (
+                          <span>Slide {idx + 1}</span>
+                        )}
+                      </span>
+                      {heroMediaList.length > 1 ? (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveHeroMedia(idx)}
+                          aria-label="Hapus media hero"
+                          className="absolute right-1.5 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-error"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-xl border border-border/70 bg-bg/80 px-3 py-2 text-[11px] leading-snug text-ink-secondary">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                      Ukuran Ideal
+                    </span>
+                    <span className="font-mono font-semibold text-ink">
+                      1920 × 1080 px (16:9 Full-Screen)
+                    </span>
+                  </div>
+                  <p className="mt-1 font-mono text-[10px] text-ink-muted">
+                    Foto (JPG/PNG/WebP maks. 5 MB) • Video/Motion (MP4/WebM maks. 30 MB)
+                  </p>
+                </div>
+
+                <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-xs font-semibold text-ink hover:bg-accent/90">
+                  <Plus className="h-3.5 w-3.5" />
                   <span>
-                    {busyId === "hp-heroImageUrl" ? "Mengunggah..." : "Ganti Foto Hero"}
+                    {busyId === "hp-heroMedia"
+                      ? "Mengunggah Media..."
+                      : "Tambah Foto / Video Hero (Bisa Banyak)"}
                   </span>
                   <input
                     type="file"
-                    accept="image/jpeg,image/png,image/webp,image/avif"
-                    onChange={(e) => handleHomepagePhotoChange("heroImageUrl", "Hero", e)}
+                    multiple
+                    accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm,video/quicktime"
+                    onChange={handleAddHeroMedia}
                     className="hidden"
                   />
                 </label>
               </div>
 
-              <div className="space-y-4 md:col-span-8">
+              <div className="space-y-4 md:col-span-7">
                 <div>
                   <label className="text-meta block text-ink-muted">Label Atas Hero</label>
                   <input
@@ -1315,135 +1399,12 @@ export function SimpleAdminEditor({
         </section>
 
         {/* ============================================================
-            BAGIAN 3 — ARTIKEL JURNAL (FOTO + TEKS DALAM 1 KARTU)
-        ============================================================ */}
-        <section id="bagian-jurnal" className="scroll-mt-24 space-y-5">
-          <div>
-            <p className="text-meta text-ink-muted">03 / ARTIKEL &amp; JURNAL</p>
-            <h2 className="text-editorial-h2 mt-1 text-ink">
-              Foto &amp; Isi Artikel Jurnal
-            </h2>
-          </div>
-
-          <div className="space-y-6">
-            {journal.map((article) => (
-              <div
-                key={article.id}
-                className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6"
-              >
-                <div className="space-y-3 md:col-span-4">
-                  <AdminPhotoBox
-                    src={article.coverImageUrl}
-                    alt={article.title}
-                    aspectClass="aspect-[4/3]"
-                    recommended="1200 × 900 px (4:3 Landscape)"
-                  />
-                  <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
-                    <Upload className="h-3.5 w-3.5" />
-                    <span>
-                      {busyId === `img-${article.id}`
-                        ? "Mengunggah Foto..."
-                        : "Ganti Foto Artikel"}
-                    </span>
-                    <input
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,image/avif"
-                      onChange={(e) => handleArticlePhotoChange(article, e)}
-                      className="hidden"
-                    />
-                  </label>
-                </div>
-
-                <div className="space-y-4 md:col-span-8">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <div className="sm:col-span-2">
-                      <label className="text-meta block text-ink-muted">
-                        Judul Artikel
-                      </label>
-                      <input
-                        type="text"
-                        value={article.title}
-                        onChange={(e) =>
-                          updateArticleField(article.id, "title", e.target.value)
-                        }
-                        className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-medium"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-meta block text-ink-muted">
-                        Kategori
-                      </label>
-                      <input
-                        type="text"
-                        value={article.category}
-                        onChange={(e) =>
-                          updateArticleField(
-                            article.id,
-                            "category",
-                            e.target.value
-                          )
-                        }
-                        className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-meta block text-ink-muted">
-                      Ringkasan Singkat
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={article.excerpt}
-                      onChange={(e) =>
-                        updateArticleField(article.id, "excerpt", e.target.value)
-                      }
-                      className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
-                    />
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3">
-                    <select
-                      aria-label="Status artikel"
-                      value={article.status}
-                      onChange={(e) =>
-                        updateArticleField(
-                          article.id,
-                          "status",
-                          e.target.value as PublishStatus
-                        )
-                      }
-                      className="rounded-full border border-border bg-bg px-3 py-1.5 font-mono text-[11px] uppercase"
-                    >
-                      <option value="published">Tayang (Published)</option>
-                      <option value="draft">Draft</option>
-                    </select>
-
-                    <button
-                      type="button"
-                      onClick={() => handleSaveArticle(article)}
-                      disabled={busyId === article.id}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-xs font-semibold text-bg hover:bg-ink/90 disabled:opacity-50"
-                    >
-                      <Save className="h-3.5 w-3.5 text-accent" />
-                      <span>
-                        {busyId === article.id ? "Menyimpan..." : "Simpan Artikel"}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ============================================================
-            BAGIAN 4 — LAYANAN STUDIO (MULTI-FOTO PER BIDANG PEKERJAAN)
+            BAGIAN 3 — LAYANAN STUDIO (MULTI-FOTO PER BIDANG PEKERJAAN)
         ============================================================ */}
         <section id="bagian-layanan" className="scroll-mt-24 space-y-5">
           <div>
             <p className="text-meta text-ink-muted">
-              04 / BIDANG PEKERJAAN &amp; GALERI FOTO
+              03 / BIDANG PEKERJAAN &amp; GALERI FOTO
             </p>
             <h2 className="text-editorial-h2 mt-1 text-ink">
               Layanan Studio (Bisa Tambah Banyak Foto)

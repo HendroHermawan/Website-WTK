@@ -9,6 +9,7 @@ import type {
   CmsService,
   CmsJournalArticle,
   CmsSiteSettings,
+  CmsHomepageContent,
   CmsMediaAsset,
   CmsInquiry,
 } from "./types";
@@ -106,13 +107,20 @@ export const DEMO_JOURNAL: CmsJournalArticle[] = JOURNAL_ARTICLES.map(
   })
 );
 
-export const DEFAULT_HOMEPAGE_CONTENT = {
+export const DEFAULT_HOMEPAGE_CONTENT: CmsHomepageContent = {
   heroEyebrow: "PT WARNA TIMUR KREASINDO — CREATIVE INNOVATION SPACE",
   heroHeadlineLine1: "CREATIVE IDEAS.",
   heroHeadlineLine2: "MEANINGFUL IMPACT.",
   heroSubheadline:
     "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
   heroImageUrl: "/images/hero-editorial-wtk.jpg",
+  heroMedia: [
+    {
+      url: "/images/hero-editorial-wtk.jpg",
+      type: "image",
+      alt: "PT Warna Timur Kreasindo Hero Visual",
+    },
+  ],
   studioHeadlineLine1: "A CREATIVE SPACE",
   studioHeadlineLine2: "FOR BOLD IDEAS.",
   studioLead:

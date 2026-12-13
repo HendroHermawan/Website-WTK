@@ -134,6 +134,15 @@ export const homepageContentSchema = z.object({
   heroHeadlineLine2: z.string().trim().max(120).default(""),
   heroSubheadline: z.string().trim().max(400).default(""),
   heroImageUrl: z.string().trim().min(1),
+  heroMedia: z
+    .array(
+      z.object({
+        url: z.string().trim().min(1),
+        type: z.enum(["image", "video"]).default("image"),
+        alt: z.string().trim().max(240).optional(),
+      })
+    )
+    .optional(),
   studioHeadlineLine1: z.string().trim().min(1).max(120),
   studioHeadlineLine2: z.string().trim().max(120).default(""),
   studioLead: z.string().trim().max(500).default(""),
@@ -197,4 +206,16 @@ export const ALLOWED_IMAGE_MIMES = [
   "image/avif",
 ] as const;
 
+export const ALLOWED_VIDEO_MIMES = [
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+] as const;
+
+export const ALLOWED_MEDIA_MIMES = [
+  ...ALLOWED_IMAGE_MIMES,
+  ...ALLOWED_VIDEO_MIMES,
+] as const;
+
 export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
+export const MAX_VIDEO_SIZE_BYTES = 30 * 1024 * 1024; // 30MB

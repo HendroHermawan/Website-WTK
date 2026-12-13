@@ -8,8 +8,10 @@ import {
   writeLocalCmsStore,
 } from "@/lib/cms/local-store";
 import {
-  ALLOWED_IMAGE_MIMES,
+  ALLOWED_MEDIA_MIMES,
+  ALLOWED_VIDEO_MIMES,
   MAX_IMAGE_SIZE_BYTES,
+  MAX_VIDEO_SIZE_BYTES,
 } from "@/lib/validation/cms";
 
 export async function POST(request: Request) {
@@ -31,19 +33,30 @@ export async function POST(request: Request) {
     }
 
     if (
-      !ALLOWED_IMAGE_MIMES.includes(
-        file.type as (typeof ALLOWED_IMAGE_MIMES)[number]
+      !ALLOWED_MEDIA_MIMES.includes(
+        file.type as (typeof ALLOWED_MEDIA_MIMES)[number]
       )
     ) {
       return NextResponse.json(
-        { error: "Unsupported file type. Allowed: JPEG, PNG, WebP, AVIF." },
+        {
+          error:
+            "Format tidak didukung. Gunakan JPG, PNG, WebP, AVIF, atau Video MP4 / WebM.",
+        },
         { status: 400 }
       );
     }
 
-    if (file.size > MAX_IMAGE_SIZE_BYTES) {
+    const isVideo = ALLOWED_VIDEO_MIMES.includes(
+      file.type as (typeof ALLOWED_VIDEO_MIMES)[number]
+    );
+    const maxBytes = isVideo ? MAX_VIDEO_SIZE_BYTES : MAX_IMAGE_SIZE_BYTES;
+    if (file.size > maxBytes) {
       return NextResponse.json(
-        { error: "File exceeds 5MB maximum size limit." },
+        {
+          error: isVideo
+            ? "Ukuran video melebihi batas maksimal 30MB."
+            : "Ukuran gambar melebihi batas maksimal 5MB.",
+        },
         { status: 400 }
       );
     }

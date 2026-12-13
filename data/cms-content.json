@@ -857,11 +857,59 @@
       "ctaHeadlineTop": "HAVE A GOOD IDEA?",
       "ctaHeadlineHighlight": "LET'S MAKE IT HAPPEN.",
       "ctaSubcopy": "Partner with WTK to shape your next brand identity, campaign, film, or visual communication initiative.",
-      "ctaImageUrl": "/images/cta-dark-sculpture.jpg"
+      "ctaImageUrl": "/images/cta-dark-sculpture.jpg",
+      "clients": [
+        {
+          "name": "Bank Indonesia",
+          "logo": "/images/wtk/clients/bi.png"
+        },
+        {
+          "name": "BRI",
+          "logo": "/images/wtk/clients/bri.png"
+        },
+        {
+          "name": "BUMA",
+          "logo": "/images/wtk/clients/buma.png"
+        },
+        {
+          "name": "OMRON",
+          "logo": "/images/wtk/clients/omron.png"
+        },
+        {
+          "name": "IPB University",
+          "logo": "/images/wtk/clients/ipb.png"
+        },
+        {
+          "name": "UNDP",
+          "logo": "/images/wtk/clients/undp.png"
+        },
+        {
+          "name": "Palm Hill",
+          "logo": "/images/wtk/clients/palmhill.png"
+        },
+        {
+          "name": "ASPGI",
+          "logo": "/images/wtk/clients/aspgi.png"
+        },
+        {
+          "name": "SELECT 01",
+          "logo": "/api/uploads/1797160391332-select-01.jpg"
+        }
+      ]
     },
-    "updatedAt": "2026-12-13T11:05:17.293Z"
+    "updatedAt": "2026-12-13T11:13:11.365Z"
   },
   "media": [
+    {
+      "id": "local-media-1797160391337",
+      "fileName": "SELECT 01.jpg",
+      "storagePath": "public/images/uploads/1797160391332-select-01.jpg",
+      "publicUrl": "/api/uploads/1797160391332-select-01.jpg",
+      "altText": "SELECT 01",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 192517,
+      "createdAt": "2026-12-13T11:13:11.337Z"
+    },
     {
       "id": "local-media-1797159860797",
       "fileName": "ROCKMOUNTAIN_SHOWREAL-6.jpg",
