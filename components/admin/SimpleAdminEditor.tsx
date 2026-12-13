@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
   Check,
   Download,
+  X,
 } from "lucide-react";
 import { PROJECT_CATEGORIES, type ProjectCategory } from "@/data/projects";
 import type {
@@ -259,6 +260,57 @@ export function SimpleAdminEditor({
     }
   };
 
+  const handleAddProjectGalleryPhotos = async (
+    project: CmsProject,
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const files = Array.from(e.target.files ?? []);
+    if (files.length === 0) return;
+    setBusyId(`gal-${project.id}`);
+    try {
+      const addedFrames = [...project.gallery];
+      for (const file of files) {
+        const url = await uploadImageFile(file, project.title || file.name);
+        if (url) {
+          addedFrames.push({
+            src: url,
+            alt: project.title,
+            caption: `${project.title} — Foto ${addedFrames.length + 1}`,
+            layout: "half",
+          });
+        }
+      }
+      const updated = { ...project, gallery: addedFrames };
+      updateProjectField(project.id, "gallery", addedFrames);
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "project", payload: updated }),
+      });
+      if (res.ok) {
+        notify(`${files.length} foto galeri proyek berhasil ditambahkan!`);
+      }
+    } finally {
+      setBusyId(null);
+      e.target.value = "";
+    }
+  };
+
+  const handleRemoveProjectGalleryPhoto = async (
+    project: CmsProject,
+    index: number
+  ) => {
+    const nextGallery = project.gallery.filter((_, i) => i !== index);
+    const updated = { ...project, gallery: nextGallery };
+    updateProjectField(project.id, "gallery", nextGallery);
+    await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "project", payload: updated }),
+    });
+    notify("Foto galeri dihapus.");
+  };
+
   // --- SERVICE HANDLERS ---
   const handleSaveService = async (service: CmsService) => {
     setBusyId(service.id);
@@ -276,6 +328,54 @@ export function SimpleAdminEditor({
     } finally {
       setBusyId(null);
     }
+  };
+
+  const handleAddServicePhotos = async (
+    service: CmsService,
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const files = Array.from(e.target.files ?? []);
+    if (files.length === 0) return;
+    setBusyId(`svc-img-${service.id}`);
+    try {
+      const currentImages = [...(service.images ?? [])];
+      for (const file of files) {
+        const url = await uploadImageFile(file, service.title || file.name);
+        if (url) currentImages.push(url);
+      }
+      const updated: CmsService = { ...service, images: currentImages };
+      setServices((prev) =>
+        prev.map((s) => (s.id === service.id ? updated : s))
+      );
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "service", payload: updated }),
+      });
+      if (res.ok) {
+        notify(`${files.length} foto ditambahkan ke layanan "${service.title}"!`);
+      }
+    } finally {
+      setBusyId(null);
+      e.target.value = "";
+    }
+  };
+
+  const handleRemoveServicePhoto = async (
+    service: CmsService,
+    photoIndex: number
+  ) => {
+    const nextImages = (service.images ?? []).filter((_, i) => i !== photoIndex);
+    const updated: CmsService = { ...service, images: nextImages };
+    setServices((prev) =>
+      prev.map((s) => (s.id === service.id ? updated : s))
+    );
+    await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "service", payload: updated }),
+    });
+    notify("Foto layanan dihapus.");
   };
 
   const handleBackup = async () => {
@@ -600,6 +700,61 @@ export function SimpleAdminEditor({
                     />
                   </div>
 
+                  {/* Multi-Photo Gallery Strip for Project */}
+                  <div className="rounded-2xl border border-border/70 bg-bg/70 p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-meta text-ink-muted">
+                        Foto Galeri Tambahan ({project.gallery.length})
+                      </span>
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold text-ink hover:bg-accent/90">
+                        <Plus className="h-3 w-3" />
+                        <span>
+                          {busyId === `gal-${project.id}`
+                            ? "Mengunggah..."
+                            : "Tambah Banyak Foto"}
+                        </span>
+                        <input
+                          type="file"
+                          multiple
+                          accept="image/jpeg,image/png,image/webp,image/avif"
+                          onChange={(e) =>
+                            handleAddProjectGalleryPhotos(project, e)
+                          }
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+                    {project.gallery.length > 0 ? (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {project.gallery.map((g, gIdx) => (
+                          <div
+                            key={g.src + gIdx}
+                            className="relative h-14 w-20 overflow-hidden rounded-lg border border-border bg-surface"
+                          >
+                            <Image
+                              src={g.src}
+                              alt={g.alt || project.title}
+                              fill
+                              unoptimized={g.src.startsWith("/api/uploads/")}
+                              sizes="80px"
+                              className="object-cover"
+                            />
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleRemoveProjectGalleryPhoto(project, gIdx)
+                              }
+                              aria-label="Hapus foto galeri"
+                              className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-error"
+                            >
+                              <X className="h-2.5 w-2.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3">
                     <div className="flex flex-wrap items-center gap-4">
                       <select
@@ -791,59 +946,119 @@ export function SimpleAdminEditor({
         </section>
 
         {/* ============================================================
-            BAGIAN 4 — LAYANAN STUDIO
+            BAGIAN 4 — LAYANAN STUDIO (MULTI-FOTO PER BIDANG PEKERJAAN)
         ============================================================ */}
         <section id="bagian-layanan" className="scroll-mt-24 space-y-5">
           <div>
-            <p className="text-meta text-ink-muted">04 / LAYANAN STUDIO</p>
+            <p className="text-meta text-ink-muted">
+              04 / BIDANG PEKERJAAN &amp; GALERI FOTO
+            </p>
             <h2 className="text-editorial-h2 mt-1 text-ink">
-              Daftar 6 Layanan Utama
+              Layanan Studio (Bisa Tambah Banyak Foto)
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {services.map((svc) => (
-              <div
-                key={svc.id}
-                className="space-y-3 rounded-[24px] border border-border bg-surface-elevated p-5"
-              >
-                <input
-                  type="text"
-                  value={svc.title}
-                  onChange={(e) =>
-                    setServices((prev) =>
-                      prev.map((s) =>
-                        s.id === svc.id ? { ...s, title: e.target.value } : s
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {services.map((svc) => {
+              const svcImages = svc.images ?? [];
+              return (
+                <div
+                  key={svc.id}
+                  className="space-y-4 rounded-[26px] border border-border bg-surface-elevated p-5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                      {svc.indexCode}
+                    </span>
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-ink bg-bg px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>
+                        {busyId === `svc-img-${svc.id}`
+                          ? "Mengunggah..."
+                          : "Tambah Foto (Bisa Banyak)"}
+                      </span>
+                      <input
+                        type="file"
+                        multiple
+                        accept="image/jpeg,image/png,image/webp,image/avif"
+                        onChange={(e) => handleAddServicePhotos(svc, e)}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+
+                  {/* Multi-Photo Grid per Discipline */}
+                  <div className="grid grid-cols-3 gap-2">
+                    {svcImages.map((imgUrl, idx) => (
+                      <div
+                        key={imgUrl + idx}
+                        className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-surface"
+                      >
+                        <Image
+                          src={imgUrl}
+                          alt={`${svc.title} ${idx + 1}`}
+                          fill
+                          unoptimized={imgUrl.startsWith("/api/uploads/")}
+                          sizes="160px"
+                          className="object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveServicePhoto(svc, idx)}
+                          aria-label="Hapus foto layanan"
+                          className="absolute right-1.5 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-error"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  <input
+                    type="text"
+                    value={svc.title}
+                    onChange={(e) =>
+                      setServices((prev) =>
+                        prev.map((s) =>
+                          s.id === svc.id ? { ...s, title: e.target.value } : s
+                        )
                       )
-                    )
-                  }
-                  className="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
-                />
-                <textarea
-                  rows={2}
-                  value={svc.summary}
-                  onChange={(e) =>
-                    setServices((prev) =>
-                      prev.map((s) =>
-                        s.id === svc.id ? { ...s, summary: e.target.value } : s
+                    }
+                    className="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                  />
+                  <textarea
+                    rows={2}
+                    value={svc.summary}
+                    onChange={(e) =>
+                      setServices((prev) =>
+                        prev.map((s) =>
+                          s.id === svc.id
+                            ? { ...s, summary: e.target.value }
+                            : s
+                        )
                       )
-                    )
-                  }
-                  className="w-full rounded-xl border border-border bg-bg p-3 text-xs leading-relaxed"
-                />
-                <div className="flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => handleSaveService(svc)}
-                    disabled={busyId === svc.id}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-bg hover:bg-ink/90"
-                  >
-                    <Save className="h-3 w-3 text-accent" />
-                    <span>{busyId === svc.id ? "Menyimpan..." : "Simpan"}</span>
-                  </button>
+                    }
+                    className="w-full rounded-xl border border-border bg-bg p-3 text-xs leading-relaxed"
+                  />
+                  <div className="flex items-center justify-between pt-1">
+                    <span className="font-mono text-[11px] text-ink-muted">
+                      {svcImages.length} Foto tersimpan
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleSaveService(svc)}
+                      disabled={busyId === svc.id}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-bg hover:bg-ink/90"
+                    >
+                      <Save className="h-3 w-3 text-accent" />
+                      <span>
+                        {busyId === svc.id ? "Menyimpan..." : "Simpan"}
+                      </span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </main>

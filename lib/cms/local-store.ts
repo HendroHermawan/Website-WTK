@@ -46,7 +46,15 @@ export async function readLocalCmsStore(): Promise<LocalCmsStore> {
     const defaults = getDefaultStore();
     return {
       projects: Array.isArray(parsed.projects) ? parsed.projects : defaults.projects,
-      services: Array.isArray(parsed.services) ? parsed.services : defaults.services,
+      services: Array.isArray(parsed.services)
+        ? parsed.services.map((s, idx) => ({
+            ...s,
+            images:
+              Array.isArray(s.images) && s.images.length > 0
+                ? s.images
+                : defaults.services[idx]?.images ?? [],
+          }))
+        : defaults.services,
       journal: Array.isArray(parsed.journal) ? parsed.journal : defaults.journal,
       settings: parsed.settings ? { ...defaults.settings, ...parsed.settings } : defaults.settings,
       media: Array.isArray(parsed.media) ? parsed.media : defaults.media,

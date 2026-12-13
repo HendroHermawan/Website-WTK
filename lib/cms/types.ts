@@ -49,6 +49,7 @@ export interface CmsService {
   title: string;
   summary: string;
   deliverables: string[];
+  images?: string[];
   status: PublishStatus;
   updatedAt?: string;
 }

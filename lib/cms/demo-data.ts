@@ -42,6 +42,39 @@ export const DEMO_PROJECTS: CmsProject[] = PROJECTS.map((p, idx) => ({
   status: "published",
 }));
 
+const SERVICE_DEFAULT_IMAGES: Record<string, string[]> = {
+  "01": [
+    "/images/wtk/portfolio/bni-backdrop.jpg",
+    "/images/wtk/portfolio/bni-golf-1.jpg",
+    "/images/wtk/portfolio/bni-golf-2.jpg",
+  ],
+  "02": [
+    "/images/wtk/portfolio/graphic-corp-id.jpg",
+    "/images/wtk/portfolio/graphic-brochure-front.jpg",
+    "/images/wtk/portfolio/graphic-brochure-inside.jpg",
+  ],
+  "03": [
+    "/images/wtk/portfolio/industrial-1.jpg",
+    "/images/wtk/portfolio/industrial-2.jpg",
+    "/images/wtk/portfolio/industrial-3.jpg",
+  ],
+  "04": [
+    "/images/wtk/portfolio/event-01.jpg",
+    "/images/wtk/portfolio/event-02.jpg",
+    "/images/wtk/portfolio/event-03.jpg",
+  ],
+  "05": [
+    "/images/wtk/portfolio/buma-booth-1.jpg",
+    "/images/wtk/portfolio/buma-backdrop.jpg",
+    "/images/wtk/portfolio/buma-fleet.jpg",
+  ],
+  "06": [
+    "/images/wtk/portfolio/event-melodi-1.jpg",
+    "/images/wtk/portfolio/event-melodi-2.jpg",
+    "/images/wtk/portfolio/event-anc-1.jpg",
+  ],
+};
+
 export const DEMO_SERVICES: CmsService[] = SERVICES_LIST.map((s, idx) => ({
   id: `demo-service-${idx + 1}`,
   indexCode: s.index,
@@ -49,6 +82,7 @@ export const DEMO_SERVICES: CmsService[] = SERVICES_LIST.map((s, idx) => ({
   title: s.title,
   summary: s.summary,
   deliverables: [...s.deliverables],
+  images: SERVICE_DEFAULT_IMAGES[s.index] ?? ["/images/wtk/portfolio/bni-backdrop.jpg"],
   status: "published",
 }));
 

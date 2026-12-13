@@ -10,17 +10,20 @@ import {
 import {
   DEMO_SITE_SETTINGS,
   DEMO_PROJECTS,
+  DEMO_SERVICES,
   DEMO_JOURNAL,
 } from "@/lib/cms/demo-data";
 import type {
   CmsSiteSettings,
   CmsProject,
+  CmsService,
   CmsJournalArticle,
 } from "@/lib/cms/types";
 
 interface CmsLiveState {
   settings: CmsSiteSettings;
   projects: CmsProject[];
+  services: CmsService[];
   journal: CmsJournalArticle[];
   loaded: boolean;
 }
@@ -28,6 +31,7 @@ interface CmsLiveState {
 const DEFAULT_STATE: CmsLiveState = {
   settings: DEMO_SITE_SETTINGS,
   projects: DEMO_PROJECTS,
+  services: DEMO_SERVICES,
   journal: DEMO_JOURNAL,
   loaded: false,
 };
@@ -49,6 +53,10 @@ export function CmsLiveProvider({ children }: { children: ReactNode }) {
             Array.isArray(data.projects) && data.projects.length > 0
               ? data.projects
               : DEMO_PROJECTS,
+          services:
+            Array.isArray(data.services) && data.services.length > 0
+              ? data.services
+              : DEMO_SERVICES,
           journal:
             Array.isArray(data.journal) && data.journal.length > 0
               ? data.journal
@@ -75,6 +83,10 @@ export function useCmsSettings(): CmsSiteSettings {
 
 export function useCmsProjects(): CmsProject[] {
   return useContext(CmsLiveContext).projects;
+}
+
+export function useCmsServices(): CmsService[] {
+  return useContext(CmsLiveContext).services;
 }
 
 export function useCmsJournal(): CmsJournalArticle[] {

@@ -101,6 +101,7 @@ export const serviceSchema = z.object({
   title: z.string().trim().min(2, "Service title is required").max(120),
   summary: z.string().trim().min(10, "Summary is required").max(500),
   deliverables: z.array(z.string().trim().min(1)).default([]),
+  images: z.array(z.string().trim().min(1)).default([]),
   status: publishStatusSchema.default("published"),
 });
 
