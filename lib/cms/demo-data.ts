@@ -1,4 +1,4 @@
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, VERIFIED_CLIENTS } from "@/data/projects";
 import {
   SERVICES_LIST,
   JOURNAL_ARTICLES,
@@ -125,6 +125,7 @@ export const DEFAULT_HOMEPAGE_CONTENT = {
   ctaSubcopy:
     "Partner with WTK to shape your next brand identity, campaign, film, or visual communication initiative.",
   ctaImageUrl: "/images/cta-dark-sculpture.jpg",
+  clients: VERIFIED_CLIENTS.map((c) => ({ name: c.name, logo: c.logo })),
 };
 
 export const DEMO_SITE_SETTINGS: CmsSiteSettings = {

@@ -174,6 +174,77 @@ export function SimpleAdminEditor({
       e.target.value = "";
     }
   };
+
+  const clientLogos =
+    homepage.clients && homepage.clients.length > 0
+      ? homepage.clients
+      : DEFAULT_HOMEPAGE_CONTENT.clients ?? [];
+
+  const handleAddClientLogos = async (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    if (files.length === 0) return;
+    setBusyId("hp-clients");
+    try {
+      const nextClients = [...clientLogos];
+      for (const file of files) {
+        const cleanName = file.name
+          .replace(/\.[^/.]+$/, "")
+          .replace(/[-_]+/g, " ")
+          .trim();
+        const url = await uploadImageFile(file, cleanName || "Client Logo");
+        if (url) {
+          nextClients.push({
+            name: cleanName || "Klien WTK",
+            logo: url,
+          });
+        }
+      }
+      const nextSettings: CmsSiteSettings = {
+        ...settings,
+        homepage: {
+          ...homepage,
+          clients: nextClients,
+        },
+      };
+      setSettings(nextSettings);
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+      });
+      if (res.ok) {
+        notify(`${files.length} logo klien berhasil ditambahkan & tersimpan!`);
+      }
+    } finally {
+      setBusyId(null);
+      e.target.value = "";
+    }
+  };
+
+  const handleRemoveClientLogo = async (index: number) => {
+    const nextClients = clientLogos.filter((_, i) => i !== index);
+    const nextSettings: CmsSiteSettings = {
+      ...settings,
+      homepage: {
+        ...homepage,
+        clients: nextClients,
+      },
+    };
+    setSettings(nextSettings);
+    await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+    });
+    notify("Logo klien dihapus.");
+  };
+
+  const handleRenameClientLogo = (index: number, newName: string) => {
+    const nextClients = clientLogos.map((c, i) =>
+      i === index ? { ...c, name: newName } : c
+    );
+    updateHomepageField("clients", nextClients);
+  };
   const [projects, setProjects] = useState<CmsProject[]>(initialProjects);
   const [journal, setJournal] = useState<CmsJournalArticle[]>(initialJournal);
   const [services, setServices] = useState<CmsService[]>(initialServices);
@@ -825,6 +896,74 @@ export function SimpleAdminEditor({
                     className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
                   />
                 </div>
+              </div>
+            </div>
+
+            {/* Card D — Selected Clients & Institutional Partners Logos */}
+            <div className="space-y-4 rounded-[26px] border border-border bg-surface-elevated p-5 md:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-meta text-ink-muted">
+                    LOGO KLIEN &amp; MITRA INSTITUSI ({clientLogos.length})
+                  </p>
+                  <p className="mt-1 font-mono text-[11px] text-ink-secondary">
+                    Ukuran ideal:{" "}
+                    <strong className="text-ink">
+                      400 × 160 px (PNG Transparan / Landscape)
+                    </strong>{" "}
+                    • Maks. 5 MB/logo
+                  </p>
+                </div>
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-ink hover:bg-accent/90">
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>
+                    {busyId === "hp-clients"
+                      ? "Mengunggah Logo..."
+                      : "Tambah Logo Klien (Bisa Banyak)"}
+                  </span>
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    onChange={handleAddClientLogos}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                {clientLogos.map((client, idx) => (
+                  <div
+                    key={`${client.logo}-${idx}`}
+                    className="relative space-y-2 rounded-2xl border border-border bg-bg p-3"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveClientLogo(idx)}
+                      aria-label={`Hapus logo ${client.name}`}
+                      className="absolute right-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-error"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                    <div className="flex h-14 items-center justify-center rounded-xl bg-surface-elevated px-3 py-2">
+                      <Image
+                        src={client.logo}
+                        alt={client.name}
+                        width={110}
+                        height={36}
+                        unoptimized={client.logo.startsWith("/api/uploads/")}
+                        className="max-h-9 w-auto object-contain"
+                      />
+                    </div>
+                    <input
+                      type="text"
+                      value={client.name}
+                      onChange={(e) => handleRenameClientLogo(idx, e.target.value)}
+                      placeholder="Nama Klien"
+                      className="w-full rounded-lg border border-border bg-surface-elevated px-2.5 py-1 text-center text-[11px] font-medium text-ink"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>

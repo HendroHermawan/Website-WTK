@@ -73,6 +73,11 @@ export interface CmsJournalArticle {
   updatedAt?: string;
 }
 
+export interface CmsClientLogo {
+  name: string;
+  logo: string;
+}
+
 export interface CmsHomepageContent {
   heroEyebrow: string;
   heroHeadlineLine1: string;
@@ -88,6 +93,7 @@ export interface CmsHomepageContent {
   ctaHeadlineHighlight: string;
   ctaSubcopy: string;
   ctaImageUrl: string;
+  clients?: CmsClientLogo[];
 }
 
 export interface CmsSiteSettings {

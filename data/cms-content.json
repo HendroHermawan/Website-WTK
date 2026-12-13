@@ -650,7 +650,12 @@
         "Typography & Color Architecture",
         "Comprehensive Brand Guidelines"
       ],
-      "status": "published"
+      "status": "published",
+      "images": [
+        "/images/wtk/portfolio/bni-backdrop.jpg",
+        "/images/wtk/portfolio/bni-golf-1.jpg",
+        "/images/wtk/portfolio/bni-golf-2.jpg"
+      ]
     },
     {
       "id": "demo-service-2",
@@ -664,7 +669,12 @@
         "Presentation & Corporate Decks",
         "Environmental & Exhibition Graphics"
       ],
-      "status": "published"
+      "status": "published",
+      "images": [
+        "/images/wtk/portfolio/graphic-corp-id.jpg",
+        "/images/wtk/portfolio/graphic-brochure-front.jpg",
+        "/images/wtk/portfolio/graphic-brochure-inside.jpg"
+      ]
     },
     {
       "id": "demo-service-3",
@@ -678,7 +688,12 @@
         "Corporate & Architectural Documentation",
         "Post-Production & Color Grading"
       ],
-      "status": "published"
+      "status": "published",
+      "images": [
+        "/images/wtk/portfolio/industrial-1.jpg",
+        "/images/wtk/portfolio/industrial-2.jpg",
+        "/images/wtk/portfolio/industrial-3.jpg"
+      ]
     },
     {
       "id": "demo-service-4",
@@ -692,7 +707,12 @@
         "Motion Direction & Editing",
         "Social & Digital Cutdowns"
       ],
-      "status": "published"
+      "status": "published",
+      "images": [
+        "/images/wtk/portfolio/event-01.jpg",
+        "/images/wtk/portfolio/event-02.jpg",
+        "/images/wtk/portfolio/event-03.jpg"
+      ]
     },
     {
       "id": "demo-service-5",
@@ -706,7 +726,12 @@
         "Iconography & Visual Metaphors",
         "Packaging & Print Illustrations"
       ],
-      "status": "published"
+      "status": "published",
+      "images": [
+        "/images/wtk/portfolio/buma-booth-1.jpg",
+        "/images/wtk/portfolio/buma-backdrop.jpg",
+        "/images/wtk/portfolio/buma-fleet.jpg"
+      ]
     },
     {
       "id": "demo-service-6",
@@ -720,7 +745,12 @@
         "Digital Launch Collateral",
         "Content Strategy & Performance Assets"
       ],
-      "status": "published"
+      "status": "published",
+      "images": [
+        "/images/wtk/portfolio/event-melodi-1.jpg",
+        "/images/wtk/portfolio/event-melodi-2.jpg",
+        "/images/wtk/portfolio/event-anc-1.jpg"
+      ]
     }
   ],
   "journal": [
@@ -813,9 +843,35 @@
     "seoDefaultDescription": "PT Warna Timur Kreasindo (WTK) is a creative design studio transforming ideas into compelling visual experiences, brands, and communication.",
     "seoDefaultOgImage": "/images/hero-studio.jpg",
     "canonicalUrl": "https://[placeholder-wtk-domain].com",
-    "updatedAt": "2026-12-13T10:04:01.695Z"
+    "homepage": {
+      "heroEyebrow": "WARNA TIMUR KREASINDO — CREATIVE INNOVATION SPACE",
+      "heroHeadlineLine1": "CREATIVE IDEAS.",
+      "heroHeadlineLine2": "MEANINGFUL IMPACT.",
+      "heroSubheadline": "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
+      "heroImageUrl": "/api/uploads/1797159860794-rockmountain_showreal-6.jpg",
+      "studioHeadlineLine1": "A CREATIVE SPACE",
+      "studioHeadlineLine2": "FOR BOLD IDEAS.",
+      "studioLead": "PT Warna Timur Kreasindo (WTK) is a multidisciplinary creative innovation space uniting strategic rigor with contemporary visual storytelling.",
+      "studioBody": "We partner with corporate teams, institutions, and growing businesses to shape enduring brand identities, editorial systems, photography, films, and campaigns.",
+      "studioImageUrl": "/images/studio-sculptural-wtk.jpg",
+      "ctaHeadlineTop": "HAVE A GOOD IDEA?",
+      "ctaHeadlineHighlight": "LET'S MAKE IT HAPPEN.",
+      "ctaSubcopy": "Partner with WTK to shape your next brand identity, campaign, film, or visual communication initiative.",
+      "ctaImageUrl": "/images/cta-dark-sculpture.jpg"
+    },
+    "updatedAt": "2026-12-13T11:05:17.293Z"
   },
   "media": [
+    {
+      "id": "local-media-1797159860797",
+      "fileName": "ROCKMOUNTAIN_SHOWREAL-6.jpg",
+      "storagePath": "public/images/uploads/1797159860794-rockmountain_showreal-6.jpg",
+      "publicUrl": "/api/uploads/1797159860794-rockmountain_showreal-6.jpg",
+      "altText": "Hero",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 511851,
+      "createdAt": "2026-12-13T11:04:20.797Z"
+    },
     {
       "id": "local-media-1797156839438",
       "fileName": "PRESENTATION TEMPLATE.jpg",

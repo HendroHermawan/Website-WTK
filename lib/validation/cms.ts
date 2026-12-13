@@ -143,6 +143,14 @@ export const homepageContentSchema = z.object({
   ctaHeadlineHighlight: z.string().trim().max(120).default(""),
   ctaSubcopy: z.string().trim().max(400).default(""),
   ctaImageUrl: z.string().trim().min(1),
+  clients: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(120),
+        logo: z.string().trim().min(1),
+      })
+    )
+    .optional(),
 });
 
 export const siteSettingsSchema = z.object({
