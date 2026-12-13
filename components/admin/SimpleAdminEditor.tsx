@@ -1335,6 +1335,36 @@ export function SimpleAdminEditor({
                     ) : null}
                   </div>
 
+                  {/* YouTube Video Links (Ideal for Corporate Film & Brand Activation) */}
+                  <div className="rounded-2xl border border-border/70 bg-bg/70 p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-meta text-ink-muted">
+                        <Film className="h-3.5 w-3.5 text-ink" />
+                        <span>
+                          Link Video YouTube ({(project.videoUrls ?? []).length})
+                        </span>
+                      </span>
+                      <span className="font-mono text-[10px] text-ink-secondary">
+                        Tempel 1 link YouTube per baris, lalu klik Simpan
+                      </span>
+                    </div>
+                    <textarea
+                      rows={2}
+                      placeholder={
+                        "https://www.youtube.com/watch?v=...\nhttps://youtu.be/..."
+                      }
+                      value={(project.videoUrls ?? []).join("\n")}
+                      onChange={(e) => {
+                        const urls = e.target.value
+                          .split("\n")
+                          .map((u) => u.trim())
+                          .filter(Boolean);
+                        updateProjectField(project.id, "videoUrls", urls);
+                      }}
+                      className="mt-2 w-full rounded-xl border border-border bg-surface-elevated p-2.5 font-mono text-xs text-ink"
+                    />
+                  </div>
+
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3">
                     <div className="flex flex-wrap items-center gap-4">
                       <select

@@ -33,6 +33,7 @@ export interface CmsProject {
   coverAlt: string;
   aspect: "16/10" | "4/5";
   gallery: GalleryFrame[];
+  videoUrls?: string[];
   featured: boolean;
   isDemo: boolean;
   seoTitle: string;

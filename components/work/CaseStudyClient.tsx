@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Film } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
@@ -11,6 +11,31 @@ import { SubtleParallax } from "@/components/motion/SubtleParallax";
 import type { CaseStudyProject } from "@/data/projects";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { useCmsProjects } from "@/components/cms/CmsLiveProvider";
+
+function extractYouTubeId(url: string): string | null {
+  try {
+    const parsed = new URL(url.trim());
+    const host = parsed.hostname.replace(/^www\./, "");
+    if (host === "youtu.be") {
+      return parsed.pathname.slice(1).split("/")[0] || null;
+    }
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+      if (parsed.pathname === "/watch") {
+        return parsed.searchParams.get("v");
+      }
+      if (parsed.pathname.startsWith("/embed/")) {
+        return parsed.pathname.split("/")[2] || null;
+      }
+      if (parsed.pathname.startsWith("/shorts/")) {
+        return parsed.pathname.split("/")[2] || null;
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
 
 interface CaseStudyClientProps {
   locale?: Locale;
@@ -20,10 +45,30 @@ interface CaseStudyClientProps {
 
 export function CaseStudyClient({
   locale = DEFAULT_LOCALE,
-  project,
+  project: initialProject,
   nextProject,
 }: CaseStudyClientProps) {
   const dict = getDictionary(locale);
+  const cmsProjects = useCmsProjects();
+  const cmsMatch = cmsProjects.find((p) => p.slug === initialProject.slug);
+
+  const project: CaseStudyProject = cmsMatch
+    ? {
+        ...initialProject,
+        title: cmsMatch.title || initialProject.title,
+        client: cmsMatch.clientName || initialProject.client,
+        year: cmsMatch.year || initialProject.year,
+        category: cmsMatch.category || initialProject.category,
+        summary: cmsMatch.summary || initialProject.summary,
+        coverImage: cmsMatch.coverImageUrl || initialProject.coverImage,
+        gallery:
+          cmsMatch.gallery && cmsMatch.gallery.length > 0
+            ? cmsMatch.gallery
+            : initialProject.gallery,
+      }
+    : initialProject;
+
+  const videoUrls = cmsMatch?.videoUrls ?? [];
   const categoryLabel = dict.workPage.categoryLabels[project.category];
   const nextCategoryLabel = dict.workPage.categoryLabels[nextProject.category];
 
@@ -335,6 +380,79 @@ export function CaseStudyClient({
               </Reveal>
             </Container>
           </section>
+
+          {/* 05B — YOUTUBE VIDEO SHOWREEL & FILM SAMPLES */}
+          {videoUrls.length > 0 ? (
+            <section className="border-t border-border bg-dark-bg py-16 text-dark-ink md:py-24">
+              <Container>
+                <Reveal>
+                  <div className="flex flex-wrap items-end justify-between gap-4 border-b border-dark-border pb-6">
+                    <div>
+                      <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-accent">
+                        <Film className="h-3.5 w-3.5" />
+                        <span>VIDEO SHOWREEL &amp; FILM SAMPLES</span>
+                      </p>
+                      <h2 className="mt-3 text-editorial-h2 text-dark-ink">
+                        {locale === "id"
+                          ? "Contoh Video & Produksi Film"
+                          : "Featured Video & Film Reel"}
+                      </h2>
+                    </div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-dark-muted">
+                      {String(videoUrls.length).padStart(2, "0")}{" "}
+                      {videoUrls.length > 1 ? "VIDEOS" : "VIDEO"}
+                    </p>
+                  </div>
+                </Reveal>
+
+                <div
+                  className={`mt-10 grid grid-cols-1 gap-8 ${
+                    videoUrls.length > 1 ? "lg:grid-cols-2" : ""
+                  }`}
+                >
+                  {videoUrls.map((url, idx) => {
+                    const ytId = extractYouTubeId(url);
+                    return (
+                      <div
+                        key={`${url}-${idx}`}
+                        className="overflow-hidden rounded-[24px] border border-dark-border bg-dark-surface"
+                      >
+                        {ytId ? (
+                          <div className="relative aspect-video w-full bg-black">
+                            <iframe
+                              src={`https://www.youtube-nocookie.com/embed/${ytId}?rel=0`}
+                              title={`${project.title} — Video ${idx + 1}`}
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                              className="h-full w-full border-0"
+                            />
+                          </div>
+                        ) : null}
+                        <div className="flex items-center justify-between gap-3 px-5 py-3.5">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-dark-muted">
+                            VIDEO {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline"
+                          >
+                            <span>
+                              {locale === "id"
+                                ? "Tonton di YouTube"
+                                : "Watch on YouTube"}
+                            </span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </Container>
+            </section>
+          ) : null}
 
           {/* 06 — GALLERY */}
           <section className="border-t border-border py-16 md:py-24 lg:py-32">

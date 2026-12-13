@@ -86,6 +86,7 @@ export const projectSchema = z.object({
       })
     )
     .default([]),
+  videoUrls: z.array(z.string().trim().min(1)).default([]),
   featured: z.boolean().default(false),
   isDemo: z.boolean().default(false),
   seoTitle: z.string().trim().max(160).default(""),
