@@ -87,10 +87,10 @@ export function SiteHeader({
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        className={`inset-x-0 top-0 z-40 transition-colors duration-300 ${
           mobileOpen
-            ? "border-b border-dark-border bg-dark-bg text-dark-ink"
-            : "border-b border-transparent bg-transparent"
+            ? "fixed border-b border-dark-border bg-dark-bg text-dark-ink"
+            : "absolute border-b border-transparent bg-transparent"
         }`}
       >
         <Container>
@@ -246,14 +246,12 @@ export function SiteHeader({
           </div>
         </Container>
 
-        {/* Subtle Scroll Progress Hairline */}
+        {/* Subtle Scroll Progress Hairline pinned to top edge */}
         {!prefersReduced && !mobileOpen ? (
           <motion.div
             aria-hidden="true"
             style={{ scaleX: smoothProgress }}
-            className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left ${
-              overDark ? "bg-accent/80" : "bg-ink/60"
-            }`}
+            className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-accent"
           />
         ) : null}
       </header>
