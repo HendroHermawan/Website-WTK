@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Film } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -201,21 +201,10 @@ export function HeroSection({
             </motion.div>
           </div>
 
-          {/* Right Bottom — Slide Switcher & Media Indicator */}
+          {/* Right Bottom — Minimalist Dot Slide Indicators Only */}
           <div className="flex flex-col items-start gap-3 lg:col-span-3 lg:items-end">
-            {activeSlide.type === "video" ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-dark-bg/55 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-accent backdrop-blur-md">
-                <Film className="h-3 w-3" />
-                <span>Motion Showreel</span>
-              </span>
-            ) : null}
-
             {slides.length > 1 ? (
-              <div className="flex items-center gap-2 rounded-full border border-white/20 bg-dark-bg/55 px-3.5 py-2 backdrop-blur-md">
-                <span className="mr-1 font-mono text-[11px] text-dark-ink/80">
-                  {String(safeIndex + 1).padStart(2, "0")} /{" "}
-                  {String(slides.length).padStart(2, "0")}
-                </span>
+              <div className="flex items-center gap-2 rounded-full border border-white/20 bg-dark-bg/55 px-3 py-2 backdrop-blur-md">
                 {slides.map((s, idx) => (
                   <button
                     key={`${s.url}-${idx}`}
