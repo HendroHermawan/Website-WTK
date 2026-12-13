@@ -68,7 +68,7 @@ export function CaseStudyClient({
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.55, delay: 0.04 }}
-                    className="text-meta text-accent"
+                    className="inline-flex rounded-full bg-accent px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink"
                   >
                     {categoryLabel} — {project.year}
                   </motion.p>
@@ -143,7 +143,7 @@ export function CaseStudyClient({
               <figure className="mt-10 md:mt-14">
                 <SubtleParallax
                   offset={20}
-                  className="aspect-[16/10] w-full lg:aspect-[21/10]"
+                  className="aspect-[16/10] w-full rounded-[28px] lg:aspect-[21/10]"
                 >
                   <EditorialImage
                     src={project.coverImage}
@@ -271,7 +271,7 @@ export function CaseStudyClient({
                         alt={img.alt}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        containerClassName="aspect-[4/3] w-full"
+                        containerClassName="aspect-[4/3] w-full rounded-[24px]"
                       />
                       <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
                         {img.caption}
@@ -390,7 +390,7 @@ export function CaseStudyClient({
                               ? "100vw"
                               : "(max-width: 1024px) 100vw, 55vw"
                           }
-                          containerClassName={`w-full ${aspectClass}`}
+                          containerClassName={`w-full rounded-[24px] ${aspectClass}`}
                         />
                         <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
                           {frame.caption}
@@ -454,7 +454,7 @@ export function CaseStudyClient({
                     alt={nextProject.coverAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    containerClassName="aspect-[16/10] w-full bg-dark-surface"
+                    containerClassName="aspect-[16/10] w-full rounded-[24px] bg-dark-surface"
                     imageClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
                   />
                 </div>

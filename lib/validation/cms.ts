@@ -5,11 +5,11 @@ const slugRegex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const publishStatusSchema = z.enum(["draft", "published"]);
 
 export const projectCategorySchema = z.enum([
-  "Branding",
-  "Graphic Design",
+  "Branding & Identity",
+  "Corporate Communication",
   "Photography",
   "Videography",
-  "Illustration",
+  "Editorial & Publication",
   "Digital Campaign",
 ]);
 

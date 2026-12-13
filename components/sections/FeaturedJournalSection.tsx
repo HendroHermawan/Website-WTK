@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
 import type { JournalArticle } from "@/data/homepage";
@@ -23,6 +23,8 @@ export function FeaturedJournalSection({
   const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(
     null
   );
+
+  const [featured, ...secondary] = dict.journal.articles;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -43,72 +45,138 @@ export function FeaturedJournalSection({
   return (
     <section
       id="journal"
-      className="scroll-mt-24 border-t border-border py-20 md:py-28 lg:py-36"
+      className="scroll-mt-24 border-t border-border/80 py-20 md:py-28 lg:py-36"
     >
       <Container>
         <Reveal>
-          <SectionHeader
-            indexLabel={dict.journal.indexLabel}
-            title={dict.journal.title}
-            description={dict.journal.description}
-            action={
-              <span className="text-meta text-ink-muted">
-                {dict.journal.actionLabel}
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-meta text-ink-muted">{dict.journal.eyebrow}</p>
+              <h2 className="text-display-l mt-3 text-ink">
+                {dict.journal.headlineLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h2>
+              <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-ink-secondary">
+                {dict.journal.description}
+              </p>
+            </div>
+
+            <Link
+              href="/journal"
+              className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-ink/20 bg-surface-elevated py-2 pl-5 pr-2 text-xs font-medium uppercase tracking-[0.06em] text-ink transition-colors hover:border-ink"
+            >
+              <span>{dict.journal.viewAll}</span>
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ink text-accent transition-transform group-hover:rotate-12">
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
-            }
-          />
+            </Link>
+          </div>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-3 lg:mt-16">
-          {dict.journal.articles.map((article, idx) => (
-            <Reveal key={article.id} delay={idx * 0.08}>
+        {/* Editorial Magazine Layout — 1 Large Feature + 2 Stacked Articles */}
+        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {featured ? (
+            <Reveal className="lg:col-span-7">
               <article
-                onClick={() => setActiveArticle(article)}
+                onClick={() => setActiveArticle(featured)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setActiveArticle(article);
+                    setActiveArticle(featured);
                   }
                 }}
                 tabIndex={0}
                 role="button"
                 data-cursor="Read"
-                aria-label={`${dict.journal.readLabel}: ${article.title}`}
-                className="group flex h-full cursor-pointer flex-col focus-visible:outline-none"
+                className="group flex h-full cursor-pointer flex-col rounded-[28px] border border-border/80 bg-surface-elevated p-5 transition-all hover:border-ink/40 focus-visible:outline-none"
               >
-                <div className="aspect-[4/3] w-full">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-surface">
                   <EditorialImage
-                    src={article.image}
-                    alt={article.imageAlt}
+                    src={featured.image}
+                    alt={featured.imageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 1024px) 100vw, 58vw"
                     containerClassName="h-full w-full"
                     imageClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
                   />
+                  <span className="absolute left-4 top-4 z-10 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">
+                    {featured.category}
+                  </span>
                 </div>
 
-                <div className="editorial-rule-hover mt-5 flex items-center justify-between border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-                  <span>{article.category}</span>
-                  <span>{article.readTime}</span>
+                <div className="mt-6 flex items-center justify-between px-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+                  <span>{featured.date}</span>
+                  <span>{featured.readTime}</span>
                 </div>
 
-                <h3 className="mt-4 text-xl font-medium leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
-                  {article.title}
+                <h3 className="mt-3 px-1 font-[family-name:var(--font-display)] text-2xl font-semibold leading-snug tracking-[-0.025em] text-ink transition-colors group-hover:text-ink-secondary sm:text-3xl">
+                  {featured.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                  {article.excerpt}
+                <p className="mt-3 px-1 text-sm leading-relaxed text-ink-secondary">
+                  {featured.excerpt}
                 </p>
 
-                <div className="mt-auto pt-6">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors group-hover:text-accent">
+                <div className="mt-auto px-1 pt-6">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors group-hover:bg-ink group-hover:text-accent">
                     <span>{dict.journal.readLabel}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
               </article>
             </Reveal>
-          ))}
+          ) : null}
+
+          <div className="flex flex-col gap-8 lg:col-span-5">
+            {secondary.map((article, idx) => (
+              <Reveal key={article.id} delay={0.08 * (idx + 1)} className="flex-1">
+                <article
+                  onClick={() => setActiveArticle(article)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveArticle(article);
+                    }
+                  }}
+                  tabIndex={0}
+                  role="button"
+                  data-cursor="Read"
+                  className="group flex h-full cursor-pointer flex-col justify-between rounded-[26px] border border-border/80 bg-surface-elevated p-5 transition-all hover:border-ink/40 focus-visible:outline-none sm:flex-row sm:items-center sm:gap-5"
+                >
+                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[18px] bg-surface sm:aspect-square sm:w-36">
+                    <EditorialImage
+                      src={article.image}
+                      alt={article.imageAlt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 144px"
+                      containerClassName="h-full w-full"
+                      imageClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                    />
+                  </div>
+
+                  <div className="mt-4 flex flex-1 flex-col sm:mt-0">
+                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+                      <span>{article.category}</span>
+                      <span>{article.readTime}</span>
+                    </div>
+                    <h3 className="mt-2 font-[family-name:var(--font-display)] text-lg font-semibold leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-ink-secondary">
+                      {article.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
+                      {article.excerpt}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink">
+                      <span>{dict.journal.readLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Container>
 
@@ -134,7 +202,7 @@ export function FeaturedJournalSection({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 14 }}
               transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 max-h-[88vh] w-full max-w-3xl overflow-y-auto bg-bg text-ink shadow-2xl"
+              className="relative z-10 max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-[28px] bg-bg text-ink shadow-2xl"
             >
               <div className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-bg/95 px-6 py-4 backdrop-blur-sm sm:px-8">
                 <span className="text-meta text-ink-muted">
@@ -144,7 +212,7 @@ export function FeaturedJournalSection({
                   type="button"
                   onClick={() => setActiveArticle(null)}
                   aria-label="Close journal article preview"
-                  className="inline-flex h-9 w-9 items-center justify-center border border-border text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bg"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bg"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -154,12 +222,12 @@ export function FeaturedJournalSection({
                 <p className="text-meta text-ink-muted">{activeArticle.date}</p>
                 <h3
                   id="journal-modal-title"
-                  className="mt-3 text-editorial-h2 text-ink"
+                  className="text-editorial-h2 mt-3 text-ink"
                 >
                   {activeArticle.title}
                 </h3>
 
-                <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden bg-surface">
+                <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-[22px] bg-surface">
                   <Image
                     src={activeArticle.image}
                     alt={activeArticle.imageAlt}

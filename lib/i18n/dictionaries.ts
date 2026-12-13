@@ -1,20 +1,27 @@
 import type { Locale } from "./config";
-import type {
-  ServiceItem,
-  ApproachStep,
-  JournalArticle,
-} from "@/data/homepage";
+import type { ApproachStep, JournalArticle } from "@/data/homepage";
 import type { CaseStudyProject, ProjectCategory } from "@/data/projects";
 import { PROJECTS } from "@/data/projects";
+
+export interface DisciplineItem {
+  index: string;
+  slug: string;
+  title: string;
+  summary: string;
+  deliverables: string[];
+  thumbnail: string;
+  thumbnailAlt: string;
+}
 
 export interface SiteDictionary {
   locale: Locale;
   htmlLang: string;
   brandTagline: string;
   nav: {
-    work: string;
+    home: string;
+    studio: string;
     services: string;
-    about: string;
+    works: string;
     journal: string;
     contact: string;
     menu: string;
@@ -23,58 +30,56 @@ export interface SiteDictionary {
   };
   hero: {
     eyebrow: string;
-    disciplineTag: string;
     headlineLines: [string, string];
     subheadline: string;
     primaryCta: string;
     secondaryCta: string;
+    badgeTitle: string;
+    badgeSubtitle: string;
     caption: string;
-    scrollCue: string;
+  };
+  studioIntro: {
+    eyebrow: string;
+    headlineLines: [string, string];
+    lead: string;
+    body: string;
+    principles: { label: string; value: string }[];
+    ctaLabel: string;
+    credentialsBtn: string;
+  };
+  disciplines: {
+    eyebrow: string;
+    headline: string;
+    description: string;
+    exploreLabel: string;
+    allServicesLabel: string;
+    items: DisciplineItem[];
   };
   selectedWorks: {
-    indexLabel: string;
-    title: string;
+    eyebrow: string;
+    headline: string;
     description: string;
     viewAll: string;
   };
-  about: {
-    indexLabel: string;
-    heading: string;
-    lead: string;
-    body: string;
-    captionRight: string;
-    principles: { label: string; value: string }[];
-    approachLink: string;
-    credentialsBtn: string;
-  };
-  servicesSection: {
-    indexLabel: string;
-    title: string;
+  process: {
+    eyebrow: string;
+    headlineLines: [string, string];
     description: string;
-    countLabel: string;
-    deliverablesLabel: string;
-    inquirePrefix: string;
-    items: ServiceItem[];
-  };
-  approach: {
-    indexLabel: string;
-    title: string;
-    description: string;
-    countLabel: string;
     steps: ApproachStep[];
   };
   journal: {
-    indexLabel: string;
-    title: string;
+    eyebrow: string;
+    headlineLines: [string, string];
     description: string;
-    actionLabel: string;
+    viewAll: string;
     readLabel: string;
     modalNote: string;
     articles: JournalArticle[];
   };
   contactCta: {
     eyebrow: string;
-    headline: string;
+    headlineTop: string;
+    headlineHighlight: string;
     subcopy: string;
     buttonLabel: string;
   };
@@ -136,176 +141,192 @@ const EN_DICTIONARY: SiteDictionary = {
   htmlLang: "en",
   brandTagline: "Creative Innovation Space",
   nav: {
-    work: "Work",
+    home: "Home",
+    studio: "Studio",
     services: "Services",
-    about: "About",
+    works: "Works",
     journal: "Journal",
-    contact: "Contact",
+    contact: "Start a Project",
     menu: "Menu",
     close: "Close",
     startProject: "Start a Project",
   },
   hero: {
     eyebrow: "PT WARNA TIMUR KREASINDO — CREATIVE INNOVATION SPACE",
-    disciplineTag: "BRANDING • EDITORIAL • VISUAL COMMUNICATION",
-    headlineLines: ["Creative Ideas.", "Meaningful Impact."],
+    headlineLines: ["CREATIVE IDEAS.", "MEANINGFUL IMPACT."],
     subheadline:
-      "We transform ideas into compelling visual experiences, brands and communication.",
+      "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
     primaryCta: "Explore Our Work",
     secondaryCta: "Start a Project",
-    caption: "00 / STUDIO EDITORIAL — [PLACEHOLDER: FEATURED SHOWCASE]",
-    scrollCue: "SCROLL TO EXPLORE ↓",
+    badgeTitle: "Multidisciplinary Studio",
+    badgeSubtitle: "Strategy · Design · Film · Innovation",
+    caption: "00 / ART DIRECTION — WTK EDITORIAL STUDY",
   },
-  selectedWorks: {
-    indexLabel: "01 / SELECTED WORKS",
-    title: "Curated work shaped by clarity and craft.",
-    description:
-      "Selected commissions across brand identity, editorial print, photography, and digital campaigns.",
-    viewAll: "View All Works",
-  },
-  about: {
-    indexLabel: "02 / ABOUT STUDIO",
-    heading: "Design rooted in clarity, craft, and strategic intent.",
-    lead: "PT Warna Timur Kreasindo (WTK) is a creative innovation space partnering with organizations and ambitious businesses to build enduring brands and visual communication.",
-    body: "[Placeholder: Extended studio profile — describe WTK's founding perspective, multidisciplinary team culture, and commitment to combining editorial rigor with practical business outcomes for corporate and commercial clients.]",
-    captionRight: "INNOVATION SPACE",
+  studioIntro: {
+    eyebrow: "01 / STUDIO INTRODUCTION",
+    headlineLines: ["A CREATIVE SPACE", "FOR BOLD IDEAS."],
+    lead: "PT Warna Timur Kreasindo (WTK) is a multidisciplinary creative innovation space uniting strategic rigor with contemporary visual storytelling.",
+    body: "[Placeholder: Studio overview — describe WTK's creative culture, collaborative ethos, and commitment to crafting distinctive brands, editorial systems, and campaigns for corporate and ambitious business partners.]",
     principles: [
       { label: "Perspective", value: "Strategy before aesthetics" },
       { label: "Craft", value: "Editorial precision in every detail" },
-      { label: "Partnership", value: "Built for long-term brand equity" },
+      { label: "Partnership", value: "Long-term brand equity & impact" },
     ],
-    approachLink: "Explore Our Creative Approach",
-    credentialsBtn: "Request Studio Credentials",
+    ctaLabel: "About the Studio",
+    credentialsBtn: "Request Credentials",
   },
-  servicesSection: {
-    indexLabel: "03 / SERVICES",
-    title: "Six integrated disciplines under one roof.",
+  disciplines: {
+    eyebrow: "02 / CREATIVE DISCIPLINES",
+    headline: "WHAT WE CREATE.",
     description:
-      "From foundational brand architecture to visual production and digital campaigns, each discipline operates with cohesive art direction.",
-    countLabel: "06 CAPABILITIES",
-    deliverablesLabel: "Key Deliverables",
-    inquirePrefix: "Inquire about",
+      "Six integrated disciplines operating under one cohesive art direction—from brand foundations to visual production and digital campaigns.",
+    exploreLabel: "Explore",
+    allServicesLabel: "All Services",
     items: [
       {
         index: "01",
+        slug: "brand-identity",
         title: "Brand Identity",
         summary:
-          "Cohesive identity systems that define how organizations look, speak, and endure across every touchpoint.",
+          "Distinctive identity systems, brand architecture, and visual guidelines built for lasting institutional clarity.",
         deliverables: [
           "Brand Strategy & Positioning",
           "Logo & Visual Systems",
           "Typography & Color Architecture",
           "Comprehensive Brand Guidelines",
         ],
+        thumbnail: "/images/work-01-brand.jpg",
+        thumbnailAlt: "Minimalist luxury brand identity stationery on limestone",
       },
       {
         index: "02",
+        slug: "graphic-design",
         title: "Graphic Design",
         summary:
-          "Editorial print, corporate publications, packaging, and visual communication executed with Swiss-inspired clarity.",
+          "Editorial publications, corporate reports, packaging, and graphic systems shaped with contemporary minimalism.",
         deliverables: [
           "Annual Reports & Monographs",
           "Packaging & Print Collateral",
-          "Presentation & Corporate Decks",
-          "Environmental & Exhibition Graphics",
+          "Corporate Presentation Decks",
+          "Exhibition & Spatial Graphics",
         ],
+        thumbnail: "/images/work-02-editorial.jpg",
+        thumbnailAlt: "Open architectural monograph on matte charcoal plinth",
       },
       {
         index: "03",
+        slug: "photography",
         title: "Photography",
         summary:
-          "Art-directed commercial, architectural, editorial, and product photography tailored to each brand's visual language.",
+          "Art-directed commercial, still-life, architectural, and editorial photography tailored to your brand world.",
         deliverables: [
           "Campaign & Editorial Shoots",
-          "Product & Still-Life Photography",
-          "Corporate & Architectural Documentation",
-          "Post-Production & Color Grading",
+          "Product & Still-Life Direction",
+          "Corporate & Architectural Shoots",
+          "Retouching & Color Grading",
         ],
+        thumbnail: "/images/work-03-campaign.jpg",
+        thumbnailAlt: "Sculptural amber glass vessels and raw stone blocks",
       },
       {
         index: "04",
+        slug: "videography",
         title: "Videography",
         summary:
-          "Purposeful brand films, corporate profiles, and visual narratives crafted from concept through final cut.",
+          "Cinema-grade brand films, corporate profiles, and visual narratives directed from concept through final grade.",
         deliverables: [
           "Brand & Campaign Films",
           "Corporate Profile Videos",
           "Motion Direction & Editing",
-          "Social & Digital Cutdowns",
+          "Multi-Channel Cutdowns",
         ],
+        thumbnail: "/images/work-05-videography.jpg",
+        thumbnailAlt: "Minimalist architectural film production studio set",
       },
       {
         index: "05",
+        slug: "illustration",
         title: "Illustration",
         summary:
-          "Bespoke illustration systems and editorial artwork that bring distinctive character and clarity to brand storytelling.",
+          "Bespoke editorial illustration systems and tactile visual artwork that give brands an unmistakable voice.",
         deliverables: [
           "Custom Brand Illustration Systems",
           "Editorial & Campaign Artwork",
           "Iconography & Visual Metaphors",
-          "Packaging & Print Illustrations",
+          "Print & Packaging Art",
         ],
+        thumbnail: "/images/work-06-illustration.jpg",
+        thumbnailAlt: "Framed geometric fine-art illustration print",
       },
       {
         index: "06",
+        slug: "digital-marketing",
         title: "Digital Marketing",
         summary:
-          "Strategic creative campaigns and digital communication designed to connect brands with the right audience.",
+          "Integrated creative campaigns and digital communication systems designed for meaningful audience connection.",
         deliverables: [
           "Creative Campaign Direction",
           "Social Media Visual Systems",
           "Digital Launch Collateral",
-          "Content Strategy & Performance Assets",
+          "Content Strategy & Assets",
         ],
+        thumbnail: "/images/work-04-spatial.jpg",
+        thumbnailAlt: "Contemporary gallery space and digital campaign showcase",
       },
     ],
   },
-  approach: {
-    indexLabel: "04 / CREATIVE APPROACH",
-    title: "A disciplined process from discovery to delivery.",
+  selectedWorks: {
+    eyebrow: "03 / PORTFOLIO SHOWCASE",
+    headline: "SELECTED WORKS.",
     description:
-      "Every engagement follows a clear, collaborative structure that keeps strategic intent and visual craft aligned at every milestone.",
-    countLabel: "04 PHASES",
+      "A curated selection of commissions across branding, editorial design, photography, film, and digital campaigns. Entries marked DEMO represent CMS placeholders.",
+    viewAll: "Explore All Works",
+  },
+  process: {
+    eyebrow: "04 / CREATIVE PROCESS",
+    headlineLines: ["FROM IDEAS", "TO IMPACT."],
+    description:
+      "A clear four-stage methodology aligning strategic discovery with expressive visual execution.",
     steps: [
       {
         index: "01",
-        phase: "Discovery",
-        title: "Listening & Context",
+        phase: "DISCOVER",
+        title: "Understanding the challenge.",
         description:
-          "We begin by understanding your organization, audience, competitive landscape, and commercial objectives through focused research and stakeholder alignment.",
+          "We immerse ourselves in your brand context, audience insights, competitive landscape, and business objectives before sketching a single line.",
       },
       {
         index: "02",
-        phase: "Strategy",
-        title: "Direction & Architecture",
+        phase: "STRATEGIZE",
+        title: "Developing creative direction.",
         description:
-          "Insights are distilled into a clear creative brief, positioning framework, and visual direction—ensuring every design decision serves a strategic purpose.",
+          "Research is distilled into a clear positioning framework, narrative angle, and visual art direction that anchors every creative decision.",
       },
       {
         index: "03",
-        phase: "Design",
-        title: "Craft & Iteration",
+        phase: "CREATE",
+        title: "Turning ideas into visual experiences.",
         description:
-          "We translate direction into cohesive visual systems, photography, typography, and communication assets with disciplined attention to hierarchy and detail.",
+          "Our multidisciplinary team crafts cohesive identity systems, photography, film, illustration, and editorial assets with obsessive attention to detail.",
       },
       {
         index: "04",
-        phase: "Delivery",
-        title: "Execution & Continuity",
+        phase: "DELIVER",
+        title: "Producing meaningful results.",
         description:
-          "Final deliverables are handed over with thorough documentation, production-ready specifications, and ongoing support to maintain consistency at scale.",
+          "We hand over production-ready files, comprehensive guidelines, and campaign toolkits built to scale consistently across every channel.",
       },
     ],
   },
   journal: {
-    indexLabel: "05 / FEATURED JOURNAL",
-    title: "Perspectives on branding, craft, and visual culture.",
+    eyebrow: "05 / FEATURED JOURNAL",
+    headlineLines: ["THOUGHTS,", "IDEAS & INSPIRATION."],
     description:
-      "Essays, studio notes, and creative insights from the team at PT Warna Timur Kreasindo.",
-    actionLabel: "EDITORIAL INSIGHTS",
-    readLabel: "Read Insight",
+      "Editorial essays, studio perspectives, and visual culture notes from PT Warna Timur Kreasindo.",
+    viewAll: "All Journal Articles",
+    readLabel: "Read Article",
     modalNote:
-      "DEMO editorial preview. Full journal articles can be managed through the WTK Admin CMS.",
+      "DEMO editorial preview — fully manageable through the WTK Admin CMS (/admin).",
     articles: [
       {
         id: "journal-01",
@@ -318,7 +339,7 @@ const EN_DICTIONARY: SiteDictionary = {
           "[DEMO: An editorial reflection on how disciplined typography, whitespace, and clear visual hierarchy build institutional trust.]",
         body: [
           "[DEMO: Opening paragraph exploring why loud visual trends fade quickly while structured, editorial brand systems retain authority over decades.]",
-          "[DEMO: Second paragraph discussing practical applications of Swiss design principles—modular grids, deliberate contrast, and tactile material choices—in modern corporate communication.]",
+          "[DEMO: Second paragraph discussing practical applications of editorial minimalism—modular grids, deliberate contrast, and tactile material choices—in modern corporate communication.]",
         ],
         image: "/images/journal-01.jpg",
         imageAlt:
@@ -361,38 +382,39 @@ const EN_DICTIONARY: SiteDictionary = {
     ],
   },
   contactCta: {
-    eyebrow: "06 / START A CONVERSATION",
-    headline: "Have a project in mind? Let's create something meaningful.",
+    eyebrow: "06 / PROJECT INQUIRY",
+    headlineTop: "HAVE A GOOD IDEA?",
+    headlineHighlight: "LET'S MAKE IT HAPPEN.",
     subcopy:
-      "Tell us about your upcoming brand, campaign, or communication initiative. We partner with corporate teams and growing businesses.",
+      "Partner with WTK to shape your next brand identity, campaign, film, or visual communication initiative.",
     buttonLabel: "Start a Project",
   },
   footer: {
     description:
-      "PT Warna Timur Kreasindo — Creative Innovation Space transforming ideas into compelling visual experiences, brands, and communication.",
+      "PT Warna Timur Kreasindo — Creative Innovation Space transforming ideas into meaningful visual experiences, brands, and communication.",
     navHeading: "Navigation",
-    contactHeading: "Contact & Location",
+    contactHeading: "Contact & Studio",
     socialHeading: "Social Channels",
     backToTop: "Back to top",
     rights: "All rights reserved.",
   },
   workPage: {
     eyebrow: "PORTFOLIO ARCHIVE — PT WARNA TIMUR KREASINDO",
-    demoBadge: "DEMO CASE STUDIES",
-    title: "Selected Works.",
-    lead: "A curated body of work spanning branding, editorial design, photography, film, illustration, and digital campaigns.",
+    demoBadge: "DEMO CMS PLACEHOLDERS",
+    title: "SELECTED WORKS.",
+    lead: "A curated archive across branding, corporate communication, photography, videography, editorial publications, and digital campaigns.",
     demoNote:
-      "Note: Entries below use clearly labeled DEMO data until official WTK client projects are supplied.",
+      "Note: Entries below use clearly labeled DEMO placeholders until verified WTK client projects are uploaded via /admin.",
     allLabel: "All",
     showingPrefix: "SHOWING",
     ofLabel: "OF",
     viewCaseStudy: "View Case Study",
     categoryLabels: {
-      Branding: "Branding",
-      "Graphic Design": "Graphic Design",
+      "Branding & Identity": "Branding & Identity",
+      "Corporate Communication": "Corporate Communication",
       Photography: "Photography",
       Videography: "Videography",
-      Illustration: "Illustration",
+      "Editorial & Publication": "Editorial & Publication",
       "Digital Campaign": "Digital Campaign",
     },
   },
@@ -425,10 +447,10 @@ const EN_DICTIONARY: SiteDictionary = {
   seo: {
     homeTitle: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
     homeDescription:
-      "PT Warna Timur Kreasindo (WTK) is a creative innovation space transforming ideas into compelling visual experiences, brands, and communication.",
-    workTitle: "Work",
+      "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
+    workTitle: "Works & Portfolio",
     workDescription:
-      "Explore selected works and editorial case studies by PT Warna Timur Kreasindo (WTK) across Branding, Graphic Design, Photography, Videography, Illustration, and Digital Campaign.",
+      "Explore selected works and editorial case studies by PT Warna Timur Kreasindo (WTK).",
   },
 };
 
@@ -437,176 +459,192 @@ const ID_DICTIONARY: SiteDictionary = {
   htmlLang: "id",
   brandTagline: "Creative Innovation Space",
   nav: {
-    work: "Karya",
+    home: "Beranda",
+    studio: "Studio",
     services: "Layanan",
-    about: "Tentang",
+    works: "Karya",
     journal: "Jurnal",
-    contact: "Kontak",
+    contact: "Mulai Proyek",
     menu: "Menu",
     close: "Tutup",
     startProject: "Mulai Proyek",
   },
   hero: {
     eyebrow: "PT WARNA TIMUR KREASINDO — CREATIVE INNOVATION SPACE",
-    disciplineTag: "BRANDING • EDITORIAL • KOMUNIKASI VISUAL",
-    headlineLines: ["Ide Kreatif.", "Dampak Bermakna."],
+    headlineLines: ["IDE KREATIF.", "DAMPAK BERMAKNA."],
     subheadline:
-      "Kami mengubah gagasan menjadi pengalaman visual, identitas merek, dan komunikasi yang kuat serta relevan.",
+      "Kami mengubah gagasan menjadi pengalaman visual bermakna melalui strategi, desain, fotografi, film, dan inovasi kreatif.",
     primaryCta: "Jelajahi Karya Kami",
     secondaryCta: "Mulai Proyek",
-    caption: "00 / EDITORIAL STUDIO — [PLACEHOLDER: KARYA UNGGULAN]",
-    scrollCue: "GULIR KE BAWAH ↓",
+    badgeTitle: "Studio Multidisiplin",
+    badgeSubtitle: "Strategi · Desain · Film · Inovasi",
+    caption: "00 / ART DIRECTION — STUDI EDITORIAL WTK",
   },
-  selectedWorks: {
-    indexLabel: "01 / KARYA TERPILIH",
-    title: "Karya terkurasi dengan kejelasan dan ketelitian.",
-    description:
-      "Pilihan studi kasus lintas disiplin mulai dari identitas merek, publikasi editorial, fotografi, hingga kampanye digital.",
-    viewAll: "Lihat Semua Karya",
-  },
-  about: {
-    indexLabel: "02 / TENTANG STUDIO",
-    heading: "Desain yang bertumpu pada kejelasan, ketelitian, dan strategi.",
-    lead: "PT Warna Timur Kreasindo (WTK) adalah Creative Innovation Space yang bermitra dengan korporasi dan bisnis untuk membangun merek serta komunikasi visual yang berdaya tahan.",
-    body: "[Placeholder: Profil lengkap studio — jelaskan perspektif pendirian WTK, kultur kerja multidisiplin, serta komitmen menggabungkan ketajaman editorial dengan hasil bisnis nyata bagi klien korporasi dan komersial.]",
-    captionRight: "RUANG INOVASI KREATIF",
+  studioIntro: {
+    eyebrow: "01 / PERKENALAN STUDIO",
+    headlineLines: ["RUANG KREATIF", "UNTUK GAGASAN BERANI."],
+    lead: "PT Warna Timur Kreasindo (WTK) adalah Creative Innovation Space multidisiplin yang memadukan ketajaman strategi dengan penceritaan visual kontemporer.",
+    body: "[Placeholder: Profil studio — jelaskan filosofi pendirian WTK, kultur kolaborasi lintas disiplin, serta komitmen menciptakan identitas merek dan komunikasi visual yang berkesan bagi korporasi dan bisnis.]",
     principles: [
       { label: "Perspektif", value: "Strategi mendahului estetika" },
       { label: "Ketelitian", value: "Presisi editorial di setiap detail" },
-      { label: "Kemitraan", value: "Dirancang untuk ekuitas merek jangka panjang" },
+      { label: "Kemitraan", value: "Ekuitas merek & dampak jangka panjang" },
     ],
-    approachLink: "Pelajari Pendekatan Kreatif Kami",
+    ctaLabel: "Tentang Studio",
     credentialsBtn: "Minta Profil Studio",
   },
-  servicesSection: {
-    indexLabel: "03 / LAYANAN",
-    title: "Enam disiplin terpadu dalam satu atap.",
+  disciplines: {
+    eyebrow: "02 / DISIPLIN KREATIF",
+    headline: "APA YANG KAMI CIPTAKAN.",
     description:
-      "Dari fondasi arsitektur merek hingga produksi visual dan kampanye digital, setiap disiplin bekerja di bawah arahan kreatif yang utuh.",
-    countLabel: "06 KAPABILITAS",
-    deliverablesLabel: "Lingkup Hasil Kerja",
-    inquirePrefix: "Diskusikan layanan",
+      "Enam disiplin terpadu di bawah satu arahan artistik—dari fondasi merek hingga produksi visual dan kampanye digital.",
+    exploreLabel: "Jelajahi",
+    allServicesLabel: "Semua Layanan",
     items: [
       {
         index: "01",
+        slug: "brand-identity",
         title: "Brand Identity",
         summary:
-          "Sistem identitas menyeluruh yang membentuk cara organisasi tampil, berkomunikasi, dan diingat di setiap titik kontak.",
+          "Sistem identitas merek, arsitektur visual, dan panduan merek yang kuat untuk kejelasan institusional jangka panjang.",
         deliverables: [
           "Strategi & Positioning Merek",
           "Logo & Sistem Visual",
           "Arsitektur Tipografi & Warna",
-          "Panduan Merek (Brand Guidelines)",
+          "Panduan Merek Lengkap",
         ],
+        thumbnail: "/images/work-01-brand.jpg",
+        thumbnailAlt: "Sistem identitas merek minimalis di atas batu kapur",
       },
       {
         index: "02",
+        slug: "graphic-design",
         title: "Graphic Design",
         summary:
-          "Publikasi editorial, laporan tahunan korporasi, kemasan, dan komunikasi visual dengan ketajaman ala desain Swiss.",
+          "Publikasi editorial, laporan tahunan korporasi, kemasan, dan sistem grafis dengan pendekatan minimalis kontemporer.",
         deliverables: [
           "Laporan Tahunan & Monograf",
           "Kemasan & Materi Cetak",
           "Presentasi & Deck Korporasi",
-          "Grafis Ruang & Pameran",
+          "Grafis Pameran & Ruang",
         ],
+        thumbnail: "/images/work-02-editorial.jpg",
+        thumbnailAlt: "Monograf arsitektur terbuka di atas plinth arang",
       },
       {
         index: "03",
+        slug: "photography",
         title: "Photography",
         summary:
-          "Fotografi komersial, arsitektural, editorial, dan produk dengan pengarahan artistik yang selaras dengan bahasa visual merek.",
+          "Fotografi komersial, still-life, arsitektur, dan editorial dengan pengarahan artistik sesuai dunia merek Anda.",
         deliverables: [
           "Pemotretan Kampanye & Editorial",
           "Fotografi Produk & Still-Life",
           "Dokumentasi Korporasi & Arsitektur",
-          "Pascaproduksi & Color Grading",
+          "Retouching & Color Grading",
         ],
+        thumbnail: "/images/work-03-campaign.jpg",
+        thumbnailAlt: "Fotografi still-life kaca amber dan batu alam",
       },
       {
         index: "04",
+        slug: "videography",
         title: "Videography",
         summary:
-          "Film merek, profil perusahaan, dan narasi visual terarah yang dikerjakan dari konsep hingga penyuntingan akhir.",
+          "Film merek berstandar sinema, video profil perusahaan, dan narasi visual dari konsep hingga penyuntingan akhir.",
         deliverables: [
           "Film Merek & Kampanye",
           "Video Profil Perusahaan",
           "Pengarahan Motion & Editing",
-          "Format Adaptasi Digital & Sosial",
+          "Adaptasi Multi-Kanal Digital",
         ],
+        thumbnail: "/images/work-05-videography.jpg",
+        thumbnailAlt: "Set produksi film studio arsitektural minimalis",
       },
       {
         index: "05",
+        slug: "illustration",
         title: "Illustration",
         summary:
-          "Sistem ilustrasi khusus dan karya editorial yang menghadirkan karakter autentik serta memperjelas cerita merek.",
+          "Sistem ilustrasi editorial khusus dan karya visual taktil yang memberi karakter tak tertukar pada cerita merek.",
         deliverables: [
           "Sistem Ilustrasi Merek Khusus",
           "Karya Editorial & Kampanye",
           "Ikonografi & Metafora Visual",
-          "Ilustrasi Kemasan & Cetak",
+          "Ilustrasi Cetak & Kemasan",
         ],
+        thumbnail: "/images/work-06-illustration.jpg",
+        thumbnailAlt: "Cetakan ilustrasi seni rupa geometris berbingkai",
       },
       {
         index: "06",
+        slug: "digital-marketing",
         title: "Digital Marketing",
         summary:
-          "Kampanye kreatif strategis dan komunikasi digital yang dirancang untuk menghubungkan merek dengan audiens yang tepat.",
+          "Kampanye kreatif terpadu dan sistem komunikasi digital untuk membangun koneksi bermakna dengan audiens.",
         deliverables: [
           "Arahan Kampanye Kreatif",
           "Sistem Visual Media Sosial",
           "Materi Peluncuran Digital",
-          "Strategi Konten & Aset Performa",
+          "Strategi Konten & Aset",
         ],
+        thumbnail: "/images/work-04-spatial.jpg",
+        thumbnailAlt: "Ruang galeri kontemporer dan kampanye digital",
       },
     ],
   },
-  approach: {
-    indexLabel: "04 / PENDEKATAN KREATIF",
-    title: "Proses kerja terukur dari eksplorasi hingga implementasi.",
+  selectedWorks: {
+    eyebrow: "03 / PORTOFOLIO PILIHAN",
+    headline: "KARYA TERPILIH.",
     description:
-      "Setiap proyek dijalankan melalui struktur kolaboratif yang jelas agar tujuan strategis dan kualitas visual selalu selaras.",
-    countLabel: "04 TAHAPAN",
+      "Kurasi studi kasus lintas disiplin mulai dari branding, komunikasi korporasi, fotografi, film, hingga kampanye digital. Entri berlabel DEMO adalah placeholder CMS.",
+    viewAll: "Jelajahi Semua Karya",
+  },
+  process: {
+    eyebrow: "04 / PROSES KREATIF",
+    headlineLines: ["DARI GAGASAN", "MENUJU DAMPAK."],
+    description:
+      "Metodologi empat tahap yang menyelaraskan temuan strategis dengan eksekusi visual yang ekspresif.",
     steps: [
       {
         index: "01",
-        phase: "Discovery",
-        title: "Riset & Pemahaman Konteks",
+        phase: "DISCOVER",
+        title: "Memahami tantangan.",
         description:
-          "Kami memulai dengan memahami organisasi, audiens, lanskap industri, dan target bisnis Anda melalui riset terfokus dan diskusi pemangku kepentingan.",
+          "Kami mendalami konteks merek, wawasan audiens, lanskap industri, dan target bisnis Anda sebelum memulai perancangan.",
       },
       {
         index: "02",
-        phase: "Strategy",
-        title: "Arah & Arsitektur Kreatif",
+        phase: "STRATEGIZE",
+        title: "Merumuskan arahan kreatif.",
         description:
-          "Temuan dirumuskan menjadi brief kreatif, kerangka positioning, dan arahan visual yang tegas sehingga setiap keputusan desain punya dasar strategis.",
+          "Riset diringkas menjadi kerangka positioning, sudut narasi, dan art direction yang menopang setiap keputusan desain.",
       },
       {
         index: "03",
-        phase: "Design",
-        title: "Perancangan & Ketelitian",
+        phase: "CREATE",
+        title: "Mengubah ide menjadi pengalaman visual.",
         description:
-          "Arahan diterjemahkan ke dalam sistem visual, fotografi, tipografi, dan materi komunikasi dengan perhatian disiplin terhadap hierarki dan detail.",
+          "Tim multidisiplin kami merancang sistem identitas, fotografi, film, ilustrasi, dan materi editorial dengan ketelitian tinggi.",
       },
       {
         index: "04",
-        phase: "Delivery",
-        title: "Eksekusi & Keberlanjutan",
+        phase: "DELIVER",
+        title: "Menghasilkan dampak nyata.",
         description:
-          "Hasil akhir diserahkan lengkap dengan dokumentasi, spesifikasi siap produksi, dan dukungan penerapan agar konsistensi tetap terjaga.",
+          "Seluruh aset siap produksi, panduan merek lengkap, dan perangkat kampanye diserahkan agar konsisten di setiap kanal.",
       },
     ],
   },
   journal: {
-    indexLabel: "05 / JURNAL PILIHAN",
-    title: "Perspektif seputar branding, ketelitian, dan budaya visual.",
+    eyebrow: "05 / JURNAL PILIHAN",
+    headlineLines: ["GAGASAN,", "IDE & INSPIRASI."],
     description:
-      "Esai, catatan studio, dan wawasan kreatif dari tim PT Warna Timur Kreasindo.",
-    actionLabel: "WAWASAN EDITORIAL",
+      "Esai editorial, perspektif studio, dan catatan budaya visual dari PT Warna Timur Kreasindo.",
+    viewAll: "Semua Artikel Jurnal",
     readLabel: "Baca Artikel",
     modalNote:
-      "Pratinjau artikel DEMO. Artikel jurnal lengkap dapat dikelola melalui WTK Admin CMS.",
+      "Pratinjau artikel DEMO — dapat dikelola langsung melalui WTK Admin CMS (/admin).",
     articles: [
       {
         id: "journal-01",
@@ -614,16 +652,17 @@ const ID_DICTIONARY: SiteDictionary = {
         category: "Sistem Merek",
         date: "[Placeholder: Tanggal]",
         readTime: "4 mnt baca",
-        title: "Mengapa Kesederhanaan Tetap Menjadi Sinyal Terkuat dalam Branding Korporasi",
+        title:
+          "Mengapa Kesederhanaan Tetap Menjadi Sinyal Terkuat dalam Branding Korporasi",
         excerpt:
           "[DEMO: Refleksi editorial mengenai bagaimana tipografi disiplin, ruang kosong, dan hierarki visual membangun kepercayaan institusional.]",
         body: [
           "[DEMO: Paragraf pembuka yang mengulas mengapa tren visual yang ramai cepat usang, sementara sistem merek editorial yang terstruktur tetap berwibawa dalam jangka panjang.]",
-          "[DEMO: Paragraf kedua mengenai penerapan praktis prinsip desain Swiss—grid modular, kontras terukur, dan pemilihan material cetak—dalam komunikasi korporasi modern.]",
+          "[DEMO: Paragraf kedua mengenai penerapan praktis prinsip minimalis editorial—grid modular, kontras terukur, dan pemilihan material cetak—dalam komunikasi korporasi modern.]",
         ],
         image: "/images/journal-01.jpg",
         imageAlt:
-          "Contoh kertas warna netral dan terakota dengan penggaris logam hitam di atas meja batu",
+          "Contoh kertas warna netral dan penggaris logam hitam di atas meja batu",
       },
       {
         id: "journal-02",
@@ -640,7 +679,7 @@ const ID_DICTIONARY: SiteDictionary = {
         ],
         image: "/images/journal-02.jpg",
         imageAlt:
-          "Kamera medium-format hitam matte di atas balok batu travertine dengan bayangan jendela",
+          "Kamera medium-format hitam matte di atas balok batu travertine",
       },
       {
         id: "journal-03",
@@ -657,43 +696,44 @@ const ID_DICTIONARY: SiteDictionary = {
         ],
         image: "/images/journal-03.jpg",
         imageAlt:
-          "Komposisi potongan kertas geometris berlapis dengan bayangan arsitektural di permukaan netral",
+          "Komposisi potongan kertas geometris berlapis dengan bayangan arsitektural",
       },
     ],
   },
   contactCta: {
-    eyebrow: "06 / MULAI DISKUSI",
-    headline: "Punya rencana proyek? Mari ciptakan sesuatu yang bermakna.",
+    eyebrow: "06 / MULAI PROYEK",
+    headlineTop: "PUNYA GAGASAN MENARIK?",
+    headlineHighlight: "MARI WUJUDKAN BERSAMA.",
     subcopy:
-      "Ceritakan kebutuhan merek, kampanye, atau komunikasi bisnis Anda. Kami bermitra dengan tim korporasi dan bisnis yang sedang bertumbuh.",
+      "Bermitra bersama WTK untuk membentuk identitas merek, kampanye, film, atau komunikasi visual Anda berikutnya.",
     buttonLabel: "Mulai Proyek",
   },
   footer: {
     description:
       "PT Warna Timur Kreasindo — Creative Innovation Space yang mengubah gagasan menjadi pengalaman visual, merek, dan komunikasi yang bermakna.",
     navHeading: "Navigasi",
-    contactHeading: "Kontak & Lokasi",
+    contactHeading: "Kontak & Studio",
     socialHeading: "Media Sosial",
     backToTop: "Kembali ke atas",
     rights: "Hak cipta dilindungi.",
   },
   workPage: {
     eyebrow: "ARSIP PORTOFOLIO — PT WARNA TIMUR KREASINDO",
-    demoBadge: "STUDI KASUS DEMO",
-    title: "Karya Terpilih.",
-    lead: "Kurasi karya lintas disiplin mencakup branding, desain grafis, fotografi, videografi, ilustrasi, dan kampanye digital.",
+    demoBadge: "PLACEHOLDER CMS DEMO",
+    title: "KARYA TERPILIH.",
+    lead: "Kurasi arsip karya mencakup branding, komunikasi korporasi, fotografi, videografi, publikasi editorial, dan kampanye digital.",
     demoNote:
-      "Catatan: Daftar di bawah menggunakan data DEMO yang ditandai jelas hingga proyek resmi klien WTK tersedia.",
+      "Catatan: Daftar di bawah menggunakan placeholder DEMO hingga proyek resmi klien WTK diunggah melalui /admin.",
     allLabel: "Semua",
     showingPrefix: "MENAMPILKAN",
     ofLabel: "DARI",
     viewCaseStudy: "Lihat Studi Kasus",
     categoryLabels: {
-      Branding: "Branding",
-      "Graphic Design": "Desain Grafis",
+      "Branding & Identity": "Branding & Identitas",
+      "Corporate Communication": "Komunikasi Korporasi",
       Photography: "Fotografi",
       Videography: "Videografi",
-      Illustration: "Ilustrasi",
+      "Editorial & Publication": "Editorial & Publikasi",
       "Digital Campaign": "Kampanye Digital",
     },
   },
@@ -726,10 +766,10 @@ const ID_DICTIONARY: SiteDictionary = {
   seo: {
     homeTitle: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
     homeDescription:
-      "PT Warna Timur Kreasindo (WTK) adalah Creative Innovation Space yang mengubah gagasan menjadi pengalaman visual, merek, dan komunikasi yang bermakna.",
+      "Kami mengubah gagasan menjadi pengalaman visual bermakna melalui strategi, desain, fotografi, film, dan inovasi kreatif.",
     workTitle: "Karya & Portofolio",
     workDescription:
-      "Jelajahi karya pilihan dan studi kasus editorial PT Warna Timur Kreasindo (WTK) pada bidang Branding, Desain Grafis, Fotografi, Videografi, Ilustrasi, dan Kampanye Digital.",
+      "Jelajahi karya pilihan dan studi kasus editorial PT Warna Timur Kreasindo (WTK).",
   },
 };
 
@@ -737,10 +777,6 @@ export function getDictionary(locale: Locale): SiteDictionary {
   return locale === "id" ? ID_DICTIONARY : EN_DICTIONARY;
 }
 
-/**
- * Localized project summaries & case-study framing.
- * English uses the canonical DEMO records; Indonesian adapts titles/summaries naturally while preserving DEMO labels.
- */
 const ID_PROJECT_OVERRIDES: Record<
   string,
   Partial<Pick<CaseStudyProject, "title" | "summary" | "overview">>
@@ -750,7 +786,7 @@ const ID_PROJECT_OVERRIDES: Record<
     summary:
       "DEMO: Arsitektur identitas visual menyeluruh, panduan tipografi, dan perangkat cetak taktil untuk kejelasan komunikasi institusional.",
     overview:
-      "DEMO: Pembaruan identitas korporasi menyeluruh untuk menyatukan komunikasi eksekutif, materi fisik, dan tata kelola merek dalam satu sistem visual Swiss yang tenang dan berwibawa.",
+      "DEMO: Pembaruan identitas korporasi menyeluruh untuk menyatukan komunikasi eksekutif, materi fisik, dan tata kelola merek dalam satu sistem visual yang tenang dan berwibawa.",
   },
   "architectural-monograph-publication": {
     title: "Monograf Arsitektur & Desain Publikasi",
@@ -774,11 +810,11 @@ const ID_PROJECT_OVERRIDES: Record<
       "DEMO: Konsep film korporasi dan merek dari storyboard hingga color grading untuk presentasi investor, peluncuran proyek, dan kanal digital.",
   },
   "editorial-illustration-visual-system": {
-    title: "Ilustrasi Editorial & Sistem Visual Abstrak",
+    title: "Sistem Komunikasi Visual & Ilustrasi Korporasi",
     summary:
-      "DEMO: Sistem ilustrasi geometris dan taktil khusus yang menjembatani kepekaan cetak seni rupa dengan cerita editorial modern.",
+      "DEMO: Sistem ilustrasi geometris dan taktil khusus untuk laporan korporasi serta penceritaan editorial modern.",
     overview:
-      "DEMO: Bahasa ilustrasi modular untuk laporan tahunan, tajuk artikel editorial, serta edisi cetak terbatas yang memiliki karakter kuat.",
+      "DEMO: Bahasa visual dan ilustrasi modular untuk laporan tahunan, tajuk artikel editorial, serta komunikasi institusional yang berkarakter kuat.",
   },
   "spatial-exhibition-digital-campaign": {
     title: "Pameran Ruang & Kampanye Digital Terpadu",

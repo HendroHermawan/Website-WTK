@@ -114,10 +114,10 @@ export function WorkIndexClient({
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveCategory(category)}
-                        className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors active:scale-[0.98] ${
+                        className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors active:scale-[0.98] ${
                           isActive
                             ? "text-bg"
-                            : "text-ink-secondary hover:bg-surface hover:text-ink"
+                            : "bg-surface-elevated text-ink-secondary hover:text-ink"
                         }`}
                       >
                         {isActive ? (
@@ -128,13 +128,13 @@ export function WorkIndexClient({
                               stiffness: 420,
                               damping: 34,
                             }}
-                            className="absolute inset-0 bg-ink"
+                            className="absolute inset-0 rounded-full bg-ink"
                           />
                         ) : null}
                         <span className="relative z-10">{displayLabel}</span>
                         <span
                           className={`relative z-10 ${
-                            isActive ? "text-dark-muted" : "text-ink-muted"
+                            isActive ? "text-accent" : "text-ink-muted"
                           }`}
                         >
                           ({String(count).padStart(2, "0")})
@@ -186,7 +186,9 @@ export function WorkIndexClient({
                         data-cursor="View"
                         className="group block focus-visible:outline-none"
                       >
-                        <div className={`relative w-full ${aspectClass}`}>
+                        <div
+                          className={`relative w-full overflow-hidden rounded-[28px] bg-surface ${aspectClass}`}
+                        >
                           <EditorialImage
                             src={project.coverImage}
                             alt={project.coverAlt}
@@ -205,12 +207,12 @@ export function WorkIndexClient({
                           <div className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/12" />
 
                           {project.isDemo ? (
-                            <span className="absolute left-4 top-4 z-10 bg-bg/92 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink backdrop-blur-sm">
+                            <span className="absolute left-4 top-4 z-10 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
                               DEMO
                             </span>
                           ) : null}
 
-                          <span className="pointer-events-none absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 bg-bg/95 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink opacity-0 translate-y-2 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                          <span className="pointer-events-none absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-surface-elevated/95 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink opacity-0 translate-y-2 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                             <span>{dict.workPage.viewCaseStudy}</span>
                             <ArrowUpRight className="h-3 w-3" />
                           </span>

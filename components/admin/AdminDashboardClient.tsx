@@ -175,7 +175,7 @@ export function AdminDashboardClient({
     title: "Untitled Project",
     clientName: "DEMO — Client Name",
     sector: "Corporate",
-    category: "Branding",
+    category: "Branding & Identity",
     year: "2026",
     summary: "Brief editorial summary of the project and its core visual goal.",
     overview: "",

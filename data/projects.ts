@@ -1,10 +1,10 @@
 export const PROJECT_CATEGORIES = [
   "All",
-  "Branding",
-  "Graphic Design",
+  "Branding & Identity",
+  "Corporate Communication",
   "Photography",
   "Videography",
-  "Illustration",
+  "Editorial & Publication",
   "Digital Campaign",
 ] as const;
 
@@ -61,7 +61,7 @@ export const PROJECTS: CaseStudyProject[] = [
     title: "Corporate Identity & Editorial Print System",
     client: "DEMO — Corporate Holding Group",
     sector: "Corporate & Architecture",
-    category: "Branding",
+    category: "Branding & Identity",
     year: "2026",
     summary:
       "DEMO: Comprehensive visual identity architecture, typographic guidelines, and tactile stationery crafted for institutional clarity.",
@@ -157,7 +157,7 @@ export const PROJECTS: CaseStudyProject[] = [
     title: "Architectural Monograph & Publication Design",
     client: "DEMO — Cultural Design Foundation",
     sector: "Architecture & Culture",
-    category: "Graphic Design",
+    category: "Editorial & Publication",
     year: "2026",
     summary:
       "DEMO: Art-directed hardcover publication and exhibition typography balancing disciplined Swiss grids with quiet visual pacing.",
@@ -433,7 +433,7 @@ export const PROJECTS: CaseStudyProject[] = [
     title: "Editorial Illustration & Abstract Visual System",
     client: "DEMO — Modern Publishing House",
     sector: "Media & Publishing",
-    category: "Illustration",
+    category: "Corporate Communication",
     year: "2025",
     summary:
       "DEMO: Bespoke geometric and tactile illustration system bridging fine-art print sensibility with editorial storytelling.",

@@ -51,11 +51,11 @@ create table if not exists public.projects (
   sector text not null default '',
   category text not null check (
     category in (
-      'Branding',
-      'Graphic Design',
+      'Branding & Identity',
+      'Corporate Communication',
       'Photography',
       'Videography',
-      'Illustration',
+      'Editorial & Publication',
       'Digital Campaign'
     )
   ),

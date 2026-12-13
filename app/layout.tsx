@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Manrope, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -26,11 +33,12 @@ export const metadata: Metadata = {
     template: "%s — PT Warna Timur Kreasindo (WTK)",
   },
   description:
-    "PT Warna Timur Kreasindo (WTK) is a creative innovation space transforming ideas into compelling visual experiences, brands, and communication.",
+    "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
   keywords: [
     "PT Warna Timur Kreasindo",
     "WTK",
-    "Creative Design Studio",
+    "Creative Innovation Space",
+    "Creative Studio",
     "Brand Identity",
     "Graphic Design",
     "Photography",
@@ -41,16 +49,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PT Warna Timur Kreasindo (WTK) — Creative Ideas. Meaningful Impact.",
     description:
-      "We transform ideas into compelling visual experiences, brands and communication.",
+      "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
     type: "website",
     locale: "en_US",
     siteName: "PT Warna Timur Kreasindo (WTK)",
     images: [
       {
-        url: "/images/hero-studio.jpg",
-        width: 1600,
-        height: 900,
-        alt: "PT Warna Timur Kreasindo (WTK) — Creative Design Studio",
+        url: "/images/hero-editorial-wtk.jpg",
+        width: 1200,
+        height: 1500,
+        alt: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
       },
     ],
   },
@@ -58,8 +66,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
     description:
-      "We transform ideas into compelling visual experiences, brands and communication.",
-    images: ["/images/hero-studio.jpg"],
+      "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
+    images: ["/images/hero-editorial-wtk.jpg"],
   },
 };
 
@@ -68,12 +76,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       id="top"
-      className={`${inter.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-bg text-ink selection:bg-ink selection:text-bg">
+      <body className="min-h-full flex flex-col bg-bg text-ink selection:bg-accent selection:text-ink">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:border focus:border-ink focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.08em] focus:text-bg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.08em] focus:text-ink"
         >
           Skip to main content
         </a>

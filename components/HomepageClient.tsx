@@ -4,9 +4,9 @@ import { useState } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { SelectedWorksSection } from "@/components/sections/SelectedWorksSection";
 import { AboutStudioSection } from "@/components/sections/AboutStudioSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
+import { SelectedWorksSection } from "@/components/sections/SelectedWorksSection";
 import { CreativeApproachSection } from "@/components/sections/CreativeApproachSection";
 import { FeaturedJournalSection } from "@/components/sections/FeaturedJournalSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
@@ -37,24 +37,32 @@ export function HomepageClient({
       <SiteHeader locale={locale} onOpenInquiry={openInquiry} />
 
       <main id="main-content" className="flex-1">
+        {/* B — Hero */}
         <HeroSection locale={locale} onOpenInquiry={() => openInquiry()} />
-        <SelectedWorksSection locale={locale} />
+        {/* C — Studio Introduction */}
         <AboutStudioSection
           locale={locale}
           onOpenInquiry={() => openInquiry()}
         />
+        {/* D — Creative Disciplines */}
         <ServicesSection
           locale={locale}
           onSelectService={(service) => openInquiry(service)}
         />
+        {/* E — Selected Works */}
+        <SelectedWorksSection locale={locale} />
+        {/* F — Creative Process */}
         <CreativeApproachSection locale={locale} />
+        {/* G — Featured Journal */}
         <FeaturedJournalSection locale={locale} />
+        {/* H — Project Inquiry CTA */}
         <ContactCtaSection
           locale={locale}
           onOpenInquiry={() => openInquiry()}
         />
       </main>
 
+      {/* I — Minimalist Dark Footer */}
       <SiteFooter locale={locale} />
 
       <InquiryModal

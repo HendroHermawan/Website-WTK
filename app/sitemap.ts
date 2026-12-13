@@ -50,5 +50,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
-  return [...homeRoutes, ...workRoutes, ...projectRoutes];
+  const staticInternalRoutes: MetadataRoute.Sitemap = [
+    "/studio",
+    "/services",
+    "/journal",
+    "/contact",
+  ].map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  return [...homeRoutes, ...workRoutes, ...staticInternalRoutes, ...projectRoutes];
 }
