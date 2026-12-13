@@ -3,13 +3,12 @@ import {
   createSupabaseServerClient,
 } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { readLocalCmsStore } from "./local-store";
 import {
   DEMO_PROJECTS,
   DEMO_SERVICES,
   DEMO_JOURNAL,
   DEMO_SITE_SETTINGS,
-  DEMO_MEDIA_ASSETS,
-  DEMO_INQUIRIES,
 } from "./demo-data";
 import type {
   CmsProject,
@@ -205,27 +204,29 @@ export async function getPublicSiteSettings(): Promise<CmsSiteSettings> {
  */
 export async function getAdminSnapshot() {
   if (!isSupabaseConfigured()) {
+    const local = await readLocalCmsStore();
     return {
-      mode: "demo" as const,
-      projects: DEMO_PROJECTS,
-      services: DEMO_SERVICES,
-      journal: DEMO_JOURNAL,
-      settings: DEMO_SITE_SETTINGS,
-      media: DEMO_MEDIA_ASSETS,
-      inquiries: DEMO_INQUIRIES,
+      mode: "local" as const,
+      projects: local.projects,
+      services: local.services,
+      journal: local.journal,
+      settings: local.settings,
+      media: local.media,
+      inquiries: local.inquiries,
     };
   }
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
+    const local = await readLocalCmsStore();
     return {
-      mode: "demo" as const,
-      projects: DEMO_PROJECTS,
-      services: DEMO_SERVICES,
-      journal: DEMO_JOURNAL,
-      settings: DEMO_SITE_SETTINGS,
-      media: DEMO_MEDIA_ASSETS,
-      inquiries: DEMO_INQUIRIES,
+      mode: "local" as const,
+      projects: local.projects,
+      services: local.services,
+      journal: local.journal,
+      settings: local.settings,
+      media: local.media,
+      inquiries: local.inquiries,
     };
   }
 

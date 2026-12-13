@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/cms/auth";
 import { getAdminSnapshot } from "@/lib/cms/repository";
+import {
+  readLocalCmsStore,
+  writeLocalCmsStore,
+} from "@/lib/cms/local-store";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
   projectSchema,
@@ -8,6 +13,12 @@ import {
   journalArticleSchema,
   siteSettingsSchema,
 } from "@/lib/validation/cms";
+import type {
+  CmsProject,
+  CmsService,
+  CmsJournalArticle,
+  CmsSiteSettings,
+} from "@/lib/cms/types";
 
 export async function GET() {
   const session = await getAdminSession();
@@ -45,26 +56,39 @@ export async function POST(request: Request) {
       );
     }
 
-    // Validate payload strictly with Zod regardless of mode
+    // 1. PROJECT
     if (entity === "project") {
       const parsed = projectSchema.safeParse(payload);
       if (!parsed.success) {
         return NextResponse.json(
-          { error: "Validation failed", details: parsed.error.flatten().fieldErrors },
+          {
+            error: "Validation failed",
+            details: parsed.error.flatten().fieldErrors,
+          },
           { status: 400 }
         );
       }
 
       if (!session.configured) {
-        return NextResponse.json({
-          ok: true,
-          mode: "demo",
-          data: { ...parsed.data, id: parsed.data.id || `demo-${Date.now()}` },
-        });
+        const store = await readLocalCmsStore();
+        const item: CmsProject = {
+          ...parsed.data,
+          id: parsed.data.id || `wtk-proj-${Date.now()}`,
+          updatedAt: new Date().toISOString(),
+        };
+        const exists = store.projects.some((p) => p.id === item.id);
+        store.projects = exists
+          ? store.projects.map((p) => (p.id === item.id ? item : p))
+          : [item, ...store.projects];
+        const saved = await writeLocalCmsStore(store);
+        revalidatePath("/", "layout");
+        return NextResponse.json({ ok: true, mode: "local", saved, data: item });
       }
 
       const supabase = await createSupabaseServerClient();
-      if (!supabase) return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
+      if (!supabase) {
+        return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
+      }
 
       const d = parsed.data;
       const dbRow = {
@@ -95,35 +119,59 @@ export async function POST(request: Request) {
         status: d.status,
       };
 
-      const result = d.id && !d.id.startsWith("demo-")
-        ? await supabase.from("projects").update(dbRow).eq("id", d.id).select().single()
-        : await supabase.from("projects").insert(dbRow).select().single();
+      const result =
+        d.id && !d.id.startsWith("demo-") && !d.id.startsWith("wtk-")
+          ? await supabase
+              .from("projects")
+              .update(dbRow)
+              .eq("id", d.id)
+              .select()
+              .single()
+          : await supabase.from("projects").insert(dbRow).select().single();
 
       if (result.error) {
-        return NextResponse.json({ error: result.error.message }, { status: 400 });
+        return NextResponse.json(
+          { error: result.error.message },
+          { status: 400 }
+        );
       }
+      revalidatePath("/", "layout");
       return NextResponse.json({ ok: true, mode: "supabase", data: result.data });
     }
 
+    // 2. SERVICE
     if (entity === "service") {
       const parsed = serviceSchema.safeParse(payload);
       if (!parsed.success) {
         return NextResponse.json(
-          { error: "Validation failed", details: parsed.error.flatten().fieldErrors },
+          {
+            error: "Validation failed",
+            details: parsed.error.flatten().fieldErrors,
+          },
           { status: 400 }
         );
       }
 
       if (!session.configured) {
-        return NextResponse.json({
-          ok: true,
-          mode: "demo",
-          data: { ...parsed.data, id: parsed.data.id || `demo-svc-${Date.now()}` },
-        });
+        const store = await readLocalCmsStore();
+        const item: CmsService = {
+          ...parsed.data,
+          id: parsed.data.id || `wtk-svc-${Date.now()}`,
+          updatedAt: new Date().toISOString(),
+        };
+        const exists = store.services.some((s) => s.id === item.id);
+        store.services = exists
+          ? store.services.map((s) => (s.id === item.id ? item : s))
+          : [...store.services, item];
+        const saved = await writeLocalCmsStore(store);
+        revalidatePath("/", "layout");
+        return NextResponse.json({ ok: true, mode: "local", saved, data: item });
       }
 
       const supabase = await createSupabaseServerClient();
-      if (!supabase) return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
+      if (!supabase) {
+        return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
+      }
 
       const d = parsed.data;
       const dbRow = {
@@ -135,35 +183,59 @@ export async function POST(request: Request) {
         status: d.status,
       };
 
-      const result = d.id && !d.id.startsWith("demo-")
-        ? await supabase.from("services").update(dbRow).eq("id", d.id).select().single()
-        : await supabase.from("services").insert(dbRow).select().single();
+      const result =
+        d.id && !d.id.startsWith("demo-") && !d.id.startsWith("wtk-")
+          ? await supabase
+              .from("services")
+              .update(dbRow)
+              .eq("id", d.id)
+              .select()
+              .single()
+          : await supabase.from("services").insert(dbRow).select().single();
 
       if (result.error) {
-        return NextResponse.json({ error: result.error.message }, { status: 400 });
+        return NextResponse.json(
+          { error: result.error.message },
+          { status: 400 }
+        );
       }
+      revalidatePath("/", "layout");
       return NextResponse.json({ ok: true, mode: "supabase", data: result.data });
     }
 
+    // 3. JOURNAL
     if (entity === "journal") {
       const parsed = journalArticleSchema.safeParse(payload);
       if (!parsed.success) {
         return NextResponse.json(
-          { error: "Validation failed", details: parsed.error.flatten().fieldErrors },
+          {
+            error: "Validation failed",
+            details: parsed.error.flatten().fieldErrors,
+          },
           { status: 400 }
         );
       }
 
       if (!session.configured) {
-        return NextResponse.json({
-          ok: true,
-          mode: "demo",
-          data: { ...parsed.data, id: parsed.data.id || `demo-jrn-${Date.now()}` },
-        });
+        const store = await readLocalCmsStore();
+        const item: CmsJournalArticle = {
+          ...parsed.data,
+          id: parsed.data.id || `wtk-jrn-${Date.now()}`,
+          updatedAt: new Date().toISOString(),
+        };
+        const exists = store.journal.some((a) => a.id === item.id);
+        store.journal = exists
+          ? store.journal.map((a) => (a.id === item.id ? item : a))
+          : [item, ...store.journal];
+        const saved = await writeLocalCmsStore(store);
+        revalidatePath("/", "layout");
+        return NextResponse.json({ ok: true, mode: "local", saved, data: item });
       }
 
       const supabase = await createSupabaseServerClient();
-      if (!supabase) return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
+      if (!supabase) {
+        return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
+      }
 
       const d = parsed.data;
       const dbRow = {
@@ -183,31 +255,64 @@ export async function POST(request: Request) {
         status: d.status,
       };
 
-      const result = d.id && !d.id.startsWith("demo-")
-        ? await supabase.from("journal_articles").update(dbRow).eq("id", d.id).select().single()
-        : await supabase.from("journal_articles").insert(dbRow).select().single();
+      const result =
+        d.id && !d.id.startsWith("demo-") && !d.id.startsWith("wtk-")
+          ? await supabase
+              .from("journal_articles")
+              .update(dbRow)
+              .eq("id", d.id)
+              .select()
+              .single()
+          : await supabase
+              .from("journal_articles")
+              .insert(dbRow)
+              .select()
+              .single();
 
       if (result.error) {
-        return NextResponse.json({ error: result.error.message }, { status: 400 });
+        return NextResponse.json(
+          { error: result.error.message },
+          { status: 400 }
+        );
       }
+      revalidatePath("/", "layout");
       return NextResponse.json({ ok: true, mode: "supabase", data: result.data });
     }
 
+    // 4. SITE SETTINGS (CONTACT + SEO)
     if (entity === "settings") {
       const parsed = siteSettingsSchema.safeParse(payload);
       if (!parsed.success) {
         return NextResponse.json(
-          { error: "Validation failed", details: parsed.error.flatten().fieldErrors },
+          {
+            error: "Validation failed",
+            details: parsed.error.flatten().fieldErrors,
+          },
           { status: 400 }
         );
       }
 
       if (!session.configured) {
-        return NextResponse.json({ ok: true, mode: "demo", data: parsed.data });
+        const store = await readLocalCmsStore();
+        const updatedSettings: CmsSiteSettings = {
+          ...parsed.data,
+          updatedAt: new Date().toISOString(),
+        };
+        store.settings = updatedSettings;
+        const saved = await writeLocalCmsStore(store);
+        revalidatePath("/", "layout");
+        return NextResponse.json({
+          ok: true,
+          mode: "local",
+          saved,
+          data: updatedSettings,
+        });
       }
 
       const supabase = await createSupabaseServerClient();
-      if (!supabase) return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
+      if (!supabase) {
+        return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
+      }
 
       const d = parsed.data;
       const { data, error } = await supabase
@@ -234,6 +339,7 @@ export async function POST(request: Request) {
       if (error) {
         return NextResponse.json({ error: error.message }, { status: 400 });
       }
+      revalidatePath("/", "layout");
       return NextResponse.json({ ok: true, mode: "supabase", data });
     }
 
@@ -256,11 +362,26 @@ export async function DELETE(request: Request) {
     };
 
     if (!entity || !id) {
-      return NextResponse.json({ error: "Missing entity or id." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Missing entity or id." },
+        { status: 400 }
+      );
     }
 
     if (!session.configured) {
-      return NextResponse.json({ ok: true, mode: "demo", deletedId: id });
+      const store = await readLocalCmsStore();
+      if (entity === "project") {
+        store.projects = store.projects.filter((p) => p.id !== id);
+      } else if (entity === "service") {
+        store.services = store.services.filter((s) => s.id !== id);
+      } else if (entity === "journal") {
+        store.journal = store.journal.filter((a) => a.id !== id);
+      } else if (entity === "inquiry") {
+        store.inquiries = store.inquiries.filter((i) => i.id !== id);
+      }
+      await writeLocalCmsStore(store);
+      revalidatePath("/", "layout");
+      return NextResponse.json({ ok: true, mode: "local", deletedId: id });
     }
 
     const tableMap: Record<string, string> = {
@@ -276,13 +397,16 @@ export async function DELETE(request: Request) {
     }
 
     const supabase = await createSupabaseServerClient();
-    if (!supabase) return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
+    if (!supabase) {
+      return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
+    }
 
     const { error } = await supabase.from(table).delete().eq("id", id);
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
 
+    revalidatePath("/", "layout");
     return NextResponse.json({ ok: true, mode: "supabase", deletedId: id });
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });

@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { inquirySchema } from "@/lib/validation/cms";
 import { createSupabasePublicClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import {
+  readLocalCmsStore,
+  writeLocalCmsStore,
+} from "@/lib/cms/local-store";
 
 export async function POST(request: Request) {
   try {
@@ -24,14 +28,29 @@ export async function POST(request: Request) {
     }
 
     if (!isSupabaseConfigured()) {
+      const store = await readLocalCmsStore();
+      store.inquiries = [
+        {
+          id: `inq-${Date.now()}`,
+          fullName: parsed.data.fullName,
+          email: parsed.data.email,
+          company: parsed.data.company,
+          services: parsed.data.services,
+          projectBrief: parsed.data.projectBrief,
+          status: "new",
+          createdAt: new Date().toISOString(),
+        },
+        ...store.inquiries,
+      ];
+      await writeLocalCmsStore(store);
+
       return NextResponse.json(
         {
           ok: true,
-          mode: "demo",
-          message:
-            "Inquiry validated in DEMO mode. Connect Supabase to persist inquiries.",
+          mode: "local",
+          message: "Inquiry saved successfully.",
         },
-        { status: 200 }
+        { status: 201 }
       );
     }
 

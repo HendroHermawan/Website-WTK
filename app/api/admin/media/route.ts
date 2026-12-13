@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
+import { writeFile, mkdir, unlink } from "node:fs/promises";
+import path from "node:path";
 import { getAdminSession } from "@/lib/cms/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  readLocalCmsStore,
+  writeLocalCmsStore,
+} from "@/lib/cms/local-store";
 import {
   ALLOWED_IMAGE_MIMES,
   MAX_IMAGE_SIZE_BYTES,
@@ -18,7 +24,10 @@ export async function POST(request: Request) {
     const altText = String(formData.get("altText") ?? "").trim().slice(0, 240);
 
     if (!(file instanceof File)) {
-      return NextResponse.json({ error: "Image file is required." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Image file is required." },
+        { status: 400 }
+      );
     }
 
     if (
@@ -39,25 +48,67 @@ export async function POST(request: Request) {
       );
     }
 
+    const sanitizedName = file.name
+      .replace(/[^a-zA-Z0-9._-]/g, "-")
+      .toLowerCase();
+    const fileName = `${Date.now()}-${sanitizedName}`;
+
+    // Local instant-save mode (zero setup!)
     if (!session.configured) {
+      const uploadsDir = path.join(
+        process.cwd(),
+        "public",
+        "images",
+        "uploads"
+      );
+      await mkdir(uploadsDir, { recursive: true });
+      const buffer = Buffer.from(await file.arrayBuffer());
+      await writeFile(path.join(uploadsDir, fileName), buffer);
+
+      const publicUrl = `/images/uploads/${fileName}`;
+      const asset = {
+        id: `local-media-${Date.now()}`,
+        fileName: file.name,
+        storagePath: `public/images/uploads/${fileName}`,
+        publicUrl,
+        altText: altText || file.name,
+        mimeType: file.type,
+        sizeBytes: file.size,
+        createdAt: new Date().toISOString(),
+      };
+
+      const store = await readLocalCmsStore();
+      store.media = [asset, ...store.media];
+      await writeLocalCmsStore(store);
+
       return NextResponse.json(
         {
           ok: true,
-          mode: "demo",
-          message:
-            "Image validated in DEMO mode. Connect Supabase Storage (wtk-media) to persist uploads.",
+          mode: "local",
+          message: "Gambar berhasil disimpan permanen!",
+          data: {
+            id: asset.id,
+            file_name: asset.fileName,
+            storage_path: asset.storagePath,
+            public_url: asset.publicUrl,
+            alt_text: asset.altText,
+            mime_type: asset.mimeType,
+            size_bytes: asset.sizeBytes,
+          },
         },
-        { status: 200 }
+        { status: 201 }
       );
     }
 
     const supabase = await createSupabaseServerClient();
     if (!supabase) {
-      return NextResponse.json({ error: "Storage unavailable." }, { status: 503 });
+      return NextResponse.json(
+        { error: "Storage unavailable." },
+        { status: 503 }
+      );
     }
 
-    const sanitizedName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-").toLowerCase();
-    const storagePath = `uploads/${Date.now()}-${sanitizedName}`;
+    const storagePath = `uploads/${fileName}`;
 
     const { error: uploadError } = await supabase.storage
       .from("wtk-media")
@@ -92,7 +143,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: dbError.message }, { status: 400 });
     }
 
-    return NextResponse.json({ ok: true, mode: "supabase", data: assetRow }, { status: 201 });
+    return NextResponse.json(
+      { ok: true, mode: "supabase", data: assetRow },
+      { status: 201 }
+    );
   } catch {
     return NextResponse.json({ error: "Upload failed." }, { status: 400 });
   }
@@ -111,15 +165,35 @@ export async function DELETE(request: Request) {
     };
 
     if (!id) {
-      return NextResponse.json({ error: "Asset id is required." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Asset id is required." },
+        { status: 400 }
+      );
     }
 
     if (!session.configured) {
-      return NextResponse.json({ ok: true, mode: "demo", deletedId: id });
+      const store = await readLocalCmsStore();
+      store.media = store.media.filter((m) => m.id !== id);
+      await writeLocalCmsStore(store);
+
+      if (storagePath && storagePath.startsWith("public/images/uploads/")) {
+        try {
+          await unlink(path.join(process.cwd(), storagePath));
+        } catch {
+          // Ignore if already removed
+        }
+      }
+
+      return NextResponse.json({ ok: true, mode: "local", deletedId: id });
     }
 
     const supabase = await createSupabaseServerClient();
-    if (!supabase) return NextResponse.json({ error: "Storage unavailable" }, { status: 503 });
+    if (!supabase) {
+      return NextResponse.json(
+        { error: "Storage unavailable" },
+        { status: 503 }
+      );
+    }
 
     if (storagePath) {
       await supabase.storage.from("wtk-media").remove([storagePath]);

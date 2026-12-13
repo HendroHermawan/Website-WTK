@@ -6,8 +6,10 @@ import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { SERVICES_LIST, SITE_INFO } from "@/data/homepage";
+import { useCmsSettings } from "@/components/cms/CmsLiveProvider";
 
 export function ContactPageClient() {
+  const cmsSettings = useCmsSettings();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -83,7 +85,7 @@ export function ContactPageClient() {
                         Email
                       </p>
                       <p className="mt-1 text-base font-medium text-ink">
-                        {SITE_INFO.email}
+                        {cmsSettings.email}
                       </p>
                     </div>
                     <div>
@@ -91,7 +93,7 @@ export function ContactPageClient() {
                         Phone / WhatsApp
                       </p>
                       <p className="mt-1 text-base text-ink">
-                        {SITE_INFO.phone}
+                        {cmsSettings.phone}
                       </p>
                     </div>
                     <div>
@@ -99,7 +101,7 @@ export function ContactPageClient() {
                         Studio Address
                       </p>
                       <p className="mt-1 leading-relaxed text-ink">
-                        {SITE_INFO.location}
+                        {cmsSettings.address}
                       </p>
                     </div>
                     <div>
@@ -107,7 +109,7 @@ export function ContactPageClient() {
                         Operating Hours
                       </p>
                       <p className="mt-1 text-ink">
-                        {SITE_INFO.operatingHours}
+                        {cmsSettings.operatingHours}
                       </p>
                     </div>
                   </div>

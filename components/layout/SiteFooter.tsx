@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SITE_INFO } from "@/data/homepage";
+import { useCmsSettings } from "@/components/cms/CmsLiveProvider";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
@@ -14,6 +15,7 @@ interface SiteFooterProps {
 
 export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
   const dict = getDictionary(locale);
+  const cmsSettings = useCmsSettings();
 
   const navItems = [
     { label: dict.nav.home, href: `/${locale}` },
@@ -77,13 +79,13 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
               {dict.footer.contactHeading}
             </p>
             <div className="mt-5 space-y-3 text-sm text-dark-muted">
-              <p className="text-dark-ink">{SITE_INFO.email}</p>
-              <p>{SITE_INFO.phone}</p>
+              <p className="text-dark-ink">{cmsSettings.email}</p>
+              <p>{cmsSettings.phone}</p>
               <p className="max-w-[28ch] leading-relaxed">
-                {SITE_INFO.location}
+                {cmsSettings.address}
               </p>
               <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-dark-muted/80">
-                {SITE_INFO.operatingHours}
+                {cmsSettings.operatingHours}
               </p>
             </div>
           </div>

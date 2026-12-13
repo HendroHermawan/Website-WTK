@@ -46,7 +46,7 @@ type AdminSection =
   | "seo";
 
 interface AdminDashboardClientProps {
-  mode: "demo" | "supabase";
+  mode: "local" | "supabase";
   adminEmail: string | null;
   initialProjects: CmsProject[];
   initialServices: CmsService[];
@@ -140,8 +140,8 @@ export function AdminDashboardClient({
       });
       setEditingProject(null);
       notify(
-        mode === "demo"
-          ? "Saved in DEMO session (connect Supabase to persist permanently)."
+        mode === "local"
+          ? "Tersimpan permanen! Jalankan PUBLISH-TO-ONLINE.bat untuk update ke internet."
           : "Project saved to Supabase."
       );
     } finally {
@@ -272,8 +272,8 @@ export function AdminDashboardClient({
         return;
       }
       notify(
-        mode === "demo"
-          ? "Settings validated & updated in DEMO preview."
+        mode === "local"
+          ? "Kontak & SEO tersimpan permanen! Refresh website untuk melihat perubahan."
           : "Site settings saved to Supabase."
       );
     } finally {
@@ -364,14 +364,10 @@ export function AdminDashboardClient({
               CMS Admin
             </span>
             <span
-              className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] ${
-                mode === "supabase"
-                  ? "border-success/40 bg-success/10 text-success"
-                  : "border-accent/40 bg-accent/10 text-accent"
-              }`}
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-success/40 bg-success/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-success"
             >
               <Database className="h-3 w-3 shrink-0" />
-              <span>{mode === "supabase" ? "Live" : "Demo"}</span>
+              <span>{mode === "supabase" ? "Supabase Live" : "Local CMS Active"}</span>
             </span>
           </div>
 
@@ -480,22 +476,22 @@ export function AdminDashboardClient({
 
         {/* Main Workspace Content */}
         <main className="p-5 sm:p-8 lg:col-span-10 lg:p-10">
-          {mode === "demo" ? (
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border border-border bg-surface px-5 py-4 text-xs text-ink-secondary">
+          {mode === "local" ? (
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-surface-elevated px-5 py-4 text-xs text-ink-secondary">
               <div>
                 <span className="font-mono uppercase tracking-[0.08em] text-ink">
-                  DEMO PREVIEW MODE:
+                  LOCAL CMS AKTIF (TANPA SETUP):
                 </span>{" "}
-                Supabase environment variables are not configured yet. Public
-                pages automatically serve DEMO content, and edits here preview
-                locally.
+                Semua perubahan yang Anda klik <strong>Save</strong> di sini
+                langsung tersimpan permanen ke{" "}
+                <code className="font-mono text-ink">data/cms-content.json</code>{" "}
+                dan gambar tersimpan di{" "}
+                <code className="font-mono text-ink">public/images/uploads/</code>.
+                Setelah selesai mengedit, klik ganda{" "}
+                <code className="font-mono text-ink">PUBLISH-TO-ONLINE.bat</code>{" "}
+                untuk menayangkan perubahan ke{" "}
+                <strong className="text-ink">website-wtk.vercel.app</strong>.
               </div>
-              <Link
-                href="/admin/login"
-                className="font-mono uppercase tracking-[0.08em] text-ink underline underline-offset-4"
-              >
-                Setup / Login →
-              </Link>
             </div>
           ) : null}
 
