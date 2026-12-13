@@ -181,7 +181,7 @@ export function HeroSection({
               className="mt-9 flex flex-wrap items-center gap-4"
             >
               <Link
-                href={`/${locale}/work`}
+                href={`/${locale}/services#portfolio`}
                 className="group inline-flex items-center gap-3 rounded-full bg-surface-elevated py-2 pl-6 pr-2 text-sm font-semibold text-ink transition-all duration-200 hover:bg-accent active:scale-[0.98]"
               >
                 <span>{dict.hero.primaryCta}</span>

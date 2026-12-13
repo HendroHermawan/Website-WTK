@@ -21,7 +21,6 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
     { label: dict.nav.home, href: `/${locale}` },
     { label: dict.nav.studio, href: `/${locale}/studio` },
     { label: dict.nav.services, href: `/${locale}/services` },
-    { label: dict.nav.works, href: `/${locale}/work` },
     { label: "Contact", href: `/${locale}/contact` },
   ];
 
