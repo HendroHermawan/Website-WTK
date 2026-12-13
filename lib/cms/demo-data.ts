@@ -128,6 +128,9 @@ export const DEFAULT_HOMEPAGE_CONTENT: CmsHomepageContent = {
   studioBody:
     "We partner with corporate teams, institutions, and growing businesses to shape enduring brand identities, editorial systems, photography, films, and campaigns.",
   studioImageUrl: "/images/studio-sculptural-wtk.jpg",
+  studioPageImageUrl: "/images/studio-about.jpg",
+  studioPhilosophyHeading:
+    "Where strategic clarity meets expressive art direction.",
   ctaHeadlineTop: "HAVE A GOOD IDEA?",
   ctaHeadlineHighlight: "LET'S MAKE IT HAPPEN.",
   ctaSubcopy:

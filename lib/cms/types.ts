@@ -103,6 +103,8 @@ export interface CmsHomepageContent {
   studioLead: string;
   studioBody: string;
   studioImageUrl: string;
+  studioPageImageUrl?: string;
+  studioPhilosophyHeading?: string;
   ctaHeadlineTop: string;
   ctaHeadlineHighlight: string;
   ctaSubcopy: string;
