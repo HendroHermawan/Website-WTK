@@ -27,8 +27,8 @@ export const projectSchema = z.object({
   clientName: z.string().trim().min(2, "Client name is required").max(120),
   sector: z.string().trim().max(120).default(""),
   category: projectCategorySchema,
-  year: z.string().trim().min(4).max(10),
-  summary: z.string().trim().min(10, "Summary must be at least 10 characters").max(600),
+  year: z.string().trim().min(1).max(40),
+  summary: z.string().trim().min(4, "Summary must be at least 4 characters").max(600),
   overview: z.string().trim().max(1500).default(""),
   backgroundChallenge: z.array(z.string().trim().min(1)).default([]),
   creativeStrategy: z

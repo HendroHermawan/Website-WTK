@@ -326,6 +326,54 @@ export function SimpleAdminEditor({
 
   const [projects, setProjects] = useState<CmsProject[]>(initialProjects);
   const [services, setServices] = useState<CmsService[]>(initialServices);
+  const [ytDrafts, setYtDrafts] = useState<Record<string, string>>({});
+
+  const handleAddProjectVideo = async (project: CmsProject) => {
+    const raw = (ytDrafts[project.id] ?? "").trim();
+    if (!raw) {
+      notify("Tempelkan link YouTube terlebih dahulu.");
+      return;
+    }
+    const nextUrls = [...(project.videoUrls ?? []), raw];
+    const updated: CmsProject = { ...project, videoUrls: nextUrls };
+    setBusyId(`yt-${project.id}`);
+    try {
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "project", payload: updated }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        notify(json.error || "Gagal menyimpan link YouTube.");
+        return;
+      }
+      updateProjectField(project.id, "videoUrls", nextUrls);
+      setYtDrafts((prev) => ({ ...prev, [project.id]: "" }));
+      notify("Link YouTube berhasil ditambahkan & tersimpan!");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleRemoveProjectVideo = async (project: CmsProject, index: number) => {
+    const nextUrls = (project.videoUrls ?? []).filter((_, i) => i !== index);
+    const updated: CmsProject = { ...project, videoUrls: nextUrls };
+    setBusyId(`yt-${project.id}`);
+    try {
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "project", payload: updated }),
+      });
+      if (res.ok) {
+        updateProjectField(project.id, "videoUrls", nextUrls);
+        notify("Link YouTube dihapus.");
+      }
+    } finally {
+      setBusyId(null);
+    }
+  };
 
   const [busyId, setBusyId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -1345,24 +1393,68 @@ export function SimpleAdminEditor({
                         </span>
                       </span>
                       <span className="font-mono text-[10px] text-ink-secondary">
-                        Tempel 1 link YouTube per baris, lalu klik Simpan
+                        Tempel link YouTube lalu klik Tambah (langsung tersimpan)
                       </span>
                     </div>
-                    <textarea
-                      rows={2}
-                      placeholder={
-                        "https://www.youtube.com/watch?v=...\nhttps://youtu.be/..."
-                      }
-                      value={(project.videoUrls ?? []).join("\n")}
-                      onChange={(e) => {
-                        const urls = e.target.value
-                          .split("\n")
-                          .map((u) => u.trim())
-                          .filter(Boolean);
-                        updateProjectField(project.id, "videoUrls", urls);
-                      }}
-                      className="mt-2 w-full rounded-xl border border-border bg-surface-elevated p-2.5 font-mono text-xs text-ink"
-                    />
+
+                    <div className="mt-2.5 flex flex-col gap-2 sm:flex-row">
+                      <input
+                        type="url"
+                        placeholder="https://www.youtube.com/watch?v=..."
+                        value={ytDrafts[project.id] ?? ""}
+                        onChange={(e) =>
+                          setYtDrafts((prev) => ({
+                            ...prev,
+                            [project.id]: e.target.value,
+                          }))
+                        }
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            handleAddProjectVideo(project);
+                          }
+                        }}
+                        className="flex-1 rounded-xl border border-border bg-surface-elevated px-3 py-2 font-mono text-xs text-ink"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleAddProjectVideo(project)}
+                        disabled={busyId === `yt-${project.id}`}
+                        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-ink hover:bg-accent/90 disabled:opacity-50"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        <span>
+                          {busyId === `yt-${project.id}`
+                            ? "Menyimpan..."
+                            : "Tambah Link YouTube"}
+                        </span>
+                      </button>
+                    </div>
+
+                    {(project.videoUrls ?? []).length > 0 ? (
+                      <div className="mt-2.5 space-y-1.5">
+                        {(project.videoUrls ?? []).map((url, vIdx) => (
+                          <div
+                            key={`${url}-${vIdx}`}
+                            className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface-elevated px-3 py-1.5"
+                          >
+                            <span className="truncate font-mono text-[11px] text-ink">
+                              {vIdx + 1}. {url}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleRemoveProjectVideo(project, vIdx)
+                              }
+                              aria-label="Hapus link YouTube"
+                              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-error"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3">
