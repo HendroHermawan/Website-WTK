@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { ClientLogoMarquee } from "@/components/ui/ClientLogoMarquee";
 import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
 import { SubtleParallax } from "@/components/motion/SubtleParallax";
@@ -123,24 +123,15 @@ export function AboutStudioSection({
             <p className="text-meta text-center text-ink-muted">
               SELECTED CLIENTS &amp; INSTITUTIONAL PARTNERS
             </p>
-            <div className="mt-6 grid grid-cols-2 items-center gap-4 sm:grid-cols-4">
-              {(hp.clients && hp.clients.length > 0 ? hp.clients : VERIFIED_CLIENTS).map(
-                (client, idx) => (
-                  <div
-                    key={`${client.name}-${idx}`}
-                    className="flex h-16 items-center justify-center rounded-2xl border border-border/60 bg-surface-elevated/80 px-4 py-2"
-                  >
-                    <Image
-                      src={client.logo}
-                      alt={client.name}
-                      width={120}
-                      height={40}
-                      unoptimized={client.logo.startsWith("/api/uploads/")}
-                      className="max-h-9 w-auto object-contain"
-                    />
-                  </div>
-                )
-              )}
+            <div className="mt-6">
+              <ClientLogoMarquee
+                clients={
+                  hp.clients && hp.clients.length > 0
+                    ? hp.clients
+                    : VERIFIED_CLIENTS
+                }
+                cardHeightClass="h-18"
+              />
             </div>
           </div>
         </Reveal>

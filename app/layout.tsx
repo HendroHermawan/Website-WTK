@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import "./globals.css";
 
@@ -86,10 +87,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
-        <MotionProvider>
-          {children}
-          <BackToTopButton />
-        </MotionProvider>
+        <ThemeProvider>
+          <MotionProvider>
+            {children}
+            <BackToTopButton />
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

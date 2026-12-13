@@ -11,8 +11,9 @@ import {
   useSpring,
   useReducedMotion,
 } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { useTheme } from "@/components/ui/ThemeProvider";
 import { SITE_INFO } from "@/data/homepage";
 import {
   DEFAULT_LOCALE,
@@ -33,6 +34,7 @@ export function SiteHeader({
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
   const dict = getDictionary(locale);
+  const { theme, toggleTheme } = useTheme();
   const [pastHero, setPastHero] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -109,7 +111,7 @@ export function SiteHeader({
             >
               <Image
                 src={
-                  mobileOpen || overDark
+                  mobileOpen || overDark || theme === "dark"
                     ? "/images/wtk/logo/wtk-logo-white-letter.png"
                     : "/images/wtk/logo/wtk-logo-fc.png"
                 }
@@ -156,8 +158,30 @@ export function SiteHeader({
               })}
             </nav>
 
-            {/* Right — Adaptive Locale Switcher + Pill CTA */}
-            <div className="hidden items-center gap-3 lg:flex">
+            {/* Right — Theme Toggle + Adaptive Locale Switcher + Pill CTA */}
+            <div className="hidden items-center gap-2.5 lg:flex">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={
+                  theme === "dark"
+                    ? "Ganti ke mode terang"
+                    : "Ganti ke mode gelap"
+                }
+                title={theme === "dark" ? "Light Mode" : "Dark Mode"}
+                className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                  overDark
+                    ? "border-white/25 bg-black/25 text-white backdrop-blur-md hover:border-accent hover:text-accent"
+                    : "border-border bg-surface-elevated/90 text-ink backdrop-blur-sm hover:border-ink"
+                }`}
+              >
+                {theme === "dark" ? (
+                  <Sun className="h-4 w-4 text-accent" />
+                ) : (
+                  <Moon className="h-4 w-4" />
+                )}
+              </button>
+
               <div
                 aria-label="Language switcher"
                 className={`inline-flex items-center rounded-full border p-0.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors ${
@@ -219,6 +243,28 @@ export function SiteHeader({
 
             {/* Mobile Controls */}
             <div className="flex items-center gap-2 lg:hidden">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={
+                  theme === "dark"
+                    ? "Ganti ke mode terang"
+                    : "Ganti ke mode gelap"
+                }
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+                  mobileOpen
+                    ? "border-dark-border text-dark-ink"
+                    : overDark
+                    ? "border-white/30 bg-black/25 text-white backdrop-blur-md"
+                    : "border-border bg-surface-elevated/90 text-ink"
+                }`}
+              >
+                {theme === "dark" ? (
+                  <Sun className="h-3.5 w-3.5 text-accent" />
+                ) : (
+                  <Moon className="h-3.5 w-3.5" />
+                )}
+              </button>
               <Link
                 href={locale === "id" ? enHref : idHref}
                 onClick={() => setMobileOpen(false)}

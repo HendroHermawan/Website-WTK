@@ -13,6 +13,7 @@ import {
   Download,
   X,
   Film,
+  GripVertical,
 } from "lucide-react";
 import { PROJECT_CATEGORIES, type ProjectCategory } from "@/data/projects";
 import { DEFAULT_HOMEPAGE_CONTENT } from "@/lib/cms/demo-data";
@@ -245,6 +246,38 @@ export function SimpleAdminEditor({
       i === index ? { ...c, name: newName } : c
     );
     updateHomepageField("clients", nextClients);
+  };
+
+  const [draggedClientIdx, setDraggedClientIdx] = useState<number | null>(null);
+  const [dragOverClientIdx, setDragOverClientIdx] = useState<number | null>(null);
+
+  const handleDropClientLogo = async (targetIdx: number) => {
+    if (draggedClientIdx === null || draggedClientIdx === targetIdx) {
+      setDraggedClientIdx(null);
+      setDragOverClientIdx(null);
+      return;
+    }
+    const nextClients = [...clientLogos];
+    const [moved] = nextClients.splice(draggedClientIdx, 1);
+    nextClients.splice(targetIdx, 0, moved);
+    const nextSettings: CmsSiteSettings = {
+      ...settings,
+      homepage: {
+        ...homepage,
+        clients: nextClients,
+      },
+    };
+    setSettings(nextSettings);
+    setDraggedClientIdx(null);
+    setDragOverClientIdx(null);
+    const res = await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+    });
+    if (res.ok) {
+      notify("Urutan logo klien diperbarui & tersimpan!");
+    }
   };
   const heroMediaList: CmsHeroMediaItem[] =
     homepage.heroMedia && homepage.heroMedia.length > 0
@@ -1162,7 +1195,7 @@ export function SimpleAdminEditor({
                     <strong className="text-ink">
                       400 × 160 px (PNG Transparan / Landscape)
                     </strong>{" "}
-                    • Maks. 5 MB/logo
+                    • Maks. 5 MB/logo • <strong>Tarik (drag) kartu untuk mengubah urutan</strong>
                   </p>
                 </div>
                 <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-ink hover:bg-accent/90">
@@ -1186,8 +1219,35 @@ export function SimpleAdminEditor({
                 {clientLogos.map((client, idx) => (
                   <div
                     key={`${client.logo}-${idx}`}
-                    className="relative space-y-2 rounded-2xl border border-border bg-bg p-3"
+                    draggable
+                    onDragStart={() => setDraggedClientIdx(idx)}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setDragOverClientIdx(idx);
+                    }}
+                    onDragLeave={() => setDragOverClientIdx(null)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      handleDropClientLogo(idx);
+                    }}
+                    onDragEnd={() => {
+                      setDraggedClientIdx(null);
+                      setDragOverClientIdx(null);
+                    }}
+                    className={`relative cursor-grab space-y-2 rounded-2xl border bg-bg p-3 transition-all active:cursor-grabbing ${
+                      dragOverClientIdx === idx && draggedClientIdx !== idx
+                        ? "border-ink ring-2 ring-accent scale-[1.02]"
+                        : draggedClientIdx === idx
+                        ? "border-ink/40 opacity-50"
+                        : "border-border hover:border-ink/40"
+                    }`}
                   >
+                    <span
+                      title="Tarik untuk memindahkan posisi"
+                      className="absolute left-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-surface text-ink-muted"
+                    >
+                      <GripVertical className="h-3 w-3" />
+                    </span>
                     <button
                       type="button"
                       onClick={() => handleRemoveClientLogo(idx)}
@@ -1196,7 +1256,7 @@ export function SimpleAdminEditor({
                     >
                       <X className="h-3 w-3" />
                     </button>
-                    <div className="flex h-14 items-center justify-center rounded-xl bg-surface-elevated px-3 py-2">
+                    <div className="flex h-14 items-center justify-center rounded-xl bg-white px-3 py-2">
                       <Image
                         src={client.logo}
                         alt={client.name}

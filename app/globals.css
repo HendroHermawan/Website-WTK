@@ -23,6 +23,70 @@
   --color-dark-border: #2c2c29;
 }
 
+html.dark {
+  --color-bg: #141413;
+  --color-surface: #1e1e1c;
+  --color-surface-elevated: #252522;
+  --color-ink: #f7f5ef;
+  --color-ink-secondary: #c9c7bf;
+  --color-ink-muted: #9a988f;
+  --color-border: #32322e;
+  --color-border-strong: #f7f5ef;
+  --color-accent: #d9ff45;
+  --color-accent-ink: #171717;
+  color-scheme: dark;
+}
+
+html.dark .bg-accent {
+  color: #171717;
+}
+
+/* Smooth Infinite Client Logo Marquee */
+@keyframes wtk-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wtk-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.wtk-marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: wtk-marquee-left 34s linear infinite;
+}
+
+.wtk-marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: wtk-marquee-right 38s linear infinite;
+}
+
+.wtk-marquee-group:hover .wtk-marquee-track-left,
+.wtk-marquee-group:hover .wtk-marquee-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wtk-marquee-track-left,
+  .wtk-marquee-track-right {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 @theme inline {
   --color-bg: var(--color-bg);
   --color-surface: var(--color-surface);

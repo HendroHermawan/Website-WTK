@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
+import { ClientLogoMarquee } from "@/components/ui/ClientLogoMarquee";
 import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
 import { SubtleParallax } from "@/components/motion/SubtleParallax";
@@ -112,22 +112,11 @@ export function StudioPageClient() {
                   </span>
                 </div>
 
-                <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                  {clients.map((client, idx) => (
-                    <div
-                      key={`${client.name}-${idx}`}
-                      className="flex h-28 items-center justify-center rounded-[22px] border border-border/80 bg-surface-elevated p-5 transition-colors hover:border-ink/40"
-                    >
-                      <Image
-                        src={client.logo}
-                        alt={client.name}
-                        width={140}
-                        height={56}
-                        unoptimized={client.logo.startsWith("/api/uploads/")}
-                        className="max-h-12 w-auto object-contain"
-                      />
-                    </div>
-                  ))}
+                <div className="mt-10">
+                  <ClientLogoMarquee
+                    clients={clients}
+                    cardHeightClass="h-24"
+                  />
                 </div>
               </div>
             </Container>
