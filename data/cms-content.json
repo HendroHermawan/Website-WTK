@@ -737,12 +737,13 @@
         "[Placeholder: Opening paragraph exploring why loud visual trends fade quickly while structured, editorial brand systems retain authority over decades.]",
         "[Placeholder: Second paragraph discussing practical applications of Swiss design principles—modular grids, deliberate contrast, and tactile material choices—in modern corporate communication.]"
       ],
-      "coverImageUrl": "/images/journal-01.jpg",
+      "coverImageUrl": "/api/uploads/1797156839433-presentation-template.jpg",
       "coverAlt": "Minimalist paper swatches, color cards, and matte black ruler on pale stone desk",
       "seoTitle": "Why Restraint Remains the Strongest Signal in Corporate Branding",
       "seoDescription": "[Placeholder: An editorial reflection on how disciplined typography, whitespace, and clear visual hierarchy build institutional trust.]",
       "seoOgImage": "/images/journal-01.jpg",
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-13T10:14:03.387Z"
     },
     {
       "id": "demo-journal-2",
@@ -816,10 +817,30 @@
   },
   "media": [
     {
+      "id": "local-media-1797156839438",
+      "fileName": "PRESENTATION TEMPLATE.jpg",
+      "storagePath": "public/api/uploads/1797156839433-presentation-template.jpg",
+      "publicUrl": "/api/uploads/1797156839433-presentation-template.jpg",
+      "altText": "Why Restraint Remains the Strongest Signal in Corporate Branding",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 608317,
+      "createdAt": "2026-12-13T10:13:59.438Z"
+    },
+    {
+      "id": "local-media-1797156726281",
+      "fileName": "PRESENTATION TEMPLATE.jpg",
+      "storagePath": "public/api/uploads/1797156726279-presentation-template.jpg",
+      "publicUrl": "/api/uploads/1797156726279-presentation-template.jpg",
+      "altText": "Why Restraint Remains the Strongest Signal in Corporate Branding",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 608317,
+      "createdAt": "2026-12-13T10:12:06.281Z"
+    },
+    {
       "id": "local-media-1797156374594",
       "fileName": "PRESENTATION TEMPLATE.jpg",
-      "storagePath": "public/images/uploads/1797156374591-presentation-template.jpg",
-      "publicUrl": "/images/uploads/1797156374591-presentation-template.jpg",
+      "storagePath": "public/api/uploads/1797156374591-presentation-template.jpg",
+      "publicUrl": "/api/uploads/1797156374591-presentation-template.jpg",
       "altText": "PRESENTATION TEMPLATE.jpg",
       "mimeType": "image/jpeg",
       "sizeBytes": 608317,

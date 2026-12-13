@@ -20,10 +20,19 @@ export function EditorialImage({
 }: EditorialImageProps) {
   const prefersReduced = useReducedMotion();
 
+  const isDynamicUpload =
+    typeof imageProps.src === "string" &&
+    imageProps.src.startsWith("/api/uploads/");
+
   if (prefersReduced) {
     return (
       <div className={`relative overflow-hidden bg-surface ${containerClassName}`}>
-        <Image alt={alt} className={`object-cover ${imageClassName}`} {...imageProps} />
+        <Image
+          alt={alt}
+          unoptimized={isDynamicUpload}
+          className={`object-cover ${imageClassName}`}
+          {...imageProps}
+        />
       </div>
     );
   }
@@ -73,6 +82,7 @@ export function EditorialImage({
       >
         <Image
           alt={alt}
+          unoptimized={isDynamicUpload}
           className={`object-cover ${imageClassName}`}
           {...imageProps}
         />

@@ -65,7 +65,7 @@ export async function POST(request: Request) {
       const buffer = Buffer.from(await file.arrayBuffer());
       await writeFile(path.join(uploadsDir, fileName), buffer);
 
-      const publicUrl = `/images/uploads/${fileName}`;
+      const publicUrl = `/api/uploads/${fileName}`;
       const asset = {
         id: `local-media-${Date.now()}`,
         fileName: file.name,

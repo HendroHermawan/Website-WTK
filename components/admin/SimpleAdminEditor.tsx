@@ -493,6 +493,7 @@ export function SimpleAdminEditor({
                       src={project.coverImageUrl}
                       alt={project.title}
                       fill
+                      unoptimized={project.coverImageUrl.startsWith("/api/uploads/")}
                       sizes="(max-width: 768px) 100vw, 320px"
                       className="object-cover"
                     />
@@ -685,6 +686,7 @@ export function SimpleAdminEditor({
                       src={article.coverImageUrl}
                       alt={article.title}
                       fill
+                      unoptimized={article.coverImageUrl.startsWith("/api/uploads/")}
                       sizes="(max-width: 768px) 100vw, 320px"
                       className="object-cover"
                     />
