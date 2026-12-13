@@ -80,9 +80,12 @@ export function AboutStudioSection({
 
             <Reveal delay={0.14}>
               <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {dict.studioIntro.principles.map((item) => (
+                {(hp.studioPrinciples && hp.studioPrinciples.length > 0
+                  ? hp.studioPrinciples
+                  : dict.studioIntro.principles
+                ).map((item, idx) => (
                   <div
-                    key={item.label}
+                    key={`${item.label}-${idx}`}
                     className="rounded-2xl border border-border/80 bg-surface-elevated p-4"
                   >
                     <p className="text-meta text-ink-muted">{item.label}</p>

@@ -1124,6 +1124,63 @@ export function SimpleAdminEditor({
                     className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
                   />
                 </div>
+                <div className="border-t border-border/70 pt-3">
+                  <label className="text-meta block text-ink-muted">
+                    3 Pilar Filosofi Studio (Homepage &amp; Halaman /studio)
+                  </label>
+                  <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    {(
+                      homepage.studioPrinciples ?? [
+                        {
+                          label: "Perspective",
+                          value: "Strategy before aesthetics",
+                        },
+                        {
+                          label: "Craft",
+                          value: "Editorial precision in every detail",
+                        },
+                        {
+                          label: "Partnership",
+                          value: "Long-term brand equity & impact",
+                        },
+                      ]
+                    ).map((pillar, pIdx, allPillars) => (
+                      <div
+                        key={pIdx}
+                        className="space-y-1.5 rounded-xl border border-border bg-bg p-2.5"
+                      >
+                        <input
+                          type="text"
+                          value={pillar.label}
+                          onChange={(e) => {
+                            const next = allPillars.map((item, i) =>
+                              i === pIdx
+                                ? { ...item, label: e.target.value }
+                                : item
+                            );
+                            updateHomepageField("studioPrinciples", next);
+                          }}
+                          placeholder="Label Pilar"
+                          className="w-full rounded-lg border border-border bg-surface-elevated px-2.5 py-1 font-mono text-[11px] font-semibold uppercase"
+                        />
+                        <input
+                          type="text"
+                          value={pillar.value}
+                          onChange={(e) => {
+                            const next = allPillars.map((item, i) =>
+                              i === pIdx
+                                ? { ...item, value: e.target.value }
+                                : item
+                            );
+                            updateHomepageField("studioPrinciples", next);
+                          }}
+                          placeholder="Isi Pilar"
+                          className="w-full rounded-lg border border-border bg-surface-elevated px-2.5 py-1.5 text-xs"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 

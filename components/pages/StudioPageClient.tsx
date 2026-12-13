@@ -79,9 +79,12 @@ export function StudioPageClient() {
                     {hp.studioBody || dict.studioIntro.body}
                   </p>
                   <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-3">
-                    {dict.studioIntro.principles.map((p) => (
+                    {(hp.studioPrinciples && hp.studioPrinciples.length > 0
+                      ? hp.studioPrinciples
+                      : dict.studioIntro.principles
+                    ).map((p, idx) => (
                       <div
-                        key={p.label}
+                        key={`${p.label}-${idx}`}
                         className="rounded-2xl border border-border bg-surface-elevated p-5"
                       >
                         <p className="text-meta text-ink-muted">{p.label}</p>

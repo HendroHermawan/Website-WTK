@@ -112,6 +112,7 @@ export interface CmsHomepageContent {
   studioImageUrl: string;
   studioPageImageUrl?: string;
   studioPhilosophyHeading?: string;
+  studioPrinciples?: { label: string; value: string }[];
   servicesHeadline?: string;
   servicesDescription?: string;
   processHeadline?: string;

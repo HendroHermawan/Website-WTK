@@ -151,6 +151,14 @@ export const homepageContentSchema = z.object({
   studioImageUrl: z.string().trim().min(1),
   studioPageImageUrl: z.string().trim().max(500).optional(),
   studioPhilosophyHeading: z.string().trim().max(240).optional(),
+  studioPrinciples: z
+    .array(
+      z.object({
+        label: z.string().trim().min(1).max(60),
+        value: z.string().trim().min(1).max(200),
+      })
+    )
+    .optional(),
   servicesHeadline: z.string().trim().max(160).optional(),
   servicesDescription: z.string().trim().max(500).optional(),
   processHeadline: z.string().trim().max(160).optional(),
