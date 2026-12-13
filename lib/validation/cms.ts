@@ -128,6 +128,23 @@ export const journalArticleSchema = z.object({
   status: publishStatusSchema.default("draft"),
 });
 
+export const homepageContentSchema = z.object({
+  heroEyebrow: z.string().trim().max(160).default(""),
+  heroHeadlineLine1: z.string().trim().min(1).max(120),
+  heroHeadlineLine2: z.string().trim().max(120).default(""),
+  heroSubheadline: z.string().trim().max(400).default(""),
+  heroImageUrl: z.string().trim().min(1),
+  studioHeadlineLine1: z.string().trim().min(1).max(120),
+  studioHeadlineLine2: z.string().trim().max(120).default(""),
+  studioLead: z.string().trim().max(500).default(""),
+  studioBody: z.string().trim().max(1000).default(""),
+  studioImageUrl: z.string().trim().min(1),
+  ctaHeadlineTop: z.string().trim().min(1).max(120),
+  ctaHeadlineHighlight: z.string().trim().max(120).default(""),
+  ctaSubcopy: z.string().trim().max(400).default(""),
+  ctaImageUrl: z.string().trim().min(1),
+});
+
 export const siteSettingsSchema = z.object({
   legalName: z.string().trim().min(2).max(160),
   shortName: z.string().trim().min(1).max(30),
@@ -149,6 +166,7 @@ export const siteSettingsSchema = z.object({
   seoDefaultDescription: z.string().trim().min(10).max(320),
   seoDefaultOgImage: z.string().trim().max(500),
   canonicalUrl: z.string().trim().max(300),
+  homepage: homepageContentSchema.optional(),
 });
 
 export const inquirySchema = z.object({

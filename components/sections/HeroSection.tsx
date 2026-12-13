@@ -8,6 +8,7 @@ import { EditorialImage } from "@/components/motion/EditorialImage";
 import { SubtleParallax } from "@/components/motion/SubtleParallax";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { useCmsHomepage } from "@/components/cms/CmsLiveProvider";
 
 interface HeroSectionProps {
   locale?: Locale;
@@ -19,6 +20,8 @@ export function HeroSection({
   onOpenInquiry,
 }: HeroSectionProps) {
   const dict = getDictionary(locale);
+  const hp = useCmsHomepage();
+  const headlineLines = [hp.heroHeadlineLine1, hp.heroHeadlineLine2].filter(Boolean);
 
   return (
     <section className="relative overflow-hidden pt-[108px] pb-20 md:pt-[128px] md:pb-28 lg:pt-[140px] lg:pb-32">
@@ -37,13 +40,13 @@ export function HeroSection({
                 className="h-2 w-2 rounded-full bg-accent ring-1 ring-ink/25"
               />
               <span className="text-meta text-ink-secondary">
-                {dict.hero.eyebrow}
+                {hp.heroEyebrow || dict.hero.eyebrow}
               </span>
             </motion.div>
 
             <h1 className="text-display-xl mt-8 text-ink">
-              {dict.hero.headlineLines.map((line, index) => (
-                <span key={line} className="block overflow-hidden pb-1">
+              {headlineLines.map((line, index) => (
+                <span key={line + index} className="block overflow-hidden pb-1">
                   <motion.span
                     initial={{ y: "100%", opacity: 0 }}
                     animate={{ y: "0%", opacity: 1 }}
@@ -70,7 +73,7 @@ export function HeroSection({
               }}
               className="text-editorial-lead mt-7 max-w-[46ch] text-ink-secondary"
             >
-              {dict.hero.subheadline}
+              {hp.heroSubheadline || dict.hero.subheadline}
             </motion.p>
 
             {/* Pill CTA Group (Reference 2 inspired) */}
@@ -122,8 +125,8 @@ export function HeroSection({
                 className="aspect-[4/5] w-full rounded-[28px] bg-surface shadow-[0_24px_60px_-30px_rgba(23,23,23,0.18)]"
               >
                 <EditorialImage
-                  src="/images/hero-editorial-wtk.jpg"
-                  alt="Sculptural stone and frosted glass editorial art direction with acid-lime light halo"
+                  src={hp.heroImageUrl || "/images/hero-editorial-wtk.jpg"}
+                  alt="PT Warna Timur Kreasindo Hero Visual"
                   fill
                   priority
                   immediate

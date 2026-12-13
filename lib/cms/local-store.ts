@@ -56,7 +56,16 @@ export async function readLocalCmsStore(): Promise<LocalCmsStore> {
           }))
         : defaults.services,
       journal: Array.isArray(parsed.journal) ? parsed.journal : defaults.journal,
-      settings: parsed.settings ? { ...defaults.settings, ...parsed.settings } : defaults.settings,
+      settings: parsed.settings
+        ? {
+            ...defaults.settings,
+            ...parsed.settings,
+            homepage: {
+              ...defaults.settings.homepage!,
+              ...(parsed.settings.homepage ?? {}),
+            },
+          }
+        : defaults.settings,
       media: Array.isArray(parsed.media) ? parsed.media : defaults.media,
       inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : defaults.inquiries,
     };

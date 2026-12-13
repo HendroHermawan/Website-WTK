@@ -5,9 +5,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
-import { SITE_INFO } from "@/data/homepage";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { useCmsHomepage, useCmsSettings } from "@/components/cms/CmsLiveProvider";
 
 interface ContactCtaSectionProps {
   locale?: Locale;
@@ -19,6 +19,9 @@ export function ContactCtaSection({
   onOpenInquiry,
 }: ContactCtaSectionProps) {
   const dict = getDictionary(locale);
+  const hp = useCmsHomepage();
+  const cmsSettings = useCmsSettings();
+  const ctaImg = hp.ctaImageUrl || "/images/cta-dark-sculpture.jpg";
 
   return (
     <section id="contact" className="scroll-mt-24 py-16 md:py-24 lg:py-28">
@@ -29,9 +32,10 @@ export function ContactCtaSection({
             {/* Subtle Sculptural Glass Background on Right */}
             <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 opacity-85 lg:block">
               <Image
-                src="/images/cta-dark-sculpture.jpg"
+                src={ctaImg}
                 alt=""
                 fill
+                unoptimized={ctaImg.startsWith("/api/uploads/")}
                 sizes="50vw"
                 className="object-cover object-center"
               />
@@ -44,14 +48,16 @@ export function ContactCtaSection({
               </p>
 
               <h2 className="text-display-l mt-5 text-dark-ink">
-                <span className="block">{dict.contactCta.headlineTop}</span>
+                <span className="block">
+                  {hp.ctaHeadlineTop || dict.contactCta.headlineTop}
+                </span>
                 <span className="block text-accent">
-                  {dict.contactCta.headlineHighlight}
+                  {hp.ctaHeadlineHighlight || dict.contactCta.headlineHighlight}
                 </span>
               </h2>
 
               <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-dark-muted">
-                {dict.contactCta.subcopy}
+                {hp.ctaSubcopy || dict.contactCta.subcopy}
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -70,7 +76,7 @@ export function ContactCtaSection({
                   href="/contact"
                   className="rounded-full border border-dark-border px-5 py-3 font-mono text-[11px] uppercase tracking-[0.08em] text-dark-ink transition-colors hover:border-accent hover:text-accent"
                 >
-                  {SITE_INFO.email}
+                  {cmsSettings.email}
                 </Link>
               </div>
             </div>

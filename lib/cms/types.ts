@@ -73,6 +73,23 @@ export interface CmsJournalArticle {
   updatedAt?: string;
 }
 
+export interface CmsHomepageContent {
+  heroEyebrow: string;
+  heroHeadlineLine1: string;
+  heroHeadlineLine2: string;
+  heroSubheadline: string;
+  heroImageUrl: string;
+  studioHeadlineLine1: string;
+  studioHeadlineLine2: string;
+  studioLead: string;
+  studioBody: string;
+  studioImageUrl: string;
+  ctaHeadlineTop: string;
+  ctaHeadlineHighlight: string;
+  ctaSubcopy: string;
+  ctaImageUrl: string;
+}
+
 export interface CmsSiteSettings {
   legalName: string;
   shortName: string;
@@ -87,6 +104,7 @@ export interface CmsSiteSettings {
   seoDefaultDescription: string;
   seoDefaultOgImage: string;
   canonicalUrl: string;
+  homepage?: CmsHomepageContent;
   updatedAt?: string;
 }
 

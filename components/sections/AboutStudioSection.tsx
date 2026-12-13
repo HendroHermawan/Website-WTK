@@ -10,6 +10,7 @@ import { SubtleParallax } from "@/components/motion/SubtleParallax";
 import { VERIFIED_CLIENTS } from "@/data/projects";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { useCmsHomepage } from "@/components/cms/CmsLiveProvider";
 
 interface AboutStudioSectionProps {
   locale?: Locale;
@@ -21,6 +22,8 @@ export function AboutStudioSection({
   onOpenInquiry,
 }: AboutStudioSectionProps) {
   const dict = getDictionary(locale);
+  const hp = useCmsHomepage();
+  const studioLines = [hp.studioHeadlineLine1, hp.studioHeadlineLine2].filter(Boolean);
 
   return (
     <section
@@ -37,8 +40,8 @@ export function AboutStudioSection({
                 className="aspect-[16/11] w-full rounded-[28px] bg-surface"
               >
                 <EditorialImage
-                  src="/images/studio-sculptural-wtk.jpg"
-                  alt="Classical white plaster sculpture framed against an arched acid-lime studio backdrop"
+                  src={hp.studioImageUrl || "/images/studio-sculptural-wtk.jpg"}
+                  alt="PT Warna Timur Kreasindo Studio"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   containerClassName="h-full w-full"
@@ -58,8 +61,8 @@ export function AboutStudioSection({
                 {dict.studioIntro.eyebrow}
               </p>
               <h2 className="text-display-l mt-4 text-ink">
-                {dict.studioIntro.headlineLines.map((line) => (
-                  <span key={line} className="block">
+                {studioLines.map((line, i) => (
+                  <span key={line + i} className="block">
                     {line}
                   </span>
                 ))}
@@ -68,10 +71,10 @@ export function AboutStudioSection({
 
             <Reveal delay={0.08}>
               <p className="text-editorial-lead mt-7 max-w-[46ch] text-ink">
-                {dict.studioIntro.lead}
+                {hp.studioLead || dict.studioIntro.lead}
               </p>
               <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-secondary">
-                {dict.studioIntro.body}
+                {hp.studioBody || dict.studioIntro.body}
               </p>
             </Reveal>
 

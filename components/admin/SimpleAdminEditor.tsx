@@ -14,11 +14,13 @@ import {
   X,
 } from "lucide-react";
 import { PROJECT_CATEGORIES, type ProjectCategory } from "@/data/projects";
+import { DEFAULT_HOMEPAGE_CONTENT } from "@/lib/cms/demo-data";
 import type {
   CmsProject,
   CmsService,
   CmsJournalArticle,
   CmsSiteSettings,
+  CmsHomepageContent,
   PublishStatus,
 } from "@/lib/cms/types";
 
@@ -41,7 +43,61 @@ export function SimpleAdminEditor({
   initialJournal,
   initialSettings,
 }: SimpleAdminEditorProps) {
-  const [settings, setSettings] = useState<CmsSiteSettings>(initialSettings);
+  const [settings, setSettings] = useState<CmsSiteSettings>({
+    ...initialSettings,
+    homepage: {
+      ...DEFAULT_HOMEPAGE_CONTENT,
+      ...(initialSettings.homepage ?? {}),
+    },
+  });
+  const homepage = settings.homepage ?? DEFAULT_HOMEPAGE_CONTENT;
+
+  const updateHomepageField = <K extends keyof CmsHomepageContent>(
+    field: K,
+    value: CmsHomepageContent[K]
+  ) => {
+    setSettings((prev) => ({
+      ...prev,
+      homepage: {
+        ...DEFAULT_HOMEPAGE_CONTENT,
+        ...(prev.homepage ?? {}),
+        [field]: value,
+      },
+    }));
+  };
+
+  const handleHomepagePhotoChange = async (
+    field: "heroImageUrl" | "studioImageUrl" | "ctaImageUrl",
+    label: string,
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setBusyId(`hp-${field}`);
+    try {
+      const newUrl = await uploadImageFile(file, label);
+      if (!newUrl) return;
+      const nextSettings: CmsSiteSettings = {
+        ...settings,
+        homepage: {
+          ...homepage,
+          [field]: newUrl,
+        },
+      };
+      setSettings(nextSettings);
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+      });
+      if (res.ok) {
+        notify(`Foto ${label} berhasil diganti & tersimpan!`);
+      }
+    } finally {
+      setBusyId(null);
+      e.target.value = "";
+    }
+  };
   const [projects, setProjects] = useState<CmsProject[]>(initialProjects);
   const [journal, setJournal] = useState<CmsJournalArticle[]>(initialJournal);
   const [services, setServices] = useState<CmsService[]>(initialServices);
@@ -158,9 +214,10 @@ export function SimpleAdminEditor({
 
   const handleAddProject = () => {
     const nextNum = projects.length + 1;
+    const stamp = String(new Date().getTime());
     const blank: CmsProject = {
-      id: `wtk-proj-${Date.now()}`,
-      slug: `proyek-wtk-${nextNum}-${Date.now().toString().slice(-4)}`,
+      id: `wtk-proj-${stamp}`,
+      slug: `proyek-wtk-${nextNum}-${stamp.slice(-4)}`,
       indexCode: String(nextNum).padStart(2, "0"),
       sortOrder: nextNum,
       title: "Judul Proyek Baru",
@@ -459,6 +516,9 @@ export function SimpleAdminEditor({
             untuk menayangkan ke <strong>website-wtk.vercel.app</strong>.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
+            <a href="#bagian-homepage" className="rounded-full bg-accent px-3.5 py-1.5 font-semibold text-ink hover:bg-accent/85">
+              0. Halaman Utama (Hero &amp; Studio)
+            </a>
             <a href="#bagian-kontak" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
               1. Kontak &amp; Studio
             </a>
@@ -473,6 +533,234 @@ export function SimpleAdminEditor({
             </a>
           </div>
         </div>
+
+        {/* ============================================================
+            BAGIAN 0 — EDITOR HALAMAN UTAMA (HERO, STUDIO INTRO, BANNER CTA)
+        ============================================================ */}
+        <section id="bagian-homepage" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-meta text-ink-muted">00 / HALAMAN UTAMA (HOMEPAGE)</p>
+              <h2 className="text-editorial-h2 mt-1 text-ink">
+                Edit Hero, Perkenalan Studio &amp; Banner CTA
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={handleSaveSettings}
+              disabled={busyId === "settings"}
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-bg hover:bg-ink/90 disabled:opacity-50"
+            >
+              <Save className="h-3.5 w-3.5 text-accent" />
+              <span>
+                {busyId === "settings" ? "Menyimpan..." : "Simpan Halaman Utama"}
+              </span>
+            </button>
+          </div>
+
+          <div className="space-y-6">
+            {/* Card A — Hero Section */}
+            <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
+              <div className="space-y-3 md:col-span-4">
+                <p className="text-meta text-ink-muted">FOTO UTAMA HERO</p>
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-surface">
+                  <Image
+                    src={homepage.heroImageUrl}
+                    alt="Hero WTK"
+                    fill
+                    unoptimized={homepage.heroImageUrl.startsWith("/api/uploads/")}
+                    sizes="320px"
+                    className="object-cover"
+                  />
+                </div>
+                <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>
+                    {busyId === "hp-heroImageUrl" ? "Mengunggah..." : "Ganti Foto Hero"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    onChange={(e) => handleHomepagePhotoChange("heroImageUrl", "Hero", e)}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <div className="space-y-4 md:col-span-8">
+                <div>
+                  <label className="text-meta block text-ink-muted">Label Atas Hero</label>
+                  <input
+                    type="text"
+                    value={homepage.heroEyebrow}
+                    onChange={(e) => updateHomepageField("heroEyebrow", e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-xs font-mono"
+                  />
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="text-meta block text-ink-muted">Judul Besar Baris 1</label>
+                    <input
+                      type="text"
+                      value={homepage.heroHeadlineLine1}
+                      onChange={(e) => updateHomepageField("heroHeadlineLine1", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-meta block text-ink-muted">Judul Besar Baris 2</label>
+                    <input
+                      type="text"
+                      value={homepage.heroHeadlineLine2}
+                      onChange={(e) => updateHomepageField("heroHeadlineLine2", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-meta block text-ink-muted">Subjudul / Deskripsi Hero</label>
+                  <textarea
+                    rows={3}
+                    value={homepage.heroSubheadline}
+                    onChange={(e) => updateHomepageField("heroSubheadline", e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Card B — Studio Introduction */}
+            <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
+              <div className="space-y-3 md:col-span-4">
+                <p className="text-meta text-ink-muted">FOTO TENTANG STUDIO</p>
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface">
+                  <Image
+                    src={homepage.studioImageUrl}
+                    alt="Studio WTK"
+                    fill
+                    unoptimized={homepage.studioImageUrl.startsWith("/api/uploads/")}
+                    sizes="320px"
+                    className="object-cover"
+                  />
+                </div>
+                <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>
+                    {busyId === "hp-studioImageUrl" ? "Mengunggah..." : "Ganti Foto Studio"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    onChange={(e) => handleHomepagePhotoChange("studioImageUrl", "Studio", e)}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <div className="space-y-4 md:col-span-8">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="text-meta block text-ink-muted">Judul Studio Baris 1</label>
+                    <input
+                      type="text"
+                      value={homepage.studioHeadlineLine1}
+                      onChange={(e) => updateHomepageField("studioHeadlineLine1", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-meta block text-ink-muted">Judul Studio Baris 2</label>
+                    <input
+                      type="text"
+                      value={homepage.studioHeadlineLine2}
+                      onChange={(e) => updateHomepageField("studioHeadlineLine2", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-meta block text-ink-muted">Paragraf Utama Studio</label>
+                  <textarea
+                    rows={2}
+                    value={homepage.studioLead}
+                    onChange={(e) => updateHomepageField("studioLead", e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="text-meta block text-ink-muted">Paragraf Pendukung Studio</label>
+                  <textarea
+                    rows={2}
+                    value={homepage.studioBody}
+                    onChange={(e) => updateHomepageField("studioBody", e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Card C — Dark CTA Banner */}
+            <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
+              <div className="space-y-3 md:col-span-4">
+                <p className="text-meta text-ink-muted">FOTO BANNER AJAKAN (CTA)</p>
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-dark-bg">
+                  <Image
+                    src={homepage.ctaImageUrl}
+                    alt="Banner CTA WTK"
+                    fill
+                    unoptimized={homepage.ctaImageUrl.startsWith("/api/uploads/")}
+                    sizes="320px"
+                    className="object-cover"
+                  />
+                </div>
+                <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>
+                    {busyId === "hp-ctaImageUrl" ? "Mengunggah..." : "Ganti Foto Banner"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    onChange={(e) => handleHomepagePhotoChange("ctaImageUrl", "Banner CTA", e)}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <div className="space-y-4 md:col-span-8">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="text-meta block text-ink-muted">Judul Banner (Putih)</label>
+                    <input
+                      type="text"
+                      value={homepage.ctaHeadlineTop}
+                      onChange={(e) => updateHomepageField("ctaHeadlineTop", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-meta block text-ink-muted">Judul Highlight (Lime)</label>
+                    <input
+                      type="text"
+                      value={homepage.ctaHeadlineHighlight}
+                      onChange={(e) => updateHomepageField("ctaHeadlineHighlight", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-meta block text-ink-muted">Teks Ajakan Banner</label>
+                  <textarea
+                    rows={2}
+                    value={homepage.ctaSubcopy}
+                    onChange={(e) => updateHomepageField("ctaSubcopy", e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* ============================================================
             BAGIAN 1 — INFORMASI KONTAK & STUDIO

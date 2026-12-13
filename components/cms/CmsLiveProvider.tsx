@@ -92,3 +92,8 @@ export function useCmsServices(): CmsService[] {
 export function useCmsJournal(): CmsJournalArticle[] {
   return useContext(CmsLiveContext).journal;
 }
+
+export function useCmsHomepage() {
+  const { settings } = useContext(CmsLiveContext);
+  return settings.homepage ?? DEMO_SITE_SETTINGS.homepage!;
+}
