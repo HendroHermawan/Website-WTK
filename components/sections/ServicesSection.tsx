@@ -12,12 +12,11 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 
 interface ServicesSectionProps {
   locale?: Locale;
-  onSelectService: (serviceTitle: string) => void;
+  onSelectService?: (serviceTitle: string) => void;
 }
 
 export function ServicesSection({
   locale = DEFAULT_LOCALE,
-  onSelectService,
 }: ServicesSectionProps) {
   const dict = getDictionary(locale);
   const liveServices = useCmsServices();
@@ -67,7 +66,11 @@ export function ServicesSection({
 
             return (
               <Reveal key={item.id} delay={0.05 * (idx % 3)}>
-                <article className="group flex h-full flex-col justify-between rounded-[26px] border border-border/80 bg-surface-elevated p-4 transition-all duration-300 hover:border-ink/40 hover:shadow-[0_18px_45px_-28px_rgba(23,23,23,0.22)]">
+                <Link
+                  href={`/${locale}/services#${slug}`}
+                  data-cursor={locale === "id" ? "LIHAT" : "VIEW"}
+                  className="group flex h-full flex-col justify-between rounded-[26px] border border-border/80 bg-surface-elevated p-4 transition-all duration-300 hover:-translate-y-1 hover:border-ink/40 hover:shadow-[0_18px_45px_-28px_rgba(23,23,23,0.22)]"
+                >
                   <div>
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-surface">
                       <EditorialImage
@@ -120,23 +123,18 @@ export function ServicesSection({
                   </div>
 
                   <div className="mt-6 flex items-center justify-between border-t border-border/70 px-2 pt-4">
-                    <Link
-                      href={`/${locale}/services#${slug}`}
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors hover:text-ink-secondary"
-                    >
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors group-hover:text-ink-secondary">
                       <span>{dict.disciplines.exploreLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => onSelectService(item.title)}
-                      aria-label={`Inquire about ${item.title}`}
+                    </span>
+                    <span
+                      aria-hidden="true"
                       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-bg text-ink transition-all duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-accent"
                     >
                       <ArrowUpRight className="h-4 w-4" />
-                    </button>
+                    </span>
                   </div>
-                </article>
+                </Link>
               </Reveal>
             );
           })}
