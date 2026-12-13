@@ -33,8 +33,11 @@ export function SiteHeader({
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
   const dict = getDictionary(locale);
-  const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isHomepage =
+    pathname === "/" || pathname === "/id" || pathname === "/en";
 
   const navItems = [
     { index: "01", label: dict.nav.home, href: `/${locale}` },
@@ -51,11 +54,18 @@ export function SiteHeader({
   });
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      const threshold = isHomepage
+        ? Math.max(window.innerHeight * 0.78, 420)
+        : 24;
+      setPastHero(window.scrollY > threshold);
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHomepage]);
+
+  const overDark = isHomepage && !pastHero && !mobileOpen;
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -80,14 +90,12 @@ export function SiteHeader({
         className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
           mobileOpen
             ? "border-b border-dark-border bg-dark-bg text-dark-ink"
-            : scrolled
-            ? "border-b border-border/80 bg-bg/92 backdrop-blur-md"
-            : "border-b border-transparent bg-bg/75 backdrop-blur-sm"
+            : "border-b border-transparent bg-transparent"
         }`}
       >
         <Container>
-          <div className="flex h-[76px] items-center justify-between gap-4">
-            {/* Left — Official WTK Logo */}
+          <div className="flex h-[88px] items-center justify-between gap-4 sm:h-[96px]">
+            {/* Left — Official WTK Logo (Balanced Editorial Scale) */}
             <Link
               href={`/${locale}`}
               onClick={() => setMobileOpen(false)}
@@ -96,19 +104,19 @@ export function SiteHeader({
             >
               <Image
                 src={
-                  mobileOpen
+                  mobileOpen || overDark
                     ? "/images/wtk/logo/wtk-logo-white-letter.png"
                     : "/images/wtk/logo/wtk-logo-fc.png"
                 }
                 alt="PT Warna Timur Kreasindo (WTK)"
-                width={150}
-                height={42}
+                width={220}
+                height={64}
                 priority
-                className="h-9 w-auto object-contain transition-opacity duration-200 group-hover:opacity-85"
+                className="h-12 w-auto object-contain transition-opacity duration-200 group-hover:opacity-85 sm:h-14"
               />
             </Link>
 
-            {/* Center — Minimalist Navigation */}
+            {/* Center — Minimalist Adaptive Navigation (No Header Bar) */}
             <nav
               aria-label="Primary Navigation"
               className="hidden items-center gap-7 lg:flex"
@@ -120,7 +128,11 @@ export function SiteHeader({
                     key={item.index}
                     href={item.href}
                     className={`relative inline-flex items-center gap-1.5 py-1 text-[14px] tracking-[-0.01em] transition-colors duration-200 ${
-                      active
+                      overDark
+                        ? active
+                          ? "font-medium text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]"
+                          : "font-normal text-white/80 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] hover:text-white"
+                        : active
                         ? "font-medium text-ink"
                         : "font-normal text-ink-secondary hover:text-ink"
                     }`}
@@ -128,7 +140,9 @@ export function SiteHeader({
                     {active ? (
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-accent ring-1 ring-ink/25"
+                        className={`h-1.5 w-1.5 rounded-full bg-accent ${
+                          overDark ? "" : "ring-1 ring-ink/25"
+                        }`}
                       />
                     ) : null}
                     <span>{item.label}</span>
@@ -137,18 +151,26 @@ export function SiteHeader({
               })}
             </nav>
 
-            {/* Right — Locale Switcher + Pill CTA */}
+            {/* Right — Adaptive Locale Switcher + Pill CTA */}
             <div className="hidden items-center gap-3 lg:flex">
               <div
                 aria-label="Language switcher"
-                className="inline-flex items-center rounded-full border border-border bg-surface-elevated p-0.5 font-mono text-[10px] uppercase tracking-[0.08em]"
+                className={`inline-flex items-center rounded-full border p-0.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors ${
+                  overDark
+                    ? "border-white/25 bg-black/25 backdrop-blur-md"
+                    : "border-border bg-surface-elevated/90 backdrop-blur-sm"
+                }`}
               >
                 <Link
                   href={idHref}
                   hrefLang="id"
                   className={`rounded-full px-2.5 py-1 transition-colors ${
                     locale === "id"
-                      ? "bg-ink text-bg"
+                      ? overDark
+                        ? "bg-white text-ink"
+                        : "bg-ink text-bg"
+                      : overDark
+                      ? "text-white/75 hover:text-white"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -159,7 +181,11 @@ export function SiteHeader({
                   hrefLang="en"
                   className={`rounded-full px-2.5 py-1 transition-colors ${
                     locale === "en"
-                      ? "bg-ink text-bg"
+                      ? overDark
+                        ? "bg-white text-ink"
+                        : "bg-ink text-bg"
+                      : overDark
+                      ? "text-white/75 hover:text-white"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -168,11 +194,19 @@ export function SiteHeader({
               </div>
 
               <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-ink py-1.5 pl-4 pr-1.5 text-[13px] font-medium text-bg transition-all duration-200 hover:bg-ink/90 active:scale-[0.98]"
+                href={`/${locale}/contact`}
+                className={`group inline-flex items-center gap-2.5 rounded-full py-1.5 pl-4 pr-1.5 text-[13px] font-medium transition-all duration-200 active:scale-[0.98] ${
+                  overDark
+                    ? "bg-white text-ink hover:bg-accent"
+                    : "bg-ink text-bg hover:bg-ink/90"
+                }`}
               >
                 <span>{dict.nav.contact}</span>
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent text-ink transition-transform duration-200 group-hover:rotate-12">
+                <span
+                  className={`inline-flex h-7 w-7 items-center justify-center rounded-full transition-transform duration-200 group-hover:rotate-12 ${
+                    overDark ? "bg-ink text-accent" : "bg-accent text-ink"
+                  }`}
+                >
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
@@ -186,7 +220,9 @@ export function SiteHeader({
                 className={`rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors ${
                   mobileOpen
                     ? "border-dark-border text-dark-muted hover:text-dark-ink"
-                    : "border-border bg-surface-elevated text-ink-secondary hover:border-ink hover:text-ink"
+                    : overDark
+                    ? "border-white/30 bg-black/25 text-white backdrop-blur-md"
+                    : "border-border bg-surface-elevated/90 text-ink-secondary hover:border-ink hover:text-ink"
                 }`}
               >
                 {locale === "id" ? "EN" : "ID"}
@@ -199,6 +235,8 @@ export function SiteHeader({
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-all active:scale-[0.97] ${
                   mobileOpen
                     ? "border-dark-border bg-dark-surface text-dark-ink"
+                    : overDark
+                    ? "border-white/30 bg-white text-ink"
                     : "border-ink bg-ink text-bg"
                 }`}
               >
@@ -213,7 +251,9 @@ export function SiteHeader({
           <motion.div
             aria-hidden="true"
             style={{ scaleX: smoothProgress }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-ink/80"
+            className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left ${
+              overDark ? "bg-accent/80" : "bg-ink/60"
+            }`}
           />
         ) : null}
       </header>
