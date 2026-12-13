@@ -54,7 +54,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error: isVideo
-            ? "Ukuran video melebihi batas maksimal 30MB."
+            ? "Ukuran video melebihi batas maksimal 100MB (maks. 60 detik)."
             : "Ukuran gambar melebihi batas maksimal 5MB.",
         },
         { status: 400 }

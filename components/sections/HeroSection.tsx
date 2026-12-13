@@ -51,11 +51,13 @@ export function HeroSection({
 
   useEffect(() => {
     if (slides.length <= 1 || prefersReduced) return;
-    const timer = window.setInterval(() => {
+    // Photos advance every 6.5s; videos play up to 60s (or advance early via onEnded)
+    const durationMs = activeSlide.type === "video" ? 60000 : 6500;
+    const timer = window.setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 6500);
-    return () => window.clearInterval(timer);
-  }, [slides.length, prefersReduced]);
+    }, durationMs);
+    return () => window.clearTimeout(timer);
+  }, [slides.length, prefersReduced, safeIndex, activeSlide.type]);
 
   const headlineLines = [hp.heroHeadlineLine1, hp.heroHeadlineLine2].filter(
     Boolean
@@ -82,8 +84,13 @@ export function HeroSection({
                 src={activeSlide.url}
                 autoPlay
                 muted
-                loop
+                loop={slides.length <= 1}
                 playsInline
+                onEnded={() => {
+                  if (slides.length > 1) {
+                    setActiveIndex((prev) => (prev + 1) % slides.length);
+                  }
+                }}
                 className="h-full w-full object-cover object-center"
               />
             ) : (

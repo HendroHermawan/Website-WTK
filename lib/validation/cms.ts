@@ -218,4 +218,4 @@ export const ALLOWED_MEDIA_MIMES = [
 ] as const;
 
 export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
-export const MAX_VIDEO_SIZE_BYTES = 30 * 1024 * 1024; // 30MB
+export const MAX_VIDEO_SIZE_BYTES = 100 * 1024 * 1024; // 100MB (up to ~60s Full HD video)

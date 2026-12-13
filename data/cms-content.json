@@ -848,7 +848,19 @@
       "heroHeadlineLine1": "CREATIVE IDEAS.",
       "heroHeadlineLine2": "MEANINGFUL IMPACT.",
       "heroSubheadline": "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
-      "heroImageUrl": "/api/uploads/1797159860794-rockmountain_showreal-6.jpg",
+      "heroImageUrl": "/api/uploads/1797161142884-presentation-template-a4-1920x1080.jpg",
+      "heroMedia": [
+        {
+          "url": "/api/uploads/1797161142884-presentation-template-a4-1920x1080.jpg",
+          "type": "image",
+          "alt": "PRESENTATION TEMPLATE A4 1920x1080"
+        },
+        {
+          "url": "/api/uploads/1797161221754-stm_brand_reveal.mp4",
+          "type": "video",
+          "alt": "STM_Brand_Reveal"
+        }
+      ],
       "studioHeadlineLine1": "A CREATIVE SPACE",
       "studioHeadlineLine2": "FOR BOLD IDEAS.",
       "studioLead": "PT Warna Timur Kreasindo (WTK) is a multidisciplinary creative innovation space uniting strategic rigor with contemporary visual storytelling.",
@@ -897,9 +909,29 @@
         }
       ]
     },
-    "updatedAt": "2026-12-13T11:13:11.365Z"
+    "updatedAt": "2026-12-13T11:27:01.788Z"
   },
   "media": [
+    {
+      "id": "local-media-1797161221776",
+      "fileName": "STM_Brand_Reveal.mp4",
+      "storagePath": "public/images/uploads/1797161221754-stm_brand_reveal.mp4",
+      "publicUrl": "/api/uploads/1797161221754-stm_brand_reveal.mp4",
+      "altText": "STM_Brand_Reveal.mp4",
+      "mimeType": "video/mp4",
+      "sizeBytes": 14147889,
+      "createdAt": "2026-12-13T11:27:01.776Z"
+    },
+    {
+      "id": "local-media-1797161142888",
+      "fileName": "PRESENTATION TEMPLATE A4 1920x1080.jpg",
+      "storagePath": "public/images/uploads/1797161142884-presentation-template-a4-1920x1080.jpg",
+      "publicUrl": "/api/uploads/1797161142884-presentation-template-a4-1920x1080.jpg",
+      "altText": "PRESENTATION TEMPLATE A4 1920x1080.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 619534,
+      "createdAt": "2026-12-13T11:25:42.888Z"
+    },
     {
       "id": "local-media-1797160391337",
       "fileName": "SELECT 01.jpg",

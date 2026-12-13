@@ -794,7 +794,7 @@ export function SimpleAdminEditor({
                     </span>
                   </div>
                   <p className="mt-1 font-mono text-[10px] text-ink-muted">
-                    Foto (JPG/PNG/WebP maks. 5 MB) • Video/Motion (MP4/WebM maks. 30 MB)
+                    Foto (JPG/PNG/WebP maks. 5 MB) • Video/Motion (MP4/WebM maks. 60 detik / 100 MB)
                   </p>
                 </div>
 
