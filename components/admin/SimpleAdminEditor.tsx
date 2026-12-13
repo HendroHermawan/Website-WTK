@@ -327,6 +327,73 @@ export function SimpleAdminEditor({
   const [projects, setProjects] = useState<CmsProject[]>(initialProjects);
   const [services, setServices] = useState<CmsService[]>(initialServices);
   const [ytDrafts, setYtDrafts] = useState<Record<string, string>>({});
+  const [showreelDraft, setShowreelDraft] = useState({
+    title: "",
+    client: "",
+    url: "",
+  });
+
+  const showreelVideos = homepage.showreelVideos ?? [];
+
+  const handleAddShowreelVideo = async () => {
+    const url = showreelDraft.url.trim();
+    const title = showreelDraft.title.trim() || "WTK Showreel Video";
+    const client = showreelDraft.client.trim();
+    if (!url) {
+      notify("Tempelkan link YouTube Showreel terlebih dahulu.");
+      return;
+    }
+    const nextVideos = [...showreelVideos, { title, client, url }];
+    const nextSettings: CmsSiteSettings = {
+      ...settings,
+      homepage: {
+        ...homepage,
+        showreelVideos: nextVideos,
+      },
+    };
+    setBusyId("showreel-add");
+    try {
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+      });
+      if (!res.ok) {
+        notify("Gagal menyimpan video Showreel.");
+        return;
+      }
+      setSettings(nextSettings);
+      setShowreelDraft({ title: "", client: "", url: "" });
+      notify("Video Showreel berhasil ditambahkan & tersimpan!");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleRemoveShowreelVideo = async (index: number) => {
+    const nextVideos = showreelVideos.filter((_, i) => i !== index);
+    const nextSettings: CmsSiteSettings = {
+      ...settings,
+      homepage: {
+        ...homepage,
+        showreelVideos: nextVideos,
+      },
+    };
+    setBusyId("showreel-del");
+    try {
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+      });
+      if (res.ok) {
+        setSettings(nextSettings);
+        notify("Video Showreel dihapus.");
+      }
+    } finally {
+      setBusyId(null);
+    }
+  };
 
   const handleAddProjectVideo = async (project: CmsProject) => {
     const raw = (ytDrafts[project.id] ?? "").trim();
@@ -745,6 +812,9 @@ export function SimpleAdminEditor({
             </a>
             <a href="#bagian-layanan" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
               3. Layanan ({services.length})
+            </a>
+            <a href="#bagian-showreel" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
+              4. Showreel ({showreelVideos.length})
             </a>
           </div>
         </div>
@@ -1637,6 +1707,127 @@ export function SimpleAdminEditor({
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* ============================================================
+            BAGIAN 4 — SHOWREEL & VIDEO YOUTUBE KHUSUS HALAMAN /SHOWREEL
+        ============================================================ */}
+        <section id="bagian-showreel" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-meta text-ink-muted">
+                04 / HALAMAN SHOWREEL &amp; VIDEO YOUTUBE
+              </p>
+              <h2 className="text-editorial-h2 mt-1 text-ink">
+                Kelola Video Showreel YouTube
+              </h2>
+            </div>
+            <Link
+              href="/id/showreel"
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink hover:bg-ink hover:text-accent"
+            >
+              <span>Lihat Halaman Showreel</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="space-y-5 rounded-[26px] border border-border bg-surface-elevated p-5 md:p-6">
+            <p className="text-xs leading-relaxed text-ink-secondary">
+              Tambahkan video YouTube khusus untuk halaman <strong>Showreel</strong> di sini (otomatis digabungkan dengan video motion Hero dan link YouTube pada proyek Portofolio).
+            </p>
+
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+              <div className="md:col-span-4">
+                <label className="text-meta block text-ink-muted">Judul Video</label>
+                <input
+                  type="text"
+                  placeholder="Contoh: Corporate Film Company Profile"
+                  value={showreelDraft.title}
+                  onChange={(e) =>
+                    setShowreelDraft((prev) => ({ ...prev, title: e.target.value }))
+                  }
+                  className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm"
+                />
+              </div>
+              <div className="md:col-span-3">
+                <label className="text-meta block text-ink-muted">Klien (Opsional)</label>
+                <input
+                  type="text"
+                  placeholder="Contoh: Bank Jago / BUMA"
+                  value={showreelDraft.client}
+                  onChange={(e) =>
+                    setShowreelDraft((prev) => ({ ...prev, client: e.target.value }))
+                  }
+                  className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm"
+                />
+              </div>
+              <div className="md:col-span-5">
+                <label className="text-meta block text-ink-muted">Link YouTube</label>
+                <div className="mt-1 flex gap-2">
+                  <input
+                    type="url"
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    value={showreelDraft.url}
+                    onChange={(e) =>
+                      setShowreelDraft((prev) => ({ ...prev, url: e.target.value }))
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        handleAddShowreelVideo();
+                      }
+                    }}
+                    className="flex-1 rounded-xl border border-border bg-bg px-3 py-2 font-mono text-xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddShowreelVideo}
+                    disabled={busyId === "showreel-add"}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-ink hover:bg-accent/90 disabled:opacity-50"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>
+                      {busyId === "showreel-add" ? "Menyimpan..." : "Tambah"}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {showreelVideos.length > 0 ? (
+              <div className="space-y-2 border-t border-border/70 pt-4">
+                {showreelVideos.map((v, idx) => (
+                  <div
+                    key={`${v.url}-${idx}`}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-bg px-4 py-3"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-ink">
+                        {idx + 1}. {v.title}{" "}
+                        {v.client ? (
+                          <span className="font-mono text-[11px] font-normal text-ink-muted">
+                            — {v.client}
+                          </span>
+                        ) : null}
+                      </p>
+                      <p className="truncate font-mono text-[11px] text-ink-secondary">
+                        {v.url}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveShowreelVideo(idx)}
+                      aria-label={`Hapus video ${v.title}`}
+                      className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs text-ink-muted hover:border-error hover:text-error"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                      <span>Hapus</span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : null}
           </div>
         </section>
       </main>

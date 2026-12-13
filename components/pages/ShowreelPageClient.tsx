@@ -51,16 +51,27 @@ export function ShowreelPageClient() {
     (m) => m.type === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(m.url)
   );
 
-  const youtubeEntries = projects.flatMap((project) =>
+  const standaloneYouTube = (hp.showreelVideos ?? []).map((v, idx) => ({
+    url: v.url,
+    ytId: extractYouTubeId(v.url),
+    projectTitle: v.title,
+    clientName: v.client || "PT Warna Timur Kreasindo",
+    slug: null as string | null,
+    key: `showreel-${idx}-${v.url}`,
+  }));
+
+  const projectYouTube = projects.flatMap((project) =>
     (project.videoUrls ?? []).map((url, idx) => ({
       url,
       ytId: extractYouTubeId(url),
       projectTitle: project.title,
       clientName: project.clientName,
-      slug: project.slug,
+      slug: project.slug as string | null,
       key: `${project.id}-${idx}`,
     }))
   );
+
+  const youtubeEntries = [...standaloneYouTube, ...projectYouTube];
 
   return (
     <PageShell locale={locale}>
@@ -161,12 +172,18 @@ export function ShowreelPageClient() {
                             <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-dark-muted">
                               {item.clientName}
                             </p>
-                            <Link
-                              href={`/${locale}/work/${item.slug}`}
-                              className="mt-0.5 block font-[family-name:var(--font-display)] text-lg font-semibold text-dark-ink hover:text-accent"
-                            >
-                              {item.projectTitle}
-                            </Link>
+                            {item.slug ? (
+                              <Link
+                                href={`/${locale}/work/${item.slug}`}
+                                className="mt-0.5 block font-[family-name:var(--font-display)] text-lg font-semibold text-dark-ink hover:text-accent"
+                              >
+                                {item.projectTitle}
+                              </Link>
+                            ) : (
+                              <p className="mt-0.5 font-[family-name:var(--font-display)] text-lg font-semibold text-dark-ink">
+                                {item.projectTitle}
+                              </p>
+                            )}
                           </div>
                           <a
                             href={item.url}

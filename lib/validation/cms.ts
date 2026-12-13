@@ -161,6 +161,15 @@ export const homepageContentSchema = z.object({
       })
     )
     .optional(),
+  showreelVideos: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1).max(160),
+        client: z.string().trim().max(120).optional(),
+        url: z.string().trim().min(1),
+      })
+    )
+    .optional(),
 });
 
 export const siteSettingsSchema = z.object({

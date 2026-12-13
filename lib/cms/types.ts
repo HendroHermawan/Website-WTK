@@ -85,6 +85,12 @@ export interface CmsHeroMediaItem {
   alt?: string;
 }
 
+export interface CmsShowreelVideo {
+  title: string;
+  client?: string;
+  url: string;
+}
+
 export interface CmsHomepageContent {
   heroEyebrow: string;
   heroHeadlineLine1: string;
@@ -102,6 +108,7 @@ export interface CmsHomepageContent {
   ctaSubcopy: string;
   ctaImageUrl: string;
   clients?: CmsClientLogo[];
+  showreelVideos?: CmsShowreelVideo[];
 }
 
 export interface CmsSiteSettings {
