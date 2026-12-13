@@ -871,15 +871,15 @@
       ],
       "studioHeadlineLine1": "A CREATIVE SPACE",
       "studioHeadlineLine2": "FOR BOLD IDEAS.",
-      "studioLead": "PT Warna Timur Kreasindo (WTK) is a multidisciplinary creative innovation space uniting strategic rigor with contemporary visual storytelling.",
+      "studioLead": "Warna Timur Kreasindo (WTK) is a multidisciplinary creative innovation space uniting strategic rigor with contemporary visual storytelling.",
       "studioBody": "We partner with corporate teams, institutions, and growing businesses to shape enduring brand identities, editorial systems, photography, films, and campaigns.",
-      "studioImageUrl": "/images/studio-sculptural-wtk.jpg",
-      "studioPageImageUrl": "/images/studio-about.jpg",
+      "studioImageUrl": "/api/uploads/1797169185702-1600x1100_01.jpg",
+      "studioPageImageUrl": "/api/uploads/1797169351301-1920x820_01.jpg",
       "studioPhilosophyHeading": "Where strategic clarity meets expressive art direction.",
       "ctaHeadlineTop": "HAVE A GOOD IDEA?",
       "ctaHeadlineHighlight": "LET'S MAKE IT HAPPEN.",
       "ctaSubcopy": "Partner with WTK to shape your next brand identity, campaign, film, or visual communication initiative.",
-      "ctaImageUrl": "/images/cta-dark-sculpture.jpg",
+      "ctaImageUrl": "/api/uploads/1797169458010-1600x1000-01.jpg",
       "clients": [
         {
           "name": "Bank Indonesia",
@@ -1027,9 +1027,49 @@
         }
       ]
     },
-    "updatedAt": "2026-12-13T13:25:42.132Z"
+    "updatedAt": "2026-12-13T13:44:18.079Z"
   },
   "media": [
+    {
+      "id": "local-media-1797169458024",
+      "fileName": "1600x1000 01.jpg",
+      "storagePath": "public/images/uploads/1797169458010-1600x1000-01.jpg",
+      "publicUrl": "/api/uploads/1797169458010-1600x1000-01.jpg",
+      "altText": "Banner CTA",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 1077343,
+      "createdAt": "2026-12-13T13:44:18.024Z"
+    },
+    {
+      "id": "local-media-1797169351328",
+      "fileName": "1920x820_01.jpg",
+      "storagePath": "public/images/uploads/1797169351301-1920x820_01.jpg",
+      "publicUrl": "/api/uploads/1797169351301-1920x820_01.jpg",
+      "altText": "Halaman Studio",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 1501599,
+      "createdAt": "2026-12-13T13:42:31.328Z"
+    },
+    {
+      "id": "local-media-1797169185710",
+      "fileName": "1600x1100_01.jpg",
+      "storagePath": "public/images/uploads/1797169185702-1600x1100_01.jpg",
+      "publicUrl": "/api/uploads/1797169185702-1600x1100_01.jpg",
+      "altText": "Studio",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 254081,
+      "createdAt": "2026-12-13T13:39:45.710Z"
+    },
+    {
+      "id": "local-media-1797169078877",
+      "fileName": "JENDELA KLOTOK.jpg",
+      "storagePath": "public/images/uploads/1797169078824-jendela-klotok.jpg",
+      "publicUrl": "/api/uploads/1797169078824-jendela-klotok.jpg",
+      "altText": "Studio",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 4954124,
+      "createdAt": "2026-12-13T13:37:58.878Z"
+    },
     {
       "id": "local-media-1797168328095",
       "fileName": "IMG_5887.jpeg",
