@@ -1,0 +1,850 @@
+"use client";
+
+import { useState, type ChangeEvent } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  Save,
+  Upload,
+  Plus,
+  Trash2,
+  ArrowUpRight,
+  Check,
+  Download,
+} from "lucide-react";
+import { PROJECT_CATEGORIES, type ProjectCategory } from "@/data/projects";
+import type {
+  CmsProject,
+  CmsService,
+  CmsJournalArticle,
+  CmsSiteSettings,
+  PublishStatus,
+} from "@/lib/cms/types";
+
+interface SimpleAdminEditorProps {
+  mode: "local" | "supabase";
+  initialProjects: CmsProject[];
+  initialServices: CmsService[];
+  initialJournal: CmsJournalArticle[];
+  initialSettings: CmsSiteSettings;
+}
+
+const CATEGORIES = PROJECT_CATEGORIES.filter(
+  (c): c is ProjectCategory => c !== "All"
+);
+
+export function SimpleAdminEditor({
+  mode,
+  initialProjects,
+  initialServices,
+  initialJournal,
+  initialSettings,
+}: SimpleAdminEditorProps) {
+  const [settings, setSettings] = useState<CmsSiteSettings>(initialSettings);
+  const [projects, setProjects] = useState<CmsProject[]>(initialProjects);
+  const [journal, setJournal] = useState<CmsJournalArticle[]>(initialJournal);
+  const [services, setServices] = useState<CmsService[]>(initialServices);
+
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const notify = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 3500);
+  };
+
+  // Direct 1-click image upload helper (no Copy/Paste URL needed!)
+  const uploadImageFile = async (
+    file: File,
+    altText: string
+  ): Promise<string | null> => {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("altText", altText);
+
+    const res = await fetch("/api/admin/media", {
+      method: "POST",
+      body: formData,
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      notify(json.error || "Gagal mengunggah gambar (maksimal 5MB, JPG/PNG/WebP).");
+      return null;
+    }
+    return json.data?.public_url || null;
+  };
+
+  // --- SAVE CONTACT & STUDIO INFO ---
+  const handleSaveSettings = async () => {
+    setBusyId("settings");
+    try {
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "settings", payload: settings }),
+      });
+      if (!res.ok) {
+        notify("Gagal menyimpan informasi kontak. Periksa kembali isian.");
+        return;
+      }
+      notify("Informasi kontak & studio berhasil disimpan!");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  // --- PROJECT HANDLERS ---
+  const updateProjectField = <K extends keyof CmsProject>(
+    id: string,
+    field: K,
+    value: CmsProject[K]
+  ) => {
+    setProjects((prev) =>
+      prev.map((p) => (p.id === id ? { ...p, [field]: value } : p))
+    );
+  };
+
+  const handleProjectPhotoChange = async (
+    project: CmsProject,
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setBusyId(`img-${project.id}`);
+    try {
+      const newUrl = await uploadImageFile(file, project.title || file.name);
+      if (!newUrl) return;
+      const updated: CmsProject = { ...project, coverImageUrl: newUrl };
+      updateProjectField(project.id, "coverImageUrl", newUrl);
+      // Auto-save project immediately after photo swap!
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "project", payload: updated }),
+      });
+      if (res.ok) {
+        notify("Foto proyek langsung diganti dan tersimpan!");
+      }
+    } finally {
+      setBusyId(null);
+      e.target.value = "";
+    }
+  };
+
+  const handleSaveProject = async (project: CmsProject) => {
+    setBusyId(project.id);
+    try {
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "project", payload: project }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        notify(json.error || "Gagal menyimpan proyek. Pastikan judul, klien, & ringkasan terisi.");
+        return;
+      }
+      if (json.data?.id) {
+        setProjects((prev) =>
+          prev.map((p) => (p.id === project.id ? { ...project, id: json.data.id } : p))
+        );
+      }
+      notify(`Proyek "${project.title}" berhasil disimpan!`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleAddProject = () => {
+    const nextNum = projects.length + 1;
+    const blank: CmsProject = {
+      id: `wtk-proj-${Date.now()}`,
+      slug: `proyek-wtk-${nextNum}-${Date.now().toString().slice(-4)}`,
+      indexCode: String(nextNum).padStart(2, "0"),
+      sortOrder: nextNum,
+      title: "Judul Proyek Baru",
+      clientName: "Nama Klien",
+      sector: "Korporasi",
+      category: "Branding & Identity",
+      year: "2026",
+      summary: "Tulis ringkasan singkat mengenai proyek ini di sini.",
+      overview: "",
+      backgroundChallenge: [],
+      creativeStrategy: { headline: "", points: [] },
+      visualExploration: { summary: "", pillars: [], images: [] },
+      finalOutcome: { summary: "", highlights: [] },
+      deliverables: ["Brand Identity"],
+      coverImageUrl: "/images/wtk/portfolio/bni-backdrop.jpg",
+      coverAlt: "Foto proyek WTK",
+      aspect: "16/10",
+      gallery: [],
+      featured: true,
+      isDemo: false,
+      seoTitle: "",
+      seoDescription: "",
+      seoOgImage: "",
+      status: "published",
+    };
+    setProjects((prev) => [blank, ...prev]);
+    notify("Kartu proyek baru ditambahkan — silakan ganti foto & teks, lalu klik Simpan.");
+  };
+
+  const handleDeleteProject = async (project: CmsProject) => {
+    setBusyId(`del-${project.id}`);
+    try {
+      await fetch("/api/admin/content", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "project", id: project.id }),
+      });
+      setProjects((prev) => prev.filter((p) => p.id !== project.id));
+      notify(`Proyek "${project.title}" dihapus.`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  // --- JOURNAL HANDLERS ---
+  const updateArticleField = <K extends keyof CmsJournalArticle>(
+    id: string,
+    field: K,
+    value: CmsJournalArticle[K]
+  ) => {
+    setJournal((prev) =>
+      prev.map((a) => (a.id === id ? { ...a, [field]: value } : a))
+    );
+  };
+
+  const handleArticlePhotoChange = async (
+    article: CmsJournalArticle,
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setBusyId(`img-${article.id}`);
+    try {
+      const newUrl = await uploadImageFile(file, article.title || file.name);
+      if (!newUrl) return;
+      const updated = { ...article, coverImageUrl: newUrl };
+      updateArticleField(article.id, "coverImageUrl", newUrl);
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "journal", payload: updated }),
+      });
+      if (res.ok) {
+        notify("Foto artikel langsung diganti dan tersimpan!");
+      }
+    } finally {
+      setBusyId(null);
+      e.target.value = "";
+    }
+  };
+
+  const handleSaveArticle = async (article: CmsJournalArticle) => {
+    setBusyId(article.id);
+    try {
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "journal", payload: article }),
+      });
+      if (!res.ok) {
+        notify("Gagal menyimpan artikel. Pastikan judul, ringkasan, dan isi terisi.");
+        return;
+      }
+      notify(`Artikel "${article.title}" berhasil disimpan!`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  // --- SERVICE HANDLERS ---
+  const handleSaveService = async (service: CmsService) => {
+    setBusyId(service.id);
+    try {
+      const res = await fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "service", payload: service }),
+      });
+      if (!res.ok) {
+        notify("Gagal menyimpan layanan.");
+        return;
+      }
+      notify(`Layanan "${service.title}" berhasil disimpan!`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleBackup = async () => {
+    const res = await fetch("/api/admin/backup");
+    if (!res.ok) return;
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `wtk-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    notify("Backup data berhasil diunduh.");
+  };
+
+  return (
+    <div className="min-h-screen bg-bg pb-24 text-ink">
+      {/* Sticky Minimalist Header */}
+      <header className="sticky top-0 z-30 border-b border-border bg-bg/95 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex items-center gap-3">
+            <Image
+              src="/images/wtk/logo/wtk-logo-fc.png"
+              alt="WTK"
+              width={110}
+              height={32}
+              className="h-7 w-auto object-contain"
+            />
+            <span className="hidden h-4 w-px bg-border sm:inline-block" />
+            <span className="hidden text-sm font-medium text-ink sm:inline">
+              Editor Konten (1 Halaman)
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-ink">
+              <Check className="h-3 w-3" />
+              <span>{mode === "supabase" ? "Cloud Aktif" : "Simpan Otomatis"}</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleBackup}
+              className="hidden items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3.5 py-1.5 text-xs font-medium text-ink hover:border-ink sm:inline-flex"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Backup</span>
+            </button>
+            <Link
+              href="/id"
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-medium text-bg hover:bg-ink/90"
+            >
+              <span>Lihat Website</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Floating Success Toast */}
+      {toast ? (
+        <div className="fixed bottom-6 right-6 z-50 rounded-full border border-ink bg-ink px-5 py-3 text-xs font-medium text-accent shadow-xl">
+          {toast}
+        </div>
+      ) : null}
+
+      <main className="mx-auto max-w-6xl space-y-14 px-4 pt-10 sm:px-6">
+        {/* Quick Guide Banner */}
+        <div className="rounded-[24px] border border-border bg-surface-elevated p-5 sm:p-6">
+          <p className="text-sm font-semibold text-ink">
+            Cara Edit Super Mudah (Semua di Halaman Ini):
+          </p>
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+            1. Klik <strong>Ganti Foto</strong> langsung di bawah gambar mana saja untuk mengunggah foto baru dari komputer Anda.{" "}
+            2. Ubah teks langsung di kotaknya, lalu klik <strong>Simpan</strong>.{" "}
+            3. Setelah selesai, klik ganda{" "}
+            <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-xs text-ink">
+              PUBLISH-TO-ONLINE.bat
+            </code>{" "}
+            untuk menayangkan ke <strong>website-wtk.vercel.app</strong>.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
+            <a href="#bagian-kontak" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
+              1. Kontak &amp; Studio
+            </a>
+            <a href="#bagian-portofolio" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
+              2. Portofolio ({projects.length})
+            </a>
+            <a href="#bagian-jurnal" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
+              3. Artikel Jurnal ({journal.length})
+            </a>
+            <a href="#bagian-layanan" className="rounded-full bg-surface px-3.5 py-1.5 hover:bg-accent">
+              4. Layanan ({services.length})
+            </a>
+          </div>
+        </div>
+
+        {/* ============================================================
+            BAGIAN 1 — INFORMASI KONTAK & STUDIO
+        ============================================================ */}
+        <section id="bagian-kontak" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-meta text-ink-muted">01 / KONTAK &amp; STUDIO</p>
+              <h2 className="text-editorial-h2 mt-1 text-ink">
+                Informasi Kontak &amp; Alamat WTK
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={handleSaveSettings}
+              disabled={busyId === "settings"}
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-bg hover:bg-ink/90 disabled:opacity-50"
+            >
+              <Save className="h-3.5 w-3.5 text-accent" />
+              <span>
+                {busyId === "settings" ? "Menyimpan..." : "Simpan Info Kontak"}
+              </span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 rounded-[26px] border border-border bg-surface-elevated p-6 sm:grid-cols-2">
+            <div>
+              <label className="text-meta block text-ink-muted">Email Bisnis</label>
+              <input
+                type="text"
+                value={settings.email}
+                onChange={(e) =>
+                  setSettings({ ...settings, email: e.target.value })
+                }
+                className="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label className="text-meta block text-ink-muted">
+                No. Telepon / WhatsApp
+              </label>
+              <input
+                type="text"
+                value={settings.phone}
+                onChange={(e) =>
+                  setSettings({ ...settings, phone: e.target.value })
+                }
+                className="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-meta block text-ink-muted">Alamat Studio</label>
+              <input
+                type="text"
+                value={settings.address}
+                onChange={(e) =>
+                  setSettings({ ...settings, address: e.target.value })
+                }
+                className="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label className="text-meta block text-ink-muted">Jam Operasional</label>
+              <input
+                type="text"
+                value={settings.operatingHours}
+                onChange={(e) =>
+                  setSettings({ ...settings, operatingHours: e.target.value })
+                }
+                className="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label className="text-meta block text-ink-muted">Tagline Studio</label>
+              <input
+                type="text"
+                value={settings.tagline}
+                onChange={(e) =>
+                  setSettings({ ...settings, tagline: e.target.value })
+                }
+                className="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            BAGIAN 2 — PORTOFOLIO (FOTO + TEKS DALAM 1 KARTU)
+        ============================================================ */}
+        <section id="bagian-portofolio" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-meta text-ink-muted">02 / PORTOFOLIO</p>
+              <h2 className="text-editorial-h2 mt-1 text-ink">
+                Foto &amp; Keterangan Proyek
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={handleAddProject}
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-semibold text-ink hover:bg-accent/90"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Tambah Proyek Baru</span>
+            </button>
+          </div>
+
+          <div className="space-y-6">
+            {projects.map((project) => (
+              <div
+                key={project.id}
+                className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6"
+              >
+                {/* Kiri: Preview Foto + Tombol Ganti Foto Langsung */}
+                <div className="space-y-3 md:col-span-4">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface">
+                    <Image
+                      src={project.coverImageUrl}
+                      alt={project.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 320px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
+                    <Upload className="h-3.5 w-3.5" />
+                    <span>
+                      {busyId === `img-${project.id}`
+                        ? "Mengunggah Foto..."
+                        : "Ganti Foto Proyek"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/avif"
+                      onChange={(e) => handleProjectPhotoChange(project, e)}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+
+                {/* Kanan: Edit Semua Keterangan Langsung */}
+                <div className="space-y-4 md:col-span-8">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="sm:col-span-2">
+                      <label className="text-meta block text-ink-muted">
+                        Judul Proyek
+                      </label>
+                      <input
+                        type="text"
+                        value={project.title}
+                        onChange={(e) =>
+                          updateProjectField(project.id, "title", e.target.value)
+                        }
+                        className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-medium"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-meta block text-ink-muted">
+                        Nama Klien
+                      </label>
+                      <input
+                        type="text"
+                        value={project.clientName}
+                        onChange={(e) =>
+                          updateProjectField(
+                            project.id,
+                            "clientName",
+                            e.target.value
+                          )
+                        }
+                        className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm"
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="text-meta block text-ink-muted">
+                          Kategori
+                        </label>
+                        <select
+                          value={project.category}
+                          onChange={(e) =>
+                            updateProjectField(
+                              project.id,
+                              "category",
+                              e.target.value as ProjectCategory
+                            )
+                          }
+                          className="mt-1 w-full rounded-xl border border-border bg-bg px-2.5 py-2 text-xs"
+                        >
+                          {CATEGORIES.map((c) => (
+                            <option key={c} value={c}>
+                              {c}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="text-meta block text-ink-muted">
+                          Tahun
+                        </label>
+                        <input
+                          type="text"
+                          value={project.year}
+                          onChange={(e) =>
+                            updateProjectField(project.id, "year", e.target.value)
+                          }
+                          className="mt-1 w-full rounded-xl border border-border bg-bg px-3 py-2 text-xs"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-meta block text-ink-muted">
+                      Keterangan / Deskripsi Proyek
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={project.summary}
+                      onChange={(e) =>
+                        updateProjectField(project.id, "summary", e.target.value)
+                      }
+                      className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3">
+                    <div className="flex flex-wrap items-center gap-4">
+                      <select
+                        aria-label="Status proyek"
+                        value={project.status}
+                        onChange={(e) =>
+                          updateProjectField(
+                            project.id,
+                            "status",
+                            e.target.value as PublishStatus
+                          )
+                        }
+                        className="rounded-full border border-border bg-bg px-3 py-1.5 font-mono text-[11px] uppercase"
+                      >
+                        <option value="published">Tayang (Published)</option>
+                        <option value="draft">Sembunyikan (Draft)</option>
+                      </select>
+                      <label className="inline-flex items-center gap-2 text-xs text-ink">
+                        <input
+                          type="checkbox"
+                          checked={project.featured}
+                          onChange={(e) =>
+                            updateProjectField(
+                              project.id,
+                              "featured",
+                              e.target.checked
+                            )
+                          }
+                          className="h-4 w-4 accent-ink"
+                        />
+                        <span>Tampil di Homepage</span>
+                      </label>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteProject(project)}
+                        disabled={busyId === `del-${project.id}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-2 text-xs text-ink-muted hover:border-error hover:text-error"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Hapus</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSaveProject(project)}
+                        disabled={busyId === project.id}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-xs font-semibold text-bg hover:bg-ink/90 disabled:opacity-50"
+                      >
+                        <Save className="h-3.5 w-3.5 text-accent" />
+                        <span>
+                          {busyId === project.id ? "Menyimpan..." : "Simpan"}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ============================================================
+            BAGIAN 3 — ARTIKEL JURNAL (FOTO + TEKS DALAM 1 KARTU)
+        ============================================================ */}
+        <section id="bagian-jurnal" className="scroll-mt-24 space-y-5">
+          <div>
+            <p className="text-meta text-ink-muted">03 / ARTIKEL &amp; JURNAL</p>
+            <h2 className="text-editorial-h2 mt-1 text-ink">
+              Foto &amp; Isi Artikel Jurnal
+            </h2>
+          </div>
+
+          <div className="space-y-6">
+            {journal.map((article) => (
+              <div
+                key={article.id}
+                className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6"
+              >
+                <div className="space-y-3 md:col-span-4">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-surface">
+                    <Image
+                      src={article.coverImageUrl}
+                      alt={article.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 320px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
+                    <Upload className="h-3.5 w-3.5" />
+                    <span>
+                      {busyId === `img-${article.id}`
+                        ? "Mengunggah Foto..."
+                        : "Ganti Foto Artikel"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/avif"
+                      onChange={(e) => handleArticlePhotoChange(article, e)}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+
+                <div className="space-y-4 md:col-span-8">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div className="sm:col-span-2">
+                      <label className="text-meta block text-ink-muted">
+                        Judul Artikel
+                      </label>
+                      <input
+                        type="text"
+                        value={article.title}
+                        onChange={(e) =>
+                          updateArticleField(article.id, "title", e.target.value)
+                        }
+                        className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-medium"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-meta block text-ink-muted">
+                        Kategori
+                      </label>
+                      <input
+                        type="text"
+                        value={article.category}
+                        onChange={(e) =>
+                          updateArticleField(
+                            article.id,
+                            "category",
+                            e.target.value
+                          )
+                        }
+                        className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-meta block text-ink-muted">
+                      Ringkasan Singkat
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={article.excerpt}
+                      onChange={(e) =>
+                        updateArticleField(article.id, "excerpt", e.target.value)
+                      }
+                      className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3">
+                    <select
+                      aria-label="Status artikel"
+                      value={article.status}
+                      onChange={(e) =>
+                        updateArticleField(
+                          article.id,
+                          "status",
+                          e.target.value as PublishStatus
+                        )
+                      }
+                      className="rounded-full border border-border bg-bg px-3 py-1.5 font-mono text-[11px] uppercase"
+                    >
+                      <option value="published">Tayang (Published)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      onClick={() => handleSaveArticle(article)}
+                      disabled={busyId === article.id}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-xs font-semibold text-bg hover:bg-ink/90 disabled:opacity-50"
+                    >
+                      <Save className="h-3.5 w-3.5 text-accent" />
+                      <span>
+                        {busyId === article.id ? "Menyimpan..." : "Simpan Artikel"}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ============================================================
+            BAGIAN 4 — LAYANAN STUDIO
+        ============================================================ */}
+        <section id="bagian-layanan" className="scroll-mt-24 space-y-5">
+          <div>
+            <p className="text-meta text-ink-muted">04 / LAYANAN STUDIO</p>
+            <h2 className="text-editorial-h2 mt-1 text-ink">
+              Daftar 6 Layanan Utama
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {services.map((svc) => (
+              <div
+                key={svc.id}
+                className="space-y-3 rounded-[24px] border border-border bg-surface-elevated p-5"
+              >
+                <input
+                  type="text"
+                  value={svc.title}
+                  onChange={(e) =>
+                    setServices((prev) =>
+                      prev.map((s) =>
+                        s.id === svc.id ? { ...s, title: e.target.value } : s
+                      )
+                    )
+                  }
+                  className="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                />
+                <textarea
+                  rows={2}
+                  value={svc.summary}
+                  onChange={(e) =>
+                    setServices((prev) =>
+                      prev.map((s) =>
+                        s.id === svc.id ? { ...s, summary: e.target.value } : s
+                      )
+                    )
+                  }
+                  className="w-full rounded-xl border border-border bg-bg p-3 text-xs leading-relaxed"
+                />
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => handleSaveService(svc)}
+                    disabled={busyId === svc.id}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-bg hover:bg-ink/90"
+                  >
+                    <Save className="h-3 w-3 text-accent" />
+                    <span>{busyId === svc.id ? "Menyimpan..." : "Simpan"}</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}

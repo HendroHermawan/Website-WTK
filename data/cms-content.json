@@ -789,9 +789,9 @@
     "legalName": "PT Warna Timur Kreasindo",
     "shortName": "WTK",
     "tagline": "Creative Innovation Space",
-    "email": "hello@[placeholder-wtk-domain].com",
-    "phone": "+62 [Placeholder Phone]",
-    "address": "[Placeholder Studio Address], Indonesia",
+    "email": "warnatimurkreasindo@gmail.com",
+    "phone": "+62 8138 4333 404",
+    "address": "Jl. Pandawa, Blok F No. 1, Griya PGRI Ciampea Endah, Ciampea, Kab. Bogor 16620, Indonesia",
     "operatingHours": "Mon — Fri, 09:00 — 18:00 WIB",
     "socials": [
       {
@@ -811,9 +811,20 @@
     "seoTitleTemplate": "%s — PT Warna Timur Kreasindo (WTK)",
     "seoDefaultDescription": "PT Warna Timur Kreasindo (WTK) is a creative design studio transforming ideas into compelling visual experiences, brands, and communication.",
     "seoDefaultOgImage": "/images/hero-studio.jpg",
-    "canonicalUrl": "https://[placeholder-wtk-domain].com"
+    "canonicalUrl": "https://[placeholder-wtk-domain].com",
+    "updatedAt": "2026-12-13T10:04:01.695Z"
   },
   "media": [
+    {
+      "id": "local-media-1797156374594",
+      "fileName": "PRESENTATION TEMPLATE.jpg",
+      "storagePath": "public/images/uploads/1797156374591-presentation-template.jpg",
+      "publicUrl": "/images/uploads/1797156374591-presentation-template.jpg",
+      "altText": "PRESENTATION TEMPLATE.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 608317,
+      "createdAt": "2026-12-13T10:06:14.594Z"
+    },
     {
       "id": "wtk-media-logo",
       "fileName": "wtk-logo-fc.png",

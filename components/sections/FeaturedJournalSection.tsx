@@ -11,6 +11,7 @@ import { EditorialImage } from "@/components/motion/EditorialImage";
 import type { JournalArticle } from "@/data/homepage";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { useCmsJournal } from "@/components/cms/CmsLiveProvider";
 
 interface FeaturedJournalSectionProps {
   locale?: Locale;
@@ -20,11 +21,25 @@ export function FeaturedJournalSection({
   locale = DEFAULT_LOCALE,
 }: FeaturedJournalSectionProps) {
   const dict = getDictionary(locale);
+  const liveJournal = useCmsJournal();
   const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(
     null
   );
 
-  const [featured, ...secondary] = dict.journal.articles;
+  const articles: JournalArticle[] = liveJournal.map((a) => ({
+    id: a.id,
+    index: a.indexCode,
+    category: a.category,
+    date: a.publishedLabel || "2026",
+    readTime: a.readTime,
+    title: a.title,
+    excerpt: a.excerpt,
+    body: a.body,
+    image: a.coverImageUrl,
+    imageAlt: a.coverAlt || a.title,
+  }));
+
+  const [featured, ...secondary] = articles;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

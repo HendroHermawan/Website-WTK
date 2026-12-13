@@ -14,7 +14,8 @@ import {
   type ProjectCategory,
 } from "@/data/projects";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
-import { getDictionary, getLocalizedProjects } from "@/lib/i18n/dictionaries";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { useCmsProjects } from "@/components/cms/CmsLiveProvider";
 
 interface WorkIndexClientProps {
   locale?: Locale;
@@ -24,7 +25,7 @@ export function WorkIndexClient({
   locale = DEFAULT_LOCALE,
 }: WorkIndexClientProps) {
   const dict = getDictionary(locale);
-  const projects = getLocalizedProjects(locale);
+  const projects = useCmsProjects();
   const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>(
     "All"
   );
@@ -190,8 +191,8 @@ export function WorkIndexClient({
                           className={`relative w-full overflow-hidden rounded-[28px] bg-surface ${aspectClass}`}
                         >
                           <EditorialImage
-                            src={project.coverImage}
-                            alt={project.coverAlt}
+                            src={project.coverImageUrl}
+                            alt={project.coverAlt || project.title}
                             fill
                             priority={idx < 2}
                             immediate={idx < 2}
@@ -221,7 +222,7 @@ export function WorkIndexClient({
                         {/* Metadata Row */}
                         <div className="editorial-rule-hover mt-5 flex items-center justify-between border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                           <span>
-                            {project.index} /{" "}
+                            {project.indexCode} /{" "}
                             {dict.workPage.categoryLabels[project.category]}
                           </span>
                           <span>{project.year}</span>
@@ -234,7 +235,7 @@ export function WorkIndexClient({
                               {project.title}
                             </h2>
                             <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-                              {project.client}
+                              {project.clientName}
                             </p>
                             <p className="mt-3 max-w-[50ch] text-sm leading-relaxed text-ink-secondary">
                               {project.summary}

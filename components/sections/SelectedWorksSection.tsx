@@ -6,7 +6,8 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
-import { getDictionary, getLocalizedProjects } from "@/lib/i18n/dictionaries";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { useCmsProjects } from "@/components/cms/CmsLiveProvider";
 
 interface SelectedWorksSectionProps {
   locale?: Locale;
@@ -16,7 +17,7 @@ export function SelectedWorksSection({
   locale = DEFAULT_LOCALE,
 }: SelectedWorksSectionProps) {
   const dict = getDictionary(locale);
-  const allProjects = getLocalizedProjects(locale);
+  const allProjects = useCmsProjects();
   const featuredProjects = allProjects.filter((p) => p.featured);
 
   return (
@@ -76,8 +77,8 @@ export function SelectedWorksSection({
                     className={`relative w-full overflow-hidden rounded-[28px] bg-surface ${aspectClass}`}
                   >
                     <EditorialImage
-                      src={project.coverImage}
-                      alt={project.coverAlt}
+                      src={project.coverImageUrl}
+                      alt={project.coverAlt || project.title}
                       fill
                       sizes={
                         isWide
@@ -118,7 +119,7 @@ export function SelectedWorksSection({
                       {project.title}
                     </h3>
                     <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-                      {project.client}
+                      {project.clientName}
                     </p>
                     <p className="mt-2.5 max-w-[52ch] text-sm leading-relaxed text-ink-secondary">
                       {project.summary}

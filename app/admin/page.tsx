@@ -3,10 +3,10 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/cms/auth";
 import { getAdminSnapshot } from "@/lib/cms/repository";
-import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
+import { SimpleAdminEditor } from "@/components/admin/SimpleAdminEditor";
 
 export const metadata: Metadata = {
-  title: "Admin CMS",
+  title: "Admin Editor",
   robots: { index: false, follow: false },
 };
 
@@ -21,15 +21,12 @@ async function AdminGate() {
   const snapshot = await getAdminSnapshot();
 
   return (
-    <AdminDashboardClient
+    <SimpleAdminEditor
       mode={snapshot.mode}
-      adminEmail={session.email ?? null}
       initialProjects={snapshot.projects}
       initialServices={snapshot.services}
       initialJournal={snapshot.journal}
       initialSettings={snapshot.settings}
-      initialMedia={snapshot.media}
-      initialInquiries={snapshot.inquiries}
     />
   );
 }
@@ -39,7 +36,7 @@ export default function AdminPage() {
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center bg-bg font-mono text-xs uppercase tracking-[0.1em] text-ink-muted">
-          Loading WTK CMS...
+          Memuat Editor Konten WTK...
         </div>
       }
     >
