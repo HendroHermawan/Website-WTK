@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -85,7 +86,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          <BackToTopButton />
+        </MotionProvider>
       </body>
     </html>
   );
