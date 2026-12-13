@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SITE_INFO } from "@/data/homepage";
@@ -37,22 +38,16 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
     <footer className="bg-dark-bg text-dark-ink">
       <Container>
         <div className="grid grid-cols-1 gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-24">
-          {/* Column 1 — WTK Brand Identity */}
+          {/* Column 1 — Official WTK Brand Identity */}
           <div className="lg:col-span-4">
             <Link href={`/${locale}`} className="inline-flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent text-sm text-ink"
-              >
-                ✦
-              </span>
-              <span className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-[-0.04em] text-dark-ink">
-                {SITE_INFO.shortName}
-              </span>
-              <span className="h-4 w-px bg-dark-border" />
-              <span className="text-meta text-dark-muted">
-                {dict.brandTagline}
-              </span>
+              <Image
+                src="/images/wtk/logo/wtk-logo-white-letter.png"
+                alt="PT Warna Timur Kreasindo (WTK)"
+                width={168}
+                height={48}
+                className="h-10 w-auto object-contain"
+              />
             </Link>
             <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-dark-muted">
               {dict.footer.description}

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
@@ -87,30 +88,25 @@ export function SiteHeader({
       >
         <Container>
           <div className="flex h-[76px] items-center justify-between gap-4">
-            {/* Left — WTK Mark & Wordmark */}
+            {/* Left — Official WTK Logo */}
             <Link
               href={`/${locale}`}
               onClick={() => setMobileOpen(false)}
               className="group flex items-center gap-2.5 focus-visible:outline-none"
               aria-label="PT Warna Timur Kreasindo Home"
             >
-              <span
-                aria-hidden="true"
-                className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs transition-transform duration-300 group-hover:rotate-45 ${
+              <Image
+                src={
                   mobileOpen
-                    ? "bg-accent text-ink"
-                    : "bg-ink text-accent"
-                }`}
-              >
-                ✦
-              </span>
-              <span
-                className={`font-[family-name:var(--font-display)] text-lg font-semibold tracking-[-0.04em] transition-colors ${
-                  mobileOpen ? "text-dark-ink" : "text-ink"
-                }`}
-              >
-                {SITE_INFO.shortName}
-              </span>
+                    ? "/images/wtk/logo/wtk-logo-white-letter.png"
+                    : "/images/wtk/logo/wtk-logo-fc.png"
+                }
+                alt="PT Warna Timur Kreasindo (WTK)"
+                width={150}
+                height={42}
+                priority
+                className="h-9 w-auto object-contain transition-opacity duration-200 group-hover:opacity-85"
+              />
             </Link>
 
             {/* Center — Minimalist Navigation */}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
@@ -7,6 +8,7 @@ import { EditorialImage } from "@/components/motion/EditorialImage";
 import { SubtleParallax } from "@/components/motion/SubtleParallax";
 import { CreativeApproachSection } from "@/components/sections/CreativeApproachSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
+import { VERIFIED_CLIENTS } from "@/data/projects";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
 export function StudioPageClient() {
@@ -77,33 +79,37 @@ export function StudioPageClient() {
                 </div>
               </div>
 
-              {/* Leadership & Clients Placeholder Block (No Fabricated Claims) */}
-              <div className="mt-20 grid grid-cols-1 gap-6 border-t border-border pt-14 md:grid-cols-2">
-                <div className="rounded-[26px] border border-border bg-surface-elevated p-7">
-                  <span className="rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-semibold uppercase text-ink">
-                    CMS PLACEHOLDER
+              {/* Verified Selected Clients & Partners */}
+              <div className="mt-20 border-t border-border pt-14">
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <p className="text-meta text-ink-muted">
+                      02 / SELECTED CLIENTS &amp; PARTNERS
+                    </p>
+                    <h2 className="text-editorial-h2 mt-3 text-ink">
+                      Trusted by leading institutions and enterprises.
+                    </h2>
+                  </div>
+                  <span className="rounded-full bg-accent px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">
+                    VERIFIED WTK ARCHIVE
                   </span>
-                  <h3 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-semibold text-ink">
-                    Leadership &amp; Multidisciplinary Team
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                    [Placeholder: Add verified WTK leadership profiles, creative
-                    directors, strategists, photographers, and designers when
-                    ready.]
-                  </p>
                 </div>
-                <div className="rounded-[26px] border border-border bg-surface-elevated p-7">
-                  <span className="rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-semibold uppercase text-ink">
-                    CMS PLACEHOLDER
-                  </span>
-                  <h3 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-semibold text-ink">
-                    Selected Partners &amp; Industries
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                    [Placeholder: Add approved corporate client names, partner
-                    logos, and verified recognition once publication approval is
-                    confirmed.]
-                  </p>
+
+                <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                  {VERIFIED_CLIENTS.map((client) => (
+                    <div
+                      key={client.name}
+                      className="flex h-28 items-center justify-center rounded-[22px] border border-border/80 bg-surface-elevated p-5 transition-colors hover:border-ink/40"
+                    >
+                      <Image
+                        src={client.logo}
+                        alt={client.name}
+                        width={140}
+                        height={56}
+                        className="max-h-12 w-auto object-contain"
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
             </Container>

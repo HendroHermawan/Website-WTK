@@ -195,8 +195,8 @@ const EN_DICTIONARY: SiteDictionary = {
           "Typography & Color Architecture",
           "Comprehensive Brand Guidelines",
         ],
-        thumbnail: "/images/work-01-brand.jpg",
-        thumbnailAlt: "Minimalist luxury brand identity stationery on limestone",
+        thumbnail: "/images/wtk/portfolio/bni-backdrop.jpg",
+        thumbnailAlt: "BNI Asset Management Loyalty Program & Golf Tournament branding by WTK",
       },
       {
         index: "02",
@@ -210,8 +210,8 @@ const EN_DICTIONARY: SiteDictionary = {
           "Corporate Presentation Decks",
           "Exhibition & Spatial Graphics",
         ],
-        thumbnail: "/images/work-02-editorial.jpg",
-        thumbnailAlt: "Open architectural monograph on matte charcoal plinth",
+        thumbnail: "/images/wtk/portfolio/graphic-corp-id.jpg",
+        thumbnailAlt: "Corporate identity and editorial print collateral by WTK",
       },
       {
         index: "03",
@@ -225,8 +225,8 @@ const EN_DICTIONARY: SiteDictionary = {
           "Corporate & Architectural Shoots",
           "Retouching & Color Grading",
         ],
-        thumbnail: "/images/work-03-campaign.jpg",
-        thumbnailAlt: "Sculptural amber glass vessels and raw stone blocks",
+        thumbnail: "/images/wtk/portfolio/industrial-1.jpg",
+        thumbnailAlt: "Industrial engineering and fabrication commercial photography by WTK",
       },
       {
         index: "04",
@@ -240,8 +240,8 @@ const EN_DICTIONARY: SiteDictionary = {
           "Motion Direction & Editing",
           "Multi-Channel Cutdowns",
         ],
-        thumbnail: "/images/work-05-videography.jpg",
-        thumbnailAlt: "Minimalist architectural film production studio set",
+        thumbnail: "/images/wtk/portfolio/event-01.jpg",
+        thumbnailAlt: "Corporate film, brand activation, and event production by WTK",
       },
       {
         index: "05",
@@ -255,8 +255,8 @@ const EN_DICTIONARY: SiteDictionary = {
           "Iconography & Visual Metaphors",
           "Print & Packaging Art",
         ],
-        thumbnail: "/images/work-06-illustration.jpg",
-        thumbnailAlt: "Framed geometric fine-art illustration print",
+        thumbnail: "/images/wtk/portfolio/buma-booth-1.jpg",
+        thumbnailAlt: "BUMA corporate branding, fleet, and exhibition booth design by WTK",
       },
       {
         index: "06",
@@ -270,8 +270,8 @@ const EN_DICTIONARY: SiteDictionary = {
           "Digital Launch Collateral",
           "Content Strategy & Assets",
         ],
-        thumbnail: "/images/work-04-spatial.jpg",
-        thumbnailAlt: "Contemporary gallery space and digital campaign showcase",
+        thumbnail: "/images/wtk/portfolio/event-melodi-1.jpg",
+        thumbnailAlt: "Melodi untuk Bumi digital event campaign artwork by WTK",
       },
     ],
   },
@@ -279,7 +279,7 @@ const EN_DICTIONARY: SiteDictionary = {
     eyebrow: "03 / PORTFOLIO SHOWCASE",
     headline: "SELECTED WORKS.",
     description:
-      "A curated selection of commissions across branding, editorial design, photography, film, and digital campaigns. Entries marked DEMO represent CMS placeholders.",
+      "Selected commissions by PT Warna Timur Kreasindo across branding, corporate communication, industrial photography, videography, editorial print, and digital campaigns.",
     viewAll: "Explore All Works",
   },
   process: {
@@ -400,11 +400,11 @@ const EN_DICTIONARY: SiteDictionary = {
   },
   workPage: {
     eyebrow: "PORTFOLIO ARCHIVE — PT WARNA TIMUR KREASINDO",
-    demoBadge: "DEMO CMS PLACEHOLDERS",
+    demoBadge: "SELECTED WTK ARCHIVE",
     title: "SELECTED WORKS.",
-    lead: "A curated archive across branding, corporate communication, photography, videography, editorial publications, and digital campaigns.",
+    lead: "Real commissions by PT Warna Timur Kreasindo across branding, corporate communication, photography, videography, editorial publications, and digital campaigns.",
     demoNote:
-      "Note: Entries below use clearly labeled DEMO placeholders until verified WTK client projects are uploaded via /admin.",
+      "Curated from the official PT Warna Timur Kreasindo portfolio archive. Additional works can be managed anytime via /admin.",
     allLabel: "All",
     showingPrefix: "SHOWING",
     ofLabel: "OF",
@@ -513,8 +513,8 @@ const ID_DICTIONARY: SiteDictionary = {
           "Arsitektur Tipografi & Warna",
           "Panduan Merek Lengkap",
         ],
-        thumbnail: "/images/work-01-brand.jpg",
-        thumbnailAlt: "Sistem identitas merek minimalis di atas batu kapur",
+        thumbnail: "/images/wtk/portfolio/bni-backdrop.jpg",
+        thumbnailAlt: "Identitas merek BNI Asset Management Loyalty Program oleh WTK",
       },
       {
         index: "02",
@@ -528,8 +528,8 @@ const ID_DICTIONARY: SiteDictionary = {
           "Presentasi & Deck Korporasi",
           "Grafis Pameran & Ruang",
         ],
-        thumbnail: "/images/work-02-editorial.jpg",
-        thumbnailAlt: "Monograf arsitektur terbuka di atas plinth arang",
+        thumbnail: "/images/wtk/portfolio/graphic-corp-id.jpg",
+        thumbnailAlt: "Desain identitas korporasi dan publikasi cetak oleh WTK",
       },
       {
         index: "03",
@@ -543,8 +543,8 @@ const ID_DICTIONARY: SiteDictionary = {
           "Dokumentasi Korporasi & Arsitektur",
           "Retouching & Color Grading",
         ],
-        thumbnail: "/images/work-03-campaign.jpg",
-        thumbnailAlt: "Fotografi still-life kaca amber dan batu alam",
+        thumbnail: "/images/wtk/portfolio/industrial-1.jpg",
+        thumbnailAlt: "Fotografi komersial industri dan fabrikasi oleh WTK",
       },
       {
         index: "04",
@@ -558,8 +558,8 @@ const ID_DICTIONARY: SiteDictionary = {
           "Pengarahan Motion & Editing",
           "Adaptasi Multi-Kanal Digital",
         ],
-        thumbnail: "/images/work-05-videography.jpg",
-        thumbnailAlt: "Set produksi film studio arsitektural minimalis",
+        thumbnail: "/images/wtk/portfolio/event-01.jpg",
+        thumbnailAlt: "Produksi film korporasi dan aktivasi event oleh WTK",
       },
       {
         index: "05",
@@ -573,8 +573,8 @@ const ID_DICTIONARY: SiteDictionary = {
           "Ikonografi & Metafora Visual",
           "Ilustrasi Cetak & Kemasan",
         ],
-        thumbnail: "/images/work-06-illustration.jpg",
-        thumbnailAlt: "Cetakan ilustrasi seni rupa geometris berbingkai",
+        thumbnail: "/images/wtk/portfolio/buma-booth-1.jpg",
+        thumbnailAlt: "Desain booth pameran dan komunikasi korporasi BUMA oleh WTK",
       },
       {
         index: "06",
@@ -588,8 +588,8 @@ const ID_DICTIONARY: SiteDictionary = {
           "Materi Peluncuran Digital",
           "Strategi Konten & Aset",
         ],
-        thumbnail: "/images/work-04-spatial.jpg",
-        thumbnailAlt: "Ruang galeri kontemporer dan kampanye digital",
+        thumbnail: "/images/wtk/portfolio/event-melodi-1.jpg",
+        thumbnailAlt: "Kampanye digital Melodi untuk Bumi oleh WTK",
       },
     ],
   },
@@ -597,7 +597,7 @@ const ID_DICTIONARY: SiteDictionary = {
     eyebrow: "03 / PORTOFOLIO PILIHAN",
     headline: "KARYA TERPILIH.",
     description:
-      "Kurasi studi kasus lintas disiplin mulai dari branding, komunikasi korporasi, fotografi, film, hingga kampanye digital. Entri berlabel DEMO adalah placeholder CMS.",
+      "Kurasi karya nyata PT Warna Timur Kreasindo lintas disiplin mulai dari branding, komunikasi korporasi, fotografi industri, videografi, hingga kampanye digital.",
     viewAll: "Jelajahi Semua Karya",
   },
   process: {
@@ -719,11 +719,11 @@ const ID_DICTIONARY: SiteDictionary = {
   },
   workPage: {
     eyebrow: "ARSIP PORTOFOLIO — PT WARNA TIMUR KREASINDO",
-    demoBadge: "PLACEHOLDER CMS DEMO",
+    demoBadge: "ARSIP KARYA WTK",
     title: "KARYA TERPILIH.",
-    lead: "Kurasi arsip karya mencakup branding, komunikasi korporasi, fotografi, videografi, publikasi editorial, dan kampanye digital.",
+    lead: "Kurasi karya nyata PT Warna Timur Kreasindo mencakup branding, komunikasi korporasi, fotografi, videografi, publikasi editorial, dan kampanye digital.",
     demoNote:
-      "Catatan: Daftar di bawah menggunakan placeholder DEMO hingga proyek resmi klien WTK diunggah melalui /admin.",
+      "Dikurasi dari arsip resmi PT Warna Timur Kreasindo. Proyek tambahan dapat dikelola langsung melalui /admin.",
     allLabel: "Semua",
     showingPrefix: "MENAMPILKAN",
     ofLabel: "DARI",
@@ -781,47 +781,47 @@ const ID_PROJECT_OVERRIDES: Record<
   string,
   Partial<Pick<CaseStudyProject, "title" | "summary" | "overview">>
 > = {
-  "corporate-identity-editorial-system": {
-    title: "Sistem Identitas Korporasi & Cetak Editorial",
+  "bni-loyalty-golf-tournament": {
+    title: "BNI Asset Management — Program Loyalti & Turnamen Golf",
     summary:
-      "DEMO: Arsitektur identitas visual menyeluruh, panduan tipografi, dan perangkat cetak taktil untuk kejelasan komunikasi institusional.",
+      "Identitas visual program loyalti, key visual turnamen, backdrop panggung, apparel, dan merchandise eksklusif acara.",
     overview:
-      "DEMO: Pembaruan identitas korporasi menyeluruh untuk menyatukan komunikasi eksekutif, materi fisik, dan tata kelola merek dalam satu sistem visual yang tenang dan berwibawa.",
+      "PT Warna Timur Kreasindo mengembangkan sistem identitas merek dan acara terpadu untuk BNI Asset Management Loyalty Program & Golf Tournament—mencakup logo, backdrop panggung skala besar, banner lapangan, hingga merchandise peserta.",
   },
-  "architectural-monograph-publication": {
-    title: "Monograf Arsitektur & Desain Publikasi",
+  "buma-corporate-branding-exhibition": {
+    title: "BUMA — Corporate Branding, Armada & Pameran",
     summary:
-      "DEMO: Publikasi sampul keras dan tipografi pameran dengan pengarahan artistik yang menyeimbangkan grid disiplin serta ritme visual tenang.",
+      "Implementasi visual korporasi menyeluruh mencakup desain booth pameran, branding armada kendaraan, billboard, roll-up banner, dan media sosial.",
     overview:
-      "DEMO: Sistem publikasi editorial yang menerjemahkan arsip dokumentasi arsitektur lintas tahun ke dalam buku monograf berkelas kolektor dan grafis pameran.",
+      "Untuk BUMA, PT Warna Timur Kreasindo mengeksekusi sistem komunikasi korporasi lintas titik kontak mulai dari ruang pameran, livery kendaraan operasional, billboard luar ruang, hingga konten media sosial.",
   },
-  "sculptural-still-life-photography": {
-    title: "Fotografi Still-Life & Produk Skulptural",
+  "industrial-fabrication-photography": {
+    title: "Fotografi Industri, Teknik & Fabrikasi",
     summary:
-      "DEMO: Fotografi still-life terarah yang mengeksplorasi batu alam, kaca amber, dan pencahayaan studio direksional yang presisi.",
+      "Dokumentasi fotografi lapangan sektor industri dan fabrikasi yang menampilkan ketelitian teknik serta skala operasional.",
     overview:
-      "DEMO: Seri fotografi komersial terpadu untuk mengangkat cerita kualitas material produk di lookbook, materi pers, dan kanal digital utama.",
+      "PT Warna Timur Kreasindo memproduksi fotografi industri langsung di lokasi fasilitas fabrikasi dan teknik untuk kebutuhan company profile, laporan tahunan, serta komunikasi korporasi.",
   },
-  "brand-film-architectural-narrative": {
-    title: "Film Merek & Narasi Visual Arsitektur",
+  "corporate-identity-editorial-publications": {
+    title: "Identitas Korporasi & Publikasi Cetak Editorial",
     summary:
-      "DEMO: Pengarahan film merek bertempo tenang yang menangkap atmosfer arsitektur, ketelitian craft, dan kehadiran ruang.",
+      "Sistem identitas perusahaan, panduan merek, brosur A4, dan publikasi cetak yang dirancang untuk kejelasan komunikasi institusional.",
     overview:
-      "DEMO: Konsep film korporasi dan merek dari storyboard hingga color grading untuk presentasi investor, peluncuran proyek, dan kanal digital.",
+      "Pilihan karya desain grafis dan publikasi WTK mencakup perangkat identitas korporasi, brosur lipat A4, brand guidelines, dan materi cetak institusional siap produksi.",
   },
-  "editorial-illustration-visual-system": {
-    title: "Sistem Komunikasi Visual & Ilustrasi Korporasi",
+  "melodi-untuk-bumi-event-campaign": {
+    title: "Melodi untuk Bumi & Kampanye Acara Budaya",
     summary:
-      "DEMO: Sistem ilustrasi geometris dan taktil khusus untuk laporan korporasi serta penceritaan editorial modern.",
+      "Key visual acara, kampanye media sosial format persegi, poster, serta standing display untuk konser dan acara budaya.",
     overview:
-      "DEMO: Bahasa visual dan ilustrasi modular untuk laporan tahunan, tajuk artikel editorial, serta komunikasi institusional yang berkarakter kuat.",
+      "PT Warna Timur Kreasindo merancang kampanye visual ekspresif untuk konser dan acara budaya—termasuk Melodi untuk Bumi—yang konsisten dari media sosial digital hingga materi cetak di lokasi acara.",
   },
-  "spatial-exhibition-digital-campaign": {
-    title: "Pameran Ruang & Kampanye Digital Terpadu",
+  "corporate-film-brand-activation": {
+    title: "Film Korporasi, Aktivasi Merek & Produksi Acara",
     summary:
-      "DEMO: Penyelarasan branding ruang pameran, narasi peluncuran, dan aset kampanye digital terarah untuk acara unggulan korporasi.",
+      "Produksi video profil perusahaan, konten kampanye merek, dan visual acara untuk berbagai perusahaan dan institusi nasional.",
     overview:
-      "DEMO: Kampanye peluncuran terintegrasi yang menghubungkan pengalaman ruang fisik dengan komunikasi digital di web, media sosial, dan pers.",
+      "Portofolio videografi dan produksi WTK mencakup film profil korporasi, video kampanye media sosial, dan teaser acara untuk berbagai klien seperti Bank Jago, GrabFood, KPK, Sampoerna Training Center, Sinarmas, Total Oil & Gas, Indosat Cisco SD-WAN, dan Dinas Lingkungan Hidup Kota Bogor.",
   },
 };
 

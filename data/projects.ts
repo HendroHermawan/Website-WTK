@@ -53,561 +53,584 @@ export interface CaseStudyProject {
   featured: boolean;
 }
 
+export const VERIFIED_CLIENTS = [
+  { name: "Bank Indonesia", logo: "/images/wtk/clients/bi.png" },
+  { name: "BRI", logo: "/images/wtk/clients/bri.png" },
+  { name: "BUMA", logo: "/images/wtk/clients/buma.png" },
+  { name: "OMRON", logo: "/images/wtk/clients/omron.png" },
+  { name: "IPB University", logo: "/images/wtk/clients/ipb.png" },
+  { name: "UNDP", logo: "/images/wtk/clients/undp.png" },
+  { name: "Palm Hill", logo: "/images/wtk/clients/palmhill.png" },
+  { name: "ASPGI", logo: "/images/wtk/clients/aspgi.png" },
+] as const;
+
 export const PROJECTS: CaseStudyProject[] = [
   {
-    slug: "corporate-identity-editorial-system",
+    slug: "bni-loyalty-golf-tournament",
     index: "01",
-    isDemo: true,
-    title: "Corporate Identity & Editorial Print System",
-    client: "DEMO — Corporate Holding Group",
-    sector: "Corporate & Architecture",
+    isDemo: false,
+    title: "BNI Asset Management — Loyalty Program & Golf Tournament",
+    client: "BNI Asset Management",
+    sector: "Banking & Asset Management",
     category: "Branding & Identity",
-    year: "2026",
+    year: "WTK Archive",
     summary:
-      "DEMO: Comprehensive visual identity architecture, typographic guidelines, and tactile stationery crafted for institutional clarity.",
+      "Comprehensive loyalty program visual identity, tournament key visuals, stage backdrop, apparel, and premium event merchandise.",
     overview:
-      "DEMO: A complete corporate rebranding exercise designed to unify executive communications, physical collateral, and brand governance under a calm, authoritative Swiss visual system.",
+      "PT Warna Timur Kreasindo developed a unified branding and event identity system for BNI Asset Management's Loyalty Program and Golf Tournament—spanning logo design, large-format stage backdrops, banners, and bespoke tournament merchandise.",
     backgroundAndChallenge: [
-      "DEMO: As the organization expanded across multiple business units, its visual communications had grown fragmented across inconsistent templates, typography, and print materials.",
-      "DEMO: The primary challenge was establishing a single disciplined identity framework capable of signaling institutional maturity while remaining flexible enough for both formal corporate reporting and contemporary digital channels.",
+      "Corporate golf and client loyalty events require a refined, cohesive brand presence across both large-scale outdoor installations and tactile personal merchandise.",
+      "WTK was entrusted to unify the event identity across stage backdrops, horizontal banners, embroidered apparel, golf gloves, and gift packaging under a single recognizable visual system.",
     ],
     creativeStrategy: {
-      headline: "Authority through restraint and structural precision.",
+      headline: "Cohesive institutional elegance from stage to merchandise.",
       points: [
-        "Consolidated brand architecture into one typographic and grid-led visual language.",
-        "Replaced ornamental graphics with tactile materiality, blind debossing, and hairline structural rules.",
-        "Built a modular identity manual enabling internal teams to deploy assets with zero visual drift.",
+        "Created a dedicated BNI Loyalty Program emblem aligned with corporate brand equity.",
+        "Translated the visual language across large-format venue backdrops and field signage.",
+        "Extended brand consistency into tactile participant merchandise including apparel, gloves, and paper bags.",
       ],
     },
     visualExploration: {
       summary:
-        "DEMO: Explorations focused on uncoated cotton stocks, warm architectural limestone neutrals, and disciplined Swiss proportions paired with a single burnt-terracotta accent.",
+        "Visual exploration balanced corporate authority with the open, refined atmosphere of an executive golf tournament across print and fabric applications.",
       pillars: [
         {
-          label: "Typography",
-          detail: "Neo-grotesque primary sans paired with technical monospace indexing.",
+          label: "Event Identity",
+          detail: "Custom loyalty program mark and modular tournament graphics.",
         },
         {
-          label: "Materiality",
-          detail: "Uncoated 400gsm warm off-white cotton board with blind debossing.",
+          label: "Venue Presence",
+          detail: "High-visibility stage backdrop and horizontal course banners.",
         },
         {
-          label: "Grid System",
-          detail: "12-column modular layout applied across print and digital collateral.",
+          label: "Merchandise Craft",
+          detail: "Coordinated apparel, golf gloves, and bespoke gift bags.",
         },
       ],
       images: [
         {
-          src: "/images/journal-01.jpg",
-          alt: "Warm neutral and terracotta paper swatches with black metal ruler on stone desk",
-          caption: "DEMO — Color palette & tactile paper stock calibration",
+          src: "/images/wtk/portfolio/bni-golf-1.jpg",
+          alt: "BNI Asset Management Golf Tournament visual application",
+          caption: "01 — Tournament visual identity & event collateral",
         },
         {
-          src: "/images/hero-studio.jpg",
-          alt: "Travertine table with linen books and paper swatches in morning light",
-          caption: "DEMO — Monograph proportion & print binding study",
+          src: "/images/wtk/portfolio/bni-golf-2.jpg",
+          alt: "BNI Asset Management Golf Tournament graphic system",
+          caption: "02 — Extended event graphics and signage system",
         },
       ],
     },
     finalOutcome: {
       summary:
-        "DEMO: Delivered a cohesive corporate identity suite ready for organization-wide rollout, elevating brand perception across stakeholder presentations, print publications, and executive touchpoints.",
+        "Delivered a complete end-to-end event branding suite covering logo assets, stage backdrops, course banners, and participant merchandise ready for production.",
       highlights: [
-        { label: "System Scope", value: "Full Identity & Governance" },
-        { label: "Touchpoints", value: "Print, Stationery & Digital" },
-        { label: "Status", value: "DEMO Case Study" },
+        { label: "Client", value: "BNI Asset Management" },
+        { label: "Scope", value: "Event Identity & Collateral" },
+        { label: "Deliverables", value: "Backdrop, Signage & Merch" },
       ],
     },
     deliverables: [
-      "Brand Strategy",
-      "Visual Identity System",
-      "Executive Stationery",
-      "Brand Guidelines Manual",
+      "Event Logo & Identity",
+      "Stage Backdrop Design",
+      "Horizontal Banners",
+      "Apparel & Merchandise Mockups",
     ],
-    coverImage: "/images/work-01-brand.jpg",
-    coverAlt:
-      "Minimalist luxury brand identity stationery arranged on warm pale limestone",
+    coverImage: "/images/wtk/portfolio/bni-backdrop.jpg",
+    coverAlt: "BNI Asset Management Loyalty Program & Golf Tournament backdrop design",
     aspect: "16/10",
     featured: true,
     gallery: [
       {
-        src: "/images/work-01-brand.jpg",
-        alt: "Embossed stationery suite and terracotta linen book spine on limestone",
-        caption: "01 — Primary stationery and blind-debossed folder suite (DEMO)",
+        src: "/images/wtk/portfolio/bni-backdrop.jpg",
+        alt: "BNI Loyalty Program main stage backdrop",
+        caption: "01 — Main stage backdrop key visual",
         layout: "full",
       },
       {
-        src: "/images/journal-01.jpg",
-        alt: "Paper swatches and color system study",
-        caption: "02 — Tactile material palette and tonal hierarchy (DEMO)",
+        src: "/images/wtk/portfolio/bni-golf-1.jpg",
+        alt: "BNI Golf Tournament collateral layout",
+        caption: "02 — Tournament communication plate",
         layout: "half",
       },
       {
-        src: "/images/studio-about.jpg",
-        alt: "Minimalist studio review environment",
-        caption: "03 — Physical print proofing in natural daylight (DEMO)",
+        src: "/images/wtk/portfolio/bni-golf-2.jpg",
+        alt: "BNI Golf Tournament event visuals",
+        caption: "03 — Venue & participant touchpoints",
         layout: "half",
       },
     ],
   },
   {
-    slug: "architectural-monograph-publication",
+    slug: "buma-corporate-branding-exhibition",
     index: "02",
-    isDemo: true,
-    title: "Architectural Monograph & Publication Design",
-    client: "DEMO — Cultural Design Foundation",
-    sector: "Architecture & Culture",
-    category: "Editorial & Publication",
-    year: "2026",
-    summary:
-      "DEMO: Art-directed hardcover publication and exhibition typography balancing disciplined Swiss grids with quiet visual pacing.",
-    overview:
-      "DEMO: An editorial publication system translating multi-year architectural documentation into a collector-grade hardcover monograph and accompanying exhibition graphics.",
-    backgroundAndChallenge: [
-      "DEMO: Archival architectural drawings, essays, and photography existed across disparate formats with varying tonal qualities and densities of technical information.",
-      "DEMO: The objective was to create an editorial rhythm where dense scholarly essays and large-scale photography coexist with effortless legibility and museum-grade pacing.",
-    ],
-    creativeStrategy: {
-      headline: "Editorial pacing that lets architecture breathe.",
-      points: [
-        "Established strict asymmetrical spread templates alternating full-bleed plates with airy typographic columns.",
-        "Introduced monospaced marginalia for architectural drawings, dates, and index references.",
-        "Paired warm uncoated text stock with satin-coated photographic inserts for tactile contrast.",
-      ],
-    },
-    visualExploration: {
-      summary:
-        "DEMO: Early layout dummies tested margin ratios, thread-sewn lay-flat binding, and high-contrast caption systems to maintain clarity across 240+ pages.",
-      pillars: [
-        {
-          label: "Grid Rhythm",
-          detail: "6-column asymmetric editorial spread with wide outer thumb margins.",
-        },
-        {
-          label: "Binding Craft",
-          detail: "Exposed Smyth-sewn spine with terracotta woven bookmark ribbon.",
-        },
-        {
-          label: "Hierarchy",
-          detail: "Clear separation between curatorial voice and technical captions.",
-        },
-      ],
-      images: [
-        {
-          src: "/images/work-02-editorial.jpg",
-          alt: "Open minimalist architectural monograph on matte charcoal plinth",
-          caption: "DEMO — Hardcover spread & ribbon marker prototype",
-        },
-        {
-          src: "/images/journal-03.jpg",
-          alt: "Layered geometric paper study with crisp shadows",
-          caption: "DEMO — Cover geometry & shadow proportion study",
-        },
-      ],
-    },
-    finalOutcome: {
-      summary:
-        "DEMO: Produced a cohesive print publication and exhibition graphic toolkit designed for collectors, institutions, and architectural press.",
-      highlights: [
-        { label: "Format", value: "Hardcover Monograph" },
-        { label: "Production", value: "Offset Print & Foil Stamping" },
-        { label: "Status", value: "DEMO Case Study" },
-      ],
-    },
-    deliverables: [
-      "Editorial Art Direction",
-      "Publication Layout",
-      "Typography System",
-      "Print Supervision",
-    ],
-    coverImage: "/images/work-02-editorial.jpg",
-    coverAlt:
-      "Open minimalist architectural monograph resting on matte charcoal plinth",
-    aspect: "4/5",
-    featured: true,
-    gallery: [
-      {
-        src: "/images/work-02-editorial.jpg",
-        alt: "Architectural monograph resting on charcoal plinth",
-        caption: "01 — Finished monograph edition in gallery light (DEMO)",
-        layout: "wide",
-      },
-      {
-        src: "/images/hero-studio.jpg",
-        alt: "Editorial table with stacked linen books",
-        caption: "02 — Edition staging and tactile cover finish (DEMO)",
-        layout: "narrow",
-      },
-    ],
-  },
-  {
-    slug: "sculptural-still-life-photography",
-    index: "03",
-    isDemo: true,
-    title: "Sculptural Still-Life & Product Photography",
-    client: "DEMO — Contemporary Object Atelier",
-    sector: "Lifestyle & Retail",
-    category: "Photography",
-    year: "2025",
-    summary:
-      "DEMO: Art-directed still-life photography exploring natural stone, amber glass, and controlled directional light.",
-    overview:
-      "DEMO: A cohesive commercial photography series crafted to elevate product storytelling across lookbooks, press kits, and flagship digital storefronts.",
-    backgroundAndChallenge: [
-      "DEMO: Standard e-commerce product shots failed to communicate the tactile craftsmanship, weight, and material nuance of the collection.",
-      "DEMO: The brand needed an elevated photographic language that felt gallery-worthy while remaining practical for seasonal campaigns and catalog use.",
-    ],
-    creativeStrategy: {
-      headline: "Light and materiality as the primary brand narrative.",
-      points: [
-        "Constructed bespoke architectural sets using honed travertine and warm plaster backdrops.",
-        "Used crisp directional studio lighting to sculpt shadow geometry and glass translucency.",
-        "Maintained a strictly controlled warm-neutral color grade across all campaign frames.",
-      ],
-    },
-    visualExploration: {
-      summary:
-        "DEMO: Pre-production tests calibrated shadow hardness, lens compression, and surface reflection across raw stone and hand-blown amber glass.",
-      pillars: [
-        {
-          label: "Lighting",
-          detail: "Single hard key light with subtle warm fill for architectural shadows.",
-        },
-        {
-          label: "Set Design",
-          detail: "Raw mineral plinths and matte sand surfaces to anchor silhouettes.",
-        },
-        {
-          label: "Color Grade",
-          detail: "Consistent filmic neutrality tailored for print and digital lookbooks.",
-        },
-      ],
-      images: [
-        {
-          src: "/images/journal-02.jpg",
-          alt: "Matte black medium-format camera on travertine block",
-          caption: "DEMO — Medium-format camera & light metering setup",
-        },
-        {
-          src: "/images/work-03-campaign.jpg",
-          alt: "Amber glass vessels and stone blocks in directional studio lighting",
-          caption: "DEMO — Still-life composition and shadow framing",
-        },
-      ],
-    },
-    finalOutcome: {
-      summary:
-        "DEMO: Delivered a unified photographic archive spanning hero campaign visuals, editorial crop variants, and high-resolution print plates.",
-      highlights: [
-        { label: "Output", value: "Campaign & Lookbook Series" },
-        { label: "Format", value: "Medium-Format Digital" },
-        { label: "Status", value: "DEMO Case Study" },
-      ],
-    },
-    deliverables: [
-      "Creative Direction",
-      "Set Design & Prop Styling",
-      "Still-Life Photography",
-      "Retouching & Color Grading",
-    ],
-    coverImage: "/images/work-03-campaign.jpg",
-    coverAlt:
-      "Sculptural amber glass vessels and raw stone blocks in minimalist studio lighting",
-    aspect: "4/5",
-    featured: true,
-    gallery: [
-      {
-        src: "/images/work-03-campaign.jpg",
-        alt: "Amber glass and stone still-life composition",
-        caption: "01 — Key campaign still-life plate (DEMO)",
-        layout: "half",
-      },
-      {
-        src: "/images/journal-02.jpg",
-        alt: "Studio camera setup in natural light",
-        caption: "02 — Behind-the-lens studio calibration (DEMO)",
-        layout: "half",
-      },
-    ],
-  },
-  {
-    slug: "brand-film-architectural-narrative",
-    index: "04",
-    isDemo: true,
-    title: "Brand Film & Architectural Visual Narrative",
-    client: "DEMO — Hospitality & Development Group",
-    sector: "Hospitality & Property",
-    category: "Videography",
-    year: "2026",
-    summary:
-      "DEMO: Poetic, slow-paced brand film direction capturing architectural atmosphere, craft, and human presence.",
-    overview:
-      "DEMO: A flagship corporate and brand film concept developed from storyboard through color grading for investor briefings, launch events, and digital channels.",
-    backgroundAndChallenge: [
-      "DEMO: Conventional corporate profile videos often rely on rushed stock-style montages that fail to differentiate premium architectural developments.",
-      "DEMO: The challenge was creating a calm, cinema-grade visual film that conveys spatial quality and brand ethos within a disciplined 90-second runtime.",
-    ],
-    creativeStrategy: {
-      headline: "Measured cinema pacing over noisy corporate clichés.",
-      points: [
-        "Choreographed locked-off architectural frames and slow dolly movements to mirror editorial photography.",
-        "Centered sound design around natural spatial acoustics and restrained minimalist scoring.",
-        "Structured modular edit cutdowns (90s hero film, 30s launch teaser, 15s vertical reels).",
-      ],
-    },
-    visualExploration: {
-      summary:
-        "DEMO: Storyboards and lighting tests focused on shifting daylight across plaster surfaces, tactile architectural details, and deliberate negative space for minimal title cards.",
-      pillars: [
-        {
-          label: "Cinematography",
-          detail: "2.39:1 widescreen framing with natural daylight continuity.",
-        },
-        {
-          label: "Pacing",
-          detail: "Unrushed 4–6 second holds allowing textures and light to register.",
-        },
-        {
-          label: "Titles",
-          detail: "Swiss neo-grotesque lower-thirds and chapter cards.",
-        },
-      ],
-      images: [
-        {
-          src: "/images/work-05-videography.jpg",
-          alt: "Minimalist film production studio set with cinema camera and plaster backdrop",
-          caption: "DEMO — Studio cinema rig & key light geometry",
-        },
-        {
-          src: "/images/work-04-spatial.jpg",
-          alt: "Contemporary concrete gallery with natural skylight beam",
-          caption: "DEMO — Architectural location lighting reference",
-        },
-      ],
-    },
-    finalOutcome: {
-      summary:
-        "DEMO: Produced a cohesive film package tailored for keynote launches, website hero headers, and executive stakeholder presentations.",
-      highlights: [
-        { label: "Deliverables", value: "90s Hero + Modular Cutdowns" },
-        { label: "Resolution", value: "4K Master & Web Optimized" },
-        { label: "Status", value: "DEMO Case Study" },
-      ],
-    },
-    deliverables: [
-      "Film Concept & Storyboard",
-      "Directing & Cinematography",
-      "Editing & Sound Direction",
-      "Color Grading & Cutdowns",
-    ],
-    coverImage: "/images/work-05-videography.jpg",
-    coverAlt:
-      "Minimalist architectural film production studio set with matte-black cinema camera",
-    aspect: "16/10",
-    featured: false,
-    gallery: [
-      {
-        src: "/images/work-05-videography.jpg",
-        alt: "Minimalist studio cinema setup",
-        caption: "01 — Principal photography set architecture (DEMO)",
-        layout: "full",
-      },
-      {
-        src: "/images/work-04-spatial.jpg",
-        alt: "Sunlit architectural space",
-        caption: "02 — Natural skylight sequence study (DEMO)",
-        layout: "wide",
-      },
-      {
-        src: "/images/journal-02.jpg",
-        alt: "Camera study on travertine",
-        caption: "03 — Optical lens and framing calibration (DEMO)",
-        layout: "narrow",
-      },
-    ],
-  },
-  {
-    slug: "editorial-illustration-visual-system",
-    index: "05",
-    isDemo: true,
-    title: "Editorial Illustration & Abstract Visual System",
-    client: "DEMO — Modern Publishing House",
-    sector: "Media & Publishing",
+    isDemo: false,
+    title: "BUMA — Corporate Branding, Fleet & Exhibition System",
+    client: "BUMA (PT Bukit Makmur Mandiri Utama)",
+    sector: "Mining & Heavy Industry",
     category: "Corporate Communication",
-    year: "2025",
+    year: "WTK Archive",
     summary:
-      "DEMO: Bespoke geometric and tactile illustration system bridging fine-art print sensibility with editorial storytelling.",
+      "Multi-touchpoint corporate visual rollout covering exhibition booths, vehicle fleet livery, billboards, roll-up banners, and social media.",
     overview:
-      "DEMO: A modular illustration language created for annual cultural reports, editorial feature headers, and limited-edition collector prints.",
+      "For BUMA, PT Warna Timur Kreasindo executed a wide-ranging corporate communication system bridging physical exhibition spaces, operational vehicle branding, outdoor billboards, stationery, and digital social media layouts.",
     backgroundAndChallenge: [
-      "DEMO: Abstract strategic topics—culture, innovation, sustainability—often suffer from generic vector stock illustrations that dilute brand distinctiveness.",
-      "DEMO: The studio was tasked with crafting a signature illustrative voice that feels art-directed, ownable, and effortlessly adaptable across print and digital.",
+      "Large industrial enterprises communicate across diverse physical environments—from trade exhibition halls and highway billboards to operational fleet vehicles and corporate offices.",
+      "The objective was to maintain unmistakable brand consistency and bold legibility across every physical and digital format.",
     ],
     creativeStrategy: {
-      headline: "Geometric clarity meets tactile fine-art warmth.",
+      headline: "Industrial clarity scaled across booths, fleets, and campaigns.",
       points: [
-        "Built a disciplined vocabulary of organic cutouts, architectural forms, and restrained negative space.",
-        "Limited the illustration palette to charcoal, warm sand, off-white, and burnt terracotta for instant brand recall.",
-        "Created repeatable composition rules so new editorial illustrations stay visually unified over time.",
+        "Designed modular exhibition booth concepts engineered for high-traffic corporate events.",
+        "Adapted corporate identity graphics cleanly onto operational fleets (double cabin, MPV, minibus, and Elf units).",
+        "Aligned print collateral, billboards, posters, and social media grids under one cohesive graphic system.",
       ],
     },
     visualExploration: {
       summary:
-        "DEMO: Physical paper-cut maquettes were photographed under raking sunlight before being refined into high-resolution print and vector-ready editorial compositions.",
+        "Design studies tested viewing distances, structural booth sightlines, and vehicle contour alignment to ensure sharp brand presence in real-world industrial and exhibition settings.",
       pillars: [
         {
-          label: "Form Language",
-          detail: "Balanced tension between sharp geometric grids and organic curves.",
+          label: "Exhibition Booth",
+          detail: "3D spatial booth architecture and illuminated brand headers.",
         },
         {
-          label: "Texture",
-          detail: "Fine cotton rag grain preventing sterile digital flatness.",
+          label: "Fleet Livery",
+          detail: "Custom vehicle wraps tailored to operational fleet proportions.",
         },
         {
-          label: "Scalability",
-          detail: "Works cleanly from spot icons to full-page gallery posters.",
+          label: "Campaign Rollout",
+          detail: "Unified billboards, roll-up stands, posters, and social media.",
         },
       ],
       images: [
         {
-          src: "/images/work-06-illustration.jpg",
-          alt: "Minimalist geometric fine-art illustration print framed in oak on travertine plinth",
-          caption: "DEMO — Framed gallery print edition study",
+          src: "/images/wtk/portfolio/buma-backdrop.jpg",
+          alt: "BUMA corporate event backdrop design",
+          caption: "01 — Corporate event backdrop & graphic architecture",
         },
         {
-          src: "/images/journal-03.jpg",
-          alt: "Overhead layered paper cutouts casting sculptural shadows",
-          caption: "DEMO — Physical paper-cut shadow maquette",
+          src: "/images/wtk/portfolio/buma-fleet.jpg",
+          alt: "BUMA operational double cabin vehicle branding",
+          caption: "02 — Operational fleet livery application",
         },
       ],
     },
     finalOutcome: {
       summary:
-        "DEMO: Established a distinctive, reusable illustration library spanning editorial features, report covers, and physical exhibition prints.",
+        "Delivered a production-ready corporate communication package spanning exhibition booths, fleet branding, outdoor media, stationery, and digital social assets.",
       highlights: [
-        { label: "Library", value: "Modular Editorial Artworks" },
-        { label: "Application", value: "Print Covers & Digital" },
-        { label: "Status", value: "DEMO Case Study" },
+        { label: "Client", value: "BUMA" },
+        { label: "Touchpoints", value: "Booth, Fleet, OOH & Social" },
+        { label: "Discipline", value: "Corporate Communication" },
       ],
     },
     deliverables: [
-      "Illustration Direction",
-      "Custom Artwork Series",
-      "Editorial Spot Graphics",
-      "Print & Digital Guidelines",
+      "Exhibition Booth Design",
+      "Vehicle Fleet Branding",
+      "Event Backdrops & Billboards",
+      "Social Media & Print Collateral",
     ],
-    coverImage: "/images/work-06-illustration.jpg",
-    coverAlt:
-      "Minimalist editorial fine-art illustration print framed in raw oak on travertine plinth",
+    coverImage: "/images/wtk/portfolio/buma-booth-1.jpg",
+    coverAlt: "BUMA corporate exhibition booth design by WTK",
     aspect: "4/5",
-    featured: false,
+    featured: true,
     gallery: [
       {
-        src: "/images/work-06-illustration.jpg",
-        alt: "Framed editorial illustration print",
-        caption: "01 — Framed collector edition on cotton rag paper (DEMO)",
+        src: "/images/wtk/portfolio/buma-booth-1.jpg",
+        alt: "BUMA exhibition booth 3D visualization",
+        caption: "01 — Exhibition booth design concept",
+        layout: "wide",
+      },
+      {
+        src: "/images/wtk/portfolio/buma-fleet.jpg",
+        alt: "BUMA double cabin fleet branding",
+        caption: "02 — Double cabin fleet livery",
+        layout: "narrow",
+      },
+      {
+        src: "/images/wtk/portfolio/buma-backdrop.jpg",
+        alt: "BUMA corporate stage backdrop",
+        caption: "03 — Large-format corporate backdrop",
+        layout: "full",
+      },
+    ],
+  },
+  {
+    slug: "industrial-fabrication-photography",
+    index: "03",
+    isDemo: false,
+    title: "Industrial Engineering & Fabrication Photography",
+    client: "Industrial & Engineering Sector",
+    sector: "Engineering & Manufacturing",
+    category: "Photography",
+    year: "WTK Archive",
+    summary:
+      "On-site industrial and fabrication documentation capturing heavy engineering precision, human craftsmanship, and operational scale.",
+    overview:
+      "PT Warna Timur Kreasindo produced on-location industrial photography showcasing engineering facilities, fabrication workflows, and technical teams for corporate profiles, annual reports, and company communications.",
+    backgroundAndChallenge: [
+      "Active industrial and fabrication sites present challenging lighting conditions, tight safety protocols, and visually complex environments.",
+      "The photography needed to capture authentic operational reality while achieving crisp editorial composition worthy of executive publications.",
+    ],
+    creativeStrategy: {
+      headline: "Authentic industrial documentation with editorial discipline.",
+      points: [
+        "Focused on dramatic natural and workshop light to highlight steel textures and machinery scale.",
+        "Balanced wide architectural facility shots with focused human-in-action fabrication frames.",
+        "Delivered consistent tonal grading tailored for both corporate print reports and digital profiles.",
+      ],
+    },
+    visualExploration: {
+      summary:
+        "Shooting angles prioritized clean structural geometry, safety-compliant framing, and high-resolution detail across fabrication floors.",
+      pillars: [
+        {
+          label: "On-Site Direction",
+          detail: "Live industrial workflow capture without disrupting operations.",
+        },
+        {
+          label: "Composition",
+          detail: "Architectural framing emphasizing scale and technical rigor.",
+        },
+        {
+          label: "Post-Production",
+          detail: "Controlled contrast and color grading for corporate print & web.",
+        },
+      ],
+      images: [
+        {
+          src: "/images/wtk/portfolio/industrial-2.jpg",
+          alt: "Industrial fabrication floor commercial photography",
+          caption: "01 — Fabrication floor technical documentation",
+        },
+        {
+          src: "/images/wtk/portfolio/industrial-3.jpg",
+          alt: "Industrial engineering facility photography by WTK",
+          caption: "02 — Engineering scale & operational framing",
+        },
+      ],
+    },
+    finalOutcome: {
+      summary:
+        "Produced a high-resolution industrial image library ready for corporate company profiles, annual reports, exhibitions, and digital platforms.",
+      highlights: [
+        { label: "Discipline", value: "Industrial Photography" },
+        { label: "Usage", value: "Company Profile & Reports" },
+        { label: "Format", value: "High-Res Print & Digital" },
+      ],
+    },
+    deliverables: [
+      "On-Site Industrial Photography",
+      "Art Direction & Framing",
+      "Retouching & Color Grading",
+      "Corporate Image Library",
+    ],
+    coverImage: "/images/wtk/portfolio/industrial-1.jpg",
+    coverAlt: "Industrial engineering and fabrication photography by WTK",
+    aspect: "4/5",
+    featured: true,
+    gallery: [
+      {
+        src: "/images/wtk/portfolio/industrial-1.jpg",
+        alt: "Industrial photography plate 1",
+        caption: "01 — Primary industrial documentation frame",
+        layout: "full",
+      },
+      {
+        src: "/images/wtk/portfolio/industrial-2.jpg",
+        alt: "Industrial photography plate 2",
+        caption: "02 — Fabrication workflow detail",
         layout: "half",
       },
       {
-        src: "/images/journal-03.jpg",
-        alt: "Layered geometric paper cutout study",
-        caption: "02 — Tactile cutout exploration under daylight (DEMO)",
+        src: "/images/wtk/portfolio/industrial-3.jpg",
+        alt: "Industrial photography plate 3",
+        caption: "03 — Facility & engineering perspective",
         layout: "half",
       },
     ],
   },
   {
-    slug: "spatial-exhibition-digital-campaign",
-    index: "06",
-    isDemo: true,
-    title: "Spatial Exhibition & Integrated Digital Campaign",
-    client: "DEMO — Enterprise Innovation Showcase",
-    sector: "Enterprise & Technology",
-    category: "Digital Campaign",
-    year: "2025",
+    slug: "corporate-identity-editorial-publications",
+    index: "04",
+    isDemo: false,
+    title: "Corporate Identity & Editorial Print Collateral",
+    client: "Corporate & Institutional Partners",
+    sector: "Corporate & Institutional",
+    category: "Editorial & Publication",
+    year: "WTK Archive",
     summary:
-      "DEMO: Unified environmental branding, launch storytelling, and targeted digital campaign assets for a flagship showcase.",
+      "Corporate identity systems, brand guidelines, A4 brochures, and editorial publications crafted for clear institutional communication.",
     overview:
-      "DEMO: An integrated launch campaign connecting a physical exhibition space with high-impact digital communication across web, social, and corporate press channels.",
+      "A curated selection of WTK's graphic design and publication work—encompassing corporate identity stationery, multi-panel A4 brochures, brand guidelines manuals, and institutional publications.",
     backgroundAndChallenge: [
-      "DEMO: Physical brand activations and digital marketing rollouts are frequently executed by separate vendors, resulting in disconnected messaging and aesthetics.",
-      "DEMO: The client required a single creative partner to align spatial architecture, key visuals, and digital campaign assets under one sharp editorial narrative.",
+      "Corporate brochures and identity kits frequently need to present dense institutional information while remaining inviting, structured, and easy to scan.",
+      "WTK approached each publication with structured grids, clear typographic hierarchy, and clean print-ready production specifications.",
     ],
     creativeStrategy: {
-      headline: "One visual narrative from gallery floor to digital feed.",
+      headline: "Structured editorial hierarchy for clear corporate storytelling.",
       points: [
-        "Anchored the campaign around a bold typographic system and stark architectural photography.",
-        "Designed phased digital rollout assets—pre-launch teasers, keynote visuals, and post-event recaps.",
-        "Ensured every digital placement preserved editorial whitespace rather than cluttered ad layouts.",
+        "Built modular grid templates balancing executive copy, photography, and key visual callouts.",
+        "Unified front-cover impact with crisp interior information architecture.",
+        "Prepared press-ready artwork aligned with commercial offset and digital print standards.",
       ],
     },
     visualExploration: {
       summary:
-        "DEMO: Spatial renders and digital format matrices were developed in parallel so exhibition monoliths and mobile campaign frames echoed identical proportions.",
+        "Layout iterations explored visual rhythm across multi-page brochures, corporate identity collateral, and institutional book covers.",
       pillars: [
         {
-          label: "Campaign Architecture",
-          detail: "Three-phase launch cadence: Tease, Reveal, Sustain.",
+          label: "Grid & Layout",
+          detail: "Clean editorial structure for effortless readability.",
         },
         {
-          label: "Visual Cohesion",
-          detail: "Shared typographic grid across spatial signage and digital banners.",
+          label: "Identity Cohesion",
+          detail: "Consistent brand marks, typography, and color discipline.",
         },
         {
-          label: "Channel Readiness",
-          detail: "Responsive asset kit for LinkedIn, Instagram, web, and press.",
+          label: "Print Readiness",
+          detail: "Exact bleed, fold, and color-profile production accuracy.",
         },
       ],
       images: [
         {
-          src: "/images/work-04-spatial.jpg",
-          alt: "Minimalist contemporary gallery space with warm concrete walls",
-          caption: "DEMO — Flagship spatial showcase environment",
+          src: "/images/wtk/portfolio/graphic-brochure-front.jpg",
+          alt: "A4 corporate brochure front cover layout by WTK",
+          caption: "01 — A4 corporate brochure front side layout",
         },
         {
-          src: "/images/hero-studio.jpg",
-          alt: "Studio campaign planning table with print layouts",
-          caption: "DEMO — Cross-channel asset planning & art direction",
+          src: "/images/wtk/portfolio/graphic-brochure-inside.jpg",
+          alt: "A4 corporate brochure interior spread layout by WTK",
+          caption: "02 — Brochure interior spread & information hierarchy",
         },
       ],
     },
     finalOutcome: {
       summary:
-        "DEMO: Delivered a unified spatial and digital campaign kit that maintained consistent visual authority from pre-launch announcements through exhibition closing.",
+        "Delivered cohesive corporate identity kits and print-ready brochures supporting institutional marketing and stakeholder communication.",
       highlights: [
-        { label: "Channels", value: "Spatial, Web & Social" },
-        { label: "Rollout", value: "3-Phase Launch Campaign" },
-        { label: "Status", value: "DEMO Case Study" },
+        { label: "Discipline", value: "Editorial & Print Design" },
+        { label: "Formats", value: "Identity Kits & Brochures" },
+        { label: "Production", value: "Print-Ready Artwork" },
       ],
     },
     deliverables: [
-      "Campaign Strategy",
-      "Key Visual System",
-      "Digital & Social Asset Kit",
-      "Spatial & Exhibition Graphics",
+      "Corporate Identity Collateral",
+      "Brochure & Editorial Layout",
+      "Brand Guidelines Documentation",
+      "Print Production Files",
     ],
-    coverImage: "/images/work-04-spatial.jpg",
-    coverAlt:
-      "Minimalist contemporary gallery space with warm concrete walls and skylight beam",
+    coverImage: "/images/wtk/portfolio/graphic-corp-id.jpg",
+    coverAlt: "Corporate identity design and print collateral by WTK",
     aspect: "16/10",
     featured: true,
     gallery: [
       {
-        src: "/images/work-04-spatial.jpg",
-        alt: "Contemporary exhibition gallery with skylight beam",
-        caption: "01 — Main exhibition space and monolithic display plinth (DEMO)",
+        src: "/images/wtk/portfolio/graphic-corp-id.jpg",
+        alt: "Corporate identity design overview",
+        caption: "01 — Corporate identity collateral suite",
         layout: "full",
       },
       {
-        src: "/images/work-01-brand.jpg",
-        alt: "Press kit and print collateral",
-        caption: "02 — Press kit & VIP invitation collateral (DEMO)",
+        src: "/images/wtk/portfolio/graphic-brochure-front.jpg",
+        alt: "Brochure front side design",
+        caption: "02 — A4 brochure cover design",
         layout: "half",
       },
       {
-        src: "/images/journal-01.jpg",
-        alt: "Campaign color and grid calibration",
-        caption: "03 — Campaign system specifications (DEMO)",
+        src: "/images/wtk/portfolio/graphic-brochure-inside.jpg",
+        alt: "Brochure inside spread design",
+        caption: "03 — A4 brochure interior spread",
+        layout: "half",
+      },
+    ],
+  },
+  {
+    slug: "melodi-untuk-bumi-event-campaign",
+    index: "05",
+    isDemo: false,
+    title: "Melodi untuk Bumi & Cultural Event Campaigns",
+    client: "Cultural & Event Partners",
+    sector: "Culture, Arts & Live Events",
+    category: "Digital Campaign",
+    year: "WTK Archive",
+    summary:
+      "Integrated event key visuals, square social media campaigns, posters, and standing banners for live concerts and cultural showcases.",
+    overview:
+      "PT Warna Timur Kreasindo crafted expressive visual campaigns for live cultural events and concerts—including Melodi untuk Bumi—translating one key visual seamlessly across digital social feeds, event posters, and physical venue displays.",
+    backgroundAndChallenge: [
+      "Cultural and live music campaigns must capture emotional resonance instantly on crowded social feeds while scaling cleanly to large physical venue posters and standing banners.",
+      "WTK developed distinctive, high-contrast key visuals engineered for both square digital placements and vertical print signage.",
+    ],
+    creativeStrategy: {
+      headline: "Expressive key visuals built for both digital feeds and live venues.",
+      points: [
+        "Created memorable hero artwork tailored to each event's musical and cultural theme.",
+        "Formatted cohesive square campaign series (1440×1440) for rapid social media rollout.",
+        "Extended campaign continuity into physical posters and venue standing displays.",
+      ],
+    },
+    visualExploration: {
+      summary:
+        "Campaign artwork explored expressive typography, layered color palettes, and clear event hierarchy so dates, performers, and venues read effortlessly on mobile screens.",
+      pillars: [
+        {
+          label: "Key Visual",
+          detail: "Distinctive campaign art direction anchored on cultural storytelling.",
+        },
+        {
+          label: "Digital Rollout",
+          detail: "High-impact square social assets for announcements and countdowns.",
+        },
+        {
+          label: "Venue Collateral",
+          detail: "Coordinated print posters and 60×180 standing displays.",
+        },
+      ],
+      images: [
+        {
+          src: "/images/wtk/portfolio/event-melodi-2.jpg",
+          alt: "Melodi untuk Bumi digital campaign visual variant",
+          caption: "01 — Melodi untuk Bumi social campaign rollout",
+        },
+        {
+          src: "/images/wtk/portfolio/event-anc-1.jpg",
+          alt: "Event communication visual series by WTK",
+          caption: "02 — Multi-format event digital visual series",
+        },
+      ],
+    },
+    finalOutcome: {
+      summary:
+        "Delivered complete digital and physical event campaign toolkits supporting ticket promotions, social engagement, and on-site event branding.",
+      highlights: [
+        { label: "Campaign", value: "Melodi untuk Bumi & Events" },
+        { label: "Channels", value: "Social Media & Venue Print" },
+        { label: "Discipline", value: "Digital Campaign" },
+      ],
+    },
+    deliverables: [
+      "Event Key Visual",
+      "Social Media Campaign Kit",
+      "Event Posters",
+      "Standing Banner & Venue Displays",
+    ],
+    coverImage: "/images/wtk/portfolio/event-melodi-1.jpg",
+    coverAlt: "Melodi untuk Bumi digital event campaign artwork by WTK",
+    aspect: "4/5",
+    featured: false,
+    gallery: [
+      {
+        src: "/images/wtk/portfolio/event-melodi-1.jpg",
+        alt: "Melodi untuk Bumi primary campaign poster",
+        caption: "01 — Melodi untuk Bumi primary key visual",
+        layout: "half",
+      },
+      {
+        src: "/images/wtk/portfolio/event-melodi-2.jpg",
+        alt: "Melodi untuk Bumi secondary campaign visual",
+        caption: "02 — Digital campaign variation",
+        layout: "half",
+      },
+      {
+        src: "/images/wtk/portfolio/event-anc-1.jpg",
+        alt: "Live event visual series",
+        caption: "03 — Event communication asset",
+        layout: "full",
+      },
+    ],
+  },
+  {
+    slug: "corporate-film-brand-activation",
+    index: "06",
+    isDemo: false,
+    title: "Corporate Film, Brand Activation & Event Production",
+    client: "Enterprise, Banking & Public Sector",
+    sector: "Multi-Sector Video & Production",
+    category: "Videography",
+    year: "WTK Archive",
+    summary:
+      "Video production, brand activation films, corporate profiles, and live event visuals for leading national brands and institutions.",
+    overview:
+      "PT Warna Timur Kreasindo's videography and production portfolio spans corporate profile films, social media video campaigns, and event teasers produced for organizations including Bank Jago, GrabFood, KPK, Sampoerna Training Center, Sinarmas, Total Oil & Gas, Indosat Cisco SD-WAN, and Dinas Lingkungan Hidup Kota Bogor.",
+    backgroundAndChallenge: [
+      "Corporate and institutional audiences expect clear storytelling, strong production values, and tailored video formats—from formal executive profiles and anti-corruption education films to fast-paced social media activations.",
+      "WTK manages end-to-end production from concept development and filming to motion direction, editing, and multi-channel delivery.",
+    ],
+    creativeStrategy: {
+      headline: "Purposeful visual storytelling tailored to every audience and screen.",
+      points: [
+        "Structured clear narrative arcs for corporate profiles, training films, and public awareness campaigns.",
+        "Produced dynamic teaser and event-opening visuals for large-scale corporate gatherings and concerts.",
+        "Adapted master edits into platform-ready digital and social media video formats.",
+      ],
+    },
+    visualExploration: {
+      summary:
+        "Production frames combine live event energy, clean corporate cinematography, and cohesive on-screen motion graphics.",
+      pillars: [
+        {
+          label: "Corporate & Institutional",
+          detail: "Company profiles, training films, and public-sector communications.",
+        },
+        {
+          label: "Brand & Social Content",
+          detail: "Campaign video support for consumer and digital brands.",
+        },
+        {
+          label: "Event Visuals",
+          detail: "Opening videos, concert teasers, and videotron motion assets.",
+        },
+      ],
+      images: [
+        {
+          src: "/images/wtk/portfolio/event-02.jpg",
+          alt: "Live production and event visual showcase by WTK",
+          caption: "01 — Event production & visual execution",
+        },
+        {
+          src: "/images/wtk/portfolio/event-03.jpg",
+          alt: "Stage and event documentation by WTK",
+          caption: "02 — Multi-channel event & film production",
+        },
+      ],
+    },
+    finalOutcome: {
+      summary:
+        "Delivered a broad archive of corporate films, campaign teasers, event openers, and digital video content across banking, FMCG, energy, telecommunications, and public institutions.",
+      highlights: [
+        { label: "Sectors", value: "Banking, Energy, FMCG & Gov" },
+        { label: "Formats", value: "Profile, Teaser & Social" },
+        { label: "Discipline", value: "Videography & Production" },
+      ],
+    },
+    deliverables: [
+      "Corporate Profile Films",
+      "Brand & Social Video Content",
+      "Event Opening & Teaser Videos",
+      "Post-Production & Motion Graphics",
+    ],
+    coverImage: "/images/wtk/portfolio/event-01.jpg",
+    coverAlt: "WTK corporate film, brand activation, and event production showcase",
+    aspect: "16/10",
+    featured: false,
+    gallery: [
+      {
+        src: "/images/wtk/portfolio/event-01.jpg",
+        alt: "WTK event and video production frame 1",
+        caption: "01 — Event & production visual documentation",
+        layout: "full",
+      },
+      {
+        src: "/images/wtk/portfolio/event-02.jpg",
+        alt: "WTK event and video production frame 2",
+        caption: "02 — Brand activation & stage atmosphere",
+        layout: "half",
+      },
+      {
+        src: "/images/wtk/portfolio/event-03.jpg",
+        alt: "WTK event and video production frame 3",
+        caption: "03 — Live production highlight",
         layout: "half",
       },
     ],

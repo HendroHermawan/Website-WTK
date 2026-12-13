@@ -383,8 +383,22 @@ export function AdminDashboardClient({
             ) : null}
             <button
               type="button"
-              onClick={() => {
-                window.location.assign("/api/admin/backup");
+              onClick={async () => {
+                const res = await fetch("/api/admin/backup");
+                if (!res.ok) {
+                  notify("Backup export failed.");
+                  return;
+                }
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = `wtk-cms-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+                notify("JSON backup exported.");
               }}
               aria-label="Export JSON Backup"
               className="inline-flex items-center gap-1.5 border border-border px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink hover:border-ink sm:px-3"

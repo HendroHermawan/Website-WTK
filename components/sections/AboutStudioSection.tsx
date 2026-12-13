@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
 import { SubtleParallax } from "@/components/motion/SubtleParallax";
+import { VERIFIED_CLIENTS } from "@/data/projects";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
@@ -111,6 +113,31 @@ export function AboutStudioSection({
             </Reveal>
           </div>
         </div>
+
+        {/* Verified WTK Client Logos Strip */}
+        <Reveal delay={0.12}>
+          <div className="mt-16 border-t border-border/80 pt-10">
+            <p className="text-meta text-center text-ink-muted">
+              SELECTED CLIENTS &amp; INSTITUTIONAL PARTNERS
+            </p>
+            <div className="mt-6 grid grid-cols-2 items-center gap-4 sm:grid-cols-4 lg:grid-cols-8">
+              {VERIFIED_CLIENTS.map((client) => (
+                <div
+                  key={client.name}
+                  className="flex h-16 items-center justify-center rounded-2xl border border-border/60 bg-surface-elevated/80 px-3 py-2"
+                >
+                  <Image
+                    src={client.logo}
+                    alt={client.name}
+                    width={100}
+                    height={36}
+                    className="max-h-8 w-auto object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );

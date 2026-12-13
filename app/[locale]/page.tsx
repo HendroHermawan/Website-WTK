@@ -21,7 +21,9 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
 
   return {
-    title: dict.seo.homeTitle,
+    title: {
+      absolute: dict.seo.homeTitle,
+    },
     description: dict.seo.homeDescription,
     alternates: {
       canonical: `/${locale}`,
