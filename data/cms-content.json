@@ -5,13 +5,13 @@
       "slug": "bni-loyalty-golf-tournament",
       "indexCode": "01",
       "sortOrder": 1,
-      "title": "BNI Asset Management — Loyalty Program & Golf Tournament",
+      "title": "BNI Asset Management Golf Tournament 2022",
       "clientName": "BNI Asset Management",
-      "sector": "Banking & Asset Management",
+      "sector": "Financial Services & Corporate Event",
       "category": "Branding & Identity",
-      "year": "WTK Archive",
-      "summary": "Comprehensive loyalty program visual identity, tournament key visuals, stage backdrop, apparel, and premium event merchandise.",
-      "overview": "PT Warna Timur Kreasindo developed a unified branding and event identity system for BNI Asset Management's Loyalty Program and Golf Tournament—spanning logo design, large-format stage backdrops, banners, and bespoke tournament merchandise.",
+      "year": "2022",
+      "summary": "Complete event identity, curved exhibition backdrop, registration booth, and tournament merchandise suite for BNI Asset Management Golf Tournament 2022 at Sentul Highlands Golf Club.",
+      "overview": "PT Warna Timur Kreasindo developed the cohesive visual identity and physical touchpoints for BNI Asset Management Golf Tournament 2022 — uniting event signage, pop-up registration counters, custom golf apparel, embroidered towels, umbrellas, golf gloves, and VIP paper bags.",
       "backgroundChallenge": [
         "Corporate golf and client loyalty events require a refined, cohesive brand presence across both large-scale outdoor installations and tactile personal merchandise.",
         "WTK was entrusted to unify the event identity across stage backdrops, horizontal banners, embroidered apparel, golf gloves, and gift packaging under a single recognizable visual system."
@@ -71,61 +71,38 @@
         ]
       },
       "deliverables": [
-        "Event Logo & Identity",
-        "Stage Backdrop Design",
-        "Horizontal Banners",
-        "Apparel & Merchandise Mockups"
+        "Event Identity System",
+        "Curved Backdrop & Pop-Up Counter",
+        "Golf Polo & Apparel",
+        "Embroidered Towels & Umbrellas",
+        "VIP Paper Bags & Gloves"
       ],
-      "coverImageUrl": "/api/uploads/1797233030226-towel-3.jpg",
-      "coverAlt": "BNI Asset Management Loyalty Program & Golf Tournament backdrop design",
+      "coverImageUrl": "/images/wtk/portfolio/bni-golf/01-bni-golf-backdrop-booth.jpg",
+      "coverAlt": "BNI Asset Management Golf Tournament 2022 curved backdrop and pop-up registration booth",
       "aspect": "16/10",
       "gallery": [
         {
-          "src": "/images/wtk/portfolio/bni-backdrop.jpg",
-          "alt": "BNI Loyalty Program main stage backdrop",
-          "caption": "01 — Main stage backdrop key visual",
+          "src": "/images/wtk/portfolio/bni-golf/01-bni-golf-backdrop-booth.jpg",
+          "alt": "BNI Asset Management Golf Tournament backdrop and pop-up table",
+          "caption": "Curved Event Backdrop & Registration Counter",
           "layout": "full"
         },
         {
-          "src": "/images/wtk/portfolio/bni-golf-2.jpg",
-          "alt": "BNI Golf Tournament event visuals",
-          "caption": "03 — Venue & participant touchpoints",
+          "src": "/images/wtk/portfolio/bni-golf/02-bni-golf-paper-bags.jpg",
+          "alt": "BNI Asset Management Golf Tournament paper bags",
+          "caption": "VIP Goodie Paper Bags (White & Corporate Orange Editions)",
           "layout": "half"
         },
         {
-          "src": "/api/uploads/1797232976974-bni-asset-management-golf-tournament-6.jpg",
-          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
-          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 4",
+          "src": "/images/wtk/portfolio/bni-golf/03-bni-golf-embroidered-towel.jpg",
+          "alt": "BNI Asset Management embroidered golf towel",
+          "caption": "Embroidered Golf Towel Detail",
           "layout": "half"
         },
         {
-          "src": "/api/uploads/1797232977010-bni-asset-management-golf-tournament-7.jpg",
-          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
-          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 5",
-          "layout": "half"
-        },
-        {
-          "src": "/api/uploads/1797232977040-bni-asset-management-golf-tournament-8.jpg",
-          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
-          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 6",
-          "layout": "half"
-        },
-        {
-          "src": "/api/uploads/1797232977127-paper-bag-mockup-copy.jpg",
-          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
-          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 8",
-          "layout": "half"
-        },
-        {
-          "src": "/api/uploads/1797232977256-umbrella-11.jpg",
-          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
-          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 10",
-          "layout": "half"
-        },
-        {
-          "src": "/api/uploads/1797232977326-vertical-banner.jpg",
-          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
-          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 11",
+          "src": "/images/wtk/portfolio/bni-golf/04-bni-golf-merchandise-suite.jpg",
+          "alt": "BNI Asset Management golf tournament merchandise suite",
+          "caption": "Tournament Polo Shirt, Umbrellas, Golf Gloves & Towel Suite",
           "layout": "half"
         }
       ],
@@ -136,7 +113,378 @@
       "seoDescription": "Comprehensive loyalty program visual identity, tournament key visuals, stage backdrop, apparel, and premium event merchandise.",
       "seoOgImage": "/images/wtk/portfolio/bni-backdrop.jpg",
       "status": "published",
-      "updatedAt": "2026-12-14T07:24:20.996Z"
+      "updatedAt": "2026-12-14T18:26:53.532Z"
+    },
+    {
+      "id": "wtk-project-birdie",
+      "slug": "birdie-exhibition-booth-commercial-photography",
+      "indexCode": "03",
+      "sortOrder": 3,
+      "title": "Birdie — Exhibition Booth & Commercial Product Lookbook",
+      "clientName": "Birdie",
+      "sector": "Lifestyle & Consumer Goods",
+      "category": "Photography",
+      "year": "2023",
+      "summary": "Real-world exhibition booth, pop-up activation counter, and 16:9 editorial lifestyle product photography for Birdie's urban backpack collection.",
+      "overview": "WTK produced Birdie's physical brand activation assets alongside commercial lifestyle product photography showcasing the Blue, Brown, and Black backpack editions in authentic Indonesian urban environments.",
+      "backgroundChallenge": [
+        "Lifestyle and sports brands need cohesive visual storytelling across physical trade-show booths and digital commercial lookbooks.",
+        "WTK delivered a high-contrast 3x3 pop-up booth system alongside authentic outdoor and lifestyle product photography for Birdie backpacks."
+      ],
+      "creativeStrategy": {
+        "headline": "Sharp exhibition presence paired with authentic lifestyle photography.",
+        "points": [
+          "Designed a 3x3 straight pop-up backdrop and curved counter table highlighting Birdie product lines and partner network.",
+          "Directed natural-light commercial lifestyle shoots across blue, brown, and black backpack editions.",
+          "Balanced product texture clarity with everyday Indonesian urban and lifestyle settings."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Visual execution bridged monochrome metallic-accent exhibition branding with warm, approachable lifestyle product photography.",
+        "pillars": [
+          {
+            "label": "Exhibition Booth",
+            "detail": "3x3 straight pop-up backdrop and curved activation counter."
+          },
+          {
+            "label": "Product Photography",
+            "detail": "Lifestyle and lookbook shoots across multiple backpack colorways."
+          },
+          {
+            "label": "Visual Consistency",
+            "detail": "Unified brand mark presentation across print and digital assets."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
+            "alt": "Birdie 3x3 exhibition booth and pop-up counter",
+            "caption": "01 — 3x3 exhibition booth & pop-up counter activation"
+          },
+          {
+            "src": "/images/wtk/portfolio/birdie/02-birdie-backpack-blue-lifestyle.jpg",
+            "alt": "Birdie blue backpack lifestyle photography",
+            "caption": "02 — Commercial lifestyle product photography"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a complete exhibition booth design system and multi-colorway commercial photography set ready for retail, events, and digital marketing.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "Birdie"
+          },
+          {
+            "label": "Scope",
+            "value": "Exhibition Booth & Photography"
+          },
+          {
+            "label": "Deliverables",
+            "value": "3x3 Booth & Lookbook Photos"
+          }
+        ]
+      },
+      "deliverables": [
+        "3x3 Exhibition Booth",
+        "Pop-Up Activation Counter",
+        "Commercial Lifestyle Photography",
+        "Editorial Lookbook Plates"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
+      "coverAlt": "Birdie 3x3 exhibition booth in Indonesian lifestyle venue",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
+          "alt": "Birdie 3x3 exhibition booth",
+          "caption": "3x3 Exhibition Booth & Retail Activation",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/birdie/02-birdie-golf-club-activation-real.jpg",
+          "alt": "Birdie golf club pop-up activation counter",
+          "caption": "Pop-Up Activation Counter at Golf Club",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/birdie/03-birdie-blue-edition-lookbook.jpg",
+          "alt": "Birdie Blue Edition backpack lookbook",
+          "caption": "Commercial Lookbook — Blue Edition",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/birdie/04-birdie-brown-edition-lookbook.jpg",
+          "alt": "Birdie Brown Edition backpack lookbook",
+          "caption": "Commercial Lookbook — Brown Edition",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/birdie/05-birdie-black-edition-lookbook.jpg",
+          "alt": "Birdie Black Edition backpack lookbook",
+          "caption": "Commercial Lookbook — Black Edition",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Q0Qm3BGFda0"
+      ],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "Birdie — Exhibition Booth & Commercial Product Photography | WTK",
+      "seoDescription": "3x3 exhibition booth branding and commercial lifestyle product photography for Birdie.",
+      "seoOgImage": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-14T18:26:53.532Z"
+    },
+    {
+      "id": "wtk-project-mda",
+      "slug": "pt-masmindo-dwi-area-corporate-identity",
+      "indexCode": "04",
+      "sortOrder": 4,
+      "title": "PT Masmindo Dwi Area — Corporate Identity & Digital System",
+      "clientName": "PT Masmindo Dwi Area (MDA)",
+      "sector": "Mining & Natural Resources",
+      "category": "Corporate Communication",
+      "year": "2023",
+      "summary": "Comprehensive corporate identity rollout spanning architectural lobby signage, exhibition booth, social media template system, executive stationery, field merchandise, and operational fleet branding.",
+      "overview": "PT Warna Timur Kreasindo partnered with PT Masmindo Dwi Area to unify corporate communication across physical offices, exhibition spaces, digital channels, corporate stationery, safety gear, and operational vehicles.",
+      "backgroundChallenge": [
+        "Mining and resource companies operate across corporate headquarters, stakeholder exhibitions, and remote field sites—requiring a visual identity that commands authority everywhere.",
+        "WTK translated PT Masmindo Dwi Area brand guidelines into a unified system covering print stationery, exhibition displays, merchandise, and operational fleet graphics."
+      ],
+      "creativeStrategy": {
+        "headline": "Unified corporate stature from executive boardroom to field operations.",
+        "points": [
+          "Crafted architectural 3D gold wall signage and matte black-and-gold stationery suites.",
+          "Developed modular exhibition booth graphics and branded employee lanyards.",
+          "Extended the signature geometric pattern across corporate merchandise and double-cabin fleet vehicles."
+        ]
+      },
+      "visualExploration": {
+        "summary": "A restrained black, warm gold, and white palette anchors every corporate touchpoint with consistent geometric rhythm.",
+        "pillars": [
+          {
+            "label": "Corporate Identity",
+            "detail": "3D wall logo, presentation folders, envelopes, and business cards."
+          },
+          {
+            "label": "Exhibition & Event",
+            "detail": "Modular booth panels, reception counter, and lanyard system."
+          },
+          {
+            "label": "Fleet & Merchandise",
+            "detail": "Operational vehicle liveries, enamel mugs, and insulated tumblers."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/mda/01-mda-wall-logo-3d.jpg",
+            "alt": "PT Masmindo Dwi Area 3D wall logo",
+            "caption": "01 — 3D architectural wall logo"
+          },
+          {
+            "src": "/images/wtk/portfolio/mda/02-mda-exhibition-booth.jpg",
+            "alt": "PT Masmindo Dwi Area exhibition booth",
+            "caption": "02 — Modular exhibition booth system"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a comprehensive corporate brand application suite covering architectural signage, stationery, exhibition displays, merchandise, and fleet branding.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "PT Masmindo Dwi Area"
+          },
+          {
+            "label": "Scope",
+            "value": "Corporate Identity & Fleet"
+          },
+          {
+            "label": "Deliverables",
+            "value": "Signage, Print, Booth & Fleet"
+          }
+        ]
+      },
+      "deliverables": [
+        "Lobby Wall Signage",
+        "Exhibition Booth Design",
+        "Social Media Visual System",
+        "Corporate Stationery Suite",
+        "Merchandise & Safety Gear",
+        "Operational Fleet Branding"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/mda/01-mda-wall-logo-signage.jpg",
+      "coverAlt": "PT Masmindo Dwi Area 3D lobby wall signage",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/mda/01-mda-wall-logo-signage.jpg",
+          "alt": "PT Masmindo Dwi Area 3D lobby signage",
+          "caption": "Architectural 3D Lobby Wall Logo",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/02-mda-exhibition-booth.jpg",
+          "alt": "PT Masmindo Dwi Area exhibition booth",
+          "caption": "Corporate Exhibition Booth",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/03-mda-social-media-system.jpg",
+          "alt": "PT Masmindo Dwi Area social media feed system",
+          "caption": "Social Media Visual System (8-Post Grid)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/04-mda-corporate-stationery-suite.jpg",
+          "alt": "PT Masmindo Dwi Area stationery suite",
+          "caption": "Corporate Stationery — Business Card, Letterhead, Folder & Envelope",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/05-mda-corporate-merchandise-suite.jpg",
+          "alt": "PT Masmindo Dwi Area merchandise suite",
+          "caption": "Corporate Merchandise & Field Safety Gear",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/06-mda-operational-fleet-branding.jpg",
+          "alt": "PT Masmindo Dwi Area fleet branding",
+          "caption": "Operational Fleet & Helicopter Branding",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "PT Masmindo Dwi Area — Corporate Brand Identity & Fleet System | WTK",
+      "seoDescription": "Corporate identity, stationery, exhibition booth, merchandise, and operational fleet branding for PT Masmindo Dwi Area.",
+      "seoOgImage": "/images/wtk/portfolio/mda/01-mda-wall-logo-3d.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-14T18:26:53.532Z"
+    },
+    {
+      "id": "wtk-project-one-six-two",
+      "slug": "one-six-two-brand-identity-apparel",
+      "indexCode": "05",
+      "sortOrder": 5,
+      "title": "ONE SIX TWO — Streetwear Brand Identity & Social Campaign",
+      "clientName": "ONE SIX TWO",
+      "sector": "Streetwear & Youth Lifestyle",
+      "category": "Digital Campaign",
+      "year": "2023",
+      "summary": "Bold streetwear brand identity covering architectural store signage, embossed emblem, social media campaign grid, apparel graphics, skateboard deck, and shipping packaging.",
+      "overview": "WTK crafted ONE SIX TWO's distinctive visual language across physical retail touchpoints, streetwear apparel, custom skateboard decks, branded shipping boxes, and an energetic social media campaign.",
+      "backgroundChallenge": [
+        "Contemporary streetwear and lifestyle brands require an immediately recognizable mark that holds its edge across physical retail spaces, apparel prints, and shipping packaging.",
+        "WTK engineered a modular typographic monogram that translates cleanly into illuminated signage, apparel graphics, and packaging collateral."
+      ],
+      "creativeStrategy": {
+        "headline": "High-contrast geometric identity built for street culture and retail.",
+        "points": [
+          "Constructed a bold modular wordmark paired with stark black, white, and red contrast.",
+          "Applied the identity across exterior building signage and 3D reflective wall emblems.",
+          "Extended the system into streetwear sweaters, custom skateboard decks, shipping cartons, and branded tape."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Sharp architectural typography meets urban tactile applications across concrete, wood grain, heavy cotton, and kraft cardboard.",
+        "pillars": [
+          {
+            "label": "Retail Signage",
+            "detail": "Exterior facade lightbox and 3D metallic interior emblem."
+          },
+          {
+            "label": "Apparel & Gear",
+            "detail": "Front-and-back streetwear sweater and custom skateboard decks."
+          },
+          {
+            "label": "Brand Packaging",
+            "detail": "Custom printed shipping cartons and branded packaging tape."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/one-six-two/01-ost-building-signage.jpg",
+            "alt": "ONE SIX TWO exterior building signage",
+            "caption": "01 — Exterior architectural facade signage"
+          },
+          {
+            "src": "/images/wtk/portfolio/one-six-two/02-ost-3d-wall-emblem.jpg",
+            "alt": "ONE SIX TWO 3D wall emblem",
+            "caption": "02 — 3D reflective metallic wall emblem"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a complete brand identity and merchandising system spanning storefront signage, apparel, skate decks, and retail shipping packaging.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "ONE SIX TWO"
+          },
+          {
+            "label": "Scope",
+            "value": "Brand Identity & Merch"
+          },
+          {
+            "label": "Deliverables",
+            "value": "Signage, Apparel & Packaging"
+          }
+        ]
+      },
+      "deliverables": [
+        "Brand Identity & Emblem",
+        "Building Signage",
+        "Social Media Campaign Grid",
+        "Apparel & Skateboard Graphics",
+        "Packaging & Branded Tape"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/one-six-two/01-one-six-two-building-signage.jpg",
+      "coverAlt": "ONE SIX TWO building signage",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/one-six-two/01-one-six-two-building-signage.jpg",
+          "alt": "ONE SIX TWO building signage",
+          "caption": "Architectural Retail Signage",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/one-six-two/02-one-six-two-brand-emblem.jpg",
+          "alt": "ONE SIX TWO 3D embossed emblem",
+          "caption": "3D Brand Emblem Treatment",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/one-six-two/03-one-six-two-social-media-campaign.jpg",
+          "alt": "ONE SIX TWO social media campaign",
+          "caption": "Social Media Campaign Visual Grid",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/one-six-two/04-one-six-two-apparel-gear.jpg",
+          "alt": "ONE SIX TWO apparel and skateboard",
+          "caption": "Streetwear Apparel & Custom Skateboard Deck",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/one-six-two/05-one-six-two-brand-packaging.jpg",
+          "alt": "ONE SIX TWO packaging and hangtag",
+          "caption": "Shipping Box, Branded Tape & Woven Hangtag",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "ONE SIX TWO — Brand Identity, Signage & Streetwear System | WTK",
+      "seoDescription": "Brand identity, exterior building signage, streetwear apparel, skateboard decks, and packaging for ONE SIX TWO.",
+      "seoOgImage": "/images/wtk/portfolio/one-six-two/01-ost-building-signage.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-14T18:26:53.532Z"
     },
     {
       "id": "wtk-project-aspgi",
@@ -253,402 +601,149 @@
       "updatedAt": "2026-12-14T10:06:34.825Z"
     },
     {
-      "id": "wtk-project-birdie",
-      "slug": "birdie-exhibition-booth-commercial-photography",
+      "id": "wtk-project-pdam-tirta-pakuan",
+      "slug": "pdam-tirta-pakuan-corporate-calendars",
+      "indexCode": "07",
+      "sortOrder": 7,
+      "title": "PDAM Tirta Pakuan Kota Bogor — Corporate Desk & Wall Calendars",
+      "clientName": "PDAM Tirta Pakuan Kota Bogor",
+      "sector": "Public Utility & Government Institution",
+      "category": "Editorial & Publication",
+      "year": "2017",
+      "summary": "Editorial photography, watercolor illustration treatment, and print publication design for PDAM Tirta Pakuan Kota Bogor's 20x20 cm Desk Calendar and 40x60 cm Bi-Monthly Wall Calendar.",
+      "overview": "WTK produced the complete corporate calendar series for PDAM Tirta Pakuan Kota Bogor, highlighting staff dedication, Water Safety Plan programs, and customer service excellence in both 20×20 cm desk and 40×60 cm wall formats.",
+      "deliverables": [
+        "40x60 cm Bi-Monthly Wall Calendar",
+        "20x20 cm Square Desk Calendar",
+        "Staff Editorial Photography & Watercolor Treatment",
+        "Print Production Prep"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/pdam-tirta-pakuan/01-pdam-kalender-dinding-40x60-real.jpg",
+      "coverAlt": "PDAM Tirta Pakuan Kota Bogor 40x60 cm wall calendar in modern Indonesian office",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/pdam-tirta-pakuan/01-pdam-kalender-dinding-40x60-real.jpg",
+          "alt": "PDAM Tirta Pakuan 40x60 cm wall calendar in office",
+          "caption": "40x60 cm Bi-Monthly Wall Calendar — Real-World Office Installation",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/pdam-tirta-pakuan/02-pdam-kalender-meja-20x20-editorial.jpg",
+          "alt": "PDAM Tirta Pakuan 20x20 cm desk calendar spread",
+          "caption": "20x20 cm Square Desk Calendar — Cover & Jan–Feb Spread",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/pdam-tirta-pakuan/03-pdam-kalender-dinding-40x60-editorial.jpg",
+          "alt": "PDAM Tirta Pakuan 40x60 cm wall calendar spread",
+          "caption": "40x60 cm Bi-Monthly Wall Calendar — Cover & Jan–Feb Spread",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "status": "published",
+      "updatedAt": "2026-12-14T18:26:53.532Z"
+    },
+    {
+      "id": "wtk-project-bri-sustainability",
+      "slug": "bri-sustainability-report-2021",
       "indexCode": "08",
       "sortOrder": 8,
-      "title": "Birdie — Exhibition Booth & Commercial Product Photography",
-      "clientName": "Birdie",
-      "sector": "Sports & Lifestyle Apparel",
-      "category": "Photography",
-      "year": "WTK Archive",
-      "summary": "3x3 exhibition booth & pop-up counter branding paired with commercial lifestyle product photography for Birdie golf and lifestyle backpacks.",
-      "overview": "PT Warna Timur Kreasindo produced both the exhibition booth visual system and commercial lifestyle product photography for Birdie—showcasing their golf, multi-sport apparel, and signature canvas backpack collection.",
-      "backgroundChallenge": [
-        "Lifestyle and sports brands need cohesive visual storytelling across physical trade-show booths and digital commercial lookbooks.",
-        "WTK delivered a high-contrast 3x3 pop-up booth system alongside authentic outdoor and lifestyle product photography for Birdie backpacks."
-      ],
-      "creativeStrategy": {
-        "headline": "Sharp exhibition presence paired with authentic lifestyle photography.",
-        "points": [
-          "Designed a 3x3 straight pop-up backdrop and curved counter table highlighting Birdie product lines and partner network.",
-          "Directed natural-light commercial lifestyle shoots across blue, brown, and black backpack editions.",
-          "Balanced product texture clarity with everyday Indonesian urban and lifestyle settings."
-        ]
-      },
-      "visualExploration": {
-        "summary": "Visual execution bridged monochrome metallic-accent exhibition branding with warm, approachable lifestyle product photography.",
-        "pillars": [
-          {
-            "label": "Exhibition Booth",
-            "detail": "3x3 straight pop-up backdrop and curved activation counter."
-          },
-          {
-            "label": "Product Photography",
-            "detail": "Lifestyle and lookbook shoots across multiple backpack colorways."
-          },
-          {
-            "label": "Visual Consistency",
-            "detail": "Unified brand mark presentation across print and digital assets."
-          }
-        ],
-        "images": [
-          {
-            "src": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
-            "alt": "Birdie 3x3 exhibition booth and pop-up counter",
-            "caption": "01 — 3x3 exhibition booth & pop-up counter activation"
-          },
-          {
-            "src": "/images/wtk/portfolio/birdie/02-birdie-backpack-blue-lifestyle.jpg",
-            "alt": "Birdie blue backpack lifestyle photography",
-            "caption": "02 — Commercial lifestyle product photography"
-          }
-        ]
-      },
-      "finalOutcome": {
-        "summary": "Delivered a complete exhibition booth design system and multi-colorway commercial photography set ready for retail, events, and digital marketing.",
-        "highlights": [
-          {
-            "label": "Client",
-            "value": "Birdie"
-          },
-          {
-            "label": "Scope",
-            "value": "Exhibition Booth & Photography"
-          },
-          {
-            "label": "Deliverables",
-            "value": "3x3 Booth & Lookbook Photos"
-          }
-        ]
-      },
+      "title": "PT Bank Rakyat Indonesia (BRI) — Sustainability Report 2021",
+      "clientName": "PT Bank Rakyat Indonesia (Persero) Tbk.",
+      "sector": "Banking & Financial Services",
+      "category": "Editorial & Publication",
+      "year": "2021",
+      "summary": "Editorial layout and executive publication design for BRI's 2021 Sustainability Report, translating ESG commitments into a clear, refined corporate publication.",
+      "overview": "WTK crafted the visual presentation and editorial architecture for BRI's Sustainability Report 2021, balancing institutional credibility with warm editorial clarity.",
       "deliverables": [
-        "3x3 Straight Pop-Up Exhibition Backdrop",
-        "Curved Pop-Up Activation Counter",
-        "Commercial Lifestyle Photography",
-        "Product Lookbook Series"
+        "Sustainability Report Editorial Design",
+        "ESG Visual Storytelling",
+        "Executive Print Layout"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
-      "coverAlt": "Birdie exhibition booth and commercial product photography",
+      "coverImageUrl": "/images/wtk/portfolio/bri/01-bri-sustainability-report-2021-real.jpg",
+      "coverAlt": "BRI Sustainability Report 2021 printed book on Indonesian executive table",
       "aspect": "16/10",
       "gallery": [
         {
-          "src": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
-          "alt": "Birdie 3x3 exhibition booth and pop-up counter",
-          "caption": "01 — 3x3 Exhibition Booth & Curved Pop-Up Counter",
+          "src": "/images/wtk/portfolio/bri/01-bri-sustainability-report-2021-real.jpg",
+          "alt": "BRI Sustainability Report 2021",
+          "caption": "BRI Sustainability Report 2021 — Executive Print Presentation",
           "layout": "full"
-        },
-        {
-          "src": "/images/wtk/portfolio/birdie/02-birdie-backpack-blue-lifestyle.jpg",
-          "alt": "Birdie blue canvas backpack lifestyle shot",
-          "caption": "02 — Commercial Lifestyle Photography (Blue Edition)",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/birdie/03-birdie-backpack-blue-model.jpg",
-          "alt": "Birdie blue backpack editorial model shot",
-          "caption": "03 — Editorial Lookbook (Blue Edition)",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/birdie/04-birdie-backpack-brown-model-back.jpg",
-          "alt": "Birdie brown backpack worn by model",
-          "caption": "04 — Commercial Lookbook (Brown Edition)",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/birdie/05-birdie-backpack-brown-model-full.jpg",
-          "alt": "Birdie brown backpack full-length model shot",
-          "caption": "05 — Full-Length Editorial Shoot (Brown Edition)",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/birdie/06-birdie-backpack-black-outdoor.jpg",
-          "alt": "Birdie black backpack outdoor lifestyle shot",
-          "caption": "06 — Outdoor Lifestyle Shoot (Black Edition)",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/birdie/07-birdie-backpack-black-handheld.jpg",
-          "alt": "Birdie black backpack handheld detail shot",
-          "caption": "07 — Product Detail Handheld Shot (Black Edition)",
-          "layout": "half"
         }
       ],
       "videoUrls": [],
       "featured": true,
-      "isDemo": false,
-      "seoTitle": "Birdie — Exhibition Booth & Commercial Product Photography | WTK",
-      "seoDescription": "3x3 exhibition booth branding and commercial lifestyle product photography for Birdie.",
-      "seoOgImage": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
       "status": "published",
-      "updatedAt": "2026-12-14T10:06:34.825Z"
+      "updatedAt": "2026-12-14T18:26:53.532Z"
     },
     {
-      "id": "wtk-project-mda",
-      "slug": "pt-masmindo-dwi-area-corporate-identity",
+      "id": "wtk-project-bank-indonesia",
+      "slug": "bank-indonesia-anugerah-jurnalistik",
       "indexCode": "09",
       "sortOrder": 9,
-      "title": "PT Masmindo Dwi Area — Corporate Brand Identity, Stationery & Fleet System",
-      "clientName": "PT Masmindo Dwi Area",
-      "sector": "Mining & Natural Resources",
+      "title": "Bank Indonesia — Anugerah Jurnalistik Digital Signage",
+      "clientName": "Bank Indonesia",
+      "sector": "Central Bank & Institutional",
       "category": "Corporate Communication",
-      "year": "WTK Archive",
-      "summary": "Complete corporate visual identity system spanning 3D architectural signage, executive stationery, modular exhibition booth, merchandise, and operational fleet branding.",
-      "overview": "PT Warna Timur Kreasindo developed a cohesive black-and-gold corporate identity ecosystem for PT Masmindo Dwi Area, unifying office signage, corporate stationery, exhibition booths, merchandise, and operational vehicle liveries.",
-      "backgroundChallenge": [
-        "Mining and resource companies operate across corporate headquarters, stakeholder exhibitions, and remote field sites—requiring a visual identity that commands authority everywhere.",
-        "WTK translated PT Masmindo Dwi Area brand guidelines into a unified system covering print stationery, exhibition displays, merchandise, and operational fleet graphics."
-      ],
-      "creativeStrategy": {
-        "headline": "Unified corporate stature from executive boardroom to field operations.",
-        "points": [
-          "Crafted architectural 3D gold wall signage and matte black-and-gold stationery suites.",
-          "Developed modular exhibition booth graphics and branded employee lanyards.",
-          "Extended the signature geometric pattern across corporate merchandise and double-cabin fleet vehicles."
-        ]
-      },
-      "visualExploration": {
-        "summary": "A restrained black, warm gold, and white palette anchors every corporate touchpoint with consistent geometric rhythm.",
-        "pillars": [
-          {
-            "label": "Corporate Identity",
-            "detail": "3D wall logo, presentation folders, envelopes, and business cards."
-          },
-          {
-            "label": "Exhibition & Event",
-            "detail": "Modular booth panels, reception counter, and lanyard system."
-          },
-          {
-            "label": "Fleet & Merchandise",
-            "detail": "Operational vehicle liveries, enamel mugs, and insulated tumblers."
-          }
-        ],
-        "images": [
-          {
-            "src": "/images/wtk/portfolio/mda/01-mda-wall-logo-3d.jpg",
-            "alt": "PT Masmindo Dwi Area 3D wall logo",
-            "caption": "01 — 3D architectural wall logo"
-          },
-          {
-            "src": "/images/wtk/portfolio/mda/02-mda-exhibition-booth.jpg",
-            "alt": "PT Masmindo Dwi Area exhibition booth",
-            "caption": "02 — Modular exhibition booth system"
-          }
-        ]
-      },
-      "finalOutcome": {
-        "summary": "Delivered a comprehensive corporate brand application suite covering architectural signage, stationery, exhibition displays, merchandise, and fleet branding.",
-        "highlights": [
-          {
-            "label": "Client",
-            "value": "PT Masmindo Dwi Area"
-          },
-          {
-            "label": "Scope",
-            "value": "Corporate Identity & Fleet"
-          },
-          {
-            "label": "Deliverables",
-            "value": "Signage, Print, Booth & Fleet"
-          }
-        ]
-      },
+      "year": "2023",
+      "summary": "Key visual design and freestanding digital totem presentation for Bank Indonesia's Anugerah Jurnalistik corporate awards program.",
+      "overview": "WTK designed institutional key visuals and lobby digital signage displays for Bank Indonesia's Anugerah Jurnalistik event, ensuring dignified visual authority in formal corporate spaces.",
       "deliverables": [
-        "3D Architectural Wall Signage",
-        "Executive Stationery & Folder System",
-        "Modular Exhibition Booth Design",
-        "Corporate Lanyard & Merchandise",
-        "Operational Fleet Branding"
+        "Institutional Key Visual",
+        "Digital Signage & Totem Display",
+        "Event Communication Collateral"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/mda/01-mda-wall-logo-3d.jpg",
-      "coverAlt": "PT Masmindo Dwi Area 3D gold architectural wall logo",
+      "coverImageUrl": "/images/wtk/portfolio/bank-indonesia/01-bank-indonesia-anugerah-jurnalistik-totem-real.jpg",
+      "coverAlt": "Bank Indonesia Anugerah Jurnalistik digital totem display in institutional lobby",
       "aspect": "16/10",
       "gallery": [
         {
-          "src": "/images/wtk/portfolio/mda/01-mda-wall-logo-3d.jpg",
-          "alt": "PT Masmindo Dwi Area 3D gold wall logo",
-          "caption": "01 — 3D Architectural Wall Logo",
+          "src": "/images/wtk/portfolio/bank-indonesia/01-bank-indonesia-anugerah-jurnalistik-totem-real.jpg",
+          "alt": "Bank Indonesia digital totem",
+          "caption": "Anugerah Jurnalistik — Institutional Lobby Digital Totem",
           "layout": "full"
-        },
-        {
-          "src": "/images/wtk/portfolio/mda/02-mda-exhibition-booth.jpg",
-          "alt": "PT Masmindo Dwi Area exhibition booth",
-          "caption": "02 — Modular Exhibition Booth System",
-          "layout": "full"
-        },
-        {
-          "src": "/images/wtk/portfolio/mda/03-mda-presentation-folder.jpg",
-          "alt": "PT Masmindo Dwi Area corporate folder",
-          "caption": "03 — Corporate Presentation Folder",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/mda/04-mda-envelope-stationery.jpg",
-          "alt": "PT Masmindo Dwi Area envelope",
-          "caption": "04 — Executive Envelope & Stationery",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/mda/05-mda-lanyard-system.jpg",
-          "alt": "PT Masmindo Dwi Area lanyard",
-          "caption": "05 — Corporate Lanyard & ID System",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/mda/06-mda-enamel-tumbler.jpg",
-          "alt": "PT Masmindo Dwi Area merchandise",
-          "caption": "06 — Branded Enamel Mug & Insulated Tumbler",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/mda/07-mda-double-cabin-fleet.jpg",
-          "alt": "PT Masmindo Dwi Area fleet branding",
-          "caption": "07 — Operational Double-Cabin Fleet Branding",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/mda/08-mda-business-cards.jpg",
-          "alt": "PT Masmindo Dwi Area business cards",
-          "caption": "08 — Executive Business Cards",
-          "layout": "half"
         }
       ],
       "videoUrls": [],
-      "featured": true,
-      "isDemo": false,
-      "seoTitle": "PT Masmindo Dwi Area — Corporate Brand Identity & Fleet System | WTK",
-      "seoDescription": "Corporate identity, stationery, exhibition booth, merchandise, and operational fleet branding for PT Masmindo Dwi Area.",
-      "seoOgImage": "/images/wtk/portfolio/mda/01-mda-wall-logo-3d.jpg",
+      "featured": false,
       "status": "published",
-      "updatedAt": "2026-12-14T10:19:58.748Z"
+      "updatedAt": "2026-12-14T18:26:53.532Z"
     },
     {
-      "id": "wtk-project-one-six-two",
-      "slug": "one-six-two-brand-identity-apparel",
+      "id": "wtk-project-erfina",
+      "slug": "erfina-kencana-regency-exhibition-booth",
       "indexCode": "10",
       "sortOrder": 10,
-      "title": "ONE SIX TWO — Brand Identity, Signage & Streetwear System",
-      "clientName": "ONE SIX TWO",
-      "sector": "Streetwear & Lifestyle Brand",
+      "title": "Erfina Kencana Regency — Property Exhibition Booth",
+      "clientName": "Erfina Kencana Regency",
+      "sector": "Property & Real Estate",
       "category": "Branding & Identity",
-      "year": "WTK Archive",
-      "summary": "Bold geometric brand identity for ONE SIX TWO spanning architectural facade signage, 3D metallic wall emblems, streetwear apparel, skateboard decks, and branded packaging.",
-      "overview": "PT Warna Timur Kreasindo shaped a high-impact monochrome and crimson visual identity for ONE SIX TWO, built to scale seamlessly from exterior building signage to apparel, skate hardware, and retail packaging.",
-      "backgroundChallenge": [
-        "Contemporary streetwear and lifestyle brands require an immediately recognizable mark that holds its edge across physical retail spaces, apparel prints, and shipping packaging.",
-        "WTK engineered a modular typographic monogram that translates cleanly into illuminated signage, apparel graphics, and packaging collateral."
-      ],
-      "creativeStrategy": {
-        "headline": "High-contrast geometric identity built for street culture and retail.",
-        "points": [
-          "Constructed a bold modular wordmark paired with stark black, white, and red contrast.",
-          "Applied the identity across exterior building signage and 3D reflective wall emblems.",
-          "Extended the system into streetwear sweaters, custom skateboard decks, shipping cartons, and branded tape."
-        ]
-      },
-      "visualExploration": {
-        "summary": "Sharp architectural typography meets urban tactile applications across concrete, wood grain, heavy cotton, and kraft cardboard.",
-        "pillars": [
-          {
-            "label": "Retail Signage",
-            "detail": "Exterior facade lightbox and 3D metallic interior emblem."
-          },
-          {
-            "label": "Apparel & Gear",
-            "detail": "Front-and-back streetwear sweater and custom skateboard decks."
-          },
-          {
-            "label": "Brand Packaging",
-            "detail": "Custom printed shipping cartons and branded packaging tape."
-          }
-        ],
-        "images": [
-          {
-            "src": "/images/wtk/portfolio/one-six-two/01-ost-building-signage.jpg",
-            "alt": "ONE SIX TWO exterior building signage",
-            "caption": "01 — Exterior architectural facade signage"
-          },
-          {
-            "src": "/images/wtk/portfolio/one-six-two/02-ost-3d-wall-emblem.jpg",
-            "alt": "ONE SIX TWO 3D wall emblem",
-            "caption": "02 — 3D reflective metallic wall emblem"
-          }
-        ]
-      },
-      "finalOutcome": {
-        "summary": "Delivered a complete brand identity and merchandising system spanning storefront signage, apparel, skate decks, and retail shipping packaging.",
-        "highlights": [
-          {
-            "label": "Client",
-            "value": "ONE SIX TWO"
-          },
-          {
-            "label": "Scope",
-            "value": "Brand Identity & Merch"
-          },
-          {
-            "label": "Deliverables",
-            "value": "Signage, Apparel & Packaging"
-          }
-        ]
-      },
+      "year": "2023",
+      "summary": "Custom mall atrium exhibition booth and spatial branding for Erfina Kencana Regency residential property showcase in Indonesia.",
+      "overview": "WTK designed and visualized a clean, welcoming property exhibition booth for Erfina Kencana Regency featuring integrated display lighting, consultation seating, and architectural brand signage.",
       "deliverables": [
-        "Modular Brand Mark & Identity",
-        "Exterior Facade & 3D Wall Signage",
-        "Streetwear Apparel Graphics",
-        "Custom Skateboard Deck Artwork",
-        "Branded Shipping Box & Tape"
+        "Custom Mall Exhibition Booth",
+        "Spatial & Environmental Graphics",
+        "Property Display & Consultation Zone"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/one-six-two/01-ost-building-signage.jpg",
-      "coverAlt": "ONE SIX TWO exterior building facade signage",
+      "coverImageUrl": "/images/wtk/portfolio/erfina/01-erfina-mall-exhibition-booth-real.jpg",
+      "coverAlt": "Erfina Kencana Regency exhibition booth in Indonesian shopping mall atrium",
       "aspect": "16/10",
       "gallery": [
         {
-          "src": "/images/wtk/portfolio/one-six-two/01-ost-building-signage.jpg",
-          "alt": "ONE SIX TWO building signage",
-          "caption": "01 — Exterior Building Facade Signage",
-          "layout": "full"
-        },
-        {
-          "src": "/images/wtk/portfolio/one-six-two/02-ost-3d-wall-emblem.jpg",
-          "alt": "ONE SIX TWO 3D wall emblem",
-          "caption": "02 — 3D Metallic Wall Emblem",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/one-six-two/03-ost-sweater-apparel.jpg",
-          "alt": "ONE SIX TWO sweater apparel",
-          "caption": "03 — Streetwear Sweater Front & Back",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/one-six-two/04-ost-skateboard-decks.jpg",
-          "alt": "ONE SIX TWO skateboard decks",
-          "caption": "04 — Custom Branded Skateboard Decks",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/one-six-two/05-ost-shipping-box.jpg",
-          "alt": "ONE SIX TWO shipping box",
-          "caption": "05 — Custom Branded Shipping Box",
-          "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/one-six-two/06-ost-packaging-tape.jpg",
-          "alt": "ONE SIX TWO packaging tape",
-          "caption": "06 — Branded Packaging Tape System",
+          "src": "/images/wtk/portfolio/erfina/01-erfina-mall-exhibition-booth-real.jpg",
+          "alt": "Erfina Kencana Regency mall booth",
+          "caption": "Mall Atrium Property Exhibition Booth",
           "layout": "full"
         }
       ],
       "videoUrls": [],
-      "featured": true,
-      "isDemo": false,
-      "seoTitle": "ONE SIX TWO — Brand Identity, Signage & Streetwear System | WTK",
-      "seoDescription": "Brand identity, exterior building signage, streetwear apparel, skateboard decks, and packaging for ONE SIX TWO.",
-      "seoOgImage": "/images/wtk/portfolio/one-six-two/01-ost-building-signage.jpg",
+      "featured": false,
       "status": "published",
-      "updatedAt": "2026-12-14T10:19:58.748Z"
+      "updatedAt": "2026-12-14T18:26:53.532Z"
     },
     {
       "id": "wtk-project-pasar-pakuan-jaya",
@@ -769,6 +864,217 @@
       "seoOgImage": "/images/wtk/portfolio/pasar-pakuan-jaya/01-ppj-front-office-main.jpg",
       "status": "published",
       "updatedAt": "2026-12-14T10:19:58.748Z"
+    },
+    {
+      "id": "wtk-project-royal-hotel",
+      "slug": "royal-hotel-bogor-lounge-bar-spatial",
+      "indexCode": "11",
+      "sortOrder": 11,
+      "title": "Royal Hotel Bogor — Lounge Bar Spatial & Interior Design",
+      "clientName": "Royal Hotel Bogor",
+      "sector": "Hospitality & Hotels",
+      "category": "Branding & Identity",
+      "year": "2023",
+      "summary": "Warm contemporary hospitality interior and custom bar counter spatial design for Royal Hotel Bogor's lounge area.",
+      "overview": "WTK developed the spatial design concept and material direction for Royal Hotel Bogor's Lounge Bar, combining timber warmth, architectural lighting, and intimate hospitality zoning.",
+      "deliverables": [
+        "Hospitality Spatial Design",
+        "Custom Bar Counter Concept",
+        "Interior Lighting & Material Direction"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/royal-hotel/01-royal-hotel-lounge-bar-real.jpg",
+      "coverAlt": "Royal Hotel Bogor contemporary lounge bar interior",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/royal-hotel/01-royal-hotel-lounge-bar-real.jpg",
+          "alt": "Royal Hotel Bogor Lounge Bar",
+          "caption": "Lounge Bar Counter & Hospitality Interior",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": false,
+      "status": "published",
+      "updatedAt": "2026-12-14T18:26:53.532Z"
+    },
+    {
+      "id": "wtk-project-omron",
+      "slug": "omron-robotics-event-backwall",
+      "indexCode": "12",
+      "sortOrder": 12,
+      "title": "OMRON — Industrial Robotics Event Backwall",
+      "clientName": "OMRON Indonesia",
+      "sector": "Industrial Automation & Technology",
+      "category": "Corporate Communication",
+      "year": "2023",
+      "summary": "Event visual identity and large-format stage backwall design for OMRON's industrial automation and robotics seminar.",
+      "overview": "WTK produced clean, high-impact stage backwall graphics and technical event branding for OMRON Indonesia's corporate robotics showcase.",
+      "deliverables": [
+        "Event Backwall Design",
+        "Corporate Seminar Branding",
+        "Large-Format Production Artwork"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/omron/01-omron-robotics-event-backwall-real.jpg",
+      "coverAlt": "OMRON industrial robotics event backwall in Indonesian seminar hall",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/omron/01-omron-robotics-event-backwall-real.jpg",
+          "alt": "OMRON robotics event backwall",
+          "caption": "Industrial Robotics Seminar — Stage Backwall",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": false,
+      "status": "published",
+      "updatedAt": "2026-12-14T18:26:53.532Z"
+    },
+    {
+      "id": "wtk-project-shamdana",
+      "slug": "samdhana-institute-jambore-nusantara",
+      "indexCode": "13",
+      "sortOrder": 13,
+      "title": "The Samdhana Institute — Jambore Nusantara Stage & Event",
+      "clientName": "The Samdhana Institute",
+      "sector": "Environmental & Social Institution",
+      "category": "Corporate Communication",
+      "year": "2023",
+      "summary": "Main stage backdrop and institutional event visual system for The Samdhana Institute's Jambore Nusantara gathering.",
+      "overview": "WTK created the flagship stage backdrop and event communication graphics for Jambore Nusantara, uniting Indonesian cultural warmth with clear institutional messaging.",
+      "deliverables": [
+        "Main Stage Backdrop (5x3m)",
+        "Event Key Visual",
+        "Standing Banners & Collateral"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/shamdana/01-shamdana-jambore-nusantara-stage-real.jpg",
+      "coverAlt": "The Samdhana Institute Jambore Nusantara ballroom stage backdrop",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/shamdana/01-shamdana-jambore-nusantara-stage-real.jpg",
+          "alt": "Jambore Nusantara ballroom stage",
+          "caption": "Jambore Nusantara — Main Ballroom Stage Backdrop",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": false,
+      "status": "published",
+      "updatedAt": "2026-12-14T18:26:53.532Z"
+    },
+    {
+      "id": "wtk-project-pisangnoona",
+      "slug": "pisangnoona-fnb-branding-social-content",
+      "indexCode": "14",
+      "sortOrder": 14,
+      "title": "Pisangnoona — F&B Brand Visuals, Café Collateral & Social Media",
+      "clientName": "Pisangnoona Karawang",
+      "sector": "Food & Beverage",
+      "category": "Digital Campaign",
+      "year": "2023",
+      "summary": "Vibrant F&B visual branding covering café acrylic menu signage, A5 promotional table flyers, food photography layouts, and Instagram promo campaigns for Pisangnoona.",
+      "overview": "WTK developed Pisangnoona's complete F&B marketing visuals — from in-store acrylic menu boards and table flyers to mouth-watering product photography cards and social media promotions.",
+      "deliverables": [
+        "Café Acrylic Menu Signage",
+        "A5 Promotional Flyers",
+        "Product & Food Photography Cards",
+        "Instagram Story & Promo Campaigns"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/pisangnoona/01-pisangnoona-cafe-acrylic-menu-real.jpg",
+      "coverAlt": "Pisangnoona café acrylic menu signage in Indonesian outlet",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/pisangnoona/01-pisangnoona-cafe-acrylic-menu-real.jpg",
+          "alt": "Pisangnoona café acrylic menu board",
+          "caption": "In-Store Acrylic Menu Signage",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/pisangnoona/02-pisangnoona-cafe-table-menu-real.jpg",
+          "alt": "Pisangnoona café table menu flyer",
+          "caption": "A5 Promotional Table Flyer & Café Experience",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/pisangnoona/03-pisangnoona-product-promo-showcase.jpg",
+          "alt": "Pisangnoona food and promo social showcase",
+          "caption": "Product Photography & Social Media Promo System",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": false,
+      "status": "published",
+      "updatedAt": "2026-12-14T18:26:53.532Z"
+    },
+    {
+      "id": "wtk-project-sign-system",
+      "slug": "hospitality-wood-brass-sign-system",
+      "indexCode": "15",
+      "sortOrder": 15,
+      "title": "Hospitality Wayfinding — Wood & Brushed Brass Sign System",
+      "clientName": "Hospitality & Resort Wayfinding",
+      "sector": "Hospitality & Architectural Signage",
+      "category": "Branding & Identity",
+      "year": "2023",
+      "summary": "Bespoke architectural wayfinding signage system crafted in dark mahogany wood grain and brushed brass plaques for premium Indonesian hospitality spaces.",
+      "overview": "WTK designed a cohesive architectural wayfinding family combining warm wood textures, precision-cut brushed brass plates, and crisp universal pictograms for upscale hospitality environments.",
+      "deliverables": [
+        "Wayfinding Sign System Design",
+        "Custom Pictogram Family",
+        "Material & Fabrication Specification"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/sign-system/01-sign-system-plaque-series.jpg",
+      "coverAlt": "Wood and brushed brass hospitality wayfinding plaque system",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/sign-system/01-sign-system-plaque-series.jpg",
+          "alt": "Hospitality wood and brass plaque series",
+          "caption": "Wood & Brushed Brass Wayfinding Plaque Series",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": false,
+      "status": "published",
+      "updatedAt": "2026-12-14T18:26:53.532Z"
+    },
+    {
+      "id": "wtk-project-sampoerna",
+      "slug": "hm-sampoerna-corporate-ramadan-gathering",
+      "indexCode": "16",
+      "sortOrder": 16,
+      "title": "PT HM Sampoerna Tbk. — Corporate Gathering Stage Design",
+      "clientName": "PT HM Sampoerna Tbk.",
+      "sector": "FMCG & Corporate Event",
+      "category": "Corporate Communication",
+      "year": "2023",
+      "summary": "Stage backdrop and event visual environment for PT HM Sampoerna Tbk.'s corporate Ramadan gathering.",
+      "overview": "WTK designed the large-format stage backdrop and visual atmosphere for PT HM Sampoerna Tbk.'s corporate gathering in Jakarta.",
+      "deliverables": [
+        "Large-Format Stage Backdrop",
+        "Event Visual Direction",
+        "Production Artwork"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/sampoerna/01-sampoerna-ballroom-stage-real.jpg",
+      "coverAlt": "PT HM Sampoerna Tbk corporate Ramadan gathering stage backdrop",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/sampoerna/01-sampoerna-ballroom-stage-real.jpg",
+          "alt": "Sampoerna corporate gathering stage",
+          "caption": "Corporate Ramadan Gathering — Stage Backdrop",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": false,
+      "status": "published",
+      "updatedAt": "2026-12-14T18:26:53.532Z"
     }
   ],
   "services": [
