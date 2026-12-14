@@ -5,30 +5,84 @@ import {
   PROJECTS,
   getNextProject,
   getProjectBySlug,
+  type CaseStudyProject,
 } from "@/data/projects";
 import { SITE_INFO } from "@/data/homepage";
+import { readLocalCmsStore } from "@/lib/cms/local-store";
+import type { CmsProject } from "@/lib/cms/types";
+
+function cmsToCaseStudy(p: CmsProject): CaseStudyProject {
+  return {
+    slug: p.slug,
+    index: p.indexCode,
+    title: p.title,
+    client: p.clientName,
+    sector: p.sector,
+    category: p.category,
+    year: p.year,
+    summary: p.summary,
+    overview: p.overview,
+    backgroundAndChallenge: p.backgroundChallenge,
+    creativeStrategy: p.creativeStrategy,
+    visualExploration: p.visualExploration,
+    finalOutcome: p.finalOutcome,
+    deliverables: p.deliverables,
+    coverImage: p.coverImageUrl,
+    coverAlt: p.coverAlt,
+    aspect: p.aspect,
+    gallery: p.gallery,
+    featured: p.featured,
+    isDemo: p.isDemo,
+  };
+}
+
+async function resolveProjectAndNext(
+  slug: string
+): Promise<{ project: CaseStudyProject; nextProject: CaseStudyProject } | null> {
+  const staticProj = getProjectBySlug(slug);
+  if (staticProj) {
+    return {
+      project: staticProj,
+      nextProject: getNextProject(staticProj.slug),
+    };
+  }
+  const store = await readLocalCmsStore();
+  const published = store.projects.filter((p) => p.status === "published");
+  const idx = published.findIndex((p) => p.slug === slug);
+  if (idx < 0) return null;
+  const project = cmsToCaseStudy(published[idx]);
+  const nextRaw = published[(idx + 1) % published.length];
+  return {
+    project,
+    nextProject: cmsToCaseStudy(nextRaw),
+  };
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return PROJECTS.map((project) => ({
-    slug: project.slug,
-  }));
+  const store = await readLocalCmsStore();
+  const slugs = new Set<string>([
+    ...PROJECTS.map((p) => p.slug),
+    ...store.projects.filter((p) => p.status === "published").map((p) => p.slug),
+  ]);
+  return Array.from(slugs).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const resolved = await resolveProjectAndNext(slug);
 
-  if (!project) {
+  if (!resolved) {
     return {
       title: "Case Study Not Found",
     };
   }
+  const { project } = resolved;
 
   return {
     title: `${project.title} (${project.category})`,
@@ -43,13 +97,12 @@ export async function generateMetadata({
 
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const resolved = await resolveProjectAndNext(slug);
 
-  if (!project) {
+  if (!resolved) {
     notFound();
   }
-
-  const nextProject = getNextProject(project.slug);
+  const { project, nextProject } = resolved;
 
   const creativeWorkJsonLd = {
     "@context": "https://schema.org",

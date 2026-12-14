@@ -671,6 +671,252 @@
       "seoOgImage": "/images/wtk/portfolio/event-01.jpg",
       "status": "published",
       "updatedAt": "2026-12-13T12:00:22.130Z"
+    },
+    {
+      "id": "wtk-project-aspgi",
+      "slug": "aspgi-golf-superintendent-seminar-identity",
+      "indexCode": "07",
+      "sortOrder": 7,
+      "title": "ASPGI — Event Identity, Stage Backdrop & Delegate Collateral",
+      "clientName": "Asosiasi Superintendent Padang Golf Indonesia (ASPGI)",
+      "sector": "Golf & Sports Association",
+      "category": "Branding & Identity",
+      "year": "WTK Archive",
+      "summary": "Comprehensive event identity, ballroom stage backdrop, seminar proceedings book, certificates, brochure, and official delegate merchandise for ASPGI.",
+      "overview": "PT Warna Timur Kreasindo created a cohesive event branding and collateral system for Asosiasi Superintendent Padang Golf Indonesia (ASPGI), uniting large-format ballroom staging with print publications and wearable participant merchandise.",
+      "backgroundChallenge": [
+        "Annual national golf superintendent gatherings require an authoritative visual identity that bridges formal conference staging with practical outdoor golf club merchandise.",
+        "WTK unified all visual touchpoints—from the main ballroom backdrop and certificates to polo shirts, caps, tote bags, and delegate ID lanyards."
+      ],
+      "creativeStrategy": {
+        "headline": "Cohesive association identity from ballroom stage to fairway.",
+        "points": [
+          "Designed a wide-format ballroom backdrop tailored for conference visibility and stage photography.",
+          "Developed coordinated print collateral including A4 seminar proceedings, framed certificates, and tri-fold brochures.",
+          "Extended the event palette across wearable delegate merchandise including polo shirts, embroidered caps, tote bags, and ID lanyards."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Every visual touchpoint was crafted to feel cohesive across formal indoor seminar sessions and outdoor Indonesian golf club environments.",
+        "pillars": [
+          {
+            "label": "Stage & Venue",
+            "detail": "Wide-format ballroom backdrop and event signage."
+          },
+          {
+            "label": "Print Collateral",
+            "detail": "Proceedings cover, official certificates, and tri-fold brochure."
+          },
+          {
+            "label": "Delegate Merchandise",
+            "detail": "Coordinated polo shirt, cap, tote bag, and ID lanyard."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/aspgi/01-aspgi-ballroom-stage-real.jpg",
+            "alt": "ASPGI ballroom stage backdrop installation",
+            "caption": "01 — Ballroom stage backdrop key visual"
+          },
+          {
+            "src": "/images/wtk/portfolio/aspgi/02-aspgi-merchandise-suite-real.jpg",
+            "alt": "ASPGI official delegate merchandise suite",
+            "caption": "02 — Delegate polo shirt, cap, tote bag & ID lanyard"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a production-ready event identity and collateral suite spanning stage graphics, print publications, and wearable delegate merchandise.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "ASPGI"
+          },
+          {
+            "label": "Scope",
+            "value": "Event Identity & Collateral"
+          },
+          {
+            "label": "Deliverables",
+            "value": "Backdrop, Print & Merch"
+          }
+        ]
+      },
+      "deliverables": [
+        "Ballroom Stage Backdrop",
+        "Event Print Collateral (Book, Certificate & Brochure)",
+        "Official Delegate Apparel & Cap",
+        "Tote Bag & ID Lanyard System"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/aspgi/01-aspgi-ballroom-stage-real.jpg",
+      "coverAlt": "ASPGI ballroom stage backdrop and event identity",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/aspgi/01-aspgi-ballroom-stage-real.jpg",
+          "alt": "ASPGI ballroom stage backdrop",
+          "caption": "01 — Main ballroom stage backdrop installation",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/aspgi/02-aspgi-merchandise-suite-real.jpg",
+          "alt": "ASPGI official merchandise suite",
+          "caption": "02 — Official delegate polo shirt, cap, tote bag & ID lanyard",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/aspgi/03-aspgi-print-collateral-real.jpg",
+          "alt": "ASPGI print collateral suite",
+          "caption": "03 — Official certificate, proceedings book & tri-fold brochure",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/aspgi/04-aspgi-live-event-worn-real.jpg",
+          "alt": "ASPGI delegate apparel in live golf club environment",
+          "caption": "04 — Live event delegate apparel & merchandise application",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "ASPGI — Event Identity, Stage Backdrop & Delegate Collateral | WTK",
+      "seoDescription": "Event identity, ballroom stage backdrop, print publications, and official delegate merchandise for ASPGI.",
+      "seoOgImage": "/images/wtk/portfolio/aspgi/01-aspgi-ballroom-stage-real.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-14T10:06:34.825Z"
+    },
+    {
+      "id": "wtk-project-birdie",
+      "slug": "birdie-exhibition-booth-commercial-photography",
+      "indexCode": "08",
+      "sortOrder": 8,
+      "title": "Birdie — Exhibition Booth & Commercial Product Photography",
+      "clientName": "Birdie",
+      "sector": "Sports & Lifestyle Apparel",
+      "category": "Photography",
+      "year": "WTK Archive",
+      "summary": "3x3 exhibition booth & pop-up counter branding paired with commercial lifestyle product photography for Birdie golf and lifestyle backpacks.",
+      "overview": "PT Warna Timur Kreasindo produced both the exhibition booth visual system and commercial lifestyle product photography for Birdie—showcasing their golf, multi-sport apparel, and signature canvas backpack collection.",
+      "backgroundChallenge": [
+        "Lifestyle and sports brands need cohesive visual storytelling across physical trade-show booths and digital commercial lookbooks.",
+        "WTK delivered a high-contrast 3x3 pop-up booth system alongside authentic outdoor and lifestyle product photography for Birdie backpacks."
+      ],
+      "creativeStrategy": {
+        "headline": "Sharp exhibition presence paired with authentic lifestyle photography.",
+        "points": [
+          "Designed a 3x3 straight pop-up backdrop and curved counter table highlighting Birdie product lines and partner network.",
+          "Directed natural-light commercial lifestyle shoots across blue, brown, and black backpack editions.",
+          "Balanced product texture clarity with everyday Indonesian urban and lifestyle settings."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Visual execution bridged monochrome metallic-accent exhibition branding with warm, approachable lifestyle product photography.",
+        "pillars": [
+          {
+            "label": "Exhibition Booth",
+            "detail": "3x3 straight pop-up backdrop and curved activation counter."
+          },
+          {
+            "label": "Product Photography",
+            "detail": "Lifestyle and lookbook shoots across multiple backpack colorways."
+          },
+          {
+            "label": "Visual Consistency",
+            "detail": "Unified brand mark presentation across print and digital assets."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
+            "alt": "Birdie 3x3 exhibition booth and pop-up counter",
+            "caption": "01 — 3x3 exhibition booth & pop-up counter activation"
+          },
+          {
+            "src": "/images/wtk/portfolio/birdie/02-birdie-backpack-blue-lifestyle.jpg",
+            "alt": "Birdie blue backpack lifestyle photography",
+            "caption": "02 — Commercial lifestyle product photography"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a complete exhibition booth design system and multi-colorway commercial photography set ready for retail, events, and digital marketing.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "Birdie"
+          },
+          {
+            "label": "Scope",
+            "value": "Exhibition Booth & Photography"
+          },
+          {
+            "label": "Deliverables",
+            "value": "3x3 Booth & Lookbook Photos"
+          }
+        ]
+      },
+      "deliverables": [
+        "3x3 Straight Pop-Up Exhibition Backdrop",
+        "Curved Pop-Up Activation Counter",
+        "Commercial Lifestyle Photography",
+        "Product Lookbook Series"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
+      "coverAlt": "Birdie exhibition booth and commercial product photography",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
+          "alt": "Birdie 3x3 exhibition booth and pop-up counter",
+          "caption": "01 — 3x3 Exhibition Booth & Curved Pop-Up Counter",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/birdie/02-birdie-backpack-blue-lifestyle.jpg",
+          "alt": "Birdie blue canvas backpack lifestyle shot",
+          "caption": "02 — Commercial Lifestyle Photography (Blue Edition)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/birdie/03-birdie-backpack-blue-model.jpg",
+          "alt": "Birdie blue backpack editorial model shot",
+          "caption": "03 — Editorial Lookbook (Blue Edition)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/birdie/04-birdie-backpack-brown-model-back.jpg",
+          "alt": "Birdie brown backpack worn by model",
+          "caption": "04 — Commercial Lookbook (Brown Edition)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/birdie/05-birdie-backpack-brown-model-full.jpg",
+          "alt": "Birdie brown backpack full-length model shot",
+          "caption": "05 — Full-Length Editorial Shoot (Brown Edition)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/birdie/06-birdie-backpack-black-outdoor.jpg",
+          "alt": "Birdie black backpack outdoor lifestyle shot",
+          "caption": "06 — Outdoor Lifestyle Shoot (Black Edition)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/birdie/07-birdie-backpack-black-handheld.jpg",
+          "alt": "Birdie black backpack handheld detail shot",
+          "caption": "07 — Product Detail Handheld Shot (Black Edition)",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "Birdie — Exhibition Booth & Commercial Product Photography | WTK",
+      "seoDescription": "3x3 exhibition booth branding and commercial lifestyle product photography for Birdie.",
+      "seoOgImage": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-14T10:06:34.825Z"
     }
   ],
   "services": [

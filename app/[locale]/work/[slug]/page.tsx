@@ -1,23 +1,78 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyClient } from "@/components/work/CaseStudyClient";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, type CaseStudyProject } from "@/data/projects";
 import { SITE_INFO } from "@/data/homepage";
-import { LOCALES, isLocale } from "@/lib/i18n/config";
+import { readLocalCmsStore } from "@/lib/cms/local-store";
+import type { CmsProject } from "@/lib/cms/types";
+import { LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import {
   getLocalizedNextProject,
   getLocalizedProjectBySlug,
 } from "@/lib/i18n/dictionaries";
+
+function cmsToCaseStudy(p: CmsProject): CaseStudyProject {
+  return {
+    slug: p.slug,
+    index: p.indexCode,
+    title: p.title,
+    client: p.clientName,
+    sector: p.sector,
+    category: p.category,
+    year: p.year,
+    summary: p.summary,
+    overview: p.overview,
+    backgroundAndChallenge: p.backgroundChallenge,
+    creativeStrategy: p.creativeStrategy,
+    visualExploration: p.visualExploration,
+    finalOutcome: p.finalOutcome,
+    deliverables: p.deliverables,
+    coverImage: p.coverImageUrl,
+    coverAlt: p.coverAlt,
+    aspect: p.aspect,
+    gallery: p.gallery,
+    featured: p.featured,
+    isDemo: p.isDemo,
+  };
+}
+
+async function resolveProjectAndNext(
+  slug: string,
+  locale: Locale
+): Promise<{ project: CaseStudyProject; nextProject: CaseStudyProject } | null> {
+  const localized = getLocalizedProjectBySlug(slug, locale);
+  if (localized) {
+    return {
+      project: localized,
+      nextProject: getLocalizedNextProject(localized.slug, locale),
+    };
+  }
+  const store = await readLocalCmsStore();
+  const published = store.projects.filter((p) => p.status === "published");
+  const idx = published.findIndex((p) => p.slug === slug);
+  if (idx < 0) return null;
+  const project = cmsToCaseStudy(published[idx]);
+  const nextRaw = published[(idx + 1) % published.length];
+  return {
+    project,
+    nextProject: cmsToCaseStudy(nextRaw),
+  };
+}
 
 interface LocaleCaseStudyPageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
 
 export async function generateStaticParams() {
+  const store = await readLocalCmsStore();
+  const slugs = new Set<string>([
+    ...PROJECTS.map((p) => p.slug),
+    ...store.projects.filter((p) => p.status === "published").map((p) => p.slug),
+  ]);
   return LOCALES.flatMap((locale) =>
-    PROJECTS.map((project) => ({
+    Array.from(slugs).map((slug) => ({
       locale,
-      slug: project.slug,
+      slug,
     }))
   );
 }
@@ -28,10 +83,11 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
 
-  const project = getLocalizedProjectBySlug(slug, locale);
-  if (!project) {
+  const resolved = await resolveProjectAndNext(slug, locale);
+  if (!resolved) {
     return { title: "Case Study Not Found" };
   }
+  const { project } = resolved;
 
   return {
     title: `${project.title} (${project.category})`,
@@ -60,12 +116,11 @@ export default async function LocalizedCaseStudyPage({
     notFound();
   }
 
-  const project = getLocalizedProjectBySlug(slug, locale);
-  if (!project) {
+  const resolved = await resolveProjectAndNext(slug, locale);
+  if (!resolved) {
     notFound();
   }
-
-  const nextProject = getLocalizedNextProject(project.slug, locale);
+  const { project, nextProject } = resolved;
 
   const creativeWorkJsonLd = {
     "@context": "https://schema.org",
