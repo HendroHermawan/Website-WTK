@@ -690,11 +690,10 @@
         "Creative Consultation & Direction"
       ],
       "images": [
-        "/images/wtk/services/service-01-creative-production.jpg",
-        "/images/wtk/portfolio/bni-backdrop.jpg"
+        "/images/wtk/services/service-01-id.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:24:51.303Z"
+      "updatedAt": "2026-12-14T07:36:37.658Z"
     },
     {
       "id": "wtk-service-02",
@@ -713,12 +712,10 @@
         "Video Editing, Color Grading & Finishing"
       ],
       "images": [
-        "/images/wtk/services/service-02-photography-videography.jpg",
-        "/images/wtk/portfolio/industrial-1.jpg",
-        "/images/wtk/portfolio/industrial-2.jpg"
+        "/images/wtk/services/service-02-id.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:24:53.950Z"
+      "updatedAt": "2026-12-14T07:36:36.420Z"
     },
     {
       "id": "wtk-service-03",
@@ -737,11 +734,10 @@
         "Content Calendar & Planning"
       ],
       "images": [
-        "/images/wtk/services/service-03-digital-content.jpg",
-        "/images/wtk/portfolio/event-melodi-2.jpg"
+        "/images/wtk/services/service-03-id.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:25:00.425Z"
+      "updatedAt": "2026-12-14T07:36:32.004Z"
     },
     {
       "id": "wtk-service-04",
@@ -760,12 +756,10 @@
         "Packaging & Merchandise Design"
       ],
       "images": [
-        "/images/wtk/services/service-04-branding-design.jpg",
-        "/images/wtk/portfolio/graphic-corp-id.jpg",
-        "/images/wtk/portfolio/graphic-brochure-front.jpg"
+        "/images/wtk/services/service-04-branding-design.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:25:02.364Z"
+      "updatedAt": "2026-12-14T07:36:29.798Z"
     },
     {
       "id": "wtk-service-05",
@@ -784,12 +778,10 @@
         "Post-Production & Final Delivery"
       ],
       "images": [
-        "/images/wtk/services/service-05-advertising-commercial.jpg",
-        "/images/wtk/portfolio/event-01.jpg",
-        "/images/wtk/portfolio/event-02.jpg"
+        "/images/wtk/services/service-05-id.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:25:32.452Z"
+      "updatedAt": "2026-12-14T07:36:20.241Z"
     },
     {
       "id": "wtk-service-06",
@@ -808,12 +800,10 @@
         "Documentation & Post-Event Reporting"
       ],
       "images": [
-        "/images/wtk/services/service-06-event-management.jpg",
-        "/images/wtk/portfolio/event-melodi-1.jpg",
-        "/images/wtk/portfolio/bni-golf-1.jpg"
+        "/images/wtk/services/service-06-id.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:25:31.720Z"
+      "updatedAt": "2026-12-14T07:36:22.333Z"
     },
     {
       "id": "wtk-service-07",
@@ -832,12 +822,10 @@
         "Production, Installation & Dismantling"
       ],
       "images": [
-        "/images/wtk/services/service-07-exhibition-spatial.jpg",
-        "/images/wtk/portfolio/buma-booth-1.jpg",
-        "/images/wtk/portfolio/buma-backdrop.jpg"
+        "/images/wtk/services/service-07-exhibition-spatial.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:25:28.365Z"
+      "updatedAt": "2026-12-14T07:36:14.873Z"
     },
     {
       "id": "wtk-service-08",
@@ -856,12 +844,10 @@
         "Corporate Storytelling & Publications"
       ],
       "images": [
-        "/images/wtk/services/service-08-corporate-communication.jpg",
-        "/images/wtk/portfolio/graphic-brochure-inside.jpg",
-        "/images/wtk/portfolio/industrial-3.jpg"
+        "/images/wtk/services/service-08-id.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:25:29.492Z"
+      "updatedAt": "2026-12-14T07:36:16.994Z"
     }
   ],
   "journal": [
@@ -1150,7 +1136,7 @@
         }
       ]
     },
-    "updatedAt": "2026-12-14T07:21:06.689Z"
+    "updatedAt": "2026-12-14T07:36:48.359Z"
   },
   "media": [
     {
