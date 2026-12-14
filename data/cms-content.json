@@ -76,7 +76,7 @@
         "Horizontal Banners",
         "Apparel & Merchandise Mockups"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/bni-backdrop.jpg",
+      "coverImageUrl": "/api/uploads/1797233030226-towel-3.jpg",
       "coverAlt": "BNI Asset Management Loyalty Program & Golf Tournament backdrop design",
       "aspect": "16/10",
       "gallery": [
@@ -87,24 +87,56 @@
           "layout": "full"
         },
         {
-          "src": "/images/wtk/portfolio/bni-golf-1.jpg",
-          "alt": "BNI Golf Tournament collateral layout",
-          "caption": "02 — Tournament communication plate",
-          "layout": "half"
-        },
-        {
           "src": "/images/wtk/portfolio/bni-golf-2.jpg",
           "alt": "BNI Golf Tournament event visuals",
           "caption": "03 — Venue & participant touchpoints",
           "layout": "half"
+        },
+        {
+          "src": "/api/uploads/1797232976974-bni-asset-management-golf-tournament-6.jpg",
+          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
+          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 4",
+          "layout": "half"
+        },
+        {
+          "src": "/api/uploads/1797232977010-bni-asset-management-golf-tournament-7.jpg",
+          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
+          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 5",
+          "layout": "half"
+        },
+        {
+          "src": "/api/uploads/1797232977040-bni-asset-management-golf-tournament-8.jpg",
+          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
+          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 6",
+          "layout": "half"
+        },
+        {
+          "src": "/api/uploads/1797232977127-paper-bag-mockup-copy.jpg",
+          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
+          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 8",
+          "layout": "half"
+        },
+        {
+          "src": "/api/uploads/1797232977256-umbrella-11.jpg",
+          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
+          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 10",
+          "layout": "half"
+        },
+        {
+          "src": "/api/uploads/1797232977326-vertical-banner.jpg",
+          "alt": "BNI Asset Management — Loyalty Program & Golf Tournament",
+          "caption": "BNI Asset Management — Loyalty Program & Golf Tournament — Foto 11",
+          "layout": "half"
         }
       ],
+      "videoUrls": [],
       "featured": true,
       "isDemo": false,
       "seoTitle": "BNI Asset Management — Loyalty Program & Golf Tournament (Branding & Identity)",
       "seoDescription": "Comprehensive loyalty program visual identity, tournament key visuals, stage backdrop, apparel, and premium event merchandise.",
       "seoOgImage": "/images/wtk/portfolio/bni-backdrop.jpg",
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-14T07:24:20.996Z"
     },
     {
       "id": "demo-project-2",
@@ -658,10 +690,11 @@
         "Creative Consultation & Direction"
       ],
       "images": [
-        "/api/uploads/1797223127139-gemini_generated_image_t6q5rvt6q5rvt6q5.jpeg",
+        "/images/wtk/services/service-01-creative-production.jpg",
         "/images/wtk/portfolio/bni-backdrop.jpg"
       ],
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-14T07:24:51.303Z"
     },
     {
       "id": "wtk-service-02",
@@ -680,11 +713,12 @@
         "Video Editing, Color Grading & Finishing"
       ],
       "images": [
-        "/api/uploads/1797223618407-gemini_generated_image_uwjir0uwjir0uwji.jpeg",
+        "/images/wtk/services/service-02-photography-videography.jpg",
         "/images/wtk/portfolio/industrial-1.jpg",
         "/images/wtk/portfolio/industrial-2.jpg"
       ],
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-14T07:24:53.950Z"
     },
     {
       "id": "wtk-service-03",
@@ -703,10 +737,11 @@
         "Content Calendar & Planning"
       ],
       "images": [
-        "/api/uploads/1797223779380-gemini_generated_image_buw3lxbuw3lxbuw3.jpeg",
+        "/images/wtk/services/service-03-digital-content.jpg",
         "/images/wtk/portfolio/event-melodi-2.jpg"
       ],
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-14T07:25:00.425Z"
     },
     {
       "id": "wtk-service-04",
@@ -725,11 +760,12 @@
         "Packaging & Merchandise Design"
       ],
       "images": [
-        "/api/uploads/1797223181432-gemini_generated_image_ykwnt2ykwnt2ykwn.jpeg",
+        "/images/wtk/services/service-04-branding-design.jpg",
         "/images/wtk/portfolio/graphic-corp-id.jpg",
         "/images/wtk/portfolio/graphic-brochure-front.jpg"
       ],
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-14T07:25:02.364Z"
     },
     {
       "id": "wtk-service-05",
@@ -748,11 +784,12 @@
         "Post-Production & Final Delivery"
       ],
       "images": [
-        "/api/uploads/1797223682929-gemini_generated_image_j9lwqkj9lwqkj9lw.jpeg",
+        "/images/wtk/services/service-05-advertising-commercial.jpg",
         "/images/wtk/portfolio/event-01.jpg",
         "/images/wtk/portfolio/event-02.jpg"
       ],
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-14T07:25:32.452Z"
     },
     {
       "id": "wtk-service-06",
@@ -771,11 +808,12 @@
         "Documentation & Post-Event Reporting"
       ],
       "images": [
+        "/images/wtk/services/service-06-event-management.jpg",
         "/images/wtk/portfolio/event-melodi-1.jpg",
-        "/images/wtk/portfolio/bni-golf-1.jpg",
-        "/images/wtk/portfolio/event-anc-1.jpg"
+        "/images/wtk/portfolio/bni-golf-1.jpg"
       ],
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-14T07:25:31.720Z"
     },
     {
       "id": "wtk-service-07",
@@ -794,11 +832,12 @@
         "Production, Installation & Dismantling"
       ],
       "images": [
+        "/images/wtk/services/service-07-exhibition-spatial.jpg",
         "/images/wtk/portfolio/buma-booth-1.jpg",
-        "/images/wtk/portfolio/buma-backdrop.jpg",
-        "/images/wtk/portfolio/buma-fleet.jpg"
+        "/images/wtk/portfolio/buma-backdrop.jpg"
       ],
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-14T07:25:28.365Z"
     },
     {
       "id": "wtk-service-08",
@@ -817,11 +856,12 @@
         "Corporate Storytelling & Publications"
       ],
       "images": [
+        "/images/wtk/services/service-08-corporate-communication.jpg",
         "/images/wtk/portfolio/graphic-brochure-inside.jpg",
-        "/images/wtk/portfolio/industrial-3.jpg",
-        "/images/wtk/portfolio/event-03.jpg"
+        "/images/wtk/portfolio/industrial-3.jpg"
       ],
-      "status": "published"
+      "status": "published",
+      "updatedAt": "2026-12-14T07:25:29.492Z"
     }
   ],
   "journal": [
@@ -937,16 +977,26 @@
           "alt": "IMG_3753"
         },
         {
-          "url": "/api/uploads/1797168328076-img_5887.jpeg",
+          "url": "/api/uploads/1797230953911-1920x1080-01.jpg",
           "type": "image",
-          "alt": "IMG_5887"
+          "alt": "1920x1080 01"
+        },
+        {
+          "url": "/api/uploads/1797231400121-1920x1080-02.jpg",
+          "type": "image",
+          "alt": "1920x1080 02"
+        },
+        {
+          "url": "/api/uploads/1797232697802-1920x1080-04.jpg",
+          "type": "image",
+          "alt": "1920x1080 04"
         }
       ],
       "studioHeadlineLine1": "A CREATIVE SPACE",
       "studioHeadlineLine2": "FOR BOLD IDEAS.",
       "studioLead": "Warna Timur Kreasindo (WTK) is a multidisciplinary creative innovation space uniting strategic rigor with contemporary visual storytelling.",
       "studioBody": "We partner with corporate teams, institutions, and growing businesses to shape enduring brand identities, editorial systems, photography, films, and campaigns.",
-      "studioImageUrl": "/api/uploads/1797169185702-1600x1100_01.jpg",
+      "studioImageUrl": "/api/uploads/1797232852434-1600x1100_01.jpg",
       "studioPageImageUrl": "/api/uploads/1797169351301-1920x820_01.jpg",
       "studioPhilosophyHeading": "Where strategic clarity meets expressive art direction.",
       "ctaHeadlineTop": "HAVE A GOOD IDEA?",
@@ -1100,9 +1150,159 @@
         }
       ]
     },
-    "updatedAt": "2026-12-13T17:44:05.499Z"
+    "updatedAt": "2026-12-14T07:21:06.689Z"
   },
   "media": [
+    {
+      "id": "local-media-1797233030243",
+      "fileName": "TOWEL 3.jpg",
+      "storagePath": "public/images/uploads/1797233030226-towel-3.jpg",
+      "publicUrl": "/api/uploads/1797233030226-towel-3.jpg",
+      "altText": "BNI Asset Management — Loyalty Program & Golf Tournament",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 1450293,
+      "createdAt": "2026-12-14T07:23:50.243Z"
+    },
+    {
+      "id": "local-media-1797232977362",
+      "fileName": "VERTICAL BANNER.jpg",
+      "storagePath": "public/images/uploads/1797232977326-vertical-banner.jpg",
+      "publicUrl": "/api/uploads/1797232977326-vertical-banner.jpg",
+      "altText": "BNI Asset Management — Loyalty Program & Golf Tournament",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 4047920,
+      "createdAt": "2026-12-14T07:22:57.362Z"
+    },
+    {
+      "id": "local-media-1797232977261",
+      "fileName": "UMBRELLA-11.jpg",
+      "storagePath": "public/images/uploads/1797232977256-umbrella-11.jpg",
+      "publicUrl": "/api/uploads/1797232977256-umbrella-11.jpg",
+      "altText": "BNI Asset Management — Loyalty Program & Golf Tournament",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 443281,
+      "createdAt": "2026-12-14T07:22:57.261Z"
+    },
+    {
+      "id": "local-media-1797232977229",
+      "fileName": "TOWEL 3.jpg",
+      "storagePath": "public/images/uploads/1797232977220-towel-3.jpg",
+      "publicUrl": "/api/uploads/1797232977220-towel-3.jpg",
+      "altText": "BNI Asset Management — Loyalty Program & Golf Tournament",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 1450293,
+      "createdAt": "2026-12-14T07:22:57.229Z"
+    },
+    {
+      "id": "local-media-1797232977142",
+      "fileName": "PAPER BAG MOCKUP copy.jpg",
+      "storagePath": "public/images/uploads/1797232977127-paper-bag-mockup-copy.jpg",
+      "publicUrl": "/api/uploads/1797232977127-paper-bag-mockup-copy.jpg",
+      "altText": "BNI Asset Management — Loyalty Program & Golf Tournament",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 828536,
+      "createdAt": "2026-12-14T07:22:57.142Z"
+    },
+    {
+      "id": "local-media-1797232977087",
+      "fileName": "BNI ASSET MANAGEMENT GOLF TOURNAMENT-9.jpg",
+      "storagePath": "public/images/uploads/1797232977077-bni-asset-management-golf-tournament-9.jpg",
+      "publicUrl": "/api/uploads/1797232977077-bni-asset-management-golf-tournament-9.jpg",
+      "altText": "BNI Asset Management — Loyalty Program & Golf Tournament",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 1164475,
+      "createdAt": "2026-12-14T07:22:57.087Z"
+    },
+    {
+      "id": "local-media-1797232977045",
+      "fileName": "BNI ASSET MANAGEMENT GOLF TOURNAMENT-8.jpg",
+      "storagePath": "public/images/uploads/1797232977040-bni-asset-management-golf-tournament-8.jpg",
+      "publicUrl": "/api/uploads/1797232977040-bni-asset-management-golf-tournament-8.jpg",
+      "altText": "BNI Asset Management — Loyalty Program & Golf Tournament",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 464990,
+      "createdAt": "2026-12-14T07:22:57.045Z"
+    },
+    {
+      "id": "local-media-1797232977017",
+      "fileName": "BNI ASSET MANAGEMENT GOLF TOURNAMENT-7.jpg",
+      "storagePath": "public/images/uploads/1797232977010-bni-asset-management-golf-tournament-7.jpg",
+      "publicUrl": "/api/uploads/1797232977010-bni-asset-management-golf-tournament-7.jpg",
+      "altText": "BNI Asset Management — Loyalty Program & Golf Tournament",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 404333,
+      "createdAt": "2026-12-14T07:22:57.018Z"
+    },
+    {
+      "id": "local-media-1797232976981",
+      "fileName": "BNI ASSET MANAGEMENT GOLF TOURNAMENT-6.jpg",
+      "storagePath": "public/images/uploads/1797232976974-bni-asset-management-golf-tournament-6.jpg",
+      "publicUrl": "/api/uploads/1797232976974-bni-asset-management-golf-tournament-6.jpg",
+      "altText": "BNI Asset Management — Loyalty Program & Golf Tournament",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 459486,
+      "createdAt": "2026-12-14T07:22:56.981Z"
+    },
+    {
+      "id": "local-media-1797232852438",
+      "fileName": "1600x1100_01.jpg",
+      "storagePath": "public/images/uploads/1797232852434-1600x1100_01.jpg",
+      "publicUrl": "/api/uploads/1797232852434-1600x1100_01.jpg",
+      "altText": "Studio",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 249057,
+      "createdAt": "2026-12-14T07:20:52.438Z"
+    },
+    {
+      "id": "local-media-1797232697823",
+      "fileName": "1920x1080 04.jpg",
+      "storagePath": "public/images/uploads/1797232697802-1920x1080-04.jpg",
+      "publicUrl": "/api/uploads/1797232697802-1920x1080-04.jpg",
+      "altText": "1920x1080 04.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 751738,
+      "createdAt": "2026-12-14T07:18:17.823Z"
+    },
+    {
+      "id": "local-media-1797232049945",
+      "fileName": "1920x1080 04.jpg",
+      "storagePath": "public/images/uploads/1797232049931-1920x1080-04.jpg",
+      "publicUrl": "/api/uploads/1797232049931-1920x1080-04.jpg",
+      "altText": "1920x1080 04.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 756255,
+      "createdAt": "2026-12-14T07:07:29.945Z"
+    },
+    {
+      "id": "local-media-1797231650312",
+      "fileName": "1920x1080 03.jpg",
+      "storagePath": "public/images/uploads/1797231650286-1920x1080-03.jpg",
+      "publicUrl": "/api/uploads/1797231650286-1920x1080-03.jpg",
+      "altText": "1920x1080 03.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 577748,
+      "createdAt": "2026-12-14T07:00:50.312Z"
+    },
+    {
+      "id": "local-media-1797231400132",
+      "fileName": "1920x1080 02.jpg",
+      "storagePath": "public/images/uploads/1797231400121-1920x1080-02.jpg",
+      "publicUrl": "/api/uploads/1797231400121-1920x1080-02.jpg",
+      "altText": "1920x1080 02.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 1092102,
+      "createdAt": "2026-12-14T06:56:40.132Z"
+    },
+    {
+      "id": "local-media-1797230953926",
+      "fileName": "1920x1080 01.jpg",
+      "storagePath": "public/images/uploads/1797230953911-1920x1080-01.jpg",
+      "publicUrl": "/api/uploads/1797230953911-1920x1080-01.jpg",
+      "altText": "1920x1080 01.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 998347,
+      "createdAt": "2026-12-14T06:49:13.927Z"
+    },
     {
       "id": "local-media-1797223779391",
       "fileName": "Gemini_Generated_Image_buw3lxbuw3lxbuw3.jpeg",

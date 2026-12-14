@@ -60,8 +60,8 @@ export const DEMO_SERVICES: CmsService[] = [
       "Creative Consultation & Direction",
     ],
     images: [
+      "/images/wtk/services/service-01-creative-production.jpg",
       "/images/wtk/portfolio/bni-backdrop.jpg",
-      "/images/wtk/portfolio/bni-golf-1.jpg",
     ],
     status: "published",
   },
@@ -83,6 +83,7 @@ export const DEMO_SERVICES: CmsService[] = [
       "Video Editing, Color Grading & Finishing",
     ],
     images: [
+      "/images/wtk/services/service-02-photography-videography.jpg",
       "/images/wtk/portfolio/industrial-1.jpg",
       "/images/wtk/portfolio/industrial-2.jpg",
     ],
@@ -106,8 +107,8 @@ export const DEMO_SERVICES: CmsService[] = [
       "Content Calendar & Planning",
     ],
     images: [
+      "/images/wtk/services/service-03-digital-content.jpg",
       "/images/wtk/portfolio/event-melodi-2.jpg",
-      "/images/wtk/portfolio/event-melodi-1.jpg",
     ],
     status: "published",
   },
@@ -129,6 +130,7 @@ export const DEMO_SERVICES: CmsService[] = [
       "Packaging & Merchandise Design",
     ],
     images: [
+      "/images/wtk/services/service-04-branding-design.jpg",
       "/images/wtk/portfolio/graphic-corp-id.jpg",
       "/images/wtk/portfolio/graphic-brochure-front.jpg",
     ],
@@ -152,6 +154,7 @@ export const DEMO_SERVICES: CmsService[] = [
       "Post-Production & Final Delivery",
     ],
     images: [
+      "/images/wtk/services/service-05-advertising-commercial.jpg",
       "/images/wtk/portfolio/event-01.jpg",
       "/images/wtk/portfolio/event-02.jpg",
     ],
@@ -175,9 +178,9 @@ export const DEMO_SERVICES: CmsService[] = [
       "Documentation & Post-Event Reporting",
     ],
     images: [
+      "/images/wtk/services/service-06-event-management.jpg",
       "/images/wtk/portfolio/event-melodi-1.jpg",
       "/images/wtk/portfolio/bni-golf-1.jpg",
-      "/images/wtk/portfolio/event-anc-1.jpg",
     ],
     status: "published",
   },
@@ -199,9 +202,9 @@ export const DEMO_SERVICES: CmsService[] = [
       "Production, Installation & Dismantling",
     ],
     images: [
+      "/images/wtk/services/service-07-exhibition-spatial.jpg",
       "/images/wtk/portfolio/buma-booth-1.jpg",
       "/images/wtk/portfolio/buma-backdrop.jpg",
-      "/images/wtk/portfolio/buma-fleet.jpg",
     ],
     status: "published",
   },
@@ -223,9 +226,9 @@ export const DEMO_SERVICES: CmsService[] = [
       "Corporate Storytelling & Publications",
     ],
     images: [
+      "/images/wtk/services/service-08-corporate-communication.jpg",
       "/images/wtk/portfolio/graphic-brochure-inside.jpg",
       "/images/wtk/portfolio/industrial-3.jpg",
-      "/images/wtk/portfolio/event-03.jpg",
     ],
     status: "published",
   },
