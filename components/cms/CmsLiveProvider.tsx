@@ -7,12 +7,14 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import {
   DEMO_SITE_SETTINGS,
   DEMO_PROJECTS,
   DEMO_SERVICES,
   DEMO_JOURNAL,
 } from "@/lib/cms/demo-data";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import type {
   CmsSiteSettings,
   CmsProject,
@@ -95,5 +97,40 @@ export function useCmsJournal(): CmsJournalArticle[] {
 
 export function useCmsHomepage() {
   const { settings } = useContext(CmsLiveContext);
-  return settings.homepage ?? DEMO_SITE_SETTINGS.homepage!;
+  const pathname = usePathname();
+  const raw = settings.homepage ?? DEMO_SITE_SETTINGS.homepage!;
+  const isIndonesian = pathname === "/id" || pathname?.startsWith("/id/");
+
+  if (!isIndonesian) {
+    return raw;
+  }
+
+  const idDict = getDictionary("id");
+  return {
+    ...raw,
+    heroEyebrow: idDict.hero.eyebrow,
+    heroHeadlineLine1: idDict.hero.headlineLines[0],
+    heroHeadlineLine2: idDict.hero.headlineLines[1],
+    heroSubheadline: idDict.hero.subheadline,
+    studioHeadlineLine1: idDict.studioIntro.headlineLines[0],
+    studioHeadlineLine2: idDict.studioIntro.headlineLines[1],
+    studioLead: idDict.studioIntro.lead,
+    studioBody: idDict.studioIntro.body,
+    studioPhilosophyHeading:
+      "Ketika ketajaman strategi bertemu arahan seni yang ekspresif.",
+    studioPrinciples: idDict.studioIntro.principles,
+    servicesHeadline: idDict.disciplines.headline,
+    servicesDescription: idDict.disciplines.description,
+    processHeadline: idDict.process.headlineLines.join(" "),
+    processDescription: idDict.process.description,
+    processSteps: idDict.process.steps,
+    showreelHeadline: "Karya Gerak & Produksi Film Pilihan.",
+    showreelDescription:
+      "Cuplikan produksi film korporasi, aktivasi brand, dan pengalaman visual yang digarap oleh PT Warna Timur Kreasindo.",
+    contactHeadline: "Punya Proyek atau Ide? Mari Wujudkan Bersama.",
+    footerDescription: idDict.footer.description,
+    ctaHeadlineTop: idDict.contactCta.headlineTop,
+    ctaHeadlineHighlight: idDict.contactCta.headlineHighlight,
+    ctaSubcopy: idDict.contactCta.subcopy,
+  };
 }
