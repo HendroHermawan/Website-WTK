@@ -917,6 +917,632 @@
       "seoOgImage": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
       "status": "published",
       "updatedAt": "2026-12-14T10:06:34.825Z"
+    },
+    {
+      "id": "wtk-project-mda",
+      "slug": "pt-masmindo-dwi-area-corporate-identity",
+      "indexCode": "09",
+      "sortOrder": 9,
+      "title": "PT Masmindo Dwi Area — Corporate Brand Identity, Stationery & Fleet System",
+      "clientName": "PT Masmindo Dwi Area",
+      "sector": "Mining & Natural Resources",
+      "category": "Corporate Communication",
+      "year": "WTK Archive",
+      "summary": "Complete corporate visual identity system spanning 3D architectural signage, executive stationery, modular exhibition booth, merchandise, and operational fleet branding.",
+      "overview": "PT Warna Timur Kreasindo developed a cohesive black-and-gold corporate identity ecosystem for PT Masmindo Dwi Area, unifying office signage, corporate stationery, exhibition booths, merchandise, and operational vehicle liveries.",
+      "backgroundChallenge": [
+        "Mining and resource companies operate across corporate headquarters, stakeholder exhibitions, and remote field sites—requiring a visual identity that commands authority everywhere.",
+        "WTK translated PT Masmindo Dwi Area brand guidelines into a unified system covering print stationery, exhibition displays, merchandise, and operational fleet graphics."
+      ],
+      "creativeStrategy": {
+        "headline": "Unified corporate stature from executive boardroom to field operations.",
+        "points": [
+          "Crafted architectural 3D gold wall signage and matte black-and-gold stationery suites.",
+          "Developed modular exhibition booth graphics and branded employee lanyards.",
+          "Extended the signature geometric pattern across corporate merchandise and double-cabin fleet vehicles."
+        ]
+      },
+      "visualExploration": {
+        "summary": "A restrained black, warm gold, and white palette anchors every corporate touchpoint with consistent geometric rhythm.",
+        "pillars": [
+          {
+            "label": "Corporate Identity",
+            "detail": "3D wall logo, presentation folders, envelopes, and business cards."
+          },
+          {
+            "label": "Exhibition & Event",
+            "detail": "Modular booth panels, reception counter, and lanyard system."
+          },
+          {
+            "label": "Fleet & Merchandise",
+            "detail": "Operational vehicle liveries, enamel mugs, and insulated tumblers."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/mda/01-mda-wall-logo-3d.jpg",
+            "alt": "PT Masmindo Dwi Area 3D wall logo",
+            "caption": "01 — 3D architectural wall logo"
+          },
+          {
+            "src": "/images/wtk/portfolio/mda/02-mda-exhibition-booth.jpg",
+            "alt": "PT Masmindo Dwi Area exhibition booth",
+            "caption": "02 — Modular exhibition booth system"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a comprehensive corporate brand application suite covering architectural signage, stationery, exhibition displays, merchandise, and fleet branding.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "PT Masmindo Dwi Area"
+          },
+          {
+            "label": "Scope",
+            "value": "Corporate Identity & Fleet"
+          },
+          {
+            "label": "Deliverables",
+            "value": "Signage, Print, Booth & Fleet"
+          }
+        ]
+      },
+      "deliverables": [
+        "3D Architectural Wall Signage",
+        "Executive Stationery & Folder System",
+        "Modular Exhibition Booth Design",
+        "Corporate Lanyard & Merchandise",
+        "Operational Fleet Branding"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/mda/01-mda-wall-logo-3d.jpg",
+      "coverAlt": "PT Masmindo Dwi Area 3D gold architectural wall logo",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/mda/01-mda-wall-logo-3d.jpg",
+          "alt": "PT Masmindo Dwi Area 3D gold wall logo",
+          "caption": "01 — 3D Architectural Wall Logo",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/02-mda-exhibition-booth.jpg",
+          "alt": "PT Masmindo Dwi Area exhibition booth",
+          "caption": "02 — Modular Exhibition Booth System",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/03-mda-presentation-folder.jpg",
+          "alt": "PT Masmindo Dwi Area corporate folder",
+          "caption": "03 — Corporate Presentation Folder",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/04-mda-envelope-stationery.jpg",
+          "alt": "PT Masmindo Dwi Area envelope",
+          "caption": "04 — Executive Envelope & Stationery",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/05-mda-lanyard-system.jpg",
+          "alt": "PT Masmindo Dwi Area lanyard",
+          "caption": "05 — Corporate Lanyard & ID System",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/06-mda-enamel-tumbler.jpg",
+          "alt": "PT Masmindo Dwi Area merchandise",
+          "caption": "06 — Branded Enamel Mug & Insulated Tumbler",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/07-mda-double-cabin-fleet.jpg",
+          "alt": "PT Masmindo Dwi Area fleet branding",
+          "caption": "07 — Operational Double-Cabin Fleet Branding",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/mda/08-mda-business-cards.jpg",
+          "alt": "PT Masmindo Dwi Area business cards",
+          "caption": "08 — Executive Business Cards",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "PT Masmindo Dwi Area — Corporate Brand Identity & Fleet System | WTK",
+      "seoDescription": "Corporate identity, stationery, exhibition booth, merchandise, and operational fleet branding for PT Masmindo Dwi Area.",
+      "seoOgImage": "/images/wtk/portfolio/mda/01-mda-wall-logo-3d.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-14T10:19:58.748Z"
+    },
+    {
+      "id": "wtk-project-one-six-two",
+      "slug": "one-six-two-brand-identity-apparel",
+      "indexCode": "10",
+      "sortOrder": 10,
+      "title": "ONE SIX TWO — Brand Identity, Signage & Streetwear System",
+      "clientName": "ONE SIX TWO",
+      "sector": "Streetwear & Lifestyle Brand",
+      "category": "Branding & Identity",
+      "year": "WTK Archive",
+      "summary": "Bold geometric brand identity for ONE SIX TWO spanning architectural facade signage, 3D metallic wall emblems, streetwear apparel, skateboard decks, and branded packaging.",
+      "overview": "PT Warna Timur Kreasindo shaped a high-impact monochrome and crimson visual identity for ONE SIX TWO, built to scale seamlessly from exterior building signage to apparel, skate hardware, and retail packaging.",
+      "backgroundChallenge": [
+        "Contemporary streetwear and lifestyle brands require an immediately recognizable mark that holds its edge across physical retail spaces, apparel prints, and shipping packaging.",
+        "WTK engineered a modular typographic monogram that translates cleanly into illuminated signage, apparel graphics, and packaging collateral."
+      ],
+      "creativeStrategy": {
+        "headline": "High-contrast geometric identity built for street culture and retail.",
+        "points": [
+          "Constructed a bold modular wordmark paired with stark black, white, and red contrast.",
+          "Applied the identity across exterior building signage and 3D reflective wall emblems.",
+          "Extended the system into streetwear sweaters, custom skateboard decks, shipping cartons, and branded tape."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Sharp architectural typography meets urban tactile applications across concrete, wood grain, heavy cotton, and kraft cardboard.",
+        "pillars": [
+          {
+            "label": "Retail Signage",
+            "detail": "Exterior facade lightbox and 3D metallic interior emblem."
+          },
+          {
+            "label": "Apparel & Gear",
+            "detail": "Front-and-back streetwear sweater and custom skateboard decks."
+          },
+          {
+            "label": "Brand Packaging",
+            "detail": "Custom printed shipping cartons and branded packaging tape."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/one-six-two/01-ost-building-signage.jpg",
+            "alt": "ONE SIX TWO exterior building signage",
+            "caption": "01 — Exterior architectural facade signage"
+          },
+          {
+            "src": "/images/wtk/portfolio/one-six-two/02-ost-3d-wall-emblem.jpg",
+            "alt": "ONE SIX TWO 3D wall emblem",
+            "caption": "02 — 3D reflective metallic wall emblem"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a complete brand identity and merchandising system spanning storefront signage, apparel, skate decks, and retail shipping packaging.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "ONE SIX TWO"
+          },
+          {
+            "label": "Scope",
+            "value": "Brand Identity & Merch"
+          },
+          {
+            "label": "Deliverables",
+            "value": "Signage, Apparel & Packaging"
+          }
+        ]
+      },
+      "deliverables": [
+        "Modular Brand Mark & Identity",
+        "Exterior Facade & 3D Wall Signage",
+        "Streetwear Apparel Graphics",
+        "Custom Skateboard Deck Artwork",
+        "Branded Shipping Box & Tape"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/one-six-two/01-ost-building-signage.jpg",
+      "coverAlt": "ONE SIX TWO exterior building facade signage",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/one-six-two/01-ost-building-signage.jpg",
+          "alt": "ONE SIX TWO building signage",
+          "caption": "01 — Exterior Building Facade Signage",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/one-six-two/02-ost-3d-wall-emblem.jpg",
+          "alt": "ONE SIX TWO 3D wall emblem",
+          "caption": "02 — 3D Metallic Wall Emblem",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/one-six-two/03-ost-sweater-apparel.jpg",
+          "alt": "ONE SIX TWO sweater apparel",
+          "caption": "03 — Streetwear Sweater Front & Back",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/one-six-two/04-ost-skateboard-decks.jpg",
+          "alt": "ONE SIX TWO skateboard decks",
+          "caption": "04 — Custom Branded Skateboard Decks",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/one-six-two/05-ost-shipping-box.jpg",
+          "alt": "ONE SIX TWO shipping box",
+          "caption": "05 — Custom Branded Shipping Box",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/one-six-two/06-ost-packaging-tape.jpg",
+          "alt": "ONE SIX TWO packaging tape",
+          "caption": "06 — Branded Packaging Tape System",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "ONE SIX TWO — Brand Identity, Signage & Streetwear System | WTK",
+      "seoDescription": "Brand identity, exterior building signage, streetwear apparel, skateboard decks, and packaging for ONE SIX TWO.",
+      "seoOgImage": "/images/wtk/portfolio/one-six-two/01-ost-building-signage.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-14T10:19:58.748Z"
+    },
+    {
+      "id": "wtk-project-pasar-pakuan-jaya",
+      "slug": "perumda-pasar-pakuan-jaya-environmental-graphics",
+      "indexCode": "11",
+      "sortOrder": 11,
+      "title": "Perumda Pasar Pakuan Jaya — Office Interior & Environmental Graphics",
+      "clientName": "Perumda Pasar Pakuan Jaya (Kota Bogor)",
+      "sector": "Public Enterprise & Municipal Markets",
+      "category": "Corporate Communication",
+      "year": "WTK Archive",
+      "summary": "Interior environmental branding, vision-mission wall panels, thematic market photography frames, and corridor graphics for Perumda Pasar Pakuan Jaya headquarters.",
+      "overview": "PT Warna Timur Kreasindo designed and visualized office environmental graphics for Perumda Pasar Pakuan Jaya in Bogor—transforming reception lobbies and office corridors into welcoming institutional spaces.",
+      "backgroundChallenge": [
+        "Public enterprise headquarters benefit from clear institutional storytelling that connects daily office work with the vibrant local markets they serve.",
+        "WTK combined clean vision-and-mission wall displays with vivid fresh-market photography and continuous corridor stripe graphics."
+      ],
+      "creativeStrategy": {
+        "headline": "Bringing the warmth and identity of Bogor markets into the institutional workspace.",
+        "points": [
+          "Designed high-clarity vision and mission wall graphics for the main reception lobby.",
+          "Curated thematic fresh-produce, spice, and culinary photography wall frames.",
+          "Created cohesive corridor wall stripes and directional signage leading to executive areas."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Warm wood reception finishes are complemented by vibrant photography panels and crisp corporate green-and-red institutional accents.",
+        "pillars": [
+          {
+            "label": "Reception Lobby",
+            "detail": "Institutional vision-mission board and framed thematic wall gallery."
+          },
+          {
+            "label": "Corridor Graphics",
+            "detail": "Continuous ornamental wall stripes and room wayfinding."
+          },
+          {
+            "label": "Executive Wing",
+            "detail": "Refined environmental styling for leadership corridors."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/pasar-pakuan-jaya/01-ppj-front-office-main.jpg",
+            "alt": "Perumda Pasar Pakuan Jaya front office",
+            "caption": "01 — Main reception lobby environmental graphics"
+          },
+          {
+            "src": "/images/wtk/portfolio/pasar-pakuan-jaya/04-ppj-corridor-graphics.jpg",
+            "alt": "Perumda Pasar Pakuan Jaya corridor",
+            "caption": "02 — Office corridor wall graphics"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a cohesive office environmental graphics plan covering reception, waiting areas, and main office corridors.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "Perumda Pasar Pakuan Jaya"
+          },
+          {
+            "label": "Scope",
+            "value": "Environmental Graphics"
+          },
+          {
+            "label": "Deliverables",
+            "value": "Lobby, Corridor & Signage"
+          }
+        ]
+      },
+      "deliverables": [
+        "Reception Lobby Wall Graphics",
+        "Vision & Mission Display Panel",
+        "Thematic Framed Photography Series",
+        "Corridor Graphic Stripes & Wayfinding"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/pasar-pakuan-jaya/01-ppj-front-office-main.jpg",
+      "coverAlt": "Perumda Pasar Pakuan Jaya front office environmental graphics",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/pasar-pakuan-jaya/01-ppj-front-office-main.jpg",
+          "alt": "Front office main wall graphics",
+          "caption": "01 — Main Reception & Lobby Wall Graphics",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/pasar-pakuan-jaya/02-ppj-front-office-angle.jpg",
+          "alt": "Front office perspective view",
+          "caption": "02 — Reception Waiting Area Perspective",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/pasar-pakuan-jaya/03-ppj-front-office-detail.jpg",
+          "alt": "Front office wall detail",
+          "caption": "03 — Environmental Wall Frame Detail",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/pasar-pakuan-jaya/04-ppj-corridor-graphics.jpg",
+          "alt": "Office corridor wall graphics",
+          "caption": "04 — Office Corridor Graphics & Wayfinding",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/pasar-pakuan-jaya/05-ppj-executive-corridor.jpg",
+          "alt": "Executive corridor styling",
+          "caption": "05 — Executive Wing Corridor Graphics",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "Perumda Pasar Pakuan Jaya — Office Environmental Graphics | WTK",
+      "seoDescription": "Office interior environmental graphics, lobby displays, and corridor wayfinding for Perumda Pasar Pakuan Jaya.",
+      "seoOgImage": "/images/wtk/portfolio/pasar-pakuan-jaya/01-ppj-front-office-main.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-14T10:19:58.748Z"
+    },
+    {
+      "id": "wtk-project-sign-system",
+      "slug": "hospitality-wayfinding-sign-system",
+      "indexCode": "12",
+      "sortOrder": 12,
+      "title": "Hospitality Wayfinding & Architectural Sign System",
+      "clientName": "Hospitality & Resort Sign System",
+      "sector": "Hospitality & Architectural Wayfinding",
+      "category": "Editorial & Publication",
+      "year": "WTK Archive",
+      "summary": "Bespoke brushed-brass and timber architectural wayfinding signage system designed for clear legibility and refined hospitality interiors.",
+      "overview": "PT Warna Timur Kreasindo designed an architectural sign system pairing rich dark-wood grain with laser-cut brushed brass pictograms and classic serif typography for hospitality and resort facilities.",
+      "backgroundChallenge": [
+        "Upscale hotels, golf clubhouses, and resorts require functional wayfinding signage that elevates architectural warmth rather than feeling utilitarian.",
+        "WTK crafted a cohesive pictogram and material language combining dark timber backing with warm satin brass overlays."
+      ],
+      "creativeStrategy": {
+        "headline": "Architectural wayfinding crafted with tactile wood and brushed brass.",
+        "points": [
+          "Developed a unified set of custom hospitality pictograms with clean silhouette clarity.",
+          "Paired rich wood-grain textures with curved brushed-brass faceplates.",
+          "Maintained consistent proportions, typography, and mounting details across every room sign."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Warm metallic gold and mahogany wood tones harmonize effortlessly with natural plaster walls and daylight shadows.",
+        "pillars": [
+          {
+            "label": "Iconography",
+            "detail": "Custom-drawn hospitality pictograms with instant legibility."
+          },
+          {
+            "label": "Materiality",
+            "detail": "Layered dark wood grain and brushed satin brass finish."
+          },
+          {
+            "label": "System Modularity",
+            "detail": "Consistent square format adaptable across all facility rooms."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/sign-system/01-sign-system-01a.jpg",
+            "alt": "Brushed brass and wood hospitality sign",
+            "caption": "01 — Brushed brass & wood wayfinding plaque"
+          },
+          {
+            "src": "/images/wtk/portfolio/sign-system/03-sign-system-02a.jpg",
+            "alt": "Shower room hospitality sign",
+            "caption": "02 — Facility pictogram signage detail"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a complete hospitality wayfinding signage series ready for fabrication in timber and brushed brass.",
+        "highlights": [
+          {
+            "label": "Category",
+            "value": "Architectural Signage"
+          },
+          {
+            "label": "Scope",
+            "value": "Wayfinding & Pictograms"
+          },
+          {
+            "label": "Materials",
+            "value": "Wood & Brushed Brass"
+          }
+        ]
+      },
+      "deliverables": [
+        "Custom Wayfinding Pictogram Set",
+        "Architectural Signage Material Specs",
+        "Facility & Room Identification Plaques",
+        "Fabrication-Ready Production Files"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/sign-system/01-sign-system-01a.jpg",
+      "coverAlt": "Hospitality brushed brass and wood wayfinding sign system",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/sign-system/01-sign-system-01a.jpg",
+          "alt": "Sign System Series 01A",
+          "caption": "01 — Restroom Wayfinding Plaque (Wood & Brass)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/sign-system/02-sign-system-01b.jpg",
+          "alt": "Sign System Series 01B",
+          "caption": "02 — Restroom Wayfinding Plaque Variant",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/sign-system/03-sign-system-02a.jpg",
+          "alt": "Sign System Series 02A",
+          "caption": "03 — Shower Facility Wayfinding Plaque",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/sign-system/04-sign-system-02b.jpg",
+          "alt": "Sign System Series 02B",
+          "caption": "04 — Facility Wayfinding Series Detail",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/sign-system/05-sign-system-03a.jpg",
+          "alt": "Sign System Series 03A",
+          "caption": "05 — Room & Area Identification Plaque",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/sign-system/06-sign-system-03b.jpg",
+          "alt": "Sign System Series 03B",
+          "caption": "06 — Extended Wayfinding Signage System",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "Hospitality Wayfinding & Architectural Sign System | WTK",
+      "seoDescription": "Bespoke brushed-brass and wood architectural wayfinding signage system designed by Warna Timur Kreasindo.",
+      "seoOgImage": "/images/wtk/portfolio/sign-system/01-sign-system-01a.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-14T10:19:58.748Z"
+    },
+    {
+      "id": "wtk-project-wed-2022",
+      "slug": "sumbawa-timur-mining-world-environment-day-2022",
+      "indexCode": "13",
+      "sortOrder": 13,
+      "title": "Sumbawa Timur Mining — World Environment Day 2022 Campaign & Merchandise",
+      "clientName": "PT Sumbawa Timur Mining",
+      "sector": "Mining & ESG Sustainability",
+      "category": "Digital Campaign",
+      "year": "2022",
+      "summary": "ESG campaign identity, commemorative acrylic award plaques, reusable insulated tumblers, and official campaign apparel for World Environment Day 2022.",
+      "overview": "PT Warna Timur Kreasindo crafted the visual identity and eco-conscious merchandise suite for PT Sumbawa Timur Mining World Environment Day 2022 (#OnlyOneEarth) celebration.",
+      "backgroundChallenge": [
+        "Corporate sustainability campaigns need a fresh, optimistic visual identity that inspires employee and community participation while reinforcing ESG values.",
+        "WTK created a vibrant fingerprint-earth graphic motif applied across award plaques, reusable tumblers, and campaign t-shirts."
+      ],
+      "creativeStrategy": {
+        "headline": "Optimistic sustainability visuals uniting corporate ESG pride and local craft.",
+        "points": [
+          "Developed the #OnlyOneEarth fingerprint-globe emblem paired with subtle local geometric pattern accents.",
+          "Designed circular frosted-acrylic competition award plaques with clean blue typography.",
+          "Produced reusable metallic tumbler designs in silver, olive green, and cobalt blue alongside official event apparel."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Clean sky-blue, olive, and metallic tones celebrate environmental stewardship across durable reusable merchandise and awards.",
+        "pillars": [
+          {
+            "label": "Award Plaques",
+            "detail": "Circular frosted acrylic plaques for environmental competition winners."
+          },
+          {
+            "label": "Reusable Tumblers",
+            "detail": "Multi-color insulated stainless tumblers supporting zero-waste habits."
+          },
+          {
+            "label": "Campaign Apparel",
+            "detail": "Official World Environment Day 2022 participant t-shirt."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/world-environment-day-2022/01-wed-acrylic-plaque.jpg",
+            "alt": "World Environment Day 2022 acrylic plaque",
+            "caption": "01 — Commemorative frosted acrylic award plaque"
+          },
+          {
+            "src": "/images/wtk/portfolio/world-environment-day-2022/02-wed-tumblers-front.jpg",
+            "alt": "World Environment Day 2022 tumblers",
+            "caption": "02 — Reusable insulated campaign tumblers"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a cohesive ESG campaign visual system spanning competition awards, reusable tumblers, and official participant apparel.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "PT Sumbawa Timur Mining"
+          },
+          {
+            "label": "Campaign",
+            "value": "World Environment Day 2022"
+          },
+          {
+            "label": "Deliverables",
+            "value": "Plaque, Tumblers & Apparel"
+          }
+        ]
+      },
+      "deliverables": [
+        "Campaign Key Visual & Emblem",
+        "Commemorative Acrylic Award Plaques",
+        "Reusable Insulated Tumbler Series",
+        "Official Event T-Shirt Design"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/world-environment-day-2022/01-wed-acrylic-plaque.jpg",
+      "coverAlt": "PT Sumbawa Timur Mining World Environment Day 2022 acrylic award plaque",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/world-environment-day-2022/01-wed-acrylic-plaque.jpg",
+          "alt": "World Environment Day 2022 acrylic plaque",
+          "caption": "01 — Commemorative Frosted Acrylic Award Plaque",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/world-environment-day-2022/02-wed-tumblers-front.jpg",
+          "alt": "World Environment Day tumblers front",
+          "caption": "02 — Reusable Insulated Tumblers (Front View)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/world-environment-day-2022/03-wed-tumblers-back.jpg",
+          "alt": "World Environment Day tumblers back",
+          "caption": "03 — Reusable Insulated Tumblers (Back View)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/world-environment-day-2022/04-wed-tshirt.jpg",
+          "alt": "World Environment Day official t-shirt",
+          "caption": "04 — Official World Environment Day 2022 T-Shirt",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "PT Sumbawa Timur Mining — World Environment Day 2022 | WTK",
+      "seoDescription": "World Environment Day 2022 ESG campaign identity, acrylic award plaques, reusable tumblers, and apparel for PT Sumbawa Timur Mining.",
+      "seoOgImage": "/images/wtk/portfolio/world-environment-day-2022/01-wed-acrylic-plaque.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-14T10:19:58.748Z"
     }
   ],
   "services": [
