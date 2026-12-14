@@ -1,6 +1,5 @@
 import { PROJECTS, VERIFIED_CLIENTS } from "@/data/projects";
 import {
-  SERVICES_LIST,
   JOURNAL_ARTICLES,
   SITE_INFO,
 } from "@/data/homepage";
@@ -43,49 +42,194 @@ export const DEMO_PROJECTS: CmsProject[] = PROJECTS.map((p, idx) => ({
   status: "published",
 }));
 
-const SERVICE_DEFAULT_IMAGES: Record<string, string[]> = {
-  "01": [
-    "/images/wtk/portfolio/bni-backdrop.jpg",
-    "/images/wtk/portfolio/bni-golf-1.jpg",
-    "/images/wtk/portfolio/bni-golf-2.jpg",
-  ],
-  "02": [
-    "/images/wtk/portfolio/graphic-corp-id.jpg",
-    "/images/wtk/portfolio/graphic-brochure-front.jpg",
-    "/images/wtk/portfolio/graphic-brochure-inside.jpg",
-  ],
-  "03": [
-    "/images/wtk/portfolio/industrial-1.jpg",
-    "/images/wtk/portfolio/industrial-2.jpg",
-    "/images/wtk/portfolio/industrial-3.jpg",
-  ],
-  "04": [
-    "/images/wtk/portfolio/event-01.jpg",
-    "/images/wtk/portfolio/event-02.jpg",
-    "/images/wtk/portfolio/event-03.jpg",
-  ],
-  "05": [
-    "/images/wtk/portfolio/buma-booth-1.jpg",
-    "/images/wtk/portfolio/buma-backdrop.jpg",
-    "/images/wtk/portfolio/buma-fleet.jpg",
-  ],
-  "06": [
-    "/images/wtk/portfolio/event-melodi-1.jpg",
-    "/images/wtk/portfolio/event-melodi-2.jpg",
-    "/images/wtk/portfolio/event-anc-1.jpg",
-  ],
-};
-
-export const DEMO_SERVICES: CmsService[] = SERVICES_LIST.map((s, idx) => ({
-  id: `demo-service-${idx + 1}`,
-  indexCode: s.index,
-  sortOrder: idx + 1,
-  title: s.title,
-  summary: s.summary,
-  deliverables: [...s.deliverables],
-  images: SERVICE_DEFAULT_IMAGES[s.index] ?? ["/images/wtk/portfolio/bni-backdrop.jpg"],
-  status: "published",
-}));
+export const DEMO_SERVICES: CmsService[] = [
+  {
+    id: "wtk-service-01",
+    indexCode: "01",
+    sortOrder: 1,
+    title: "Creative & Visual Production",
+    summary:
+      "We transform ideas into compelling visual experiences through strategic creative thinking, innovative concepts, and professional production. From initial brainstorming to final execution, we create impactful visual content that communicates your brand's message and identity.",
+    deliverables: [
+      "Creative Concept Development & Art Direction",
+      "Visual Storytelling",
+      "Creative Campaign Development",
+      "Visual Strategy & Identity Direction",
+      "Moodboard & Visual References",
+      "Production Planning & Execution",
+      "Creative Consultation & Direction",
+    ],
+    images: [
+      "/images/wtk/portfolio/bni-backdrop.jpg",
+      "/images/wtk/portfolio/bni-golf-1.jpg",
+    ],
+    status: "published",
+  },
+  {
+    id: "wtk-service-02",
+    indexCode: "02",
+    sortOrder: 2,
+    title: "Photography & Videography",
+    summary:
+      "We capture stories, moments, and brand experiences through professional photography and cinematography. Combining technical expertise with creative storytelling, we produce high-quality visual content for corporate, commercial, industrial, and documentary purposes.",
+    deliverables: [
+      "Corporate & Industrial Photography",
+      "Commercial & Product Photography",
+      "Corporate Video Production",
+      "Company Profile & Brand Videos",
+      "Documentary & Storytelling Films",
+      "Event Photography & Videography",
+      "Aerial & Drone Cinematography",
+      "Video Editing, Color Grading & Finishing",
+    ],
+    images: [
+      "/images/wtk/portfolio/industrial-1.jpg",
+      "/images/wtk/portfolio/industrial-2.jpg",
+    ],
+    status: "published",
+  },
+  {
+    id: "wtk-service-03",
+    indexCode: "03",
+    sortOrder: 3,
+    title: "Digital Content & Social Media",
+    summary:
+      "We develop engaging digital content and communication strategies that help brands connect with their audiences. Through creative storytelling and platform-oriented visual content, we strengthen digital presence, audience engagement, and brand consistency.",
+    deliverables: [
+      "Digital Content Strategy",
+      "Social Media Management",
+      "Social Media Visual Design",
+      "Content Creation & Production",
+      "Reels, Shorts & Motion Content",
+      "Copywriting & Creative Messaging",
+      "Digital Campaign Development",
+      "Content Calendar & Planning",
+    ],
+    images: [
+      "/images/wtk/portfolio/event-melodi-2.jpg",
+      "/images/wtk/portfolio/event-melodi-1.jpg",
+    ],
+    status: "published",
+  },
+  {
+    id: "wtk-service-04",
+    indexCode: "04",
+    sortOrder: 4,
+    title: "Branding & Graphic Design",
+    summary:
+      "We build distinctive brand identities through thoughtful design and consistent visual communication. From brand development to graphic applications, we create cohesive visual systems that reflect your brand's character, values, and positioning.",
+    deliverables: [
+      "Brand Identity Development",
+      "Logo Design & Visual Identity",
+      "Brand Guidelines & Design Systems",
+      "Corporate Graphic Design",
+      "Marketing & Promotional Materials",
+      "Editorial & Publication Design",
+      "Infographic & Information Design",
+      "Packaging & Merchandise Design",
+    ],
+    images: [
+      "/images/wtk/portfolio/graphic-corp-id.jpg",
+      "/images/wtk/portfolio/graphic-brochure-front.jpg",
+    ],
+    status: "published",
+  },
+  {
+    id: "wtk-service-05",
+    indexCode: "05",
+    sortOrder: 5,
+    title: "Advertising & Commercial Production",
+    summary:
+      "We create compelling advertising and commercial productions that bring brand stories to life. By combining creative concepts, strategic messaging, and cinematic execution, we deliver engaging campaigns designed to capture attention and build meaningful brand connections.",
+    deliverables: [
+      "Advertising Concept & Development",
+      "TV Commercial & Digital Ads",
+      "Brand Campaign Production",
+      "Corporate & Promotional Videos",
+      "Product & Service Commercials",
+      "Motion Graphics & Animation",
+      "Campaign Visual Assets",
+      "Post-Production & Final Delivery",
+    ],
+    images: [
+      "/images/wtk/portfolio/event-01.jpg",
+      "/images/wtk/portfolio/event-02.jpg",
+    ],
+    status: "published",
+  },
+  {
+    id: "wtk-service-06",
+    indexCode: "06",
+    sortOrder: 6,
+    title: "Event Planning & Management",
+    summary:
+      "We deliver end-to-end event planning and management, combining creative concepts, strategic coordination, and professional execution to create engaging and memorable experiences for brands, businesses, and audiences.",
+    deliverables: [
+      "Event Concept Development & Creative Direction",
+      "Event Planning & Project Management",
+      "Event Production & Technical Coordination",
+      "Stage, Booth & Venue Design",
+      "Audio Visual & Multimedia Production",
+      "Talent, Vendor & Crew Management",
+      "On-site Event Coordination & Execution",
+      "Documentation & Post-Event Reporting",
+    ],
+    images: [
+      "/images/wtk/portfolio/event-melodi-1.jpg",
+      "/images/wtk/portfolio/bni-golf-1.jpg",
+      "/images/wtk/portfolio/event-anc-1.jpg",
+    ],
+    status: "published",
+  },
+  {
+    id: "wtk-service-07",
+    indexCode: "07",
+    sortOrder: 7,
+    title: "Exhibition, Booth & Spatial Design",
+    summary:
+      "We design and develop engaging physical spaces that communicate brand identity and create meaningful visitor experiences. From creative concepts to production and installation, we transform spaces into functional, interactive, and visually distinctive environments.",
+    deliverables: [
+      "Exhibition Concept & Design",
+      "Custom Booth Design & Fabrication",
+      "Interior & Spatial Design",
+      "Brand Activation & Display Areas",
+      "3D Visualization & Rendering",
+      "Signage & Environmental Graphics",
+      "Furniture & Display Design",
+      "Production, Installation & Dismantling",
+    ],
+    images: [
+      "/images/wtk/portfolio/buma-booth-1.jpg",
+      "/images/wtk/portfolio/buma-backdrop.jpg",
+      "/images/wtk/portfolio/buma-fleet.jpg",
+    ],
+    status: "published",
+  },
+  {
+    id: "wtk-service-08",
+    indexCode: "08",
+    sortOrder: 8,
+    title: "Corporate Communication & Documentation",
+    summary:
+      "We help organizations communicate their vision, activities, and achievements through strategic corporate communication and professional documentation. We translate complex information into clear, engaging, and visually compelling stories that strengthen corporate reputation and stakeholder engagement.",
+    deliverables: [
+      "Corporate Communication Materials",
+      "Company Profile & Corporate Presentation",
+      "Annual Report & Sustainability Report Design",
+      "ESG & CSR Communication",
+      "Corporate Event Documentation",
+      "Industrial & Operational Documentation",
+      "Internal Communication Materials",
+      "Corporate Storytelling & Publications",
+    ],
+    images: [
+      "/images/wtk/portfolio/graphic-brochure-inside.jpg",
+      "/images/wtk/portfolio/industrial-3.jpg",
+      "/images/wtk/portfolio/event-03.jpg",
+    ],
+    status: "published",
+  },
+];
 
 export const DEMO_JOURNAL: CmsJournalArticle[] = JOURNAL_ARTICLES.map(
   (a, idx) => ({

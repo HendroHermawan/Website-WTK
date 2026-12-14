@@ -5,14 +5,16 @@ import { ArrowRight, Check } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
-import { SERVICES_LIST, SITE_INFO } from "@/data/homepage";
+import { SITE_INFO } from "@/data/homepage";
 import {
   useCmsHomepage,
+  useCmsServices,
   useCmsSettings,
 } from "@/components/cms/CmsLiveProvider";
 
 export function ContactPageClient() {
   const cmsSettings = useCmsSettings();
+  const cmsServices = useCmsServices();
   const hp = useCmsHomepage();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -213,13 +215,13 @@ export function ContactPageClient() {
                           Disciplines Needed
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
-                          {SERVICES_LIST.map((service) => {
+                          {cmsServices.map((service) => {
                             const active = selectedServices.includes(
                               service.title
                             );
                             return (
                               <button
-                                key={service.index}
+                                key={service.id}
                                 type="button"
                                 onClick={() => toggleService(service.title)}
                                 className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors ${

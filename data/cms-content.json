@@ -643,112 +643,185 @@
   ],
   "services": [
     {
-      "id": "demo-service-1",
+      "id": "wtk-service-01",
       "indexCode": "01",
       "sortOrder": 1,
-      "title": "Brand Identity",
-      "summary": "Cohesive identity systems that define how organizations look, speak, and endure across every touchpoint.",
+      "title": "Creative & Visual Production",
+      "summary": "We transform ideas into compelling visual experiences through strategic creative thinking, innovative concepts, and professional production. From initial brainstorming to final execution, we create impactful visual content that communicates your brand's message and identity.",
       "deliverables": [
-        "Brand Strategy & Positioning",
-        "Logo & Visual Systems",
-        "Typography & Color Architecture",
-        "Comprehensive Brand Guidelines"
+        "Creative Concept Development & Art Direction",
+        "Visual Storytelling",
+        "Creative Campaign Development",
+        "Visual Strategy & Identity Direction",
+        "Moodboard & Visual References",
+        "Production Planning & Execution",
+        "Creative Consultation & Direction"
       ],
       "images": [
+        "/api/uploads/1797223127139-gemini_generated_image_t6q5rvt6q5rvt6q5.jpeg",
         "/images/wtk/portfolio/bni-backdrop.jpg"
       ],
-      "status": "published",
-      "updatedAt": "2026-12-13T11:57:38.992Z"
+      "status": "published"
     },
     {
-      "id": "demo-service-2",
+      "id": "wtk-service-02",
       "indexCode": "02",
       "sortOrder": 2,
-      "title": "Graphic Design",
-      "summary": "Editorial print, corporate publications, packaging, and visual communication executed with Swiss-inspired clarity.",
+      "title": "Photography & Videography",
+      "summary": "We capture stories, moments, and brand experiences through professional photography and cinematography. Combining technical expertise with creative storytelling, we produce high-quality visual content for corporate, commercial, industrial, and documentary purposes.",
       "deliverables": [
-        "Annual Reports & Monographs",
-        "Packaging & Print Collateral",
-        "Presentation & Corporate Decks",
-        "Environmental & Exhibition Graphics"
+        "Corporate & Industrial Photography",
+        "Commercial & Product Photography",
+        "Corporate Video Production",
+        "Company Profile & Brand Videos",
+        "Documentary & Storytelling Films",
+        "Event Photography & Videography",
+        "Aerial & Drone Cinematography",
+        "Video Editing, Color Grading & Finishing"
       ],
       "images": [
-        "/images/wtk/portfolio/graphic-corp-id.jpg"
+        "/api/uploads/1797223618407-gemini_generated_image_uwjir0uwjir0uwji.jpeg",
+        "/images/wtk/portfolio/industrial-1.jpg",
+        "/images/wtk/portfolio/industrial-2.jpg"
       ],
-      "status": "published",
-      "updatedAt": "2026-12-13T11:57:38.287Z"
+      "status": "published"
     },
     {
-      "id": "demo-service-3",
+      "id": "wtk-service-03",
       "indexCode": "03",
       "sortOrder": 3,
-      "title": "Photography",
-      "summary": "Art-directed commercial, architectural, editorial, and product photography tailored to each brand's visual language.",
+      "title": "Digital Content & Social Media",
+      "summary": "We develop engaging digital content and communication strategies that help brands connect with their audiences. Through creative storytelling and platform-oriented visual content, we strengthen digital presence, audience engagement, and brand consistency.",
       "deliverables": [
-        "Campaign & Editorial Shoots",
-        "Product & Still-Life Photography",
-        "Corporate & Architectural Documentation",
-        "Post-Production & Color Grading"
+        "Digital Content Strategy",
+        "Social Media Management",
+        "Social Media Visual Design",
+        "Content Creation & Production",
+        "Reels, Shorts & Motion Content",
+        "Copywriting & Creative Messaging",
+        "Digital Campaign Development",
+        "Content Calendar & Planning"
       ],
       "images": [
-        "/images/wtk/portfolio/industrial-1.jpg"
+        "/api/uploads/1797223779380-gemini_generated_image_buw3lxbuw3lxbuw3.jpeg",
+        "/images/wtk/portfolio/event-melodi-2.jpg"
       ],
-      "status": "published",
-      "updatedAt": "2026-12-13T11:57:40.739Z"
+      "status": "published"
     },
     {
-      "id": "demo-service-4",
+      "id": "wtk-service-04",
       "indexCode": "04",
       "sortOrder": 4,
-      "title": "Videography",
-      "summary": "Purposeful brand films, corporate profiles, and visual narratives crafted from concept through final cut.",
+      "title": "Branding & Graphic Design",
+      "summary": "We build distinctive brand identities through thoughtful design and consistent visual communication. From brand development to graphic applications, we create cohesive visual systems that reflect your brand's character, values, and positioning.",
       "deliverables": [
-        "Brand & Campaign Films",
-        "Corporate Profile Videos",
-        "Motion Direction & Editing",
-        "Social & Digital Cutdowns"
+        "Brand Identity Development",
+        "Logo Design & Visual Identity",
+        "Brand Guidelines & Design Systems",
+        "Corporate Graphic Design",
+        "Marketing & Promotional Materials",
+        "Editorial & Publication Design",
+        "Infographic & Information Design",
+        "Packaging & Merchandise Design"
       ],
       "images": [
-        "/images/wtk/portfolio/event-01.jpg"
+        "/api/uploads/1797223181432-gemini_generated_image_ykwnt2ykwnt2ykwn.jpeg",
+        "/images/wtk/portfolio/graphic-corp-id.jpg",
+        "/images/wtk/portfolio/graphic-brochure-front.jpg"
       ],
-      "status": "published",
-      "updatedAt": "2026-12-13T11:57:42.027Z"
+      "status": "published"
     },
     {
-      "id": "demo-service-5",
+      "id": "wtk-service-05",
       "indexCode": "05",
       "sortOrder": 5,
-      "title": "Illustration",
-      "summary": "Bespoke illustration systems and editorial artwork that bring distinctive character and clarity to brand storytelling.",
+      "title": "Advertising & Commercial Production",
+      "summary": "We create compelling advertising and commercial productions that bring brand stories to life. By combining creative concepts, strategic messaging, and cinematic execution, we deliver engaging campaigns designed to capture attention and build meaningful brand connections.",
       "deliverables": [
-        "Custom Brand Illustration Systems",
-        "Editorial & Campaign Artwork",
-        "Iconography & Visual Metaphors",
-        "Packaging & Print Illustrations"
+        "Advertising Concept & Development",
+        "TV Commercial & Digital Ads",
+        "Brand Campaign Production",
+        "Corporate & Promotional Videos",
+        "Product & Service Commercials",
+        "Motion Graphics & Animation",
+        "Campaign Visual Assets",
+        "Post-Production & Final Delivery"
       ],
       "images": [
-        "/images/wtk/portfolio/buma-booth-1.jpg"
+        "/api/uploads/1797223682929-gemini_generated_image_j9lwqkj9lwqkj9lw.jpeg",
+        "/images/wtk/portfolio/event-01.jpg",
+        "/images/wtk/portfolio/event-02.jpg"
       ],
-      "status": "published",
-      "updatedAt": "2026-12-13T11:57:31.827Z"
+      "status": "published"
     },
     {
-      "id": "demo-service-6",
+      "id": "wtk-service-06",
       "indexCode": "06",
       "sortOrder": 6,
-      "title": "Digital Marketing",
-      "summary": "Strategic creative campaigns and digital communication designed to connect brands with the right audience.",
+      "title": "Event Planning & Management",
+      "summary": "We deliver end-to-end event planning and management, combining creative concepts, strategic coordination, and professional execution to create engaging and memorable experiences for brands, businesses, and audiences.",
       "deliverables": [
-        "Creative Campaign Direction",
-        "Social Media Visual Systems",
-        "Digital Launch Collateral",
-        "Content Strategy & Performance Assets"
+        "Event Concept Development & Creative Direction",
+        "Event Planning & Project Management",
+        "Event Production & Technical Coordination",
+        "Stage, Booth & Venue Design",
+        "Audio Visual & Multimedia Production",
+        "Talent, Vendor & Crew Management",
+        "On-site Event Coordination & Execution",
+        "Documentation & Post-Event Reporting"
       ],
       "images": [
+        "/images/wtk/portfolio/event-melodi-1.jpg",
+        "/images/wtk/portfolio/bni-golf-1.jpg",
         "/images/wtk/portfolio/event-anc-1.jpg"
       ],
-      "status": "published",
-      "updatedAt": "2026-12-13T11:57:30.851Z"
+      "status": "published"
+    },
+    {
+      "id": "wtk-service-07",
+      "indexCode": "07",
+      "sortOrder": 7,
+      "title": "Exhibition, Booth & Spatial Design",
+      "summary": "We design and develop engaging physical spaces that communicate brand identity and create meaningful visitor experiences. From creative concepts to production and installation, we transform spaces into functional, interactive, and visually distinctive environments.",
+      "deliverables": [
+        "Exhibition Concept & Design",
+        "Custom Booth Design & Fabrication",
+        "Interior & Spatial Design",
+        "Brand Activation & Display Areas",
+        "3D Visualization & Rendering",
+        "Signage & Environmental Graphics",
+        "Furniture & Display Design",
+        "Production, Installation & Dismantling"
+      ],
+      "images": [
+        "/images/wtk/portfolio/buma-booth-1.jpg",
+        "/images/wtk/portfolio/buma-backdrop.jpg",
+        "/images/wtk/portfolio/buma-fleet.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "wtk-service-08",
+      "indexCode": "08",
+      "sortOrder": 8,
+      "title": "Corporate Communication & Documentation",
+      "summary": "We help organizations communicate their vision, activities, and achievements through strategic corporate communication and professional documentation. We translate complex information into clear, engaging, and visually compelling stories that strengthen corporate reputation and stakeholder engagement.",
+      "deliverables": [
+        "Corporate Communication Materials",
+        "Company Profile & Corporate Presentation",
+        "Annual Report & Sustainability Report Design",
+        "ESG & CSR Communication",
+        "Corporate Event Documentation",
+        "Industrial & Operational Documentation",
+        "Internal Communication Materials",
+        "Corporate Storytelling & Publications"
+      ],
+      "images": [
+        "/images/wtk/portfolio/graphic-brochure-inside.jpg",
+        "/images/wtk/portfolio/industrial-3.jpg",
+        "/images/wtk/portfolio/event-03.jpg"
+      ],
+      "status": "published"
     }
   ],
   "journal": [
@@ -1030,6 +1103,56 @@
     "updatedAt": "2026-12-13T17:44:05.499Z"
   },
   "media": [
+    {
+      "id": "local-media-1797223779391",
+      "fileName": "Gemini_Generated_Image_buw3lxbuw3lxbuw3.jpeg",
+      "storagePath": "public/images/uploads/1797223779380-gemini_generated_image_buw3lxbuw3lxbuw3.jpeg",
+      "publicUrl": "/api/uploads/1797223779380-gemini_generated_image_buw3lxbuw3lxbuw3.jpeg",
+      "altText": "Illustration",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 887553,
+      "createdAt": "2026-12-14T04:49:39.391Z"
+    },
+    {
+      "id": "local-media-1797223682940",
+      "fileName": "Gemini_Generated_Image_j9lwqkj9lwqkj9lw.jpeg",
+      "storagePath": "public/images/uploads/1797223682929-gemini_generated_image_j9lwqkj9lwqkj9lw.jpeg",
+      "publicUrl": "/api/uploads/1797223682929-gemini_generated_image_j9lwqkj9lwqkj9lw.jpeg",
+      "altText": "Videography",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 805362,
+      "createdAt": "2026-12-14T04:48:02.940Z"
+    },
+    {
+      "id": "local-media-1797223618414",
+      "fileName": "Gemini_Generated_Image_uwjir0uwjir0uwji.jpeg",
+      "storagePath": "public/images/uploads/1797223618407-gemini_generated_image_uwjir0uwjir0uwji.jpeg",
+      "publicUrl": "/api/uploads/1797223618407-gemini_generated_image_uwjir0uwjir0uwji.jpeg",
+      "altText": "Photography",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 821106,
+      "createdAt": "2026-12-14T04:46:58.415Z"
+    },
+    {
+      "id": "local-media-1797223181437",
+      "fileName": "Gemini_Generated_Image_ykwnt2ykwnt2ykwn.jpeg",
+      "storagePath": "public/images/uploads/1797223181432-gemini_generated_image_ykwnt2ykwnt2ykwn.jpeg",
+      "publicUrl": "/api/uploads/1797223181432-gemini_generated_image_ykwnt2ykwnt2ykwn.jpeg",
+      "altText": "Graphic Design",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 772386,
+      "createdAt": "2026-12-14T04:39:41.437Z"
+    },
+    {
+      "id": "local-media-1797223127148",
+      "fileName": "Gemini_Generated_Image_t6q5rvt6q5rvt6q5.jpeg",
+      "storagePath": "public/images/uploads/1797223127139-gemini_generated_image_t6q5rvt6q5rvt6q5.jpeg",
+      "publicUrl": "/api/uploads/1797223127139-gemini_generated_image_t6q5rvt6q5rvt6q5.jpeg",
+      "altText": "Brand Identity",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 737421,
+      "createdAt": "2026-12-14T04:38:47.148Z"
+    },
     {
       "id": "local-media-1797169458024",
       "fileName": "1600x1000 01.jpg",
