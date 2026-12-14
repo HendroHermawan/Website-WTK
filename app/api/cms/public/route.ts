@@ -8,6 +8,8 @@ import {
   getPublicSiteSettings,
 } from "@/lib/cms/repository";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   if (!isSupabaseConfigured()) {
     const store = await readLocalCmsStore();

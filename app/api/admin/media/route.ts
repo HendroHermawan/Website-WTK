@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { writeFile, mkdir, unlink } from "node:fs/promises";
 import path from "node:path";
+import { put, del } from "@vercel/blob";
 import { getAdminSession } from "@/lib/cms/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
@@ -66,23 +67,36 @@ export async function POST(request: Request) {
       .toLowerCase();
     const fileName = `${Date.now()}-${sanitizedName}`;
 
-    // Local instant-save mode (zero setup!)
+    // Cloud Vercel Blob OR Local instant-save mode (zero setup!)
     if (!session.configured) {
-      const uploadsDir = path.join(
-        process.cwd(),
-        "public",
-        "images",
-        "uploads"
-      );
-      await mkdir(uploadsDir, { recursive: true });
       const buffer = Buffer.from(await file.arrayBuffer());
-      await writeFile(path.join(uploadsDir, fileName), buffer);
+      let publicUrl = `/api/uploads/${fileName}`;
+      let storagePath = `public/images/uploads/${fileName}`;
+      let mode: "blob" | "local" = "local";
 
-      const publicUrl = `/api/uploads/${fileName}`;
+      if (process.env.BLOB_READ_WRITE_TOKEN) {
+        const blob = await put(`wtk-uploads/${fileName}`, buffer, {
+          access: "public",
+          contentType: file.type,
+        });
+        publicUrl = blob.url;
+        storagePath = blob.url;
+        mode = "blob";
+      } else {
+        const uploadsDir = path.join(
+          process.cwd(),
+          "public",
+          "images",
+          "uploads"
+        );
+        await mkdir(uploadsDir, { recursive: true });
+        await writeFile(path.join(uploadsDir, fileName), buffer);
+      }
+
       const asset = {
-        id: `local-media-${Date.now()}`,
+        id: `${mode}-media-${Date.now()}`,
         fileName: file.name,
-        storagePath: `public/images/uploads/${fileName}`,
+        storagePath,
         publicUrl,
         altText: altText || file.name,
         mimeType: file.type,
@@ -97,7 +111,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           ok: true,
-          mode: "local",
+          mode,
           message: "Gambar berhasil disimpan permanen!",
           data: {
             id: asset.id,
@@ -189,7 +203,13 @@ export async function DELETE(request: Request) {
       store.media = store.media.filter((m) => m.id !== id);
       await writeLocalCmsStore(store);
 
-      if (storagePath && storagePath.startsWith("public/images/uploads/")) {
+      if (storagePath && storagePath.startsWith("https://") && process.env.BLOB_READ_WRITE_TOKEN) {
+        try {
+          await del(storagePath);
+        } catch {
+          // Ignore if already removed
+        }
+      } else if (storagePath && storagePath.startsWith("public/images/uploads/")) {
         try {
           await unlink(path.join(process.cwd(), storagePath));
         } catch {
