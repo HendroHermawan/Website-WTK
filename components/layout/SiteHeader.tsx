@@ -50,7 +50,6 @@ export function SiteHeader({
     { index: "01", label: dict.nav.home, href: `/${locale}` },
     { index: "02", label: dict.nav.studio, href: `/${locale}/studio` },
     { index: "03", label: dict.nav.services, href: `/${locale}/services` },
-    { index: "04", label: "Showreel", href: `/${locale}/showreel` },
   ];
 
   const { scrollYProgress } = useScroll();

@@ -7,6 +7,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutStudioSection } from "@/components/sections/AboutStudioSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { SelectedWorksSection } from "@/components/sections/SelectedWorksSection";
+import { FeaturedShowreelSection } from "@/components/sections/FeaturedShowreelSection";
 import { CreativeApproachSection } from "@/components/sections/CreativeApproachSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { InquiryModal } from "@/components/ui/InquiryModal";
@@ -50,6 +51,8 @@ export function HomepageClient({
         />
         {/* E — Selected Works */}
         <SelectedWorksSection locale={locale} />
+        {/* E2 — Featured Showreel & Film Production */}
+        <FeaturedShowreelSection locale={locale} />
         {/* F — Creative Process */}
         <CreativeApproachSection locale={locale} />
         {/* H — Project Inquiry CTA */}

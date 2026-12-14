@@ -15,6 +15,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
+import { FeaturedShowreelSection } from "@/components/sections/FeaturedShowreelSection";
 import {
   useCmsServices,
   useCmsProjects,
@@ -283,6 +284,11 @@ export function ServiceDetailClient({
               </div>
             </Container>
           </section>
+
+          {/* 03B — SHOWREEL EMBED FOR VIDEO & COMMERCIAL SERVICES (02 & 05) */}
+          {service.indexCode === "02" || service.indexCode === "05" ? (
+            <FeaturedShowreelSection locale={locale} compact />
+          ) : null}
 
           {/* 04 — COMMERCIAL CTA */}
           <section className="py-12 md:py-20">

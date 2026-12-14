@@ -2027,10 +2027,10 @@ export function SimpleAdminEditor({
               </h2>
             </div>
             <Link
-              href="/id/showreel"
+              href="/id#showreel"
               className="inline-flex items-center gap-1.5 rounded-full border border-ink bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink hover:bg-ink hover:text-accent"
             >
-              <span>Lihat Halaman Showreel</span>
+              <span>Lihat Showreel di Homepage</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
