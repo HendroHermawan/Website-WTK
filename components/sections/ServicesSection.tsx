@@ -71,7 +71,7 @@ export function ServicesSection({
             return (
               <Reveal key={item.id} delay={0.04 * (idx % 4)}>
                 <Link
-                  href={`/${locale}/services#${slug}`}
+                  href={`/${locale}/services/${slug}`}
                   data-cursor={locale === "id" ? "LIHAT" : "VIEW"}
                   className="group flex h-full flex-col justify-between rounded-[24px] border border-border/80 bg-surface-elevated p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-ink/40 hover:shadow-[0_18px_45px_-28px_rgba(23,23,23,0.22)]"
                 >
