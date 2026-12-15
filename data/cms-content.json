@@ -613,38 +613,44 @@
       "summary": "Editorial photography, watercolor illustration treatment, and print publication design for PDAM Tirta Pakuan Kota Bogor's 20x20 cm Desk Calendar and 40x60 cm Bi-Monthly Wall Calendar.",
       "overview": "WTK produced the complete corporate calendar series for PDAM Tirta Pakuan Kota Bogor, highlighting staff dedication, Water Safety Plan programs, and customer service excellence in both 20×20 cm desk and 40×60 cm wall formats.",
       "deliverables": [
-        "40x60 cm Bi-Monthly Wall Calendar",
         "20x20 cm Square Desk Calendar",
+        "40x60 cm Bi-Monthly Wall Calendar",
         "Staff Editorial Photography & Watercolor Treatment",
         "Print Production Prep"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/pdam-tirta-pakuan/01-pdam-kalender-dinding-40x60-real.jpg",
-      "coverAlt": "PDAM Tirta Pakuan Kota Bogor 40x60 cm wall calendar in modern Indonesian office",
+      "coverImageUrl": "/images/wtk/portfolio/pdam-tirta-pakuan/02-pdam-kalender-meja-20x20-real.jpg",
+      "coverAlt": "PDAM Tirta Pakuan Kota Bogor 20x20 cm spiral desk calendar on Indonesian executive office desk",
       "aspect": "16/10",
       "gallery": [
+        {
+          "src": "/images/wtk/portfolio/pdam-tirta-pakuan/02-pdam-kalender-meja-20x20-real.jpg",
+          "alt": "PDAM Tirta Pakuan 20x20 cm desk calendar on office desk",
+          "caption": "20x20 cm Square Desk Calendar — Real-World Executive Desk Presentation",
+          "layout": "full"
+        },
         {
           "src": "/images/wtk/portfolio/pdam-tirta-pakuan/01-pdam-kalender-dinding-40x60-real.jpg",
           "alt": "PDAM Tirta Pakuan 40x60 cm wall calendar in office",
           "caption": "40x60 cm Bi-Monthly Wall Calendar — Real-World Office Installation",
-          "layout": "full"
+          "layout": "half"
         },
         {
           "src": "/images/wtk/portfolio/pdam-tirta-pakuan/02-pdam-kalender-meja-20x20-editorial.jpg",
-          "alt": "PDAM Tirta Pakuan 20x20 cm desk calendar spread",
-          "caption": "20x20 cm Square Desk Calendar — Cover & Jan–Feb Spread",
+          "alt": "PDAM Tirta Pakuan 20x20 cm desk calendar editorial spread",
+          "caption": "20x20 cm Desk Calendar — Cover & Jan–Feb Spread",
           "layout": "half"
         },
         {
           "src": "/images/wtk/portfolio/pdam-tirta-pakuan/03-pdam-kalender-dinding-40x60-editorial.jpg",
-          "alt": "PDAM Tirta Pakuan 40x60 cm wall calendar spread",
-          "caption": "40x60 cm Bi-Monthly Wall Calendar — Cover & Jan–Feb Spread",
+          "alt": "PDAM Tirta Pakuan 40x60 cm wall calendar editorial spread",
+          "caption": "40x60 cm Wall Calendar — Cover & Jan–Feb Spread",
           "layout": "half"
         }
       ],
       "videoUrls": [],
       "featured": true,
       "status": "published",
-      "updatedAt": "2026-12-14T18:26:53.532Z"
+      "updatedAt": "2026-12-15T02:12:31.343Z"
     },
     {
       "id": "wtk-project-bri-sustainability",
@@ -1021,60 +1027,145 @@
       "category": "Branding & Identity",
       "year": "2023",
       "summary": "Bespoke architectural wayfinding signage system crafted in dark mahogany wood grain and brushed brass plaques for premium Indonesian hospitality spaces.",
-      "overview": "WTK designed a cohesive architectural wayfinding family combining warm wood textures, precision-cut brushed brass plates, and crisp universal pictograms for upscale hospitality environments.",
+      "overview": "WTK designed a cohesive architectural wayfinding family combining warm wood textures, precision-cut brushed brass plates, and crisp universal pictograms for upscale Indonesian resort and hotel corridors.",
       "deliverables": [
         "Wayfinding Sign System Design",
         "Custom Pictogram Family",
         "Material & Fabrication Specification"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/sign-system/01-sign-system-plaque-series.jpg",
-      "coverAlt": "Wood and brushed brass hospitality wayfinding plaque system",
+      "coverImageUrl": "/images/wtk/portfolio/sign-system/01-sign-system-resort-corridor-real.jpg",
+      "coverAlt": "Wood and brushed brass hospitality wayfinding plaques mounted in Indonesian resort corridor",
       "aspect": "16/10",
       "gallery": [
         {
+          "src": "/images/wtk/portfolio/sign-system/01-sign-system-resort-corridor-real.jpg",
+          "alt": "Wood and brushed brass wayfinding plaques in Indonesian resort corridor",
+          "caption": "Architectural Corridor Installation — Dark Mahogany & Brushed Brass Plaques",
+          "layout": "full"
+        },
+        {
           "src": "/images/wtk/portfolio/sign-system/01-sign-system-plaque-series.jpg",
           "alt": "Hospitality wood and brass plaque series",
-          "caption": "Wood & Brushed Brass Wayfinding Plaque Series",
-          "layout": "full"
+          "caption": "Complete Wood & Brushed Brass Wayfinding Plaque Series",
+          "layout": "half"
         }
       ],
       "videoUrls": [],
-      "featured": false,
+      "featured": true,
       "status": "published",
-      "updatedAt": "2026-12-14T18:26:53.532Z"
+      "updatedAt": "2026-12-15T02:12:31.343Z"
     },
     {
       "id": "wtk-project-sampoerna",
       "slug": "hm-sampoerna-corporate-ramadan-gathering",
       "indexCode": "16",
       "sortOrder": 16,
-      "title": "PT HM Sampoerna Tbk. — Corporate Gathering Stage Design",
+      "title": "PT HM Sampoerna Tbk. — Buka Puasa Bersama Media Stage Design",
       "clientName": "PT HM Sampoerna Tbk.",
       "sector": "FMCG & Corporate Event",
       "category": "Corporate Communication",
-      "year": "2023",
-      "summary": "Stage backdrop and event visual environment for PT HM Sampoerna Tbk.'s corporate Ramadan gathering.",
-      "overview": "WTK designed the large-format stage backdrop and visual atmosphere for PT HM Sampoerna Tbk.'s corporate gathering in Jakarta.",
+      "year": "2019",
+      "summary": "Large-format ballroom stage backdrop and corporate event visual environment for PT HM Sampoerna Tbk.'s Buka Puasa Bersama Media in Jakarta.",
+      "overview": "WTK designed the flagship stage backdrop ('Mitra Setara Sukses Bersama') and visual atmosphere for PT HM Sampoerna Tbk.'s corporate media gathering in Jakarta.",
       "deliverables": [
-        "Large-Format Stage Backdrop",
-        "Event Visual Direction",
+        "Large-Format Ballroom Stage Backdrop",
+        "Corporate Event Visual Direction",
         "Production Artwork"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/sampoerna/01-sampoerna-ballroom-stage-real.jpg",
-      "coverAlt": "PT HM Sampoerna Tbk corporate Ramadan gathering stage backdrop",
+      "coverImageUrl": "/images/wtk/portfolio/sampoerna/01-sampoerna-ballroom-stage-real-v2.jpg",
+      "coverAlt": "PT HM Sampoerna Tbk Buka Puasa Bersama Media Jakarta ballroom stage backdrop",
       "aspect": "16/10",
       "gallery": [
         {
-          "src": "/images/wtk/portfolio/sampoerna/01-sampoerna-ballroom-stage-real.jpg",
-          "alt": "Sampoerna corporate gathering stage",
-          "caption": "Corporate Ramadan Gathering — Stage Backdrop",
+          "src": "/images/wtk/portfolio/sampoerna/01-sampoerna-ballroom-stage-real-v2.jpg",
+          "alt": "PT HM Sampoerna Tbk Buka Puasa Bersama Media ballroom stage",
+          "caption": "Buka Puasa Bersama Media — Ballroom Main Stage Installation",
           "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "status": "published",
+      "updatedAt": "2026-12-15T02:12:31.343Z"
+    },
+    {
+      "id": "wtk-project-yasunli-golfcart",
+      "slug": "pt-yasunli-palm-hill-golf-cart-branding",
+      "indexCode": "17",
+      "sortOrder": 17,
+      "title": "PT Yasunli Abadi Utama Plastik — Golf Cart Fleet Branding",
+      "clientName": "PT Yasunli Abadi Utama Plastik",
+      "sector": "Industrial Manufacturing & Out-of-Home Branding",
+      "category": "Digital Campaign",
+      "year": "2017",
+      "summary": "Out-of-home fleet branding across golf carts at Palm Hill Golf Club Sentul, showcasing PT Yasunli's industrial plastic pallet manufacturing capability.",
+      "overview": "WTK designed and produced 80×20 cm high-impact windshield branding decals deployed across the golf cart fleet at Palm Hill Golf Club Sentul for PT Yasunli Abadi Utama Plastik.",
+      "deliverables": [
+        "80x20 cm Fleet Windshield Decal Design",
+        "Out-of-Home Brand Placement",
+        "Print & Installation Supervision"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/golfcart-branding/01-yasunli-golf-cart-branding-real.jpg",
+      "coverAlt": "PT Yasunli Abadi Utama Plastik golf cart fleet branding at Indonesian golf club",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/golfcart-branding/01-yasunli-golf-cart-branding-real.jpg",
+          "alt": "PT Yasunli golf cart fleet branding at golf club",
+          "caption": "Golf Cart Fleet Branding — Palm Hill Golf Club Installation",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/golfcart-branding/02-yasunli-decal-artwork.jpg",
+          "alt": "PT Yasunli 80x20 cm windshield decal artwork",
+          "caption": "80x20 cm Windshield Decal Master Artwork",
+          "layout": "half"
         }
       ],
       "videoUrls": [],
       "featured": false,
       "status": "published",
-      "updatedAt": "2026-12-14T18:26:53.532Z"
+      "updatedAt": "2026-12-15T02:12:31.343Z"
+    },
+    {
+      "id": "wtk-project-wed-2022",
+      "slug": "sumbawa-timur-mining-world-environment-day-2022",
+      "indexCode": "18",
+      "sortOrder": 18,
+      "title": "PT Sumbawa Timur Mining — World Environment Day 2022",
+      "clientName": "PT Sumbawa Timur Mining",
+      "sector": "Mining & ESG Sustainability",
+      "category": "Corporate Communication",
+      "year": "2022",
+      "summary": "Event visual identity, circular acrylic award plaques, campaign apparel, and eco-friendly metallic tumblers for PT Sumbawa Timur Mining's World Environment Day 2022 (#OnlyOneEarth).",
+      "overview": "WTK developed the campaign identity and physical merchandise suite for PT Sumbawa Timur Mining's World Environment Day 2022 celebration, uniting '#OnlyOneEarth' environmental messaging with refined corporate craftsmanship.",
+      "deliverables": [
+        "Circular Acrylic Award Plaques",
+        "Campaign T-Shirt Design",
+        "Custom Metallic Tumblers (3 Colorways)",
+        "ESG Event Visual Identity"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/world-environment-day-2022/01-wed2022-merchandise-suite.jpg",
+      "coverAlt": "PT Sumbawa Timur Mining World Environment Day 2022 merchandise suite",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/world-environment-day-2022/01-wed2022-merchandise-suite.jpg",
+          "alt": "World Environment Day 2022 merchandise suite",
+          "caption": "World Environment Day 2022 (#OnlyOneEarth) — Award Plaque, Apparel & Tumbler Suite",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/world-environment-day-2022/02-wed2022-award-plaque.jpg",
+          "alt": "World Environment Day 2022 circular acrylic award plaque",
+          "caption": "Custom Circular Acrylic Award Plaque — Lomba Pupuk Cair",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": false,
+      "status": "published",
+      "updatedAt": "2026-12-15T02:12:31.343Z"
     }
   ],
   "services": [
