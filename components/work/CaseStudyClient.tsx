@@ -69,6 +69,14 @@ export function CaseStudyClient({
     : initialProject;
 
   const videoUrls = cmsMatch?.videoUrls ?? [];
+  const normalizedCover = (project.coverImage || "").trim();
+  const seenSrcs = new Set<string>(normalizedCover ? [normalizedCover] : []);
+  const galleryFrames = (project.gallery ?? []).filter((frame) => {
+    const src = (frame.src || "").trim();
+    if (!src || seenSrcs.has(src)) return false;
+    seenSrcs.add(src);
+    return true;
+  });
   const categoryLabel = dict.workPage.categoryLabels[project.category];
   const nextCategoryLabel = dict.workPage.categoryLabels[nextProject.category];
 
@@ -279,73 +287,70 @@ export function CaseStudyClient({
           ) : null}
 
           {/* 06 — GALLERY */}
-          <section className="border-t border-border py-16 md:py-24 lg:py-32">
+          <section
+            className={
+              galleryFrames.length > 0
+                ? "border-t border-border py-14 md:py-20 lg:py-24"
+                : "py-6 md:py-10"
+            }
+          >
             <Container>
-              <Reveal>
-                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
-                  <div>
-                    <p className="text-meta text-ink-muted">
-                      {dict.caseStudy.galleryIndex}
-                    </p>
-                    <h2 className="mt-3 text-editorial-h2 text-ink">
-                      {dict.caseStudy.galleryHeading}
-                    </h2>
-                  </div>
-                  <p className="text-meta text-ink-muted">
-                    {String(project.gallery.length).padStart(2, "0")}{" "}
-                    {dict.caseStudy.platesLabel}
-                  </p>
+              {galleryFrames.length > 0 ? (
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                  {galleryFrames.map((frame, idx) => {
+                    const spanClass =
+                      frame.layout === "full"
+                        ? "lg:col-span-12"
+                        : frame.layout === "wide"
+                        ? "lg:col-span-7"
+                        : frame.layout === "narrow"
+                        ? "lg:col-span-5"
+                        : "lg:col-span-6";
+
+                    const aspectClass =
+                      frame.layout === "full"
+                        ? "aspect-[16/9]"
+                        : frame.layout === "narrow"
+                        ? "aspect-[4/5]"
+                        : "aspect-[16/10]";
+
+                    return (
+                      <Reveal
+                        key={frame.src + idx}
+                        delay={idx * 0.06}
+                        className={spanClass}
+                      >
+                        <figure>
+                          <EditorialImage
+                            src={frame.src}
+                            alt={frame.alt}
+                            fill
+                            sizes={
+                              frame.layout === "full"
+                                ? "100vw"
+                                : "(max-width: 1024px) 100vw, 55vw"
+                            }
+                            containerClassName={`w-full rounded-[24px] ${aspectClass}`}
+                          />
+                          {frame.caption ? (
+                            <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+                              {frame.caption}
+                            </figcaption>
+                          ) : null}
+                        </figure>
+                      </Reveal>
+                    );
+                  })}
                 </div>
-              </Reveal>
-
-              <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-                {project.gallery.map((frame, idx) => {
-                  const spanClass =
-                    frame.layout === "full"
-                      ? "lg:col-span-12"
-                      : frame.layout === "wide"
-                      ? "lg:col-span-7"
-                      : frame.layout === "narrow"
-                      ? "lg:col-span-5"
-                      : "lg:col-span-6";
-
-                  const aspectClass =
-                    frame.layout === "full"
-                      ? "aspect-[16/9]"
-                      : frame.layout === "narrow"
-                      ? "aspect-[4/5]"
-                      : "aspect-[16/10]";
-
-                  return (
-                    <Reveal
-                      key={frame.caption + idx}
-                      delay={idx * 0.06}
-                      className={spanClass}
-                    >
-                      <figure>
-                        <EditorialImage
-                          src={frame.src}
-                          alt={frame.alt}
-                          fill
-                          sizes={
-                            frame.layout === "full"
-                              ? "100vw"
-                              : "(max-width: 1024px) 100vw, 55vw"
-                          }
-                          containerClassName={`w-full rounded-[24px] ${aspectClass}`}
-                        />
-                        <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-                          {frame.caption}
-                        </figcaption>
-                      </figure>
-                    </Reveal>
-                  );
-                })}
-              </div>
+              ) : null}
 
               {/* Project Inquiry Bar */}
               <Reveal>
-                <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-border pt-10 sm:flex-row sm:items-center">
+                <div
+                  className={`${
+                    galleryFrames.length > 0 ? "mt-20" : "mt-4"
+                  } flex flex-col items-start justify-between gap-6 border-t border-border pt-10 sm:flex-row sm:items-center`}
+                >
                   <div>
                     <p className="text-meta text-ink-muted">
                       {dict.caseStudy.interestedEyebrow}
