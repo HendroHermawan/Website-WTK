@@ -1166,6 +1166,172 @@
       "featured": false,
       "status": "published",
       "updatedAt": "2026-12-15T02:12:31.343Z"
+    },
+    {
+      "id": "wtk-project-stm-rebrand",
+      "slug": "pt-sumbawa-timur-mining-corporate-identity",
+      "indexCode": "19",
+      "sortOrder": 19,
+      "title": "PT Sumbawa Timur Mining (STM) — Integrated Brand Identity System",
+      "clientName": "PT Sumbawa Timur Mining (STM)",
+      "sector": "Mining & Mineral Exploration",
+      "category": "Branding & Identity",
+      "year": "2026",
+      "summary": "Comprehensive corporate identity rollout for PT Sumbawa Timur Mining ('Copper Powers Progress') covering stationery, digital website, Bune Haba magazine, social media, field uniforms, safety helmets, and operational fleet.",
+      "overview": "PT Warna Timur Kreasindo partnered with PT Sumbawa Timur Mining to craft a cohesive, international-standard corporate visual system spanning executive stationery, responsive web presence, editorial publications, social media templates, field workwear, HSE gear, and operational vehicles.",
+      "deliverables": [
+        "Corporate Stationery Suite",
+        "Responsive Website UI System",
+        "Bune Haba Editorial Magazine",
+        "Social Media Visual System",
+        "Field Uniform & Safety Gear",
+        "Operational Fleet & Merchandise"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/stm/01-stm-corporate-stationery.jpg",
+      "coverAlt": "PT Sumbawa Timur Mining corporate stationery identity suite",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/stm/02-stm-digital-website.jpg",
+          "alt": "STM responsive website mockup",
+          "caption": "Corporate Website System — Desktop, Tablet & Mobile",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/stm/03-stm-editorial-magazine.jpg",
+          "alt": "STM Bune Haba editorial magazine",
+          "caption": "Bune Haba Corporate Magazine Editorial Design",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/stm/04-stm-social-media.jpg",
+          "alt": "STM social media system",
+          "caption": "Social Media Content & Story System",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/stm/05-stm-field-uniform.jpg",
+          "alt": "STM field uniform system",
+          "caption": "Field Operations Uniform & Workwear System",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/stm/06-stm-fleet-merchandise.jpg",
+          "alt": "STM fleet, safety helmet and merchandise suite",
+          "caption": "Operational Fleet, Safety Helmet & Corporate Merchandise Suite",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "status": "published",
+      "updatedAt": "2026-12-16T05:37:52.790Z"
+    },
+    {
+      "id": "wtk-project-stg-identity",
+      "slug": "pt-sumbawa-timur-geothermal-corporate-identity",
+      "indexCode": "20",
+      "sortOrder": 20,
+      "title": "PT Sumbawa Timur Geothermal (STG) — Clean Energy Brand Identity",
+      "clientName": "PT Sumbawa Timur Geothermal (STG)",
+      "sector": "Geothermal & Renewable Energy",
+      "category": "Corporate Communication",
+      "year": "2026",
+      "summary": "End-to-end corporate identity system for PT Sumbawa Timur Geothermal ('Nature Energizing Progress'), uniting executive stationery, digital platforms, field uniforms, HSE safety gear, and site fleet branding.",
+      "overview": "WTK developed a distinctive clean-energy corporate identity for PT Sumbawa Timur Geothermal across executive stationery, digital website, social media templates, technical field uniforms, safety helmets and vests, operational Hilux vehicles, and corporate merchandise.",
+      "deliverables": [
+        "Corporate Stationery Suite",
+        "Website & Social Media System",
+        "Field Uniforms & Safety Vest",
+        "HSE Helmet Branding",
+        "Operational Vehicle Livery",
+        "Corporate Merchandise & Editorial"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/stg/01-stg-corporate-stationery.jpg",
+      "coverAlt": "PT Sumbawa Timur Geothermal corporate stationery suite",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/stg/02-stg-digital-website.jpg",
+          "alt": "STG responsive website mockup",
+          "caption": "Corporate Website System — Desktop, Tablet & Mobile",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/stg/03-stg-social-media.jpg",
+          "alt": "STG social media system",
+          "caption": "Social Media Content & Visual Grid",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/stg/04-stg-field-uniform.jpg",
+          "alt": "STG field uniform system",
+          "caption": "Technical Field Uniform & Workwear System",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/stg/05-stg-safety-helmet-vest.jpg",
+          "alt": "STG safety helmet and vest",
+          "caption": "HSE Safety Helmet & High-Visibility Field Vest",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/stg/06-stg-fleet-merchandise.jpg",
+          "alt": "STG fleet, editorial and merchandise suite",
+          "caption": "Operational Fleet, Editorial & Corporate Merchandise Suite",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "status": "published",
+      "updatedAt": "2026-12-16T05:37:52.790Z"
+    },
+    {
+      "id": "wtk-project-vbm-booth-2025",
+      "slug": "vale-base-metals-exhibition-booth-2025",
+      "indexCode": "21",
+      "sortOrder": 21,
+      "title": "Vale Base Metals — Exhibition Booth & Spatial Design 2025",
+      "clientName": "Vale Base Metals",
+      "sector": "Global Mining & Mineral Security",
+      "category": "Branding & Identity",
+      "year": "2025",
+      "summary": "Bespoke architectural exhibition pavilion for Vale Base Metals ('Providing Mineral Security'), integrating a curved nickel-pellet display wall, vertical living botanical garden, and illuminated consultation arch.",
+      "overview": "PT Warna Timur Kreasindo designed Vale Base Metals' 2025 flagship exhibition pavilion — blending biophilic vertical greenery, mineral sample showcases, and an architectural cyan consultation arch into an inviting international-standard trade show space.",
+      "deliverables": [
+        "3D Exhibition Booth Architecture",
+        "Spatial & Biophilic Wall Design",
+        "Environmental Graphics & Signage",
+        "VIP Consultation Lounge Layout"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/vbm/01-vbm-booth-perspective-1.jpg",
+      "coverAlt": "Vale Base Metals 2025 exhibition booth front architectural perspective",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/vbm/02-vbm-booth-perspective-2.jpg",
+          "alt": "Vale Base Metals booth left perspective",
+          "caption": "Left Aisle Perspective — Nickel Display & Living Botanical Wall",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/vbm/03-vbm-booth-perspective-3.jpg",
+          "alt": "Vale Base Metals booth right perspective",
+          "caption": "Right Aisle Perspective — Illuminated Vale Arch & Lounge",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/vbm/04-vbm-booth-perspective-4.jpg",
+          "alt": "Vale Base Metals booth overview perspective",
+          "caption": "Spatial Overview — Complete Pavilion Flow & Zoning",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "status": "published",
+      "updatedAt": "2026-12-16T05:37:52.790Z"
     }
   ],
   "services": [
