@@ -4,6 +4,7 @@ import path from "node:path";
 import { put, del } from "@vercel/blob";
 import { getAdminSession } from "@/lib/cms/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   readLocalCmsStore,
   writeLocalCmsStore,
@@ -68,7 +69,7 @@ export async function POST(request: Request) {
     const fileName = `${Date.now()}-${sanitizedName}`;
 
     // Cloud Vercel Blob OR Local instant-save mode (zero setup!)
-    if (!session.configured) {
+    if (!isSupabaseConfigured()) {
       const buffer = Buffer.from(await file.arrayBuffer());
       let publicUrl = `/api/uploads/${fileName}`;
       let storagePath = `public/images/uploads/${fileName}`;
@@ -198,7 +199,7 @@ export async function DELETE(request: Request) {
       );
     }
 
-    if (!session.configured) {
+    if (!isSupabaseConfigured()) {
       const store = await readLocalCmsStore();
       store.media = store.media.filter((m) => m.id !== id);
       await writeLocalCmsStore(store);

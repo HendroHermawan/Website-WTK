@@ -2,26 +2,60 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import {
+  ADMIN_COOKIE_NAME,
+  createPasswordSessionToken,
+  isPasswordAuthConfigured,
+  verifyAdminPassword,
+} from "@/lib/cms/auth";
 
-const loginSchema = z.object({
+const supabaseLoginSchema = z.object({
   email: z.string().trim().email("Valid email is required"),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
 export async function POST(request: Request) {
-  if (!isSupabaseConfigured()) {
-    return NextResponse.json(
-      {
-        error:
-          "Supabase is not configured yet. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.",
-      },
-      { status: 503 }
-    );
-  }
-
   try {
     const body = await request.json();
-    const parsed = loginSchema.safeParse(body);
+
+    // 1. Simple Password Auth mode (Vercel env WTK_ADMIN_PASSWORD)
+    if (isPasswordAuthConfigured()) {
+      const password = String(body?.password ?? "");
+      if (!verifyAdminPassword(password)) {
+        return NextResponse.json(
+          { error: "Password admin salah. Silakan coba lagi." },
+          { status: 401 }
+        );
+      }
+
+      const token = createPasswordSessionToken();
+      const res = NextResponse.json({
+        ok: true,
+        mode: "password",
+        role: "owner",
+      });
+      res.cookies.set(ADMIN_COOKIE_NAME, token, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: 60 * 60 * 24 * 7,
+      });
+      return res;
+    }
+
+    // 2. Supabase Auth mode
+    if (!isSupabaseConfigured()) {
+      return NextResponse.json(
+        {
+          error:
+            "Proteksi login belum diaktifkan. Atur WTK_ADMIN_PASSWORD di Vercel.",
+        },
+        { status: 503 }
+      );
+    }
+
+    const parsed = supabaseLoginSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Please enter a valid email and password." },
@@ -49,7 +83,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Verify admin whitelist membership
     const { data: adminRow } = await supabase
       .from("admin_users")
       .select("user_id, role")
@@ -81,12 +114,20 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE() {
-  if (!isSupabaseConfigured()) {
-    return NextResponse.json({ ok: true });
+  const res = NextResponse.json({ ok: true });
+  res.cookies.set(ADMIN_COOKIE_NAME, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
+
+  if (isSupabaseConfigured()) {
+    const supabase = await createSupabaseServerClient();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
   }
-  const supabase = await createSupabaseServerClient();
-  if (supabase) {
-    await supabase.auth.signOut();
-  }
-  return NextResponse.json({ ok: true });
+  return res;
 }

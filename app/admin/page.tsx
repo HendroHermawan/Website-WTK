@@ -5,6 +5,8 @@ import { getAdminSession } from "@/lib/cms/auth";
 import { getAdminSnapshot } from "@/lib/cms/repository";
 import { SimpleAdminEditor } from "@/components/admin/SimpleAdminEditor";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Admin Editor",
   robots: { index: false, follow: false },

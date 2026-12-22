@@ -7,6 +7,7 @@ import {
   writeLocalCmsStore,
 } from "@/lib/cms/local-store";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   projectSchema,
   serviceSchema,
@@ -69,7 +70,7 @@ export async function POST(request: Request) {
         );
       }
 
-      if (!session.configured) {
+      if (!isSupabaseConfigured()) {
         const store = await readLocalCmsStore();
         const item: CmsProject = {
           ...parsed.data,
@@ -152,7 +153,7 @@ export async function POST(request: Request) {
         );
       }
 
-      if (!session.configured) {
+      if (!isSupabaseConfigured()) {
         const store = await readLocalCmsStore();
         const item: CmsService = {
           ...parsed.data,
@@ -216,7 +217,7 @@ export async function POST(request: Request) {
         );
       }
 
-      if (!session.configured) {
+      if (!isSupabaseConfigured()) {
         const store = await readLocalCmsStore();
         const item: CmsJournalArticle = {
           ...parsed.data,
@@ -292,7 +293,7 @@ export async function POST(request: Request) {
         );
       }
 
-      if (!session.configured) {
+      if (!isSupabaseConfigured()) {
         const store = await readLocalCmsStore();
         const updatedSettings: CmsSiteSettings = {
           ...parsed.data,
@@ -368,7 +369,7 @@ export async function DELETE(request: Request) {
       );
     }
 
-    if (!session.configured) {
+    if (!isSupabaseConfigured()) {
       const store = await readLocalCmsStore();
       if (entity === "project") {
         store.projects = store.projects.filter((p) => p.id !== id);
