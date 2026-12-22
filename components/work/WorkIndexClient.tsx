@@ -135,7 +135,7 @@ export function WorkIndexClient({
                         <span className="relative z-10">{displayLabel}</span>
                         <span
                           className={`relative z-10 ${
-                            isActive ? "text-accent" : "text-ink-muted"
+                            isActive ? "text-bg/75" : "text-ink-muted"
                           }`}
                         >
                           ({String(count).padStart(2, "0")})

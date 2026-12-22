@@ -45,7 +45,7 @@ export function BackToTopButton() {
           <span className="hidden font-mono text-[10px] uppercase tracking-[0.08em] sm:inline">
             Top
           </span>
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent text-ink transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:bg-ink group-hover:text-accent">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent text-[#141413] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:bg-ink group-hover:text-bg">
             <ArrowUp className="h-4 w-4" />
           </span>
         </motion.button>

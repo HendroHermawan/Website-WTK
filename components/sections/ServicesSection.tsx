@@ -54,7 +54,7 @@ export function ServicesSection({
               className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-ink/20 bg-surface-elevated py-2 pl-5 pr-2 text-xs font-medium uppercase tracking-[0.06em] text-ink transition-colors hover:border-ink"
             >
               <span>{dict.disciplines.allServicesLabel}</span>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ink text-accent transition-transform group-hover:rotate-12">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ink text-bg transition-transform group-hover:rotate-12">
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             </Link>
@@ -117,7 +117,7 @@ export function ServicesSection({
                     </span>
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-bg text-ink transition-all duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-accent"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-bg text-ink transition-all duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-bg"
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>

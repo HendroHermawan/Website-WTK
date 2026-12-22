@@ -218,7 +218,7 @@ export function ServicesPageClient() {
                           </span>
                           <span
                             aria-hidden="true"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-bg text-ink transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-ink group-hover:bg-ink group-hover:text-accent"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-bg text-ink transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-ink group-hover:bg-ink group-hover:text-bg"
                           >
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </span>

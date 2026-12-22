@@ -84,7 +84,7 @@ export function FeaturedJournalSection({
               className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-ink/20 bg-surface-elevated py-2 pl-5 pr-2 text-xs font-medium uppercase tracking-[0.06em] text-ink transition-colors hover:border-ink"
             >
               <span>{dict.journal.viewAll}</span>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ink text-accent transition-transform group-hover:rotate-12">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ink text-bg transition-transform group-hover:rotate-12">
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             </Link>
@@ -136,7 +136,7 @@ export function FeaturedJournalSection({
                 </p>
 
                 <div className="mt-auto px-1 pt-6">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors group-hover:bg-ink group-hover:text-accent">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors group-hover:bg-ink group-hover:text-bg">
                     <span>{dict.journal.readLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>

@@ -287,7 +287,7 @@ export function ServiceDetailClient({
                             <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-[-0.02em] text-ink group-hover:underline">
                               {project.title}
                             </h3>
-                            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-bg text-ink transition-all duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-accent">
+                            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-bg text-ink transition-all duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-bg">
                               <ArrowUpRight className="h-4 w-4" />
                             </span>
                           </div>

@@ -257,7 +257,7 @@ export function ContactPageClient() {
                                 onClick={() => toggleService(service.title)}
                                 className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
                                   active
-                                    ? "border-ink bg-ink text-accent"
+                                    ? "border-ink bg-ink text-bg font-semibold"
                                     : "border-border bg-bg text-ink-secondary hover:border-ink hover:text-ink"
                                 }`}
                               >
