@@ -32,15 +32,15 @@ function MarqueeRow({
         {looped.map((client, idx) => (
           <div
             key={`${client.name}-${idx}`}
-            className={`flex ${cardHeightClass} w-[170px] shrink-0 items-center justify-center rounded-2xl border border-border/70 bg-white/95 px-5 py-3 shadow-xs transition-transform duration-200 hover:scale-[1.03] sm:w-[200px]`}
+            className={`flex ${cardHeightClass} w-[170px] shrink-0 items-center justify-center rounded-2xl border border-border/70 bg-white px-2.5 py-1.5 shadow-xs transition-transform duration-200 hover:scale-[1.03] sm:w-[200px]`}
           >
             <Image
               src={client.logo}
               alt={client.name}
-              width={140}
-              height={48}
+              width={200}
+              height={80}
               unoptimized={client.logo.startsWith("/api/uploads/")}
-              className="max-h-10 w-auto object-contain"
+              className="h-full w-full object-contain"
             />
           </div>
         ))}

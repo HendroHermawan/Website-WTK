@@ -1737,147 +1737,147 @@
       "clients": [
         {
           "name": "Bank Indonesia",
-          "logo": "/images/wtk/clients/bi.png"
+          "logo": "/images/wtk/clients-normalized/client-01-bank-indonesia.png"
         },
         {
           "name": "BRI",
-          "logo": "/images/wtk/clients/bri.png"
+          "logo": "/images/wtk/clients-normalized/client-02-bri.png"
         },
         {
           "name": "OMRON",
-          "logo": "/images/wtk/clients/omron.png"
+          "logo": "/images/wtk/clients-normalized/client-03-omron.png"
         },
         {
           "name": "STM Primary",
-          "logo": "/api/uploads/1797167652099-stm_primary.png"
+          "logo": "/images/wtk/clients-normalized/client-04-stm-primary.png"
         },
         {
           "name": "Logo STG FC",
-          "logo": "/api/uploads/1797167663230-logo-stg-fc.png"
+          "logo": "/images/wtk/clients-normalized/client-05-logo-stg-fc.png"
         },
         {
           "name": "Logo Vale Preferencial RGB",
-          "logo": "/api/uploads/1797167672730-logo-vale-preferencial-rgb.png"
+          "logo": "/images/wtk/clients-normalized/client-06-logo-vale-preferencial-rgb.png"
         },
         {
           "name": "BUMA",
-          "logo": "/images/wtk/clients/buma.png"
+          "logo": "/images/wtk/clients-normalized/client-07-buma.png"
         },
         {
           "name": "ASPGI",
-          "logo": "/images/wtk/clients/aspgi.png"
+          "logo": "/images/wtk/clients-normalized/client-08-aspgi.png"
         },
         {
           "name": "Logo MDA Primary FC Gradient@3x",
-          "logo": "/api/uploads/1797167583145-logo-mda-primary_fc-gradient-3x.png"
+          "logo": "/images/wtk/clients-normalized/client-09-logo-mda-primary-fc-gradient-3x.png"
         },
         {
           "name": "undp transparant logo.840x0",
-          "logo": "/api/uploads/1797167583280-undp_transparant_logo.840x0.png"
+          "logo": "/images/wtk/clients-normalized/client-10-undp-transparant-logo-840x0.png"
         },
         {
           "name": "63f86276dd140806532268",
-          "logo": "/api/uploads/1797167582948-63f86276dd140806532268.png"
+          "logo": "/images/wtk/clients-normalized/client-11-63f86276dd140806532268.png"
         },
         {
           "name": "800px Emblem of Bogor.svg",
-          "logo": "/api/uploads/1797167582979-800px-emblem_of_bogor.svg.png"
+          "logo": "/images/wtk/clients-normalized/client-12-800px-emblem-of-bogor-svg.png"
         },
         {
           "name": "Coat of arms of Riau Islands.svg",
-          "logo": "/api/uploads/1797167899600-coat_of_arms_of_riau_islands.svg.webp"
+          "logo": "/images/wtk/clients-normalized/client-13-coat-of-arms-of-riau-islands-svg.png"
         },
         {
           "name": "Insignia of the Indonesian Army.svg",
-          "logo": "/api/uploads/1797167583077-insignia_of_the_indonesian_army.svg.webp"
+          "logo": "/images/wtk/clients-normalized/client-14-insignia-of-the-indonesian-army-.png"
         },
         {
           "name": "Lambang TNI AU",
-          "logo": "/api/uploads/1797168050571-lambang_tni_au.png"
+          "logo": "/images/wtk/clients-normalized/client-15-lambang-tni-au.png"
         },
         {
           "name": "Lambang TNI AL",
-          "logo": "/api/uploads/1797167583114-lambang_tni_al.png"
+          "logo": "/images/wtk/clients-normalized/client-16-lambang-tni-al.png"
         },
         {
           "name": "20220920064234resize logo Brand Samudera Black",
-          "logo": "/api/uploads/1797167582995-20220920064234resize_logo_brand_samudera_black.png"
+          "logo": "/images/wtk/clients-normalized/client-17-20220920064234resize-logo-brand-.png"
         },
         {
           "name": "SELECT 01",
-          "logo": "/api/uploads/1797160391332-select-01.jpg"
+          "logo": "/images/wtk/clients-normalized/client-18-select-01.png"
         },
         {
           "name": "FULL COLOR LOGO",
-          "logo": "/api/uploads/1797167583050-full-color-logo.png"
+          "logo": "/images/wtk/clients-normalized/client-19-full-color-logo.png"
         },
         {
           "name": "MAKNA agency logo",
-          "logo": "/api/uploads/1797167583207-makna-agency-logo.jpg"
+          "logo": "/images/wtk/clients-normalized/client-20-makna-agency-logo.png"
         },
         {
           "name": "The Samdhana Institute Logo",
-          "logo": "/api/uploads/1797167583261-the-samdhana-institute-logo.png"
+          "logo": "/images/wtk/clients-normalized/client-21-the-samdhana-institute-logo.png"
         },
         {
           "name": "Logo IPB University Horizontal",
-          "logo": "/api/uploads/1797167583194-logo-ipb-university_horizontal.png"
+          "logo": "/images/wtk/clients-normalized/client-22-logo-ipb-university-horizontal.png"
         },
         {
           "name": "MzgwRjBBMzUtMTgxRC00MDAxLUE2ODUtNTM4Qjk4NEJERkMw",
-          "logo": "/api/uploads/1797167583218-mzgwrjbbmzutmtgxrc00mdaxlue2odutntm4qjk4nejerkmw.png"
+          "logo": "/images/wtk/clients-normalized/client-23-mzgwrjbbmzutmtgxrc00mdaxlue2odut.png"
         },
         {
           "name": "images",
-          "logo": "/api/uploads/1797167583066-images.jpg"
+          "logo": "/images/wtk/clients-normalized/client-24-images.png"
         },
         {
           "name": "Palm Hill",
-          "logo": "/images/wtk/clients/palmhill.png"
+          "logo": "/images/wtk/clients-normalized/client-25-palm-hill.png"
         },
         {
           "name": "lg",
-          "logo": "/api/uploads/1797167583124-lg.png"
+          "logo": "/images/wtk/clients-normalized/client-26-lg.png"
         },
         {
           "name": "KGBR",
-          "logo": "/api/uploads/1797167583096-kgbr.png"
+          "logo": "/images/wtk/clients-normalized/client-27-kgbr.png"
         },
         {
           "name": "SPIN GOLF",
-          "logo": "/api/uploads/1797167583252-spin-golf.png"
+          "logo": "/images/wtk/clients-normalized/client-28-spin-golf.png"
         },
         {
           "name": "log newest bk 2 low",
-          "logo": "/api/uploads/1797167583135-log-newest-bk-2-low.png"
+          "logo": "/images/wtk/clients-normalized/client-29-log-newest-bk-2-low.png"
         },
         {
           "name": "NIJIGOLF",
-          "logo": "/api/uploads/1797167583231-nijigolf.png"
+          "logo": "/images/wtk/clients-normalized/client-30-nijigolf.png"
         },
         {
           "name": "logo",
-          "logo": "/api/uploads/1797167583177-logo.png"
+          "logo": "/images/wtk/clients-normalized/client-31-logo.png"
         },
         {
           "name": "adbc969f 74a4 40e7 a35f 1badba4a91ed",
-          "logo": "/api/uploads/1797167583022-adbc969f-74a4-40e7-a35f-1badba4a91ed.webp"
+          "logo": "/images/wtk/clients-normalized/client-32-adbc969f-74a4-40e7-a35f-1badba4a.png"
         },
         {
           "name": "d9234129 241b 4aa6 a478 1c6183fc02d6",
-          "logo": "/api/uploads/1797167583037-d9234129-241b-4aa6-a478-1c6183fc02d6.webp"
+          "logo": "/images/wtk/clients-normalized/client-33-d9234129-241b-4aa6-a478-1c6183fc.png"
         },
         {
           "name": "Tirta Pakuan",
-          "logo": "/api/uploads/1797167583270-tirta-pakuan.png"
+          "logo": "/images/wtk/clients-normalized/client-34-tirta-pakuan.png"
         },
         {
           "name": "unnamed",
-          "logo": "/api/uploads/1797167583291-unnamed.jpg"
+          "logo": "/images/wtk/clients-normalized/client-35-unnamed.png"
         },
         {
           "name": "ab10b87a90132b36633658c123372512",
-          "logo": "/api/uploads/1797167583010-ab10b87a90132b36633658c123372512.png"
+          "logo": "/images/wtk/clients-normalized/client-36-ab10b87a90132b36633658c123372512.png"
         }
       ],
       "showreelVideos": [
