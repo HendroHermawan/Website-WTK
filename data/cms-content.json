@@ -1187,19 +1187,25 @@
         "Field Uniform & Safety Gear",
         "Operational Fleet & Merchandise"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/stm/01-stm-corporate-stationery.jpg",
-      "coverAlt": "PT Sumbawa Timur Mining corporate stationery identity suite",
+      "coverImageUrl": "/images/wtk/portfolio/stm/01-stm-field-fleet-signage-real.jpg",
+      "coverAlt": "PT Sumbawa Timur Mining branded Hilux fleet and outdoor wayfinding sign at Sumbawa site office",
       "aspect": "16/10",
       "gallery": [
         {
+          "src": "/images/wtk/portfolio/stm/01-stm-corporate-stationery.jpg",
+          "alt": "STM corporate stationery suite",
+          "caption": "Corporate Stationery & Identity Suite",
+          "layout": "half"
+        },
+        {
           "src": "/images/wtk/portfolio/stm/02-stm-digital-website.jpg",
-          "alt": "STM responsive website mockup",
+          "alt": "STM responsive website system",
           "caption": "Corporate Website System — Desktop, Tablet & Mobile",
           "layout": "half"
         },
         {
           "src": "/images/wtk/portfolio/stm/03-stm-editorial-magazine.jpg",
-          "alt": "STM Bune Haba editorial magazine",
+          "alt": "STM Bune Haba magazine",
           "caption": "Bune Haba Corporate Magazine Editorial Design",
           "layout": "half"
         },
@@ -1211,7 +1217,7 @@
         },
         {
           "src": "/images/wtk/portfolio/stm/05-stm-field-uniform.jpg",
-          "alt": "STM field uniform system",
+          "alt": "STM field uniform",
           "caption": "Field Operations Uniform & Workwear System",
           "layout": "half"
         },
@@ -1219,13 +1225,13 @@
           "src": "/images/wtk/portfolio/stm/06-stm-fleet-merchandise.jpg",
           "alt": "STM fleet, safety helmet and merchandise suite",
           "caption": "Operational Fleet, Safety Helmet & Corporate Merchandise Suite",
-          "layout": "full"
+          "layout": "half"
         }
       ],
       "videoUrls": [],
       "featured": true,
       "status": "published",
-      "updatedAt": "2026-12-16T05:37:52.790Z"
+      "updatedAt": "2026-12-22T07:23:17.975Z"
     },
     {
       "id": "wtk-project-stg-identity",
@@ -1247,13 +1253,19 @@
         "Operational Vehicle Livery",
         "Corporate Merchandise & Editorial"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/stg/01-stg-corporate-stationery.jpg",
-      "coverAlt": "PT Sumbawa Timur Geothermal corporate stationery suite",
+      "coverImageUrl": "/images/wtk/portfolio/stg/01-stg-geothermal-fleet-signage-real.jpg",
+      "coverAlt": "PT Sumbawa Timur Geothermal branded Hilux GR fleet and outdoor signage at Indonesian highland site office",
       "aspect": "16/10",
       "gallery": [
         {
+          "src": "/images/wtk/portfolio/stg/01-stg-corporate-stationery.jpg",
+          "alt": "STG corporate stationery suite",
+          "caption": "Corporate Stationery & Identity Suite",
+          "layout": "half"
+        },
+        {
           "src": "/images/wtk/portfolio/stg/02-stg-digital-website.jpg",
-          "alt": "STG responsive website mockup",
+          "alt": "STG responsive website system",
           "caption": "Corporate Website System — Desktop, Tablet & Mobile",
           "layout": "half"
         },
@@ -1265,7 +1277,7 @@
         },
         {
           "src": "/images/wtk/portfolio/stg/04-stg-field-uniform.jpg",
-          "alt": "STG field uniform system",
+          "alt": "STG field uniform",
           "caption": "Technical Field Uniform & Workwear System",
           "layout": "half"
         },
@@ -1279,13 +1291,13 @@
           "src": "/images/wtk/portfolio/stg/06-stg-fleet-merchandise.jpg",
           "alt": "STG fleet, editorial and merchandise suite",
           "caption": "Operational Fleet, Editorial & Corporate Merchandise Suite",
-          "layout": "full"
+          "layout": "half"
         }
       ],
       "videoUrls": [],
       "featured": true,
       "status": "published",
-      "updatedAt": "2026-12-16T05:37:52.790Z"
+      "updatedAt": "2026-12-22T07:23:17.975Z"
     },
     {
       "id": "wtk-project-vbm-booth-2025",
@@ -1305,33 +1317,33 @@
         "Environmental Graphics & Signage",
         "VIP Consultation Lounge Layout"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/vbm/01-vbm-booth-perspective-1.jpg",
-      "coverAlt": "Vale Base Metals 2025 exhibition booth front architectural perspective",
+      "coverImageUrl": "/images/wtk/portfolio/vbm/01-vbm-exhibition-booth-front-real.jpg",
+      "coverAlt": "Vale Base Metals 2025 exhibition pavilion inside Jakarta international convention hall",
       "aspect": "16/10",
       "gallery": [
         {
-          "src": "/images/wtk/portfolio/vbm/02-vbm-booth-perspective-2.jpg",
-          "alt": "Vale Base Metals booth left perspective",
-          "caption": "Left Aisle Perspective — Nickel Display & Living Botanical Wall",
+          "src": "/images/wtk/portfolio/vbm/02-vbm-exhibition-booth-angle-real.jpg",
+          "alt": "Vale Base Metals 2025 booth 3/4 aisle perspective",
+          "caption": "Live Exhibition Aisle Perspective — Botanical Wall & Vale Consultation Arch",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/vbm/01-vbm-booth-perspective-1.jpg",
+          "alt": "Vale Base Metals 3D booth elevation",
+          "caption": "3D Architectural Elevation — Front View",
           "layout": "half"
         },
         {
           "src": "/images/wtk/portfolio/vbm/03-vbm-booth-perspective-3.jpg",
-          "alt": "Vale Base Metals booth right perspective",
-          "caption": "Right Aisle Perspective — Illuminated Vale Arch & Lounge",
+          "alt": "Vale Base Metals 3D booth right perspective",
+          "caption": "3D Spatial Detail — Illuminated Arch & VIP Lounge",
           "layout": "half"
-        },
-        {
-          "src": "/images/wtk/portfolio/vbm/04-vbm-booth-perspective-4.jpg",
-          "alt": "Vale Base Metals booth overview perspective",
-          "caption": "Spatial Overview — Complete Pavilion Flow & Zoning",
-          "layout": "full"
         }
       ],
       "videoUrls": [],
       "featured": true,
       "status": "published",
-      "updatedAt": "2026-12-16T05:37:52.790Z"
+      "updatedAt": "2026-12-22T07:23:17.975Z"
     }
   ],
   "services": [
