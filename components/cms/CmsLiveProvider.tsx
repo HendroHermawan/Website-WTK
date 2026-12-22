@@ -194,31 +194,46 @@ export function useCmsHomepage() {
   }
 
   const idDict = getDictionary("id");
+  const defaults = DEMO_SITE_SETTINGS.homepage!;
+  const pickId = (val: string | undefined, defVal: string | undefined, idFallback: string) => {
+    const clean = (val ?? "").trim();
+    if (!clean || clean === (defVal ?? "").trim() || clean.startsWith("[Placeholder")) {
+      return idFallback;
+    }
+    return clean;
+  };
+
   return {
     ...raw,
-    heroEyebrow: idDict.hero.eyebrow,
-    heroHeadlineLine1: idDict.hero.headlineLines[0],
-    heroHeadlineLine2: idDict.hero.headlineLines[1],
-    heroSubheadline: idDict.hero.subheadline,
-    studioHeadlineLine1: idDict.studioIntro.headlineLines[0],
-    studioHeadlineLine2: idDict.studioIntro.headlineLines[1],
-    studioLead: idDict.studioIntro.lead,
-    studioBody: idDict.studioIntro.body,
-    studioPhilosophyHeading:
-      "Ketika ketajaman strategi bertemu arahan seni yang ekspresif.",
+    heroEyebrow: pickId(raw.heroEyebrow, defaults.heroEyebrow, idDict.hero.eyebrow),
+    heroHeadlineLine1: pickId(raw.heroHeadlineLine1, defaults.heroHeadlineLine1, idDict.hero.headlineLines[0]),
+    heroHeadlineLine2: pickId(raw.heroHeadlineLine2, defaults.heroHeadlineLine2, idDict.hero.headlineLines[1]),
+    heroSubheadline: pickId(raw.heroSubheadline, defaults.heroSubheadline, idDict.hero.subheadline),
+    studioHeadlineLine1: pickId(raw.studioHeadlineLine1, defaults.studioHeadlineLine1, idDict.studioIntro.headlineLines[0]),
+    studioHeadlineLine2: pickId(raw.studioHeadlineLine2, defaults.studioHeadlineLine2, idDict.studioIntro.headlineLines[1]),
+    studioLead: pickId(raw.studioLead, defaults.studioLead, idDict.studioIntro.lead),
+    studioBody: pickId(raw.studioBody, defaults.studioBody, idDict.studioIntro.body),
+    studioPhilosophyHeading: pickId(
+      raw.studioPhilosophyHeading,
+      defaults.studioPhilosophyHeading,
+      "Ketika ketajaman strategi bertemu arahan seni yang ekspresif."
+    ),
     studioPrinciples: idDict.studioIntro.principles,
-    servicesHeadline: idDict.disciplines.headline,
-    servicesDescription: idDict.disciplines.description,
-    processHeadline: idDict.process.headlineLines.join(" "),
-    processDescription: idDict.process.description,
+    servicesHeadline: pickId(raw.servicesHeadline, defaults.servicesHeadline, idDict.disciplines.headline),
+    servicesDescription: pickId(raw.servicesDescription, defaults.servicesDescription, idDict.disciplines.description),
+    processHeadline: pickId(raw.processHeadline, defaults.processHeadline, idDict.process.headlineLines.join(" ")),
+    processDescription: pickId(raw.processDescription, defaults.processDescription, idDict.process.description),
     processSteps: idDict.process.steps,
-    showreelHeadline: "Karya Gerak & Produksi Film Pilihan.",
-    showreelDescription:
-      "Cuplikan produksi film korporasi, aktivasi brand, dan pengalaman visual yang digarap oleh PT Warna Timur Kreasindo.",
-    contactHeadline: "Punya Proyek atau Ide? Mari Wujudkan Bersama.",
-    footerDescription: idDict.footer.description,
-    ctaHeadlineTop: idDict.contactCta.headlineTop,
-    ctaHeadlineHighlight: idDict.contactCta.headlineHighlight,
-    ctaSubcopy: idDict.contactCta.subcopy,
+    showreelHeadline: pickId(raw.showreelHeadline, defaults.showreelHeadline, "Karya Gerak & Produksi Film Pilihan."),
+    showreelDescription: pickId(
+      raw.showreelDescription,
+      defaults.showreelDescription,
+      "Cuplikan produksi film korporasi, aktivasi brand, dan pengalaman visual yang digarap oleh PT Warna Timur Kreasindo."
+    ),
+    contactHeadline: pickId(raw.contactHeadline, defaults.contactHeadline, "Punya Proyek atau Ide? Mari Wujudkan Bersama."),
+    footerDescription: pickId(raw.footerDescription, defaults.footerDescription, idDict.footer.description),
+    ctaHeadlineTop: pickId(raw.ctaHeadlineTop, defaults.ctaHeadlineTop, idDict.contactCta.headlineTop),
+    ctaHeadlineHighlight: pickId(raw.ctaHeadlineHighlight, defaults.ctaHeadlineHighlight, idDict.contactCta.headlineHighlight),
+    ctaSubcopy: pickId(raw.ctaSubcopy, defaults.ctaSubcopy, idDict.contactCta.subcopy),
   };
 }

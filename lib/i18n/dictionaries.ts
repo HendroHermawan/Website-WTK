@@ -166,7 +166,7 @@ const EN_DICTIONARY: SiteDictionary = {
     eyebrow: "01 / STUDIO INTRODUCTION",
     headlineLines: ["A CREATIVE SPACE", "FOR BOLD IDEAS."],
     lead: "PT Warna Timur Kreasindo (WTK) is a multidisciplinary creative innovation space uniting strategic rigor with contemporary visual storytelling.",
-    body: "[Placeholder: Studio overview — describe WTK's creative culture, collaborative ethos, and commitment to crafting distinctive brands, editorial systems, and campaigns for corporate and ambitious business partners.]",
+    body: "As an integrated creative and production partner, we unite strategic thinking, visual craft, audiovisual production, and spatial execution under one roof—helping corporations, institutions, and ambitious brands communicate with clarity and lasting impact.",
     principles: [
       { label: "Perspective", value: "Strategy before aesthetics" },
       { label: "Craft", value: "Editorial precision in every detail" },
@@ -179,7 +179,7 @@ const EN_DICTIONARY: SiteDictionary = {
     eyebrow: "02 / CREATIVE DISCIPLINES",
     headline: "WHAT WE CREATE.",
     description:
-      "Six integrated disciplines operating under one cohesive art direction—from brand foundations to visual production and digital campaigns.",
+      "Four integrated core capabilities operating under one cohesive art direction—from brand identity and film production to corporate communication and spatial experiences.",
     exploreLabel: "Explore",
     allServicesLabel: "All Services",
     items: [
@@ -332,7 +332,7 @@ const EN_DICTIONARY: SiteDictionary = {
         id: "journal-01",
         index: "01",
         category: "Brand Systems",
-        date: "[Placeholder: Date]",
+        date: "2026",
         readTime: "4 min read",
         title: "Why Restraint Remains the Strongest Signal in Corporate Branding",
         excerpt:
@@ -349,7 +349,7 @@ const EN_DICTIONARY: SiteDictionary = {
         id: "journal-02",
         index: "02",
         category: "Art Direction",
-        date: "[Placeholder: Date]",
+        date: "2026",
         readTime: "5 min read",
         title: "Light, Materiality, and Pacing in Modern Commercial Photography",
         excerpt:
@@ -366,7 +366,7 @@ const EN_DICTIONARY: SiteDictionary = {
         id: "journal-03",
         index: "03",
         category: "Visual Strategy",
-        date: "[Placeholder: Date]",
+        date: "2026",
         readTime: "3 min read",
         title: "Bridging Physical Print Craft and Digital Brand Communication",
         excerpt:
@@ -484,7 +484,7 @@ const ID_DICTIONARY: SiteDictionary = {
     eyebrow: "01 / PERKENALAN STUDIO",
     headlineLines: ["RUANG KREATIF", "UNTUK GAGASAN BERANI."],
     lead: "PT Warna Timur Kreasindo (WTK) adalah Creative Innovation Space multidisiplin yang memadukan ketajaman strategi dengan penceritaan visual kontemporer.",
-    body: "[Placeholder: Profil studio — jelaskan filosofi pendirian WTK, kultur kolaborasi lintas disiplin, serta komitmen menciptakan identitas merek dan komunikasi visual yang berkesan bagi korporasi dan bisnis.]",
+    body: "Sebagai mitra kreatif dan produksi terintegrasi, kami menyatukan ketajaman strategi, kualitas desain, produksi audiovisual, dan eksekusi ruang dalam satu atap—membantu perusahaan, institusi, dan merek berkomunikasi secara jelas dan berdampak jangka panjang.",
     principles: [
       { label: "Perspektif", value: "Strategi mendahului estetika" },
       { label: "Ketelitian", value: "Presisi editorial di setiap detail" },
@@ -497,7 +497,7 @@ const ID_DICTIONARY: SiteDictionary = {
     eyebrow: "02 / DISIPLIN KREATIF",
     headline: "APA YANG KAMI CIPTAKAN.",
     description:
-      "Enam disiplin terpadu di bawah satu arahan artistik—dari fondasi merek hingga produksi visual dan kampanye digital.",
+      "Empat kapabilitas inti terpadu di bawah satu arahan artistik—dari identitas merek dan produksi film hingga komunikasi korporasi serta pengalaman ruang.",
     exploreLabel: "Jelajahi",
     allServicesLabel: "Semua Layanan",
     items: [
@@ -650,7 +650,7 @@ const ID_DICTIONARY: SiteDictionary = {
         id: "journal-01",
         index: "01",
         category: "Sistem Merek",
-        date: "[Placeholder: Tanggal]",
+        date: "2026",
         readTime: "4 mnt baca",
         title:
           "Mengapa Kesederhanaan Tetap Menjadi Sinyal Terkuat dalam Branding Korporasi",
@@ -668,7 +668,7 @@ const ID_DICTIONARY: SiteDictionary = {
         id: "journal-02",
         index: "02",
         category: "Art Direction",
-        date: "[Placeholder: Tanggal]",
+        date: "2026",
         readTime: "5 mnt baca",
         title: "Cahaya, Materialitas, dan Ritme dalam Fotografi Komersial Modern",
         excerpt:
@@ -685,7 +685,7 @@ const ID_DICTIONARY: SiteDictionary = {
         id: "journal-03",
         index: "03",
         category: "Strategi Visual",
-        date: "[Placeholder: Tanggal]",
+        date: "2026",
         readTime: "3 mnt baca",
         title: "Menjembatani Ketelitian Cetak Fisik dan Komunikasi Merek Digital",
         excerpt:

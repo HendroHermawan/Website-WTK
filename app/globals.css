@@ -37,8 +37,10 @@ html.dark {
   color-scheme: dark;
 }
 
-html.dark .bg-accent {
-  color: #171717;
+html.dark .bg-accent,
+html.dark .hover\:bg-accent:hover,
+html.dark .bg-white {
+  color: #171717 !important;
 }
 
 /* Smooth Infinite Client Logo Marquee */

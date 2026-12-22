@@ -47,14 +47,6 @@ export function AboutStudioSection({
                   containerClassName="h-full w-full"
                 />
               </SubtleParallax>
-              <figcaption className="mt-4 flex items-center justify-between px-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-                <span>PT WARNA TIMUR KREASINDO</span>
-                <span>
-                  {locale === "id"
-                    ? "RUANG INOVASI KREATIF"
-                    : "CREATIVE INNOVATION SPACE"}
-                </span>
-              </figcaption>
             </figure>
           </Reveal>
 

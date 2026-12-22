@@ -195,7 +195,7 @@ export function SiteHeader({
                   className={`rounded-full px-2.5 py-1 transition-colors ${
                     locale === "id"
                       ? overDark
-                        ? "bg-white text-ink"
+                        ? "bg-white text-[#171717]"
                         : "bg-ink text-bg"
                       : overDark
                       ? "text-white/75 hover:text-white"
@@ -210,7 +210,7 @@ export function SiteHeader({
                   className={`rounded-full px-2.5 py-1 transition-colors ${
                     locale === "en"
                       ? overDark
-                        ? "bg-white text-ink"
+                        ? "bg-white text-[#171717]"
                         : "bg-ink text-bg"
                       : overDark
                       ? "text-white/75 hover:text-white"
@@ -225,14 +225,16 @@ export function SiteHeader({
                 href={`/${locale}/contact`}
                 className={`group inline-flex items-center gap-2.5 rounded-full py-1.5 pl-4 pr-1.5 text-[13px] font-medium transition-all duration-200 active:scale-[0.98] ${
                   overDark
-                    ? "bg-white text-ink hover:bg-accent"
+                    ? "bg-white text-[#171717] hover:bg-accent hover:text-[#171717]"
                     : "bg-ink text-bg hover:bg-ink/90"
                 }`}
               >
                 <span>{dict.nav.contact}</span>
                 <span
                   className={`inline-flex h-7 w-7 items-center justify-center rounded-full transition-transform duration-200 group-hover:rotate-12 ${
-                    overDark ? "bg-ink text-accent" : "bg-accent text-ink"
+                    overDark
+                      ? "bg-[#171717] text-[#D9FF45]"
+                      : "bg-accent text-[#171717]"
                   }`}
                 >
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -286,7 +288,7 @@ export function SiteHeader({
                   mobileOpen
                     ? "border-dark-border bg-dark-surface text-dark-ink"
                     : overDark
-                    ? "border-white/30 bg-white text-ink"
+                    ? "border-white/30 bg-white text-[#171717]"
                     : "border-ink bg-ink text-bg"
                 }`}
               >

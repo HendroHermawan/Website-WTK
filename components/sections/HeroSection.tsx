@@ -182,10 +182,10 @@ export function HeroSection({
             >
               <Link
                 href={`/${locale}/services#portfolio`}
-                className="group inline-flex items-center gap-3 rounded-full bg-surface-elevated py-2 pl-6 pr-2 text-sm font-semibold text-ink transition-all duration-200 hover:bg-accent active:scale-[0.98]"
+                className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-sm font-semibold text-[#171717] transition-all duration-200 hover:bg-accent hover:text-[#171717] active:scale-[0.98]"
               >
                 <span>{dict.hero.primaryCta}</span>
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-accent transition-transform duration-200 group-hover:translate-x-0.5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#171717] text-[#D9FF45] transition-transform duration-200 group-hover:translate-x-0.5">
                   <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>

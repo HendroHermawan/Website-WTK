@@ -1344,6 +1344,161 @@
       "featured": true,
       "status": "published",
       "updatedAt": "2026-12-22T07:23:17.975Z"
+    },
+    {
+      "id": "wtk-project-photo-mining",
+      "slug": "mining-exploration-field-photography",
+      "indexCode": "22",
+      "sortOrder": 22,
+      "title": "Mining Exploration & Field Operations Photography",
+      "clientName": "Corporate Mining & Exploration Operations",
+      "sector": "Mining, Energy & Natural Resources",
+      "category": "Photography",
+      "year": "2024",
+      "summary": "On-location documentary and industrial photography capturing geological exploration, helicopter logistics, drilling crews, core logging warehouses, and field engineering teams across Indonesia.",
+      "overview": "PT Warna Timur Kreasindo documented full-scale mining exploration and field operations—combining rugged documentary authenticity with editorial lighting discipline for corporate reports, brand libraries, and executive communications.",
+      "deliverables": [
+        "Industrial Field Documentary Photography",
+        "Aerial & Helicopter Operations Coverage",
+        "HSE & Field Team Portraiture",
+        "High-Resolution Corporate Image Library"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/photography-mining/01-mining-field-team.jpg",
+      "coverAlt": "Field engineering team walking across Indonesian mining exploration site",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/photography-mining/02-mining-helicopter-ops.jpg",
+          "alt": "Aerial Logistics & Helicopter Site Support",
+          "caption": "Aerial Logistics & Helicopter Site Support",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-mining/03-mining-safety-briefing.jpg",
+          "alt": "On-Site Operational Safety Briefing",
+          "caption": "On-Site Operational Safety Briefing",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-mining/04-mining-drilling-crew.jpg",
+          "alt": "Active Core Drilling Crew Operations",
+          "caption": "Active Core Drilling Crew Operations",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-mining/05-mining-geologist-portrait.jpg",
+          "alt": "Field Geologist Exploration Portrait",
+          "caption": "Field Geologist Exploration Portrait",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-mining/06-mining-core-warehouse.jpg",
+          "alt": "Core Storage Warehouse & Sample Inspection",
+          "caption": "Core Storage Warehouse & Sample Inspection",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-mining/07-mining-core-measurement.jpg",
+          "alt": "Precision Geological Core Sample Measurement",
+          "caption": "Precision Geological Core Sample Measurement",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-mining/08-mining-heavy-excavator.jpg",
+          "alt": "Heavy Equipment & Earthworks Operations",
+          "caption": "Heavy Equipment & Earthworks Operations",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "status": "published",
+      "updatedAt": "2026-12-22T08:16:32.382Z"
+    },
+    {
+      "id": "wtk-project-photo-industrial",
+      "slug": "industrial-fabrication-engineering-photography",
+      "indexCode": "23",
+      "sortOrder": 23,
+      "title": "Industrial Fabrication, Machinery & Corporate Photography",
+      "clientName": "HBSM Industrial Engineering",
+      "sector": "Heavy Engineering & Fabrication",
+      "category": "Photography",
+      "year": "2024",
+      "summary": "High-contrast industrial photography capturing steel fabrication, welding craftsmanship, pump rebuild workshops, machinery engineering teams, and corporate office collaboration.",
+      "overview": "WTK produced a complete visual documentation library for heavy engineering and fabrication facilities—balancing dramatic workshop lighting with clean corporate portraiture for company profiles and B2B communications.",
+      "deliverables": [
+        "Workshop & Welding Photography",
+        "Machinery & Pump Rebuild Documentation",
+        "Engineering Team Editorial Portraits",
+        "Corporate Office Activity Photography"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/photography-industrial/01-fabrication-welding-sparks.jpg",
+      "coverAlt": "Dramatic welding sparks inside heavy steel fabrication workshop",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/photography-industrial/02-fabrication-precision-weld.jpg",
+          "alt": "Industrial Workshop Precision Welding",
+          "caption": "Industrial Workshop Precision Welding",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-industrial/03-engineering-team-portrait.jpg",
+          "alt": "Industrial Engineering & Machinery Team Portrait",
+          "caption": "Industrial Engineering & Machinery Team Portrait",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-industrial/04-pump-rebuild-workshop.jpg",
+          "alt": "Industrial Pump Rebuild & Maintenance Operations",
+          "caption": "Industrial Pump Rebuild & Maintenance Operations",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-industrial/05-corporate-office-collab.jpg",
+          "alt": "Corporate Engineering Team Collaboration",
+          "caption": "Corporate Engineering Team Collaboration",
+          "layout": "half"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "status": "published",
+      "updatedAt": "2026-12-22T08:16:32.382Z"
+    },
+    {
+      "id": "wtk-project-photo-product",
+      "slug": "commercial-product-studio-photography",
+      "indexCode": "24",
+      "sortOrder": 24,
+      "title": "Commercial Skincare & Beauty Product Photography",
+      "clientName": "Consumer Beauty & Skincare Brands",
+      "sector": "Beauty, Cosmetics & Consumer Goods",
+      "category": "Photography",
+      "year": "2024",
+      "summary": "Crisp studio commercial packshot and texture-focused product photography for skincare, cosmetics, and personal care lines ready for e-commerce, digital ads, and retail catalogs.",
+      "overview": "WTK executed controlled studio lighting and color-accurate retouching for beauty and skincare collections, highlighting packaging finishes, clarity, and commercial shelf appeal.",
+      "deliverables": [
+        "Commercial Studio Packshots",
+        "Color-Accurate Product Retouching",
+        "E-Commerce & Digital Campaign Assets"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/photography-product/01-skincare-studio-series.jpg",
+      "coverAlt": "Commercial studio product photography series for skincare brands",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/photography-product/02-beauty-product-series.jpg",
+          "alt": "Commercial beauty product studio photography series",
+          "caption": "Beauty & Personal Care Studio Packshot Series",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": false,
+      "status": "published",
+      "updatedAt": "2026-12-22T08:16:32.382Z"
     }
   ],
   "services": [
@@ -1446,18 +1601,18 @@
       "slug": "journal-01",
       "indexCode": "01",
       "category": "Brand Systems",
-      "publishedLabel": "[Placeholder: Date]",
+      "publishedLabel": "2026",
       "readTime": "4 min read",
       "title": "Why Restraint Remains the Strongest Signal in Corporate Branding",
-      "excerpt": "[Placeholder: An editorial reflection on how disciplined typography, whitespace, and clear visual hierarchy build institutional trust.]",
+      "excerpt": "An editorial reflection on how disciplined typography, whitespace, and clear visual hierarchy build institutional trust.",
       "body": [
-        "[Placeholder: Opening paragraph exploring why loud visual trends fade quickly while structured, editorial brand systems retain authority over decades.]",
-        "[Placeholder: Second paragraph discussing practical applications of Swiss design principles—modular grids, deliberate contrast, and tactile material choices—in modern corporate communication.]"
+        "Opening paragraph exploring why loud visual trends fade quickly while structured, editorial brand systems retain authority over decades.",
+        "Second paragraph discussing practical applications of Swiss design principles—modular grids, deliberate contrast, and tactile material choices—in modern corporate communication."
       ],
       "coverImageUrl": "/api/uploads/1797156839433-presentation-template.jpg",
       "coverAlt": "Minimalist paper swatches, color cards, and matte black ruler on pale stone desk",
       "seoTitle": "Why Restraint Remains the Strongest Signal in Corporate Branding",
-      "seoDescription": "[Placeholder: An editorial reflection on how disciplined typography, whitespace, and clear visual hierarchy build institutional trust.]",
+      "seoDescription": "An editorial reflection on how disciplined typography, whitespace, and clear visual hierarchy build institutional trust.",
       "seoOgImage": "/images/journal-01.jpg",
       "status": "published",
       "updatedAt": "2026-12-13T10:14:03.387Z"
@@ -1467,18 +1622,18 @@
       "slug": "journal-02",
       "indexCode": "02",
       "category": "Art Direction",
-      "publishedLabel": "[Placeholder: Date]",
+      "publishedLabel": "2026",
       "readTime": "5 min read",
       "title": "Light, Materiality, and Pacing in Modern Commercial Photography",
-      "excerpt": "[Placeholder: Notes from the studio on crafting cohesive photographic narratives that align seamlessly with brand identity.]",
+      "excerpt": "Notes from the studio on crafting cohesive photographic narratives that align seamlessly with brand identity.",
       "body": [
-        "[Placeholder: Opening paragraph on treating commercial photography as an integral part of the brand system rather than an afterthought.]",
-        "[Placeholder: Second paragraph covering pre-production art direction, lighting consistency, and tonal discipline across digital and print formats.]"
+        "Opening paragraph on treating commercial photography as an integral part of the brand system rather than an afterthought.",
+        "Second paragraph covering pre-production art direction, lighting consistency, and tonal discipline across digital and print formats."
       ],
       "coverImageUrl": "/images/journal-02.jpg",
       "coverAlt": "Matte black medium-format camera resting on warm travertine block with architectural shadows",
       "seoTitle": "Light, Materiality, and Pacing in Modern Commercial Photography",
-      "seoDescription": "[Placeholder: Notes from the studio on crafting cohesive photographic narratives that align seamlessly with brand identity.]",
+      "seoDescription": "Notes from the studio on crafting cohesive photographic narratives that align seamlessly with brand identity.",
       "seoOgImage": "/images/journal-02.jpg",
       "status": "published"
     },
@@ -1487,18 +1642,18 @@
       "slug": "journal-03",
       "indexCode": "03",
       "category": "Visual Strategy",
-      "publishedLabel": "[Placeholder: Date]",
+      "publishedLabel": "2026",
       "readTime": "3 min read",
       "title": "Bridging Physical Print Craft and Digital Brand Communication",
-      "excerpt": "[Placeholder: How tactile design sensibilities inform clearer, calmer, and more memorable digital experiences.]",
+      "excerpt": "How tactile design sensibilities inform clearer, calmer, and more memorable digital experiences.",
       "body": [
-        "[Placeholder: Opening paragraph examining how editorial print traditions—proportion, rhythm, and typographic clarity—translate directly into responsive digital interfaces.]",
-        "[Placeholder: Second paragraph on building unified creative assets that perform consistently from executive monographs to digital campaigns.]"
+        "Opening paragraph examining how editorial print traditions—proportion, rhythm, and typographic clarity—translate directly into responsive digital interfaces.",
+        "Second paragraph on building unified creative assets that perform consistently from executive monographs to digital campaigns."
       ],
       "coverImageUrl": "/images/journal-03.jpg",
       "coverAlt": "Minimalist geometric paper cutouts casting architectural shadows on neutral surface",
       "seoTitle": "Bridging Physical Print Craft and Digital Brand Communication",
-      "seoDescription": "[Placeholder: How tactile design sensibilities inform clearer, calmer, and more memorable digital experiences.]",
+      "seoDescription": "How tactile design sensibilities inform clearer, calmer, and more memorable digital experiences.",
       "seoOgImage": "/images/journal-03.jpg",
       "status": "published"
     }
@@ -1529,7 +1684,7 @@
     "seoTitleTemplate": "%s — PT Warna Timur Kreasindo (WTK)",
     "seoDefaultDescription": "PT Warna Timur Kreasindo (WTK) is a creative design studio transforming ideas into compelling visual experiences, brands, and communication.",
     "seoDefaultOgImage": "/images/hero-studio.jpg",
-    "canonicalUrl": "https://[placeholder-wtk-domain].com",
+    "canonicalUrl": "https://website-wtk.vercel.app",
     "homepage": {
       "heroEyebrow": "WARNA TIMUR KREASINDO — CREATIVE INNOVATION SPACE",
       "heroHeadlineLine1": "CREATIVE IDEAS.",
