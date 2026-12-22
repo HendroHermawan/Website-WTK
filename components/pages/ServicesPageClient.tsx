@@ -15,6 +15,7 @@ import {
 } from "@/components/cms/CmsLiveProvider";
 import {
   SERVICE_PILLARS,
+  getLocalizedPillar,
   getPillarForService,
   getRelatedProjectsForService,
   getServiceSlug,
@@ -37,7 +38,11 @@ export function ServicesPageClient() {
           return pillar ? pillar.serviceCodes.includes(svc.indexCode) : true;
         });
 
-  const activePillarInfo = SERVICE_PILLARS.find((p) => p.id === activePillar);
+  const activePillarRaw = SERVICE_PILLARS.find((p) => p.id === activePillar);
+  const activePillarInfo = activePillarRaw
+    ? getLocalizedPillar(activePillarRaw, locale)
+    : null;
+  const isId = locale === "id";
 
   return (
     <PageShell locale={locale}>
@@ -50,31 +55,35 @@ export function ServicesPageClient() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-4 py-1.5">
                   <span className="h-2 w-2 rounded-full bg-accent ring-1 ring-ink/25" />
                   <span className="text-meta text-ink-secondary">
-                    INTEGRATED CREATIVE &amp; PRODUCTION PARTNER
+                    {isId
+                      ? "MITRA KREATIF & PRODUKSI TERINTEGRASI"
+                      : "INTEGRATED CREATIVE & PRODUCTION PARTNER"}
                   </span>
                 </div>
 
                 <h1 className="text-display-xl mt-7 max-w-[16ch] text-ink">
-                  CREATIVE IDEAS. MEANINGFUL EXPERIENCES.
+                  {isId
+                    ? "IDE KREATIF. PENGALAMAN BERMAKNA."
+                    : "CREATIVE IDEAS. MEANINGFUL EXPERIENCES."}
                 </h1>
 
                 <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12">
                   <p className="text-editorial-lead text-ink lg:col-span-7">
-                    Warna Timur Kreasindo is a creative production partner
-                    specializing in visual communication, audiovisual
-                    production, and brand experiences.
+                    {isId
+                      ? "Warna Timur Kreasindo adalah mitra produksi kreatif yang berfokus pada komunikasi visual, produksi audiovisual, dan pengalaman merek."
+                      : "Warna Timur Kreasindo is a creative production partner specializing in visual communication, audiovisual production, and brand experiences."}
                   </p>
                   <p className="text-sm leading-relaxed text-ink-secondary sm:text-base lg:col-span-5">
-                    We combine creativity, technology, and strategic thinking to
-                    transform ideas into impactful visual stories and meaningful
-                    experiences. From concept development to final execution, we
-                    bring ideas to life.
+                    {isId
+                      ? "Kami memadukan kreativitas, teknologi, dan pemikiran strategis untuk mengubah gagasan menjadi cerita visual berdampak dan pengalaman bermakna—dari konsep hingga eksekusi akhir."
+                      : "We combine creativity, technology, and strategic thinking to transform ideas into impactful visual stories and meaningful experiences. From concept development to final execution, we bring ideas to life."}
                   </p>
                 </div>
 
                 <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
-                  Creative Strategy · Visual Production · Digital Communication
-                  · Brand Experiences
+                  {isId
+                    ? "Strategi Kreatif · Produksi Visual · Komunikasi Digital · Pengalaman Merek"
+                    : "Creative Strategy · Visual Production · Digital Communication · Brand Experiences"}
                 </p>
               </Reveal>
 
@@ -99,7 +108,7 @@ export function ServicesPageClient() {
                         : "border border-border bg-surface-elevated text-ink-secondary hover:border-ink hover:text-ink"
                     }`}
                   >
-                    <span>All Capabilities</span>
+                    <span>{isId ? "Semua Layanan" : "All Capabilities"}</span>
                     <span
                       className={
                         activePillar === "all"
@@ -111,7 +120,8 @@ export function ServicesPageClient() {
                     </span>
                   </button>
 
-                  {SERVICE_PILLARS.map((pillar) => {
+                  {SERVICE_PILLARS.map((rawPillar) => {
+                    const pillar = getLocalizedPillar(rawPillar, locale);
                     const isActive = activePillar === pillar.id;
                     return (
                       <button
@@ -129,7 +139,7 @@ export function ServicesPageClient() {
                         <span
                           className={isActive ? "text-accent" : "text-ink-muted"}
                         >
-                          {pillar.code.replace("PILLAR ", "")}
+                          {pillar.code.replace(/^(PILLAR|PILAR)\s+/i, "")}
                         </span>
                         <span>{pillar.title}</span>
                       </button>
@@ -150,8 +160,11 @@ export function ServicesPageClient() {
               {/* 03 — 4-COLUMN DESKTOP / 2-COLUMN TABLET / 1-COLUMN MOBILE CLICKABLE CARDS */}
               <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {visibleServices.map((service, idx) => {
-                  const pillar = getPillarForService(service.indexCode);
-                  const slug = getServiceSlug(service.title);
+                  const pillar = getLocalizedPillar(
+                    getPillarForService(service.indexCode),
+                    locale
+                  );
+                  const slug = getServiceSlug(service.title, service.indexCode);
                   const primaryImg =
                     service.images && service.images.length > 0
                       ? service.images[0]
@@ -165,7 +178,7 @@ export function ServicesPageClient() {
                     <Reveal key={service.id} delay={0.04 * (idx % 4)}>
                       <Link
                         href={`/${locale}/services/${slug}`}
-                        data-cursor="EXPLORE"
+                        data-cursor={isId ? "JELAJAHI" : "EXPLORE"}
                         className="group flex h-full w-full flex-col justify-between rounded-[24px] border border-border/80 bg-surface-elevated p-3.5 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/45 hover:shadow-[0_24px_60px_-30px_rgba(23,23,23,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         <div className="w-full">
@@ -198,9 +211,9 @@ export function ServicesPageClient() {
 
                         <div className="mt-5 flex w-full items-center justify-between border-t border-border/70 px-1.5 pt-3.5">
                           <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink">
-                            <span>Explore</span>
+                            <span>{isId ? "Jelajahi" : "Explore"}</span>
                             <span className="text-ink-muted">
-                              · {relatedCount} Works
+                              · {relatedCount} {isId ? "Karya" : "Works"}
                             </span>
                           </span>
                           <span
@@ -228,23 +241,28 @@ export function ServicesPageClient() {
                 <div className="relative overflow-hidden rounded-[34px] border border-dark-border bg-dark-bg px-6 py-14 text-dark-ink sm:px-12 md:py-20 lg:px-16">
                   <div className="relative z-10 max-w-3xl">
                     <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
-                      PARTNER WITH WTK
+                      {isId ? "BERMITRA DENGAN WTK" : "PARTNER WITH WTK"}
                     </p>
                     <h2 className="text-display-l mt-4 text-dark-ink">
-                      HAVE A PROJECT IN MIND?
+                      {isId
+                        ? "PUNYA PROYEK YANG INGIN DIWUJUDKAN?"
+                        : "HAVE A PROJECT IN MIND?"}
                     </h2>
                     <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-dark-muted sm:text-lg">
-                      Let&apos;s turn your ideas into something meaningful.
-                      Whether you need creative development, visual production,
-                      digital communication, or a complete brand experience, our
-                      team is ready to bring your vision to life.
+                      {isId
+                        ? "Mari wujudkan ide Anda menjadi karya yang bermakna. Baik pengembangan kreatif, produksi visual, komunikasi digital, maupun pengalaman merek menyeluruh—tim kami siap membantu."
+                        : "Let's turn your ideas into something meaningful. Whether you need creative development, visual production, digital communication, or a complete brand experience, our team is ready to bring your vision to life."}
                     </p>
                     <div className="mt-9 flex flex-wrap items-center gap-4">
                       <Link
                         href={`/${locale}/contact`}
                         className="group inline-flex items-center gap-3 rounded-full bg-surface-elevated py-2.5 pl-6 pr-2.5 text-sm font-semibold text-ink transition-all duration-200 hover:bg-accent active:scale-[0.98]"
                       >
-                        <span>LET&apos;S WORK TOGETHER</span>
+                        <span>
+                          {isId
+                            ? "MARI BEKERJA SAMA"
+                            : "LET'S WORK TOGETHER"}
+                        </span>
                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-accent transition-transform duration-200 group-hover:translate-x-0.5">
                           <ArrowRight className="h-4 w-4" />
                         </span>
@@ -254,7 +272,7 @@ export function ServicesPageClient() {
                         onClick={() => openInquiry()}
                         className="rounded-full border border-white/25 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.08em] text-dark-ink transition-colors hover:border-accent hover:text-accent"
                       >
-                        Quick Project Brief
+                        {isId ? "Brief Proyek Singkat" : "Quick Project Brief"}
                       </button>
                     </div>
                   </div>

@@ -68,7 +68,9 @@ export function StudioPageClient() {
 
               <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-5">
-                  <p className="text-meta text-ink-muted">01 / PHILOSOPHY</p>
+                  <p className="text-meta text-ink-muted">
+                    {locale === "id" ? "01 / FILOSOFI" : "01 / PHILOSOPHY"}
+                  </p>
                   <h2 className="text-editorial-h2 mt-3 text-ink">
                     {hp.studioPhilosophyHeading ||
                       "Where strategic clarity meets expressive art direction."}
@@ -102,7 +104,9 @@ export function StudioPageClient() {
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div>
                     <p className="text-meta text-ink-muted">
-                      02 / SELECTED CLIENTS &amp; PARTNERS
+                      {locale === "id"
+                        ? "02 / KLIEN PILIHAN & MITRA"
+                        : "02 / SELECTED CLIENTS & PARTNERS"}
                     </p>
                     <h2 className="text-editorial-h2 mt-3 text-ink">
                       {locale === "id"
@@ -111,7 +115,9 @@ export function StudioPageClient() {
                     </h2>
                   </div>
                   <span className="rounded-full bg-accent px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">
-                    VERIFIED WTK ARCHIVE
+                    {locale === "id"
+                      ? "ARSIP TERVERIFIKASI WTK"
+                      : "VERIFIED WTK ARCHIVE"}
                   </span>
                 </div>
 

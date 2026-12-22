@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useEffect, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { X, ArrowUpRight, Check } from "lucide-react";
-import { SERVICES_LIST, SITE_INFO } from "@/data/homepage";
+import { SITE_INFO } from "@/data/homepage";
+import { useCmsServices, useCmsSettings } from "@/components/cms/CmsLiveProvider";
 
 interface InquiryModalProps {
   open: boolean;
@@ -16,6 +18,10 @@ export function InquiryModal({
   initialService,
   onClose,
 }: InquiryModalProps) {
+  const pathname = usePathname();
+  const isId = pathname === "/id" || pathname?.startsWith("/id/");
+  const cmsServices = useCmsServices();
+  const cmsSettings = useCmsSettings();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -120,12 +126,13 @@ export function InquiryModal({
             <div>
               <div className="flex items-center justify-between border-b border-border pb-5">
                 <p className="text-meta text-ink-muted">
-                  Project Inquiry — {SITE_INFO.shortName}
+                  {isId ? "Permintaan Proyek" : "Project Inquiry"} —{" "}
+                  {SITE_INFO.shortName}
                 </p>
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close inquiry drawer"
+                  aria-label={isId ? "Tutup form" : "Close inquiry drawer"}
                   className="inline-flex h-9 w-9 items-center justify-center border border-border text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bg"
                 >
                   <X className="h-4 w-4" />
@@ -141,20 +148,21 @@ export function InquiryModal({
                     id="inquiry-modal-title"
                     className="mt-6 text-editorial-h2 text-ink"
                   >
-                    Thank you, {name}.
+                    {isId ? `Terima kasih, ${name}.` : `Thank you, ${name}.`}
                   </h3>
                   <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-ink-secondary">
-                    Your project brief preview has been recorded locally for this
-                    design review. Once backend integration (Supabase) is
-                    activated in the next phase, inquiries will be routed
-                    directly to {SITE_INFO.legalName}.
+                    {isId
+                      ? `Brief proyek Anda telah diterima oleh ${SITE_INFO.legalName}. Tim kami akan segera meninjau dan menghubungi Anda kembali.`
+                      : `Your project brief has been submitted to ${SITE_INFO.legalName}. Our studio team will review it and follow up promptly.`}
                   </p>
                   <button
                     type="button"
                     onClick={resetAndClose}
                     className="mt-8 inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3 text-sm font-medium text-bg transition-colors hover:bg-transparent hover:text-ink"
                   >
-                    <span>Return to Homepage</span>
+                    <span>
+                      {isId ? "Kembali ke Halaman" : "Return to Page"}
+                    </span>
                   </button>
                 </div>
               ) : (
@@ -164,11 +172,12 @@ export function InquiryModal({
                       id="inquiry-modal-title"
                       className="text-editorial-h2 text-ink"
                     >
-                      Start a Project
+                      {isId ? "Mulai Proyek" : "Start a Project"}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                      Share an overview of your initiative. Our studio team will
-                      respond with next steps.
+                      {isId
+                        ? "Bagikan gambaran singkat kebutuhan Anda. Tim studio kami akan segera merespons dengan langkah selanjutnya."
+                        : "Share an overview of your initiative. Our studio team will respond with next steps."}
                     </p>
                   </div>
 
@@ -178,7 +187,7 @@ export function InquiryModal({
                         htmlFor="inq-name"
                         className="text-meta block text-ink-muted"
                       >
-                        Full Name *
+                        {isId ? "Nama Lengkap *" : "Full Name *"}
                       </label>
                       <input
                         id="inq-name"
@@ -186,7 +195,7 @@ export function InquiryModal({
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Your name"
+                        placeholder={isId ? "Nama Anda" : "Your name"}
                         className="mt-2 w-full border-b border-border bg-transparent py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
                       />
                     </div>
@@ -195,7 +204,7 @@ export function InquiryModal({
                         htmlFor="inq-email"
                         className="text-meta block text-ink-muted"
                       >
-                        Business Email *
+                        {isId ? "Email Bisnis *" : "Business Email *"}
                       </label>
                       <input
                         id="inq-email"
@@ -203,7 +212,9 @@ export function InquiryModal({
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="name@company.com"
+                        placeholder={
+                          isId ? "nama@perusahaan.com" : "name@company.com"
+                        }
                         className="mt-2 w-full border-b border-border bg-transparent py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
                       />
                     </div>
@@ -214,28 +225,36 @@ export function InquiryModal({
                       htmlFor="inq-company"
                       className="text-meta block text-ink-muted"
                     >
-                      Company / Organization
+                      {isId
+                        ? "Perusahaan / Institusi"
+                        : "Company / Organization"}
                     </label>
                     <input
                       id="inq-company"
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Organization name"
+                      placeholder={
+                        isId
+                          ? "Nama perusahaan atau organisasi"
+                          : "Organization name"
+                      }
                       className="mt-2 w-full border-b border-border bg-transparent py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <p className="text-meta text-ink-muted">
-                      Services of Interest
+                      {isId
+                        ? "Layanan yang Diminati"
+                        : "Services of Interest"}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {SERVICES_LIST.map((service) => {
+                      {cmsServices.map((service) => {
                         const active = selectedServices.includes(service.title);
                         return (
                           <button
-                            key={service.index}
+                            key={service.id}
                             type="button"
                             onClick={() => toggleService(service.title)}
                             className={`border px-3 py-1.5 text-xs transition-colors ${
@@ -256,7 +275,7 @@ export function InquiryModal({
                       htmlFor="inq-brief"
                       className="text-meta block text-ink-muted"
                     >
-                      Project Overview *
+                      {isId ? "Ringkasan Proyek *" : "Project Overview *"}
                     </label>
                     <textarea
                       id="inq-brief"
@@ -264,7 +283,11 @@ export function InquiryModal({
                       rows={4}
                       value={brief}
                       onChange={(e) => setBrief(e.target.value)}
-                      placeholder="Tell us about your goals, scope, and ideal timeline..."
+                      placeholder={
+                        isId
+                          ? "Ceritakan tujuan, ruang lingkup, dan jadwal ideal proyek Anda..."
+                          : "Tell us about your goals, scope, and ideal timeline..."
+                      }
                       className="mt-2 w-full resize-none border border-border bg-surface-elevated p-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
                     />
                   </div>
@@ -293,7 +316,13 @@ export function InquiryModal({
                     className="group inline-flex w-full items-center justify-between border border-ink bg-ink px-6 py-4 text-sm font-medium text-bg transition-colors hover:bg-transparent hover:text-ink disabled:opacity-50"
                   >
                     <span>
-                      {submitting ? "Sending Inquiry..." : "Send Project Inquiry"}
+                      {submitting
+                        ? isId
+                          ? "Mengirim Permintaan..."
+                          : "Sending Inquiry..."
+                        : isId
+                        ? "Kirim Permintaan Proyek"
+                        : "Send Project Inquiry"}
                     </span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
@@ -302,7 +331,7 @@ export function InquiryModal({
             </div>
 
             <div className="mt-10 border-t border-border pt-5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-              Direct: {SITE_INFO.email}
+              {isId ? "Langsung" : "Direct"}: {cmsSettings.email || SITE_INFO.email}
             </div>
           </motion.div>
         </div>

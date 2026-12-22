@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { SITE_INFO } from "@/data/homepage";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import {
   useCmsHomepage,
   useCmsServices,
@@ -13,6 +15,9 @@ import {
 } from "@/components/cms/CmsLiveProvider";
 
 export function ContactPageClient() {
+  const pathname = usePathname();
+  const locale: Locale = pathname?.startsWith("/id") ? "id" : DEFAULT_LOCALE;
+  const isId = locale === "id";
   const cmsSettings = useCmsSettings();
   const cmsServices = useCmsServices();
   const hp = useCmsHomepage();
@@ -64,7 +69,7 @@ export function ContactPageClient() {
   };
 
   return (
-    <PageShell>
+    <PageShell locale={locale}>
       {() => (
         <section className="pt-[118px] pb-24 md:pt-[142px] md:pb-32">
           <Container>
@@ -72,12 +77,14 @@ export function ContactPageClient() {
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-4 py-1.5">
                 <span className="h-2 w-2 rounded-full bg-accent ring-1 ring-ink/25" />
                 <span className="text-meta text-ink-secondary">
-                  CONTACT — START A PROJECT
+                  {isId ? "KONTAK — MULAI PROYEK" : "CONTACT — START A PROJECT"}
                 </span>
               </div>
               <h1 className="text-display-xl mt-7 max-w-[14ch] text-ink">
                 {hp.contactHeadline ||
-                  "HAVE A GOOD IDEA? LET'S MAKE IT HAPPEN."}
+                  (isId
+                    ? "PUNYA IDE MENARIK? MARI WUJUDKAN."
+                    : "HAVE A GOOD IDEA? LET'S MAKE IT HAPPEN.")}
               </h1>
             </Reveal>
 
@@ -85,7 +92,9 @@ export function ContactPageClient() {
               {/* Left — Studio Contact Details */}
               <div className="space-y-6 lg:col-span-5">
                 <div className="rounded-[28px] border border-border bg-surface-elevated p-7">
-                  <p className="text-meta text-ink-muted">DIRECT CONTACT</p>
+                  <p className="text-meta text-ink-muted">
+                    {isId ? "KONTAK LANGSUNG" : "DIRECT CONTACT"}
+                  </p>
                   <div className="mt-5 space-y-4 text-sm text-ink-secondary">
                     <div>
                       <p className="font-mono text-[10px] uppercase text-ink-muted">
@@ -97,7 +106,7 @@ export function ContactPageClient() {
                     </div>
                     <div>
                       <p className="font-mono text-[10px] uppercase text-ink-muted">
-                        Phone / WhatsApp
+                        {isId ? "Telepon / WhatsApp" : "Phone / WhatsApp"}
                       </p>
                       <p className="mt-1 text-base text-ink">
                         {cmsSettings.phone}
@@ -105,7 +114,7 @@ export function ContactPageClient() {
                     </div>
                     <div>
                       <p className="font-mono text-[10px] uppercase text-ink-muted">
-                        Studio Address
+                        {isId ? "Alamat Studio" : "Studio Address"}
                       </p>
                       <p className="mt-1 leading-relaxed text-ink">
                         {cmsSettings.address}
@@ -113,7 +122,7 @@ export function ContactPageClient() {
                     </div>
                     <div>
                       <p className="font-mono text-[10px] uppercase text-ink-muted">
-                        Operating Hours
+                        {isId ? "Jam Operasional" : "Operating Hours"}
                       </p>
                       <p className="mt-1 text-ink">
                         {cmsSettings.operatingHours}
@@ -132,12 +141,12 @@ export function ContactPageClient() {
                         <Check className="h-5 w-5" />
                       </span>
                       <h2 className="text-editorial-h2 mt-6 text-ink">
-                        Thank you, {name}.
+                        {isId ? `Terima kasih, ${name}.` : `Thank you, ${name}.`}
                       </h2>
                       <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-ink-secondary">
-                        Your project inquiry has been submitted to{" "}
-                        {SITE_INFO.legalName}. Our team will review your brief
-                        and follow up promptly.
+                        {isId
+                          ? `Permintaan proyek Anda telah dikirim ke ${SITE_INFO.legalName}. Tim kami akan meninjau brief Anda dan segera menghubungi kembali.`
+                          : `Your project inquiry has been submitted to ${SITE_INFO.legalName}. Our team will review your brief and follow up promptly.`}
                       </p>
                       <button
                         type="button"
@@ -151,7 +160,7 @@ export function ContactPageClient() {
                         }}
                         className="mt-7 rounded-full bg-ink px-6 py-3 text-xs font-medium uppercase tracking-[0.08em] text-bg"
                       >
-                        Send Another Inquiry
+                        {isId ? "Kirim Pertanyaan Lain" : "Send Another Inquiry"}
                       </button>
                     </div>
                   ) : (
@@ -162,7 +171,7 @@ export function ContactPageClient() {
                             htmlFor="contact-name"
                             className="text-meta block text-ink-muted"
                           >
-                            Full Name *
+                            {isId ? "Nama Lengkap *" : "Full Name *"}
                           </label>
                           <input
                             id="contact-name"
@@ -170,7 +179,7 @@ export function ContactPageClient() {
                             required
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            placeholder="Your full name"
+                            placeholder={isId ? "Nama lengkap Anda" : "Your full name"}
                             className="mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm text-ink focus:border-ink focus:outline-none"
                           />
                         </div>
@@ -179,7 +188,7 @@ export function ContactPageClient() {
                             htmlFor="contact-email"
                             className="text-meta block text-ink-muted"
                           >
-                            Business Email *
+                            {isId ? "Email Bisnis *" : "Business Email *"}
                           </label>
                           <input
                             id="contact-email"
@@ -187,7 +196,9 @@ export function ContactPageClient() {
                             required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            placeholder="name@company.com"
+                            placeholder={
+                              isId ? "nama@perusahaan.com" : "name@company.com"
+                            }
                             className="mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm text-ink focus:border-ink focus:outline-none"
                           />
                         </div>
@@ -198,21 +209,27 @@ export function ContactPageClient() {
                           htmlFor="contact-company"
                           className="text-meta block text-ink-muted"
                         >
-                          Company / Organization
+                          {isId
+                            ? "Perusahaan / Institusi"
+                            : "Company / Organization"}
                         </label>
                         <input
                           id="contact-company"
                           type="text"
                           value={company}
                           onChange={(e) => setCompany(e.target.value)}
-                          placeholder="Organization name"
+                          placeholder={
+                            isId
+                              ? "Nama perusahaan atau organisasi"
+                              : "Organization name"
+                          }
                           className="mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm text-ink focus:border-ink focus:outline-none"
                         />
                       </div>
 
                       <div>
                         <p className="text-meta text-ink-muted">
-                          Disciplines Needed
+                          {isId ? "Layanan yang Dibutuhkan" : "Disciplines Needed"}
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {cmsServices.map((service) => {
@@ -242,7 +259,7 @@ export function ContactPageClient() {
                           htmlFor="contact-brief"
                           className="text-meta block text-ink-muted"
                         >
-                          Project Overview *
+                          {isId ? "Ringkasan Proyek *" : "Project Overview *"}
                         </label>
                         <textarea
                           id="contact-brief"
@@ -250,7 +267,11 @@ export function ContactPageClient() {
                           rows={4}
                           value={brief}
                           onChange={(e) => setBrief(e.target.value)}
-                          placeholder="Tell us about your vision, scope, and timeline..."
+                          placeholder={
+                            isId
+                              ? "Ceritakan visi, ruang lingkup, dan jadwal proyek Anda..."
+                              : "Tell us about your vision, scope, and timeline..."
+                          }
                           className="mt-2 w-full resize-none rounded-2xl border border-border bg-bg p-4 text-sm text-ink focus:border-ink focus:outline-none"
                         />
                       </div>
@@ -279,7 +300,11 @@ export function ContactPageClient() {
                       >
                         <span>
                           {submitting
-                            ? "Sending Project Inquiry..."
+                            ? isId
+                              ? "Mengirim Permintaan Proyek..."
+                              : "Sending Project Inquiry..."
+                            : isId
+                            ? "Kirim Permintaan Proyek"
                             : "Send Project Inquiry"}
                         </span>
                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-ink transition-transform group-hover:translate-x-0.5">

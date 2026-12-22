@@ -21,6 +21,7 @@ import {
   useCmsProjects,
 } from "@/components/cms/CmsLiveProvider";
 import {
+  getLocalizedPillar,
   getPillarForService,
   getRelatedProjectsForService,
   getServiceSlug,
@@ -62,7 +63,11 @@ export function ServiceDetailClient({
       ? liveServices[(currentIdx + 1) % liveServices.length]
       : null;
 
-  const pillar = getPillarForService(service.indexCode);
+  const isId = locale === "id";
+  const pillar = getLocalizedPillar(
+    getPillarForService(service.indexCode),
+    locale
+  );
   const relatedProjects = getRelatedProjectsForService(service, projects);
 
   const images =
@@ -86,7 +91,9 @@ export function ServiceDetailClient({
                   className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary transition-colors hover:text-ink"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-                  <span>Back to All Services</span>
+                  <span>
+                    {isId ? "Kembali ke Semua Layanan" : "Back to All Services"}
+                  </span>
                 </Link>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -104,7 +111,8 @@ export function ServiceDetailClient({
                 <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end">
                   <div className="lg:col-span-7">
                     <p className="text-meta text-ink-muted">
-                      SERVICE CAPABILITY — {pillar.title.toUpperCase()}
+                      {isId ? "KAPABILITAS LAYANAN" : "SERVICE CAPABILITY"} —{" "}
+                      {pillar.title.toUpperCase()}
                     </p>
                     <h1 className="text-display-xl mt-4 text-ink">
                       {service.title}
@@ -174,15 +182,17 @@ export function ServiceDetailClient({
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
                   <div className="lg:col-span-4">
                     <p className="text-meta text-ink-muted">
-                      01 / SCOPE &amp; DELIVERABLES
+                      {isId
+                        ? "01 / LINGKUP & HASIL KERJA"
+                        : "01 / SCOPE & DELIVERABLES"}
                     </p>
                     <h2 className="text-editorial-h2 mt-3 text-ink">
-                      What We Deliver.
+                      {isId ? "Apa yang Kami Hasilkan." : "What We Deliver."}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                      Integrated creative direction, production discipline, and
-                      end-to-end execution tailored to corporate and brand
-                      objectives.
+                      {isId
+                        ? "Arahan kreatif terpadu, disiplin produksi, dan eksekusi menyeluruh yang dirancang sesuai tujuan perusahaan dan merek Anda."
+                        : "Integrated creative direction, production discipline, and end-to-end execution tailored to corporate and brand objectives."}
                     </p>
                   </div>
 
@@ -215,15 +225,23 @@ export function ServiceDetailClient({
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
                   <div>
                     <p className="text-meta text-ink-muted">
-                      02 / RELEVANT WTK PORTFOLIO
+                      {isId
+                        ? "02 / PORTOFOLIO WTK TERKAIT"
+                        : "02 / RELEVANT WTK PORTFOLIO"}
                     </p>
                     <h2 className="text-editorial-h2 mt-3 text-ink">
-                      Selected Work in This Capability.
+                      {isId
+                        ? "Karya Pilihan di Bidang Ini."
+                        : "Selected Work in This Capability."}
                     </h2>
                   </div>
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                     {String(relatedProjects.length).padStart(2, "0")}{" "}
-                    {relatedProjects.length > 1 ? "PROJECTS" : "PROJECT"}
+                    {isId
+                      ? "PROYEK"
+                      : relatedProjects.length > 1
+                      ? "PROJECTS"
+                      : "PROJECT"}
                   </span>
                 </div>
               </Reveal>
@@ -297,23 +315,29 @@ export function ServiceDetailClient({
                 <div className="overflow-hidden rounded-[34px] border border-dark-border bg-dark-bg px-6 py-14 text-dark-ink sm:px-12 md:py-20 lg:px-16">
                   <div className="max-w-3xl">
                     <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
-                      START WITH WTK — {service.title.toUpperCase()}
+                      {isId ? "MULAI BERSAMA WTK" : "START WITH WTK"} —{" "}
+                      {service.title.toUpperCase()}
                     </p>
                     <h2 className="text-display-l mt-4 text-dark-ink">
-                      HAVE A PROJECT IN MIND?
+                      {isId
+                        ? "PUNYA PROYEK YANG INGIN DIWUJUDKAN?"
+                        : "HAVE A PROJECT IN MIND?"}
                     </h2>
                     <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-dark-muted sm:text-lg">
-                      Let&apos;s turn your ideas into something meaningful.
-                      Whether you need creative development, visual production,
-                      digital communication, or a complete brand experience, our
-                      team is ready to bring your vision to life.
+                      {isId
+                        ? "Mari wujudkan ide Anda menjadi karya yang bermakna. Baik pengembangan kreatif, produksi visual, komunikasi digital, maupun pengalaman merek menyeluruh—tim kami siap membantu."
+                        : "Let's turn your ideas into something meaningful. Whether you need creative development, visual production, digital communication, or a complete brand experience, our team is ready to bring your vision to life."}
                     </p>
                     <div className="mt-9 flex flex-wrap items-center gap-4">
                       <Link
                         href={`/${locale}/contact`}
                         className="group inline-flex items-center gap-3 rounded-full bg-surface-elevated py-2.5 pl-6 pr-2.5 text-sm font-semibold text-ink transition-all duration-200 hover:bg-accent active:scale-[0.98]"
                       >
-                        <span>LET&apos;S WORK TOGETHER</span>
+                        <span>
+                          {isId
+                            ? "MARI BEKERJA SAMA"
+                            : "LET'S WORK TOGETHER"}
+                        </span>
                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-accent transition-transform duration-200 group-hover:translate-x-0.5">
                           <ArrowRight className="h-4 w-4" />
                         </span>
@@ -323,7 +347,9 @@ export function ServiceDetailClient({
                         onClick={() => openInquiry(service.title)}
                         className="rounded-full border border-white/25 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.08em] text-dark-ink transition-colors hover:border-accent hover:text-accent"
                       >
-                        Inquire About {service.title}
+                        {isId
+                          ? `Diskusikan ${service.title}`
+                          : `Inquire About ${service.title}`}
                       </button>
                     </div>
                   </div>
@@ -338,12 +364,14 @@ export function ServiceDetailClient({
               <Container>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Link
-                    href={`/${locale}/services/${getServiceSlug(prevService.title)}`}
+                    href={`/${locale}/services/${getServiceSlug(prevService.title, prevService.indexCode)}`}
                     className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface-elevated p-5 transition-colors hover:border-ink"
                   >
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
-                        ← Previous Capability ({prevService.indexCode})
+                        ←{" "}
+                        {isId ? "Layanan Sebelumnya" : "Previous Capability"} (
+                        {prevService.indexCode})
                       </p>
                       <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-semibold text-ink">
                         {prevService.title}
@@ -353,13 +381,14 @@ export function ServiceDetailClient({
                   </Link>
 
                   <Link
-                    href={`/${locale}/services/${getServiceSlug(nextService.title)}`}
+                    href={`/${locale}/services/${getServiceSlug(nextService.title, nextService.indexCode)}`}
                     className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface-elevated p-5 text-right transition-colors hover:border-ink"
                   >
                     <ArrowRight className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" />
                     <div className="ml-auto">
                       <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
-                        Next Capability ({nextService.indexCode}) →
+                        {isId ? "Layanan Berikutnya" : "Next Capability"} (
+                        {nextService.indexCode}) →
                       </p>
                       <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-semibold text-ink">
                         {nextService.title}

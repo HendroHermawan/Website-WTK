@@ -9,7 +9,11 @@ import {
   useCmsHomepage,
   useCmsServices,
 } from "@/components/cms/CmsLiveProvider";
-import { getPillarForService, getServiceSlug } from "@/lib/cms/services-pillars";
+import {
+  getLocalizedPillar,
+  getPillarForService,
+  getServiceSlug,
+} from "@/lib/cms/services-pillars";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
@@ -65,8 +69,11 @@ export function ServicesSection({
                 ? item.images
                 : ["/images/wtk/portfolio/bni-backdrop.jpg"];
             const primaryImg = images[0];
-            const slug = getServiceSlug(item.title);
-            const pillar = getPillarForService(item.indexCode);
+            const slug = getServiceSlug(item.title, item.indexCode);
+            const pillar = getLocalizedPillar(
+              getPillarForService(item.indexCode),
+              locale
+            );
 
             return (
               <Reveal key={item.id} delay={0.04 * (idx % 4)}>

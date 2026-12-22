@@ -109,7 +109,9 @@ export function FeaturedShowreelSection({
               <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-1">
                 <Film className="h-3.5 w-3.5 text-accent" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-accent">
-                  FEATURED SHOWREEL &amp; FILM PRODUCTION
+                  {locale === "id"
+                    ? "SHOWREEL PILIHAN & PRODUKSI FILM"
+                    : "FEATURED SHOWREEL & FILM PRODUCTION"}
                 </span>
               </div>
               <h2 className="text-display-l mt-4 text-dark-ink">

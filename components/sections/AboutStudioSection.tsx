@@ -49,7 +49,11 @@ export function AboutStudioSection({
               </SubtleParallax>
               <figcaption className="mt-4 flex items-center justify-between px-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                 <span>PT WARNA TIMUR KREASINDO</span>
-                <span>CREATIVE INNOVATION SPACE</span>
+                <span>
+                  {locale === "id"
+                    ? "RUANG INOVASI KREATIF"
+                    : "CREATIVE INNOVATION SPACE"}
+                </span>
               </figcaption>
             </figure>
           </Reveal>
@@ -100,7 +104,7 @@ export function AboutStudioSection({
             <Reveal delay={0.18}>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Link
-                  href="/studio"
+                  href={`/${locale}/studio`}
                   className="group inline-flex items-center gap-3 rounded-full border border-ink bg-transparent py-2 pl-5 pr-2 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
                 >
                   <span>{dict.studioIntro.ctaLabel}</span>
@@ -124,7 +128,9 @@ export function AboutStudioSection({
         <Reveal delay={0.12}>
           <div className="mt-16 border-t border-border/80 pt-10">
             <p className="text-meta text-center text-ink-muted">
-              SELECTED CLIENTS &amp; INSTITUTIONAL PARTNERS
+              {locale === "id"
+                ? "KLIEN PILIHAN & MITRA INSTITUSI"
+                : "SELECTED CLIENTS & INSTITUTIONAL PARTNERS"}
             </p>
             <div className="mt-6">
               <ClientLogoMarquee

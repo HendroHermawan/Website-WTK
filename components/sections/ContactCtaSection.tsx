@@ -73,7 +73,7 @@ export function ContactCtaSection({
                 </button>
 
                 <Link
-                  href="/contact"
+                  href={`/${locale}/contact`}
                   className="rounded-full border border-dark-border px-5 py-3 font-mono text-[11px] uppercase tracking-[0.08em] text-dark-ink transition-colors hover:border-accent hover:text-accent"
                 >
                   {cmsSettings.email}
