@@ -92,122 +92,63 @@ const ID_SERVICES_TRANSLATIONS: Record<
   { title: string; summary: string; deliverables: string[] }
 > = {
   "01": {
-    title: "Produksi Kreatif & Visual",
+    title: "Identitas Merek & Desain Kreatif",
     summary:
-      "Kami mengubah gagasan menjadi pengalaman visual yang kuat melalui pemikiran strategis, konsep inovatif, dan produksi profesional. Dari tahap brainstorming hingga eksekusi akhir, kami menciptakan konten visual yang mengomunikasikan identitas merek Anda.",
+      "Kami membangun identitas merek dan sistem visual yang berkarakter melalui arahan kreatif strategis dan desain grafis terpadu—dari logo dan panduan merek hingga kemasan, merchandise, serta kampanye visual.",
     deliverables: [
       "Pengembangan Konsep Kreatif & Arahan Seni",
-      "Visual Storytelling",
-      "Pengembangan Kampanye Kreatif",
-      "Strategi Visual & Arahan Identitas",
-      "Moodboard & Referensi Visual",
-      "Perencanaan & Eksekusi Produksi",
-      "Konsultasi & Arahan Kreatif",
+      "Pengembangan Identitas Merek & Desain Logo",
+      "Panduan Merek & Sistem Desain Visual",
+      "Desain Grafis Korporasi & Materi Pemasaran",
+      "Desain Kemasan, Seragam & Merchandise",
+      "Visual Storytelling & Key Visual Kampanye",
+      "Desain Editorial & Infografis",
+      "Konsultasi Kreatif & Arahan Produksi",
     ],
   },
   "02": {
-    title: "Fotografi & Videografi",
+    title: "Fotografi, Film & Produksi Komersial",
     summary:
-      "Kami merekam cerita, momen, dan pengalaman merek melalui fotografi komersial serta sinematografi profesional untuk kebutuhan korporasi, industri, komersial, dan dokumenter.",
+      "Kami menghidupkan cerita merek melalui fotografi komersial, film korporasi, dan produksi iklan berdaya tarik tinggi—memadukan pesan strategis, sinematografi, motion graphics, hingga pascaproduksi.",
     deliverables: [
-      "Fotografi Korporasi & Industri",
-      "Fotografi Komersial & Produk",
-      "Produksi Video Korporasi",
-      "Video Company Profile & Merek",
+      "Fotografi Korporasi, Industri & Komersial",
+      "Video Company Profile & Film Merek",
+      "Iklan TV (TVC) & Iklan Video Digital",
       "Film Dokumenter & Storytelling",
+      "Pemotretan Produk & Lifestyle Komersial",
       "Fotografi & Videografi Acara",
-      "Sinematografi Udara & Drone",
-      "Editing Video, Color Grading & Finishing",
+      "Motion Graphics, Animasi & Drone Udara",
+      "Editing Video, Color Grading & Finishing Audio",
     ],
   },
   "03": {
-    title: "Konten Digital & Media Sosial",
+    title: "Komunikasi Korporasi & Konten Digital",
     summary:
-      "Kami merancang konten digital dan strategi komunikasi yang membantu merek terhubung dengan audiens secara autentik, memperkuat kehadiran digital, interaksi, dan konsistensi identitas.",
+      "Kami menerjemahkan visi institusi dan narasi merek menjadi publikasi korporasi yang kredibel serta konten digital yang engaging—mencakup laporan keberlanjutan, sistem media sosial, dan kampanye multi-platform.",
     deliverables: [
-      "Strategi Konten Digital",
-      "Manajemen Media Sosial",
-      "Desain Visual Media Sosial",
-      "Kreasi & Produksi Konten",
-      "Reels, Shorts & Konten Motion",
-      "Copywriting & Pesan Kreatif",
-      "Pengembangan Kampanye Digital",
-      "Kalender & Perencanaan Konten",
+      "Desain Laporan Tahunan & Keberlanjutan (ESG/CSR)",
+      "Company Profile & Presentasi Eksekutif",
+      "Publikasi Korporasi, Majalah & Kalender",
+      "Strategi Konten Digital & Perencanaan Editorial",
+      "Sistem Visual & Manajemen Media Sosial",
+      "Reels, Shorts & Konten Motion Siap Tayang",
+      "Copywriting & Pesan Kreatif Merek",
+      "Dokumentasi Industri & Operasional Perusahaan",
     ],
   },
   "04": {
-    title: "Branding & Desain Grafis",
+    title: "Acara, Pameran & Desain Ruang",
     summary:
-      "Kami membangun identitas merek yang berkarakter melalui desain terarah dan komunikasi visual yang konsisten, mulai dari pengembangan logo hingga sistem visual menyeluruh.",
+      "Kami merancang dan mengeksekusi pengalaman merek fisik yang berkesan—memadukan manajemen acara menyeluruh, desain & fabrikasi booth pameran kustom, interior ruang, serta signage arsitektural.",
     deliverables: [
-      "Pengembangan Identitas Merek",
-      "Desain Logo & Identitas Visual",
-      "Panduan Merek & Sistem Desain",
-      "Desain Grafis Korporasi",
-      "Materi Pemasaran & Promosi",
-      "Desain Editorial & Publikasi",
-      "Infografis & Desain Informasi",
-      "Desain Kemasan & Merchandise",
-    ],
-  },
-  "05": {
-    title: "Periklanan & Produksi Komersial",
-    summary:
-      "Kami menghasilkan produksi iklan dan kampanye komersial yang memadukan konsep kreatif, pesan strategis, serta eksekusi sinematik untuk menarik perhatian dan membangun koneksi merek.",
-    deliverables: [
-      "Konsep & Pengembangan Iklan",
-      "TVC & Iklan Digital",
-      "Produksi Kampanye Merek",
-      "Video Korporasi & Promosi",
-      "Iklan Produk & Layanan",
-      "Motion Graphics & Animasi",
-      "Aset Visual Kampanye",
-      "Pascaproduksi & Final Delivery",
-    ],
-  },
-  "06": {
-    title: "Perencanaan & Manajemen Acara",
-    summary:
-      "Kami menghadirkan perencanaan dan manajemen acara menyeluruh dengan memadukan konsep kreatif, koordinasi strategis, dan eksekusi profesional untuk menciptakan pengalaman berkesan.",
-    deliverables: [
-      "Pengembangan Konsep & Arahan Kreatif Acara",
-      "Perencanaan & Manajemen Proyek Acara",
-      "Produksi Acara & Koordinasi Teknis",
-      "Desain Panggung, Booth & Venue",
-      "Produksi Audio Visual & Multimedia",
-      "Manajemen Talent, Vendor & Kru",
-      "Koordinasi & Eksekusi di Lokasi",
-      "Dokumentasi & Laporan Pasca-Acara",
-    ],
-  },
-  "07": {
-    title: "Pameran, Booth & Desain Ruang",
-    summary:
-      "Kami merancang dan membangun ruang fisik yang mengomunikasikan identitas merek secara kuat—dari konsep 3D hingga fabrikasi dan instalasi untuk pengalaman pengunjung yang berkesan.",
-    deliverables: [
-      "Konsep & Desain Pameran",
-      "Desain & Fabrikasi Booth Kustom",
-      "Desain Interior & Spasial",
-      "Area Aktivasi Merek & Display",
-      "Visualisasi & Rendering 3D",
-      "Signage & Grafis Lingkungan",
-      "Desain Furnitur & Display",
-      "Produksi, Instalasi & Pembongkaran",
-    ],
-  },
-  "08": {
-    title: "Komunikasi Korporasi & Dokumentasi",
-    summary:
-      "Kami membantu organisasi mengomunikasikan visi, aktivitas, dan pencapaian melalui materi komunikasi korporasi yang jelas serta dokumentasi profesional untuk meningkatkan reputasi perusahaan.",
-    deliverables: [
-      "Materi Komunikasi Korporasi",
-      "Company Profile & Presentasi Korporasi",
-      "Desain Laporan Tahunan & Keberlanjutan",
-      "Komunikasi ESG & CSR",
-      "Dokumentasi Acara Korporasi",
-      "Dokumentasi Industri & Operasional",
-      "Materi Komunikasi Internal",
-      "Corporate Storytelling & Publikasi",
+      "Konsep Acara, Arahan Kreatif & Manajemen Proyek",
+      "Desain & Fabrikasi Booth Pameran Kustom",
+      "Visualisasi 3D & Rendering Arsitektural",
+      "Desain Panggung, Backdrop & Tata Ruang Venue",
+      "Desain Interior, Lounge & Area Aktivasi Merek",
+      "Signage, Wayfinding & Grafis Lingkungan",
+      "Produksi Audio Visual, Multimedia & Teknis",
+      "Koordinasi Lapangan, Instalasi & Dokumentasi",
     ],
   },
 };
@@ -217,11 +158,16 @@ export function useCmsServices(): CmsService[] {
   const pathname = usePathname();
   const isIndonesian = pathname === "/id" || pathname?.startsWith("/id/");
 
+  const coreServices = services.filter((s) =>
+    ["01", "02", "03", "04"].includes(s.indexCode)
+  );
+  const list = coreServices.length > 0 ? coreServices : services.slice(0, 4);
+
   if (!isIndonesian) {
-    return services;
+    return list;
   }
 
-  return services.map((svc) => {
+  return list.map((svc) => {
     const idCopy = ID_SERVICES_TRANSLATIONS[svc.indexCode];
     if (!idCopy) return svc;
     return {

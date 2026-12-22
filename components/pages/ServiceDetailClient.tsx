@@ -98,7 +98,7 @@ export function ServiceDetailClient({
 
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-accent px-3 py-1 font-mono text-[11px] font-semibold text-ink">
-                    {service.indexCode} / 08
+                    {service.indexCode} / 04
                   </span>
                   <span className="rounded-full border border-border bg-surface-elevated px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-secondary">
                     {pillar.code} · {pillar.title}
@@ -303,8 +303,8 @@ export function ServiceDetailClient({
             </Container>
           </section>
 
-          {/* 03B — SHOWREEL EMBED FOR VIDEO & COMMERCIAL SERVICES (02 & 05) */}
-          {service.indexCode === "02" || service.indexCode === "05" ? (
+          {/* 03B — SHOWREEL EMBED FOR FILM & COMMERCIAL PRODUCTION (02) */}
+          {service.indexCode === "02" ? (
             <FeaturedShowreelSection locale={locale} compact />
           ) : null}
 

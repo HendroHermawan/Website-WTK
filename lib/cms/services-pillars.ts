@@ -1,4 +1,3 @@
-import type { ProjectCategory } from "@/data/projects";
 import type { CmsProject, CmsService } from "@/lib/cms/types";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -21,10 +20,10 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     title: "Creative & Design",
     titleId: "Kreatif & Desain",
     subtitle:
-      "Concept development, visual storytelling, and cohesive brand identity systems.",
+      "Brand identity systems, creative direction, graphic design, packaging, and visual storytelling.",
     subtitleId:
-      "Pengembangan konsep, visual storytelling, dan sistem identitas merek yang kohesif.",
-    serviceCodes: ["01", "04"],
+      "Sistem identitas merek, arahan kreatif, desain grafis, kemasan, dan visual storytelling.",
+    serviceCodes: ["01"],
   },
   {
     id: "production-media",
@@ -33,10 +32,10 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     title: "Production & Media",
     titleId: "Produksi & Media",
     subtitle:
-      "Commercial photography, cinematography, advertising films, and post-production.",
+      "Commercial photography, corporate films, TVC & digital ads, motion graphics, and post-production.",
     subtitleId:
-      "Fotografi komersial, sinematografi, film iklan, dan pascaproduksi profesional.",
-    serviceCodes: ["02", "05"],
+      "Fotografi komersial, film korporasi, iklan TVC & digital, motion graphics, dan pascaproduksi.",
+    serviceCodes: ["02"],
   },
   {
     id: "digital-communication",
@@ -45,10 +44,10 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     title: "Digital & Communication",
     titleId: "Digital & Komunikasi",
     subtitle:
-      "Platform-ready digital content, social campaigns, and institutional communication.",
+      "Sustainability & annual reports, corporate publications, social media systems, and digital campaigns.",
     subtitleId:
-      "Konten digital siap tayang, kampanye media sosial, dan komunikasi institusional.",
-    serviceCodes: ["03", "08"],
+      "Laporan keberlanjutan & tahunan, publikasi korporasi, sistem media sosial, dan kampanye digital.",
+    serviceCodes: ["03"],
   },
   {
     id: "events-experiences",
@@ -57,10 +56,10 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     title: "Events & Experiences",
     titleId: "Acara & Pengalaman Ruang",
     subtitle:
-      "End-to-end event management, exhibition booths, and distinctive spatial environments.",
+      "End-to-end event production, custom exhibition booths, hospitality interiors, and architectural signage.",
     subtitleId:
-      "Manajemen acara menyeluruh, desain booth pameran, dan pengalaman ruang yang berkarakter.",
-    serviceCodes: ["06", "07"],
+      "Produksi acara menyeluruh, booth pameran kustom, interior hospitality, dan signage arsitektural.",
+    serviceCodes: ["04"],
   },
 ];
 
@@ -83,36 +82,65 @@ export function getLocalizedPillar(pillar: ServicePillar, locale: Locale) {
   return pillar;
 }
 
-const SERVICE_PORTFOLIO_MAP: Record<string, ProjectCategory[]> = {
-  "01": ["Branding & Identity", "Corporate Communication"],
-  "02": ["Photography", "Videography"],
-  "03": ["Digital Campaign", "Videography"],
-  "04": ["Branding & Identity", "Editorial & Publication"],
-  "05": ["Videography", "Digital Campaign"],
-  "06": ["Branding & Identity", "Digital Campaign", "Videography"],
-  "07": ["Corporate Communication", "Branding & Identity"],
-  "08": ["Editorial & Publication", "Corporate Communication", "Photography"],
-};
+const EVENT_SPATIAL_SLUGS = new Set([
+  "vale-base-metals-exhibition-booth-2025",
+  "hm-sampoerna-corporate-ramadan-gathering",
+  "bni-loyalty-golf-tournament",
+  "aspgi-golf-superintendent-seminar-identity",
+  "erfina-kencana-regency-exhibition-booth",
+  "royal-hotel-bogor-lounge-bar-spatial",
+  "omron-robotics-event-backwall",
+  "samdhana-institute-jambore-nusantara",
+  "hospitality-wood-brass-sign-system",
+  "pt-yasunli-palm-hill-golf-cart-branding",
+  "birdie-exhibition-booth-commercial-photography",
+]);
 
 export function getRelatedProjectsForService(
   service: CmsService,
   projects: CmsProject[]
 ): CmsProject[] {
-  const mapped = SERVICE_PORTFOLIO_MAP[service.indexCode];
-  if (!mapped || mapped.length === 0) return projects.slice(0, 2);
-  const matched = projects.filter((p) => mapped.includes(p.category));
-  return matched.length > 0 ? matched : projects.slice(0, 2);
+  const code = service.indexCode;
+  if (code === "01") {
+    const matched = projects.filter(
+      (p) =>
+        p.category === "Branding & Identity" ||
+        p.slug.includes("corporate-identity") ||
+        p.slug.includes("brand-identity")
+    );
+    return matched.length > 0 ? matched : projects.slice(0, 4);
+  }
+  if (code === "02") {
+    const matched = projects.filter(
+      (p) =>
+        p.category === "Photography" ||
+        p.category === "Videography" ||
+        (p.videoUrls && p.videoUrls.length > 0) ||
+        p.slug.includes("pisangnoona")
+    );
+    return matched.length > 0 ? matched : projects.slice(0, 2);
+  }
+  if (code === "03") {
+    const matched = projects.filter(
+      (p) =>
+        p.category === "Corporate Communication" ||
+        p.category === "Editorial & Publication" ||
+        p.category === "Digital Campaign"
+    );
+    return matched.length > 0 ? matched : projects.slice(0, 4);
+  }
+  if (code === "04") {
+    const matched = projects.filter((p) => EVENT_SPATIAL_SLUGS.has(p.slug));
+    return matched.length > 0 ? matched : projects.slice(0, 4);
+  }
+  return projects.slice(0, 4);
 }
 
 const CANONICAL_SERVICE_SLUGS: Record<string, string> = {
-  "01": "creative-visual-production",
-  "02": "photography-videography",
-  "03": "digital-content-social-media",
-  "04": "branding-graphic-design",
-  "05": "advertising-commercial-production",
-  "06": "event-planning-management",
-  "07": "exhibition-booth-spatial-design",
-  "08": "corporate-communication-documentation",
+  "01": "brand-identity-creative-design",
+  "02": "photography-film-commercial-production",
+  "03": "corporate-communication-digital-content",
+  "04": "event-exhibition-spatial-design",
 };
 
 export function getServiceSlug(title: string, indexCode?: string): string {
