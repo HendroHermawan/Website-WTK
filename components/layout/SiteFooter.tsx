@@ -94,12 +94,18 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
             </p>
             <ul className="mt-5 space-y-3">
               {socials.map((social) => {
-                const isExternal = social.href.startsWith("http");
+                const rawHref = (social.href || "").trim();
+                const normalizedHref =
+                  rawHref.startsWith("@") &&
+                  social.label.toLowerCase().includes("instagram")
+                    ? `https://www.instagram.com/${rawHref.slice(1)}/`
+                    : rawHref;
+                const isExternal = normalizedHref.startsWith("http");
                 return (
                   <li key={social.label}>
                     {isExternal ? (
                       <a
-                        href={social.href}
+                        href={normalizedHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group inline-flex items-center gap-1.5 text-sm text-dark-ink/80 transition-colors hover:text-accent"

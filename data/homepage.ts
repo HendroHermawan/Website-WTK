@@ -57,7 +57,7 @@ export const SITE_INFO = {
   location: "[Placeholder Studio Address], Indonesia",
   operatingHours: "Mon — Fri, 09:00 — 18:00 WIB",
   socials: [
-    { label: "Instagram", href: "#contact" },
+    { label: "Instagram", href: "https://www.instagram.com/warnatimur/" },
     { label: "LinkedIn", href: "#contact" },
     { label: "Behance", href: "#contact" },
   ],
