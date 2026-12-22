@@ -163,10 +163,10 @@ export const DEFAULT_HOMEPAGE_CONTENT: CmsHomepageContent = {
   heroHeadlineLine2: "MEANINGFUL IMPACT.",
   heroSubheadline:
     "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
-  heroImageUrl: "/images/hero-editorial-wtk.jpg",
+  heroImageUrl: "/api/uploads/1797168230837-dsc04037.jpeg",
   heroMedia: [
     {
-      url: "/images/hero-editorial-wtk.jpg",
+      url: "/api/uploads/1797168230837-dsc04037.jpeg",
       type: "image",
       alt: "PT Warna Timur Kreasindo Hero Visual",
     },
@@ -202,7 +202,7 @@ export const DEMO_SITE_SETTINGS: CmsSiteSettings = {
   seoTitleTemplate: "%s — PT Warna Timur Kreasindo (WTK)",
   seoDefaultDescription:
     "PT Warna Timur Kreasindo (WTK) is a creative innovation space transforming ideas into compelling visual experiences, brands, and communication.",
-  seoDefaultOgImage: "/images/hero-editorial-wtk.jpg",
+  seoDefaultOgImage: "/api/uploads/1797168230837-dsc04037.jpeg",
   canonicalUrl: "https://[placeholder-wtk-domain].com",
   homepage: DEFAULT_HOMEPAGE_CONTENT,
 };

@@ -35,7 +35,8 @@ export function HeroSection({
         type: item.type === "video" || isVideoUrl(item.url) ? "video" : "image",
       }));
     }
-    const fallbackUrl = hp.heroImageUrl || "/images/hero-editorial-wtk.jpg";
+    const fallbackUrl =
+      hp.heroImageUrl || "/api/uploads/1797168230837-dsc04037.jpeg";
     return [
       {
         url: fallbackUrl,
