@@ -105,8 +105,8 @@ export function StudioPageClient() {
                   <div>
                     <p className="text-meta text-ink-muted">
                       {locale === "id"
-                        ? "02 / KLIEN PILIHAN & MITRA"
-                        : "02 / SELECTED CLIENTS & PARTNERS"}
+                        ? "02 / KLIEN & MITRA INSTITUSI KAMI"
+                        : "02 / OUR CLIENTS & INSTITUTIONAL PARTNERS"}
                     </p>
                     <h2 className="text-editorial-h2 mt-3 text-ink">
                       {locale === "id"
@@ -114,11 +114,6 @@ export function StudioPageClient() {
                         : "Trusted by leading institutions and enterprises."}
                     </h2>
                   </div>
-                  <span className="rounded-full bg-accent px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">
-                    {locale === "id"
-                      ? "ARSIP TERVERIFIKASI WTK"
-                      : "VERIFIED WTK ARCHIVE"}
-                  </span>
                 </div>
 
                 <div className="mt-10">

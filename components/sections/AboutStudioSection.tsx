@@ -121,8 +121,8 @@ export function AboutStudioSection({
           <div className="mt-16 border-t border-border/80 pt-10">
             <p className="text-meta text-center text-ink-muted">
               {locale === "id"
-                ? "KLIEN PILIHAN & MITRA INSTITUSI"
-                : "SELECTED CLIENTS & INSTITUTIONAL PARTNERS"}
+                ? "KLIEN & MITRA INSTITUSI KAMI"
+                : "OUR CLIENTS & INSTITUTIONAL PARTNERS"}
             </p>
             <div className="mt-6">
               <ClientLogoMarquee
