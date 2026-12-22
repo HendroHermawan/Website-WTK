@@ -18,7 +18,11 @@ export function SelectedWorksSection({
 }: SelectedWorksSectionProps) {
   const dict = getDictionary(locale);
   const allProjects = useCmsProjects();
-  const featuredProjects = allProjects.filter((p) => p.featured);
+  const featured = allProjects.filter((p) => p.featured);
+  const displayProjects = (featured.length >= 6 ? featured : allProjects).slice(
+    0,
+    9
+  );
 
   return (
     <section id="work" className="scroll-mt-24 py-20 md:py-28 lg:py-36">
@@ -32,7 +36,7 @@ export function SelectedWorksSection({
               <h2 className="text-display-l mt-3 text-ink">
                 {dict.selectedWorks.headline}
               </h2>
-              <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+              <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink-secondary">
                 {dict.selectedWorks.description}
               </p>
             </div>
@@ -45,90 +49,73 @@ export function SelectedWorksSection({
                 {dict.selectedWorks.viewAll} (
                 {String(allProjects.length).padStart(2, "0")})
               </span>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent text-ink transition-transform group-hover:rotate-12">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent text-[#171717] transition-transform group-hover:rotate-12">
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             </Link>
           </div>
         </Reveal>
 
-        {/* Visual Centerpiece — Asymmetric Rounded Editorial Grid */}
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 lg:mt-16 lg:grid-cols-12 lg:gap-y-20">
-          {featuredProjects.map((project, idx) => {
-            const isWide = idx === 0 || idx === 3;
-            const isOffset = idx === 1 || idx === 3;
-            const spanClass = isWide ? "lg:col-span-7" : "lg:col-span-5";
-            const aspectClass = isWide
-              ? "aspect-[16/10]"
-              : "aspect-[4/5] max-h-[600px]";
-
-            return (
-              <Reveal
-                key={project.slug}
-                delay={0.06 * (idx % 2)}
-                className={`${spanClass} ${isOffset ? "lg:mt-16" : ""}`}
+        {/* Clean, Aligned 3-Column Editorial Portfolio Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {displayProjects.map((project, idx) => (
+            <Reveal key={project.slug} delay={0.04 * (idx % 3)}>
+              <Link
+                href={`/${locale}/work/${project.slug}`}
+                data-cursor={locale === "id" ? "LIHAT" : "VIEW"}
+                className="group flex h-full flex-col justify-between rounded-[24px] border border-border/80 bg-surface-elevated p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-ink/40 hover:shadow-[0_20px_50px_-28px_rgba(23,23,23,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <Link
-                  href={`/${locale}/work/${project.slug}`}
-                  data-cursor="View"
-                  className="group block focus-visible:outline-none"
-                >
-                  <div
-                    className={`relative w-full overflow-hidden rounded-[28px] bg-surface ${aspectClass}`}
-                  >
+                <div>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] bg-surface">
                     <EditorialImage
                       src={project.coverImageUrl}
                       alt={project.coverAlt || project.title}
                       fill
-                      sizes={
-                        isWide
-                          ? "(max-width: 1024px) 100vw, 58vw"
-                          : "(max-width: 1024px) 100vw, 42vw"
-                      }
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       containerClassName="h-full w-full"
                       imageClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-50 transition-opacity duration-500 group-hover:opacity-75" />
 
-                    {/* Top Badges */}
-                    <div className="absolute inset-x-4 top-4 z-10 flex items-center justify-between">
-                      <span className="rounded-full bg-surface-elevated/92 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink backdrop-blur-sm">
+                    {/* Top Category Pill */}
+                    <div className="absolute inset-x-3 top-3 z-10 flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-white/92 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#171717] backdrop-blur-sm">
                         {dict.workPage.categoryLabels[project.category]}
                       </span>
-                      {project.isDemo ? (
-                        <span className="rounded-full bg-accent px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">
-                          DEMO
-                        </span>
-                      ) : null}
-                    </div>
-
-                    {/* Bottom Circular Action Overlay (Reference 2 inspired) */}
-                    <div className="absolute inset-x-4 bottom-4 z-10 flex items-center justify-between">
-                      <span className="rounded-full bg-dark-bg/75 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-dark-ink backdrop-blur-md">
+                      <span className="rounded-full bg-[#171717]/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-white backdrop-blur-md">
                         {project.year}
-                      </span>
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-elevated text-ink shadow-md transition-all duration-300 group-hover:bg-accent">
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
                     </div>
                   </div>
 
-                  {/* Clean Editorial Caption Below */}
-                  <div className="mt-5 px-1">
-                    <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-ink-secondary sm:text-2xl">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+                  {/* Clean Aligned Card Copy */}
+                  <div className="px-1.5 pt-4">
+                    <p className="truncate font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
                       {project.clientName}
                     </p>
-                    <p className="mt-2.5 max-w-[52ch] text-sm leading-relaxed text-ink-secondary">
+                    <h3 className="mt-1.5 line-clamp-2 font-[family-name:var(--font-display)] text-lg font-semibold leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-ink-secondary">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
                       {project.summary}
                     </p>
                   </div>
-                </Link>
-              </Reveal>
-            );
-          })}
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-border/70 px-1.5 pt-3.5">
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted transition-colors group-hover:text-ink">
+                    {locale === "id" ? "Lihat Detail" : "View Case Study"}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-bg text-ink transition-all duration-200 group-hover:border-ink group-hover:bg-accent group-hover:text-[#171717]"
+                  >
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
         </div>
       </Container>
     </section>

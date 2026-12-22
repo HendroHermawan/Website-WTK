@@ -276,10 +276,10 @@ const EN_DICTIONARY: SiteDictionary = {
     ],
   },
   selectedWorks: {
-    eyebrow: "03 / PORTFOLIO SHOWCASE",
-    headline: "SELECTED WORKS.",
+    eyebrow: "03 / PORTFOLIO",
+    headline: "OUR WORK.",
     description:
-      "Selected commissions by PT Warna Timur Kreasindo across branding, corporate communication, industrial photography, videography, editorial print, and digital campaigns.",
+      "Our portfolio of branding, corporate communication, industrial photography, film production, exhibition design, and digital campaigns for leading partners.",
     viewAll: "Explore All Works",
   },
   process: {
@@ -594,10 +594,10 @@ const ID_DICTIONARY: SiteDictionary = {
     ],
   },
   selectedWorks: {
-    eyebrow: "03 / PORTOFOLIO PILIHAN",
-    headline: "KARYA TERPILIH.",
+    eyebrow: "03 / PORTOFOLIO",
+    headline: "KARYA KAMI.",
     description:
-      "Kurasi karya nyata PT Warna Timur Kreasindo lintas disiplin mulai dari branding, komunikasi korporasi, fotografi industri, videografi, hingga kampanye digital.",
+      "Portofolio PT Warna Timur Kreasindo dalam branding, komunikasi korporasi, fotografi industri, produksi film, desain pameran, dan kampanye digital untuk berbagai mitra.",
     viewAll: "Jelajahi Semua Karya",
   },
   process: {
