@@ -34,6 +34,7 @@ async function sendInquiryEmail(data: {
   const to = (process.env.INQUIRY_TO_EMAIL || user).trim();
 
   const transporter = nodemailer.createTransport({
+    name: "warnatimur.com",
     host,
     port,
     secure: port === 465,
@@ -44,6 +45,10 @@ async function sendInquiryEmail(data: {
     data.services.length > 0
       ? data.services.map((s) => escapeHtml(s)).join(", ")
       : "—";
+
+  const replySubject = encodeURIComponent(
+    `Re: Permintaan Proyek — ${data.fullName}`
+  );
 
   const html = `
     <div style="font-family: Arial, sans-serif; color: #171717; max-width: 600px; line-height: 1.6;">
@@ -56,25 +61,30 @@ async function sendInquiryEmail(data: {
       <div style="border: 1px solid #DFDDD5; border-top: 0; padding: 24px; border-radius: 0 0 12px 12px; background: #FFFFFF;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
           <tr><td style="padding: 8px 0; color: #787771; width: 150px;">Nama Lengkap</td><td style="padding: 8px 0; font-weight: 600;">${escapeHtml(data.fullName)}</td></tr>
-          <tr><td style="padding: 8px 0; color: #787771;">Email</td><td style="padding: 8px 0;"><a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a></td></tr>
+          <tr><td style="padding: 8px 0; color: #787771;">Email</td><td style="padding: 8px 0;"><a href="mailto:${escapeHtml(data.email)}?subject=${replySubject}">${escapeHtml(data.email)}</a></td></tr>
           <tr><td style="padding: 8px 0; color: #787771;">Perusahaan</td><td style="padding: 8px 0;">${escapeHtml(data.company || "—")}</td></tr>
           <tr><td style="padding: 8px 0; color: #787771;">Layanan</td><td style="padding: 8px 0;">${servicesHtml}</td></tr>
         </table>
         <hr style="border: 0; border-top: 1px solid #E8E7E1; margin: 18px 0;" />
         <p style="margin: 0 0 8px; font-size: 12px; color: #787771; text-transform: uppercase; letter-spacing: 1px;">Ringkasan Proyek</p>
         <p style="margin: 0; white-space: pre-wrap; font-size: 14px; background: #F7F5EF; padding: 14px 16px; border-radius: 8px;">${escapeHtml(data.projectBrief)}</p>
-        <p style="margin: 20px 0 0; font-size: 12px; color: #787771;">
-          Klik <strong>Reply</strong> pada email ini untuk langsung membalas ke ${escapeHtml(data.email)}.
+        <p style="margin: 20px 0 0;">
+          <a href="mailto:${escapeHtml(data.email)}?subject=${replySubject}" style="display: inline-block; background: #141413; color: #F7F5EF; text-decoration: none; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;">
+            Balas ke ${escapeHtml(data.fullName)}
+          </a>
         </p>
       </div>
     </div>
   `;
 
+  const domain = user.includes("@") ? user.split("@")[1] : "warnatimur.com";
+  const uniqueId = `inquiry-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@${domain}`;
+
   await transporter.sendMail({
-    from: `"Website WTK" <${user}>`,
+    from: `"Warna Timur Kreasindo" <${user}>`,
     to,
-    replyTo: data.email,
-    subject: `[Inquiry WTK] ${data.fullName}${data.company ? ` — ${data.company}` : ""}`,
+    messageId: `<${uniqueId}>`,
+    subject: `Permintaan Proyek Baru — ${data.fullName}${data.company ? ` (${data.company})` : ""}`,
     text: `Permintaan Proyek Baru dari warnatimur.com\n\nNama: ${data.fullName}\nEmail: ${data.email}\nPerusahaan: ${data.company || "-"}\nLayanan: ${data.services.join(", ") || "-"}\n\nRingkasan Proyek:\n${data.projectBrief}`,
     html,
   });
