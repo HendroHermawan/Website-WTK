@@ -1363,10 +1363,10 @@
         "Creative Consultation & Direction"
       ],
       "images": [
-        "/images/wtk/services/service-01-id.jpg"
+        "/images/wtk/services/service-01-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:36:37.658Z"
+      "updatedAt": "2026-12-22T07:31:12.524Z"
     },
     {
       "id": "wtk-service-02",
@@ -1385,10 +1385,10 @@
         "Video Editing, Color Grading & Finishing"
       ],
       "images": [
-        "/images/wtk/services/service-02-id.jpg"
+        "/images/wtk/services/service-02-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:36:36.420Z"
+      "updatedAt": "2026-12-22T07:31:12.524Z"
     },
     {
       "id": "wtk-service-03",
@@ -1407,10 +1407,10 @@
         "Content Calendar & Planning"
       ],
       "images": [
-        "/images/wtk/services/service-03-id.jpg"
+        "/images/wtk/services/service-03-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:36:32.004Z"
+      "updatedAt": "2026-12-22T07:31:12.524Z"
     },
     {
       "id": "wtk-service-04",
@@ -1429,10 +1429,10 @@
         "Packaging & Merchandise Design"
       ],
       "images": [
-        "/images/wtk/services/service-04-branding-design.jpg"
+        "/images/wtk/services/service-04-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:36:29.798Z"
+      "updatedAt": "2026-12-22T07:31:12.524Z"
     },
     {
       "id": "wtk-service-05",
@@ -1451,10 +1451,10 @@
         "Post-Production & Final Delivery"
       ],
       "images": [
-        "/images/wtk/services/service-05-id.jpg"
+        "/images/wtk/services/service-05-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:36:20.241Z"
+      "updatedAt": "2026-12-22T07:31:12.524Z"
     },
     {
       "id": "wtk-service-06",
@@ -1473,10 +1473,10 @@
         "Documentation & Post-Event Reporting"
       ],
       "images": [
-        "/images/wtk/services/service-06-id.jpg"
+        "/images/wtk/services/service-06-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:36:22.333Z"
+      "updatedAt": "2026-12-22T07:31:12.524Z"
     },
     {
       "id": "wtk-service-07",
@@ -1495,10 +1495,10 @@
         "Production, Installation & Dismantling"
       ],
       "images": [
-        "/images/wtk/services/service-07-exhibition-spatial.jpg"
+        "/images/wtk/services/service-07-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:36:14.873Z"
+      "updatedAt": "2026-12-22T07:31:12.524Z"
     },
     {
       "id": "wtk-service-08",
@@ -1517,10 +1517,10 @@
         "Corporate Storytelling & Publications"
       ],
       "images": [
-        "/images/wtk/services/service-08-id.jpg"
+        "/images/wtk/services/service-08-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-14T07:36:16.994Z"
+      "updatedAt": "2026-12-22T07:31:12.524Z"
     }
   ],
   "journal": [
