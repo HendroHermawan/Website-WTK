@@ -57,9 +57,9 @@ export const metadata: Metadata = {
     siteName: "PT Warna Timur Kreasindo (WTK)",
     images: [
       {
-        url: "/images/hero-editorial-wtk.jpg",
+        url: "/images/wtk/og-share-wtk.jpg",
         width: 1200,
-        height: 1500,
+        height: 630,
         alt: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
       },
     ],
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     title: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
     description:
       "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
-    images: ["/images/hero-editorial-wtk.jpg"],
+    images: ["/images/wtk/og-share-wtk.jpg"],
   },
 };
 
