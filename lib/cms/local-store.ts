@@ -29,8 +29,19 @@ export interface LocalCmsStore {
 
 const STORE_PATH = path.join(process.cwd(), "data", "cms-content.json");
 const BLOB_CMS_PATHNAME = "wtk-cms/cms-content.json";
+const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+
+let memoryCache: { data: LocalCmsStore; expiresAt: number } | null = null;
+let cachedBlobUrl: string | null = null;
+let blobPausedUntil = 0;
 
 function isBlobConfigured(): boolean {
+  if (process.env.NEXT_PHASE === "phase-production-build") {
+    return false;
+  }
+  if (Date.now() < blobPausedUntil) {
+    return false;
+  }
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 }
 
@@ -84,68 +95,74 @@ async function readDiskCmsStore(): Promise<LocalCmsStore | null> {
 }
 
 export async function readLocalCmsStore(): Promise<LocalCmsStore> {
-  // 1. Live cloud persistence via Vercel Blob (instant auto-update on Vercel!)
+  if (memoryCache && Date.now() < memoryCache.expiresAt) {
+    return memoryCache.data;
+  }
+
+  // 1. Live cloud persistence via Vercel Blob (cached to minimize Advanced Operations)
   if (isBlobConfigured()) {
     try {
-      const { blobs } = await list({ prefix: BLOB_CMS_PATHNAME, limit: 1 });
-      const cmsBlob = blobs.find((b) => b.pathname === BLOB_CMS_PATHNAME) ?? blobs[0];
-      if (cmsBlob?.url) {
-        const res = await fetch(`${cmsBlob.url}?t=${Date.now()}`, {
-          cache: "no-store",
-        });
-        if (res.ok) {
-          const parsed = (await res.json()) as Partial<LocalCmsStore>;
-          return normalizeStore(parsed);
+      if (!cachedBlobUrl) {
+        const { blobs } = await list({ prefix: BLOB_CMS_PATHNAME, limit: 1 });
+        const cmsBlob =
+          blobs.find((b) => b.pathname === BLOB_CMS_PATHNAME) ?? blobs[0];
+        if (cmsBlob?.url) {
+          cachedBlobUrl = cmsBlob.url;
         }
       }
-      // First-time seed: copy bundled data/cms-content.json into Vercel Blob
-      const seed = (await readDiskCmsStore()) ?? getDefaultStore();
-      try {
-        await put(BLOB_CMS_PATHNAME, JSON.stringify(seed, null, 2), {
-          access: "public",
-          addRandomSuffix: false,
-          allowOverwrite: true,
-          contentType: "application/json",
-          cacheControlMaxAge: 0,
-        });
-      } catch {
-        // Ignore seed write errors and return seed cleanly
+
+      if (cachedBlobUrl) {
+        const res = await fetch(cachedBlobUrl, { next: { revalidate: 60 } });
+        if (res.ok) {
+          const parsed = (await res.json()) as Partial<LocalCmsStore>;
+          const normalized = normalizeStore(parsed);
+          memoryCache = {
+            data: normalized,
+            expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+          };
+          return normalized;
+        }
       }
-      return seed;
     } catch {
-      // Fall through to disk store on transient network issue
+      // Pause Blob attempts for 10 minutes on quota/network error and fall back cleanly to disk
+      blobPausedUntil = Date.now() + 10 * 60 * 1000;
     }
   }
 
-  // 2. Local filesystem fallback (dev/offline)
+  // 2. Bundled data/cms-content.json fallback (always fast, zero Blob quota usage)
   const disk = await readDiskCmsStore();
-  if (disk) return disk;
-
-  const defaults = getDefaultStore();
-  try {
-    await writeLocalCmsStore(defaults);
-  } catch {
-    // Read-only serverless filesystem falls back cleanly to defaults
+  if (disk) {
+    memoryCache = {
+      data: disk,
+      expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+    };
+    return disk;
   }
-  return defaults;
+
+  return getDefaultStore();
 }
 
 export async function writeLocalCmsStore(store: LocalCmsStore): Promise<boolean> {
   let saved = false;
   const serialized = JSON.stringify(store, null, 2);
+  memoryCache = {
+    data: store,
+    expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+  };
 
   if (isBlobConfigured()) {
     try {
-      await put(BLOB_CMS_PATHNAME, serialized, {
+      const uploaded = await put(BLOB_CMS_PATHNAME, serialized, {
         access: "public",
         addRandomSuffix: false,
         allowOverwrite: true,
         contentType: "application/json",
         cacheControlMaxAge: 0,
       });
+      cachedBlobUrl = uploaded.url;
       saved = true;
     } catch {
-      // Continue and attempt disk fallback
+      blobPausedUntil = Date.now() + 10 * 60 * 1000;
     }
   }
 
