@@ -148,20 +148,34 @@ export function ContactPageClient() {
                           ? `Permintaan proyek Anda telah dikirim ke ${SITE_INFO.legalName}. Tim kami akan meninjau brief Anda dan segera menghubungi kembali.`
                           : `Your project inquiry has been submitted to ${SITE_INFO.legalName}. Our team will review your brief and follow up promptly.`}
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setName("");
-                          setEmail("");
-                          setCompany("");
-                          setSelectedServices([]);
-                          setBrief("");
-                          setSubmitted(false);
-                        }}
-                        className="mt-7 rounded-full bg-ink px-6 py-3 text-xs font-medium uppercase tracking-[0.08em] text-bg"
-                      >
-                        {isId ? "Kirim Pertanyaan Lain" : "Send Another Inquiry"}
-                      </button>
+                      <div className="mt-7 flex flex-wrap items-center gap-3">
+                        <a
+                          href={`https://wa.me/${(cmsSettings.phone || "6281384333404").replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                            `Halo WTK, saya ${name}${company ? ` (${company})` : ""}.\nEmail: ${email}${selectedServices.length ? `\nLayanan: ${selectedServices.join(", ")}` : ""}\n\nBrief Proyek:\n${brief}`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-[#171717] transition-opacity hover:opacity-90"
+                        >
+                          {isId
+                            ? "Lanjutkan via WhatsApp"
+                            : "Continue via WhatsApp"}
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setName("");
+                            setEmail("");
+                            setCompany("");
+                            setSelectedServices([]);
+                            setBrief("");
+                            setSubmitted(false);
+                          }}
+                          className="rounded-full bg-ink px-6 py-3 text-xs font-medium uppercase tracking-[0.08em] text-bg"
+                        >
+                          {isId ? "Kirim Pertanyaan Lain" : "Send Another Inquiry"}
+                        </button>
+                      </div>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-6">
