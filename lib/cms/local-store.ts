@@ -29,7 +29,8 @@ export interface LocalCmsStore {
 
 const STORE_PATH = path.join(process.cwd(), "data", "cms-content.json");
 const BLOB_CMS_PATHNAME = "wtk-cms/cms-content.json";
-const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const MEMORY_CACHE_TTL_MS =
+  process.env.NODE_ENV === "production" ? 5 * 60 * 1000 : 0;
 
 let memoryCache: { data: LocalCmsStore; expiresAt: number } | null = null;
 let cachedBlobUrl: string | null = null;

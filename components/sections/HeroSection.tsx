@@ -60,9 +60,16 @@ export function HeroSection({
     return () => window.clearTimeout(timer);
   }, [slides.length, prefersReduced, safeIndex, activeSlide.type]);
 
-  const headlineLines = [hp.heroHeadlineLine1, hp.heroHeadlineLine2].filter(
-    Boolean
-  );
+  const headlineLines =
+    locale === "id"
+      ? dict.hero.headlineLines
+      : [hp.heroHeadlineLine1, hp.heroHeadlineLine2].filter(Boolean);
+  const heroEyebrowText =
+    locale === "id" ? dict.hero.eyebrow : hp.heroEyebrow || dict.hero.eyebrow;
+  const heroSubText =
+    locale === "id"
+      ? dict.hero.subheadline
+      : hp.heroSubheadline || dict.hero.subheadline;
 
   return (
     <section className="relative flex min-h-[92vh] w-full items-end overflow-hidden bg-dark-bg pt-[96px] pb-14 text-dark-ink md:min-h-[96vh] md:pb-20 lg:pb-24">
@@ -121,8 +128,8 @@ export function HeroSection({
 
       {/* Foreground Editorial Content */}
       <Container className="relative z-10 w-full">
-        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-9">
+        <div className="space-y-6">
+          <div>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -134,13 +141,16 @@ export function HeroSection({
                 className="h-2 w-2 rounded-full bg-accent"
               />
               <span className="text-meta text-dark-ink">
-                {hp.heroEyebrow || dict.hero.eyebrow}
+                {heroEyebrowText}
               </span>
             </motion.div>
 
-            <h1 className="text-display-xl mt-6 text-dark-ink drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
+            <h1 className="mt-6 font-[family-name:var(--font-display)] text-[clamp(2.25rem,5.2vw,4.85rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-dark-ink drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
               {headlineLines.map((line, index) => (
-                <span key={line + index} className="block overflow-hidden pb-1">
+                <span
+                  key={line + index}
+                  className="block overflow-hidden pb-1 lg:whitespace-nowrap"
+                >
                   <motion.span
                     initial={{ y: "100%", opacity: 0 }}
                     animate={{ y: "0%", opacity: 1 }}
@@ -156,71 +166,75 @@ export function HeroSection({
                 </span>
               ))}
             </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.26,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="text-editorial-lead mt-6 max-w-[48ch] text-dark-ink/85"
-            >
-              {hp.heroSubheadline || dict.hero.subheadline}
-            </motion.p>
-
-            {/* Pill CTA Group */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.34,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="mt-9 flex flex-wrap items-center gap-4"
-            >
-              <Link
-                href={`/${locale}/services#portfolio`}
-                className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-sm font-semibold text-[#171717] transition-all duration-200 hover:bg-accent hover:text-[#171717] active:scale-[0.98]"
-              >
-                <span>{dict.hero.primaryCta}</span>
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#171717] text-[#D9FF45] transition-transform duration-200 group-hover:translate-x-0.5">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
-              </Link>
-
-              <button
-                type="button"
-                onClick={onOpenInquiry}
-                className="group inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-dark-bg/45 px-6 py-3.5 text-sm font-medium text-dark-ink backdrop-blur-md transition-all duration-200 hover:border-accent hover:text-accent active:scale-[0.98]"
-              >
-                <span>{dict.hero.secondaryCta}</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
-            </motion.div>
           </div>
 
-          {/* Right Bottom — Minimalist Dot Slide Indicators Only */}
-          <div className="flex flex-col items-start gap-3 lg:col-span-3 lg:items-end">
-            {slides.length > 1 ? (
-              <div className="flex items-center gap-2 rounded-full border border-white/20 bg-dark-bg/55 px-3 py-2 backdrop-blur-md">
-                {slides.map((s, idx) => (
-                  <button
-                    key={`${s.url}-${idx}`}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={`Slide ${idx + 1}`}
-                    className={`h-2 rounded-full transition-all ${
-                      idx === safeIndex
-                        ? "w-7 bg-accent"
-                        : "w-2 bg-white/40 hover:bg-white/75"
-                    }`}
-                  />
-                ))}
-              </div>
-            ) : null}
+          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-9">
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.22,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="text-editorial-lead max-w-[52ch] text-pretty text-dark-ink/85"
+              >
+                {heroSubText}
+              </motion.p>
+
+              {/* Pill CTA Group */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.3,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="mt-8 flex flex-wrap items-center gap-4"
+              >
+                <Link
+                  href={`/${locale}/work`}
+                  className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-sm font-semibold text-[#171717] transition-all duration-200 hover:bg-accent hover:text-[#171717] active:scale-[0.98]"
+                >
+                  <span>{dict.hero.primaryCta}</span>
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#111110] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={onOpenInquiry}
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-dark-bg/45 px-6 py-3.5 text-sm font-medium text-dark-ink backdrop-blur-md transition-all duration-200 hover:border-accent hover:text-accent active:scale-[0.98]"
+                >
+                  <span>{dict.hero.secondaryCta}</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              </motion.div>
+            </div>
+
+            {/* Right Bottom — Minimalist Dot Slide Indicators Only */}
+            <div className="flex flex-col items-start gap-3 lg:col-span-3 lg:items-end">
+              {slides.length > 1 ? (
+                <div className="flex items-center gap-2 rounded-full border border-white/20 bg-dark-bg/55 px-3 py-2 backdrop-blur-md">
+                  {slides.map((s, idx) => (
+                    <button
+                      key={`${s.url}-${idx}`}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`Slide ${idx + 1}`}
+                      className={`h-2 rounded-full transition-all ${
+                        idx === safeIndex
+                          ? "w-7 bg-accent"
+                          : "w-2 bg-white/40 hover:bg-white/75"
+                      }`}
+                    />
+                  ))}
+                </div>
+              ) : null}
+            </div>
           </div>
         </div>
       </Container>

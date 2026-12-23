@@ -22,9 +22,9 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
   const hp = useCmsHomepage();
 
   const navItems = [
-    { label: dict.nav.home, href: `/${locale}` },
     { label: dict.nav.studio, href: `/${locale}/studio` },
     { label: dict.nav.services, href: `/${locale}/services` },
+    { label: dict.nav.works, href: `/${locale}/work` },
     { label: locale === "id" ? "Kontak" : "Contact", href: `/${locale}/contact` },
   ];
 

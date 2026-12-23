@@ -114,7 +114,7 @@ export function ContactPageClient() {
                     </div>
                     <div>
                       <p className="font-mono text-[10px] uppercase text-ink-muted">
-                        {isId ? "Alamat Studio" : "Studio Address"}
+                        {isId ? "Alamat Agensi" : "Agency Address"}
                       </p>
                       <p className="mt-1 leading-relaxed text-ink">
                         {cmsSettings.address}

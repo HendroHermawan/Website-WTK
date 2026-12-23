@@ -158,11 +158,11 @@ export const DEMO_JOURNAL: CmsJournalArticle[] = JOURNAL_ARTICLES.map(
 );
 
 export const DEFAULT_HOMEPAGE_CONTENT: CmsHomepageContent = {
-  heroEyebrow: "PT WARNA TIMUR KREASINDO — CREATIVE INNOVATION SPACE",
-  heroHeadlineLine1: "CREATIVE IDEAS.",
-  heroHeadlineLine2: "MEANINGFUL IMPACT.",
+  heroEyebrow: "STRATEGIC CREATIVE AGENCY",
+  heroHeadlineLine1: "TURNING CREATIVE IDEAS",
+  heroHeadlineLine2: "INTO MEANINGFUL IMPACT.",
   heroSubheadline:
-    "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
+    "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences.",
   heroImageUrl: "/api/uploads/1797168230837-dsc04037.jpeg",
   heroMedia: [
     {
@@ -174,7 +174,7 @@ export const DEFAULT_HOMEPAGE_CONTENT: CmsHomepageContent = {
   studioHeadlineLine1: "A CREATIVE SPACE",
   studioHeadlineLine2: "FOR BOLD IDEAS.",
   studioLead:
-    "PT Warna Timur Kreasindo (WTK) is a multidisciplinary creative innovation space uniting strategic rigor with contemporary visual storytelling.",
+    "PT Warna Timur Kreasindo (WTK) is a strategic creative agency uniting business clarity, brand architecture, cinematic production, and spatial craft.",
   studioBody:
     "We partner with corporate teams, institutions, and growing businesses to shape enduring brand identities, editorial systems, photography, films, and campaigns.",
   studioImageUrl: "/images/studio-sculptural-wtk.jpg",
@@ -198,10 +198,10 @@ export const DEMO_SITE_SETTINGS: CmsSiteSettings = {
   address: SITE_INFO.location,
   operatingHours: SITE_INFO.operatingHours,
   socials: SITE_INFO.socials.map((s) => ({ label: s.label, href: s.href })),
-  seoSiteTitle: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
+  seoSiteTitle: "PT Warna Timur Kreasindo (WTK) — Strategic Creative Agency",
   seoTitleTemplate: "%s — PT Warna Timur Kreasindo (WTK)",
   seoDefaultDescription:
-    "PT Warna Timur Kreasindo (WTK) is a creative innovation space transforming ideas into compelling visual experiences, brands, and communication.",
+    "PT Warna Timur Kreasindo (WTK) is a strategic creative agency transforming strategic vision into compelling stories, identities, and tangible experiences.",
   seoDefaultOgImage: "/api/uploads/1797168230837-dsc04037.jpeg",
   canonicalUrl: "https://[placeholder-wtk-domain].com",
   homepage: DEFAULT_HOMEPAGE_CONTENT,

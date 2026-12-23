@@ -103,7 +103,7 @@ export function ShowreelPageClient() {
                 <div className="mt-14 space-y-8">
                   <div className="flex items-center justify-between border-b border-dark-border pb-4">
                     <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-dark-muted">
-                      01 / STUDIO MOTION REEL
+                      01 / AGENCY SHOWREEL
                     </p>
                     <span className="font-mono text-[11px] text-accent">
                       {String(heroVideos.length).padStart(2, "0")} REEL

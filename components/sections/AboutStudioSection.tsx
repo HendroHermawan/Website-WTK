@@ -41,7 +41,7 @@ export function AboutStudioSection({
               >
                 <EditorialImage
                   src={hp.studioImageUrl || "/images/studio-sculptural-wtk.jpg"}
-                  alt="PT Warna Timur Kreasindo Studio"
+                  alt="PT Warna Timur Kreasindo — Strategic Creative Agency"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   containerClassName="h-full w-full"
@@ -100,7 +100,7 @@ export function AboutStudioSection({
                   className="group inline-flex items-center gap-3 rounded-full border border-ink bg-transparent py-2 pl-5 pr-2 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
                 >
                   <span>{dict.studioIntro.ctaLabel}</span>
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface text-ink transition-colors group-hover:bg-accent">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface text-ink transition-colors group-hover:bg-accent group-hover:text-[#171717]">
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 </Link>

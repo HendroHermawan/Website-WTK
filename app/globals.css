@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* WTK Redesigned Editorial + Contemporary Studio Palette */
+  /* WTK Redesigned Editorial + Contemporary Agency Palette */
   --color-bg: #f7f5ef;
   --color-surface: #e8e7e1;
   --color-surface-elevated: #ffffff;
@@ -37,8 +37,12 @@ html.dark {
   color-scheme: dark;
 }
 
-html.dark .bg-accent,
-html.dark .hover\:bg-accent:hover,
+.bg-accent,
+.hover\:bg-accent:hover,
+.group:hover .group-hover\:bg-accent {
+  color: #171717 !important;
+}
+
 html.dark .bg-white {
   color: #171717 !important;
 }

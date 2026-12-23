@@ -38,7 +38,9 @@ export function StudioPageClient() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-4 py-1.5">
                   <span className="h-2 w-2 rounded-full bg-accent ring-1 ring-ink/25" />
                   <span className="text-meta text-ink-secondary">
-                    STUDIO — PT WARNA TIMUR KREASINDO
+                    {locale === "id"
+                      ? "TENTANG KAMI — PT WARNA TIMUR KREASINDO"
+                      : "ABOUT US — PT WARNA TIMUR KREASINDO"}
                   </span>
                 </div>
                 <h1 className="text-display-xl mt-7 max-w-[14ch] text-ink">

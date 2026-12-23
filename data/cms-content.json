@@ -1499,6 +1499,149 @@
       "featured": false,
       "status": "published",
       "updatedAt": "2026-12-22T08:16:32.382Z"
+    },
+    {
+      "id": "proj-koni-kota-bogor-indoor-action-film",
+      "slug": "koni-kota-bogor-indoor-action-film",
+      "indexCode": "25",
+      "sortOrder": 25,
+      "title": "KONI Kota Bogor — Indoor Action Sport Film",
+      "clientName": "KONI Kota Bogor",
+      "sector": "Sports & Institution",
+      "category": "Videography",
+      "year": "2024",
+      "summary": "High-contrast cinematic indoor action film capturing the discipline, intensity, and athletic spirit of KONI Kota Bogor athletes.",
+      "overview": "Produced by PT Warna Timur Kreasindo for KONI Kota Bogor, this 60-second indoor action film blends dramatic studio lighting, kinetic camera movement, and rhythmic sound design to spotlight athletic dedication.",
+      "backgroundChallenge": [
+        "Showcase indoor martial arts and athletic disciplines with theatrical cinema intensity.",
+        "Deliver a concise 60-second institutional highlight reel suitable for broadcast, arena screens, and digital channels."
+      ],
+      "creativeStrategy": {
+        "headline": "Dramatic Spotlight Cinematography & Rhythmic Editing",
+        "points": [
+          "Low-key top-lit arena cinematography to emphasize silhouette, focus, and movement.",
+          "Fast-paced rhythmic edit synchronized with custom percussive sound design."
+        ]
+      },
+      "visualExploration": {
+        "summary": "High-contrast chiaroscuro lighting with crisp slow-motion action beats.",
+        "pillars": [
+          {
+            "label": "Cinematography",
+            "detail": "Dramatic top-light studio framing with 24fps filmic motion."
+          },
+          {
+            "label": "Post-Production",
+            "detail": "Dynamic color grading and impactful sound design."
+          }
+        ],
+        "images": []
+      },
+      "finalOutcome": {
+        "summary": "Delivered a flagship 60-second institutional action film published on YouTube and official KONI Kota Bogor channels.",
+        "highlights": [
+          {
+            "label": "Format",
+            "value": "60s Action Film"
+          },
+          {
+            "label": "Deliverable",
+            "value": "HD Master & Social Cuts"
+          }
+        ]
+      },
+      "deliverables": [
+        "Commercial & Corporate Film",
+        "Video Production",
+        "Cinematography",
+        "Color Grading",
+        "Sound Design"
+      ],
+      "coverImageUrl": "/images/wtk/videography/koni-indoor-action-cover.jpg",
+      "coverAlt": "KONI Kota Bogor Indoor Action Sport Film still",
+      "aspect": "16/10",
+      "gallery": [],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=LwwsTJPuPTI"
+      ],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "KONI Kota Bogor — Indoor Action Sport Film | PT Warna Timur Kreasindo",
+      "seoDescription": "60-second cinematic indoor action sport film produced by PT Warna Timur Kreasindo for KONI Kota Bogor.",
+      "seoOgImage": "/images/wtk/videography/koni-indoor-action-cover.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-23T06:27:24.078Z"
+    },
+    {
+      "id": "proj-birdie-brand-commercial-film",
+      "slug": "birdie-brand-commercial-film",
+      "indexCode": "26",
+      "sortOrder": 26,
+      "title": "Birdie — Brand Commercial & Product Film",
+      "clientName": "Birdie",
+      "sector": "Golf Apparel & Lifestyle",
+      "category": "Videography",
+      "year": "2024",
+      "summary": "Commercial brand film showcasing Birdie golf apparel and lifestyle identity through crisp cinematography and modern editorial pacing.",
+      "overview": "PT Warna Timur Kreasindo directed and produced a commercial video piece for Birdie, uniting lifestyle storytelling, apparel detail shots, and refined brand mood.",
+      "backgroundChallenge": [
+        "Translate Birdie golf apparel identity into an engaging motion piece for digital and exhibition displays.",
+        "Highlight fabric detail, movement, and contemporary golf lifestyle in a compact commercial format."
+      ],
+      "creativeStrategy": {
+        "headline": "Modern Golf Lifestyle Motion Direction",
+        "points": [
+          "Clean commercial framing balancing product detail with natural outdoor/lifestyle energy.",
+          "Cohesive color grading aligned with Birdie print lookbook and exhibition collateral."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Crisp commercial cinematography with balanced natural tones and clean motion graphics.",
+        "pillars": [
+          {
+            "label": "Direction",
+            "detail": "Lifestyle-driven commercial storytelling for golf enthusiasts."
+          },
+          {
+            "label": "Finishing",
+            "detail": "Editorial color grade and digital-ready mastering."
+          }
+        ],
+        "images": []
+      },
+      "finalOutcome": {
+        "summary": "Published as Birdie official brand video across YouTube, digital campaigns, and event screens.",
+        "highlights": [
+          {
+            "label": "Category",
+            "value": "Brand Commercial"
+          },
+          {
+            "label": "Platform",
+            "value": "YouTube & Event Display"
+          }
+        ]
+      },
+      "deliverables": [
+        "Commercial & Corporate Film",
+        "Video Production",
+        "Digital Storytelling",
+        "Color Grading"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
+      "coverAlt": "Birdie Brand Commercial Film",
+      "aspect": "16/10",
+      "gallery": [],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Q0Qm3BGFda0"
+      ],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "Birdie — Brand Commercial Film | PT Warna Timur Kreasindo",
+      "seoDescription": "Commercial brand video produced by PT Warna Timur Kreasindo for Birdie golf apparel.",
+      "seoOgImage": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-23T06:27:24.078Z"
     }
   ],
   "services": [
@@ -1506,93 +1649,85 @@
       "id": "wtk-service-01",
       "indexCode": "01",
       "sortOrder": 1,
-      "title": "Brand Identity & Creative Design",
-      "summary": "We build distinctive brand identities and visual systems through strategic creative thinking, art direction, and cohesive graphic design—from logos and brand guidelines to packaging, merchandise, and creative campaigns.",
+      "title": "Brand & Identity",
+      "summary": "Building lasting, strategic brand presence—from brand strategy and corporate identity systems to visual guidelines and comprehensive rebranding.",
       "deliverables": [
-        "Creative Concept Development & Art Direction",
-        "Brand Identity & Logo Design",
-        "Brand Guidelines & Visual Design Systems",
-        "Corporate Graphic & Marketing Collateral",
-        "Packaging, Uniform & Merchandise Design",
-        "Visual Storytelling & Campaign Key Visuals",
-        "Editorial & Infographic Design",
-        "Creative Consultation & Production Direction"
+        "Brand Strategy",
+        "Visual Identity",
+        "Brand Guidelines",
+        "Rebranding",
+        "Corporate Identity",
+        "Art Direction & Design Systems"
       ],
       "images": [
         "/images/wtk/services/service-04-real-v2.jpg",
         "/images/wtk/services/service-01-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-22T07:58:56.664Z"
+      "updatedAt": "2026-12-23T06:27:24.078Z"
     },
     {
       "id": "wtk-service-02",
       "indexCode": "02",
       "sortOrder": 2,
-      "title": "Photography, Film & Commercial Production",
-      "summary": "We capture brand stories through commercial photography, corporate films, and high-impact advertising productions—combining strategic messaging, cinematography, motion graphics, and post-production finishing.",
+      "title": "Content & Production",
+      "summary": "Cinematic and engaging visual narratives—producing commercial & corporate films, photography, motion graphics, documentaries, and digital storytelling.",
       "deliverables": [
-        "Corporate, Industrial & Commercial Photography",
-        "Company Profile & Brand Films",
-        "TV Commercials & Digital Video Ads",
-        "Documentary & Storytelling Films",
-        "Product & Lifestyle Commercial Shoots",
-        "Event Photography & Videography",
-        "Motion Graphics, Animation & Aerial Drone",
-        "Video Editing, Color Grading & Sound Finishing"
+        "Commercial & Corporate Film",
+        "Video Production",
+        "Motion Graphics",
+        "Documentary",
+        "Digital Storytelling",
+        "Commercial & Industrial Photography"
       ],
       "images": [
         "/images/wtk/services/service-05-real-v2.jpg",
         "/images/wtk/services/service-02-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-22T07:58:56.664Z"
+      "updatedAt": "2026-12-23T06:27:24.078Z"
     },
     {
       "id": "wtk-service-03",
       "indexCode": "03",
       "sortOrder": 3,
-      "title": "Corporate Communication & Digital Content",
-      "summary": "We translate institutional vision and brand narratives into clear corporate publications and engaging digital content—spanning sustainability reports, social media systems, and multi-platform campaigns.",
+      "title": "Corporate & Sustainability Communication",
+      "summary": "Communicating corporate impact and sustainability through authoritative ESG & sustainability reports, annual reports, corporate communications, and editorial impact design.",
       "deliverables": [
-        "Annual Report & Sustainability Report (ESG/CSR)",
-        "Company Profile & Executive Presentations",
-        "Corporate Publications, Magazines & Calendars",
-        "Digital Content Strategy & Content Planning",
-        "Social Media Visual Systems & Management",
-        "Reels, Shorts & Platform-Ready Motion Content",
-        "Copywriting & Creative Messaging",
-        "Industrial & Corporate Operational Documentation"
+        "Sustainability Reports (ESG)",
+        "Annual Reports",
+        "Corporate Communications",
+        "Editorial & Impact Design",
+        "Executive Presentations & Infographics",
+        "Digital Stakeholder Campaigns"
       ],
       "images": [
         "/images/wtk/services/service-08-real-v2.jpg",
         "/images/wtk/services/service-03-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-22T07:58:56.664Z"
+      "updatedAt": "2026-12-23T06:27:24.078Z"
     },
     {
       "id": "wtk-service-04",
       "indexCode": "04",
       "sortOrder": 4,
-      "title": "Event, Exhibition & Spatial Design",
-      "summary": "We design and execute memorable physical brand experiences—combining end-to-end event management, custom exhibition booth fabrication, spatial interiors, and architectural wayfinding signage.",
+      "title": "Spatial & Experiential Design",
+      "summary": "Immersive physical spaces that connect brands to people—designing and fabricating exhibition booths, experiential environments, brand activations, and architectural signage.",
       "deliverables": [
-        "Event Concept, Creative Direction & Management",
-        "Custom Exhibition Booth Design & Fabrication",
-        "3D Spatial Visualization & Architectural Rendering",
-        "Stage, Backdrop & Venue Environmental Design",
-        "Interior, Lounge & Brand Activation Zones",
-        "Signage, Wayfinding & Environmental Graphics",
-        "Audio Visual, Multimedia & Technical Production",
-        "On-Site Coordination, Installation & Documentation"
+        "Exhibition Booths",
+        "Experiential Spaces",
+        "Brand Activation",
+        "Spatial Environments",
+        "3D Visualization & Fabrication",
+        "Architectural & Wayfinding Signage"
       ],
       "images": [
         "/images/wtk/services/service-07-real-v2.jpg",
         "/images/wtk/services/service-06-real-v2.jpg"
       ],
       "status": "published",
-      "updatedAt": "2026-12-22T07:58:56.664Z"
+      "updatedAt": "2026-12-23T06:27:24.078Z"
     }
   ],
   "journal": [
@@ -1661,7 +1796,7 @@
   "settings": {
     "legalName": "PT Warna Timur Kreasindo",
     "shortName": "WTK",
-    "tagline": "Creative Innovation Space",
+    "tagline": "Strategic Creative Agency",
     "email": "hello@warnatimur.com",
     "phone": "+62 8138 4333 404",
     "address": "Jl. Pandawa, Blok F No. 1, Griya PGRI Ciampea Endah, Ciampea, Kab. Bogor 16620, Indonesia",
@@ -1686,10 +1821,10 @@
     "seoDefaultOgImage": "/images/hero-studio.jpg",
     "canonicalUrl": "https://website-wtk.vercel.app",
     "homepage": {
-      "heroEyebrow": "WARNA TIMUR KREASINDO — CREATIVE INNOVATION SPACE",
-      "heroHeadlineLine1": "CREATIVE IDEAS.",
-      "heroHeadlineLine2": "MEANINGFUL IMPACT.",
-      "heroSubheadline": "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
+      "heroEyebrow": "STRATEGIC CREATIVE AGENCY",
+      "heroHeadlineLine1": "TURNING CREATIVE IDEAS",
+      "heroHeadlineLine2": "INTO MEANINGFUL IMPACT.",
+      "heroSubheadline": "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences.",
       "heroImageUrl": "/api/uploads/1797168230837-dsc04037.jpeg",
       "heroMedia": [
         {
@@ -1723,9 +1858,9 @@
           "alt": "1920x1080 04"
         }
       ],
-      "studioHeadlineLine1": "A CREATIVE SPACE",
-      "studioHeadlineLine2": "FOR BOLD IDEAS.",
-      "studioLead": "Warna Timur Kreasindo (WTK) is a multidisciplinary creative innovation space uniting strategic rigor with contemporary visual storytelling.",
+      "studioHeadlineLine1": "STRATEGIC THINKING.",
+      "studioHeadlineLine2": "TANGIBLE IMPACT.",
+      "studioLead": "PT Warna Timur Kreasindo (WTK) is a strategic creative agency uniting business clarity, brand architecture, cinematic production, and spatial craft.",
       "studioBody": "We partner with corporate teams, institutions, and growing businesses to shape enduring brand identities, editorial systems, photography, films, and campaigns.",
       "studioImageUrl": "/api/uploads/1797232852434-1600x1100_01.jpg",
       "studioPageImageUrl": "/api/uploads/1797169351301-1920x820_01.jpg",

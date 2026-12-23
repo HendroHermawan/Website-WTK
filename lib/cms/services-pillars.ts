@@ -14,51 +14,43 @@ export interface ServicePillar {
 
 export const SERVICE_PILLARS: ServicePillar[] = [
   {
-    id: "creative-design",
+    id: "brand-identity",
     code: "PILLAR 01",
     codeId: "PILAR 01",
-    title: "Creative & Design",
-    titleId: "Kreatif & Desain",
-    subtitle:
-      "Brand identity systems, creative direction, graphic design, packaging, and visual storytelling.",
-    subtitleId:
-      "Sistem identitas merek, arahan kreatif, desain grafis, kemasan, dan visual storytelling.",
+    title: "Brand & Identity",
+    titleId: "Merek & Identitas",
+    subtitle: "Building lasting, strategic brand presence.",
+    subtitleId: "Membangun kehadiran merek yang strategis dan bertahan lama.",
     serviceCodes: ["01"],
   },
   {
-    id: "production-media",
+    id: "content-production",
     code: "PILLAR 02",
     codeId: "PILAR 02",
-    title: "Production & Media",
-    titleId: "Produksi & Media",
-    subtitle:
-      "Commercial photography, corporate films, TVC & digital ads, motion graphics, and post-production.",
-    subtitleId:
-      "Fotografi komersial, film korporasi, iklan TVC & digital, motion graphics, dan pascaproduksi.",
+    title: "Content & Production",
+    titleId: "Konten & Produksi",
+    subtitle: "Cinematic and engaging visual narratives.",
+    subtitleId: "Narasi visual sinematik yang kuat dan memikat.",
     serviceCodes: ["02"],
   },
   {
-    id: "digital-communication",
+    id: "corporate-sustainability",
     code: "PILLAR 03",
     codeId: "PILAR 03",
-    title: "Digital & Communication",
-    titleId: "Digital & Komunikasi",
-    subtitle:
-      "Sustainability & annual reports, corporate publications, social media systems, and digital campaigns.",
-    subtitleId:
-      "Laporan keberlanjutan & tahunan, publikasi korporasi, sistem media sosial, dan kampanye digital.",
+    title: "Corporate & Sustainability Communication",
+    titleId: "Komunikasi Korporasi & Keberlanjutan",
+    subtitle: "Communicating corporate impact and sustainability.",
+    subtitleId: "Mengomunikasikan dampak korporasi dan keberlanjutan secara jernih.",
     serviceCodes: ["03"],
   },
   {
-    id: "events-experiences",
+    id: "spatial-experiential",
     code: "PILLAR 04",
     codeId: "PILAR 04",
-    title: "Events & Experiences",
-    titleId: "Acara & Pengalaman Ruang",
-    subtitle:
-      "End-to-end event production, custom exhibition booths, hospitality interiors, and architectural signage.",
-    subtitleId:
-      "Produksi acara menyeluruh, booth pameran kustom, interior hospitality, dan signage arsitektural.",
+    title: "Spatial & Experiential Design",
+    titleId: "Desain Ruang & Pengalaman",
+    subtitle: "Immersive physical spaces that connect brands to people.",
+    subtitleId: "Ruang fisik imersif yang menghubungkan merek dengan audiens.",
     serviceCodes: ["04"],
   },
 ];

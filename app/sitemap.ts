@@ -53,7 +53,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticInternalRoutes: MetadataRoute.Sitemap = [
     "/studio",
     "/services",
-    "/journal",
     "/contact",
   ].map((path) => ({
     url: `${baseUrl}${path}`,

@@ -92,7 +92,7 @@ export function ServicesSection({
                         containerClassName="h-full w-full"
                         imageClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                       />
-                      <span className="absolute left-3 top-3 z-10 inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                      <span className="absolute left-3 top-3 z-10 inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#171717]">
                         {item.indexCode}
                       </span>
                     </div>

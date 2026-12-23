@@ -47,9 +47,9 @@ export function SiteHeader({
     pathname === "/en/showreel";
 
   const navItems = [
-    { index: "01", label: dict.nav.home, href: `/${locale}` },
-    { index: "02", label: dict.nav.studio, href: `/${locale}/studio` },
-    { index: "03", label: dict.nav.services, href: `/${locale}/services` },
+    { index: "01", label: dict.nav.studio, href: `/${locale}/studio` },
+    { index: "02", label: dict.nav.services, href: `/${locale}/services` },
+    { index: "03", label: dict.nav.works, href: `/${locale}/work` },
   ];
 
   const { scrollYProgress } = useScroll();
@@ -226,14 +226,14 @@ export function SiteHeader({
                 className={`group inline-flex items-center gap-2.5 rounded-full py-1.5 pl-4 pr-1.5 text-[13px] font-medium transition-all duration-200 active:scale-[0.98] ${
                   overDark
                     ? "bg-white text-[#171717] hover:bg-accent hover:text-[#171717]"
-                    : "bg-ink text-bg hover:bg-ink/90"
+                    : "bg-ink text-bg hover:bg-accent hover:text-[#171717]"
                 }`}
               >
                 <span>{dict.nav.contact}</span>
                 <span
                   className={`inline-flex h-7 w-7 items-center justify-center rounded-full transition-transform duration-200 group-hover:rotate-12 ${
                     overDark
-                      ? "bg-[#171717] text-[#D9FF45]"
+                      ? "bg-[#171717] text-white"
                       : "bg-accent text-[#171717]"
                   }`}
                 >

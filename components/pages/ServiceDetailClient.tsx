@@ -338,7 +338,7 @@ export function ServiceDetailClient({
                             ? "MARI BEKERJA SAMA"
                             : "LET'S WORK TOGETHER"}
                         </span>
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#171717] text-[#D9FF45] transition-transform duration-200 group-hover:translate-x-0.5">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#111110] text-white transition-transform duration-200 group-hover:translate-x-0.5">
                           <ArrowRight className="h-4 w-4" />
                         </span>
                       </Link>

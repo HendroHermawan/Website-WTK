@@ -8,9 +8,9 @@ export async function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: "Studio",
+  title: "About",
   description:
-    "Discover PT Warna Timur Kreasindo (WTK) — a multidisciplinary creative innovation space.",
+    "Discover PT Warna Timur Kreasindo (WTK) — a Strategic Creative Agency partnering with brands, corporations, and institutions.",
 };
 
 export default async function LocalizedStudioPage({

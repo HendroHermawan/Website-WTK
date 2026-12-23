@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { StudioPageClient } from "@/components/pages/StudioPageClient";
 
 export const metadata: Metadata = {
-  title: "Studio",
+  title: "About",
   description:
-    "Discover PT Warna Timur Kreasindo (WTK) — a multidisciplinary creative innovation space uniting strategy, design, photography, film, and visual storytelling.",
+    "Discover PT Warna Timur Kreasindo (WTK) — a Strategic Creative Agency uniting brand strategy, commercial production, corporate communication, and spatial design.",
 };
 
 export default function StudioPage() {

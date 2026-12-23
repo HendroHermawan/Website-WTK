@@ -1,39 +1,126 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { EditorialImage } from "@/components/motion/EditorialImage";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
-import {
-  PROJECT_CATEGORIES,
-  type ProjectCategory,
-} from "@/data/projects";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { useCmsProjects } from "@/components/cms/CmsLiveProvider";
+import type { CmsProject } from "@/lib/cms/types";
 
 interface WorkIndexClientProps {
   locale?: Locale;
+}
+
+type WorkPillarId =
+  | "all"
+  | "brand-identity"
+  | "content-film"
+  | "sustainability-corporate"
+  | "spatial-experiential";
+
+const SPATIAL_SLUGS = new Set([
+  "vale-base-metals-exhibition-booth-2025",
+  "hm-sampoerna-corporate-ramadan-gathering",
+  "bni-loyalty-golf-tournament",
+  "aspgi-golf-superintendent-seminar-identity",
+  "erfina-kencana-regency-exhibition-booth",
+  "royal-hotel-bogor-lounge-bar-spatial",
+  "omron-robotics-event-backwall",
+  "samdhana-institute-jambore-nusantara",
+  "hospitality-wood-brass-sign-system",
+  "pt-yasunli-palm-hill-golf-cart-branding",
+  "birdie-exhibition-booth-commercial-photography",
+]);
+
+function matchesPillar(project: CmsProject, pillar: WorkPillarId): boolean {
+  if (pillar === "all") return true;
+  if (pillar === "brand-identity") {
+    return (
+      project.category === "Branding & Identity" ||
+      project.slug.includes("corporate-identity") ||
+      project.slug.includes("brand-identity")
+    );
+  }
+  if (pillar === "content-film") {
+    return (
+      project.category === "Photography" ||
+      project.category === "Videography" ||
+      Boolean(project.videoUrls && project.videoUrls.length > 0) ||
+      project.slug.includes("pisangnoona")
+    );
+  }
+  if (pillar === "sustainability-corporate") {
+    return (
+      project.category === "Corporate Communication" ||
+      project.category === "Editorial & Publication" ||
+      project.category === "Digital Campaign" ||
+      project.slug.includes("sustainability") ||
+      project.slug.includes("calendar")
+    );
+  }
+  if (pillar === "spatial-experiential") {
+    return SPATIAL_SLUGS.has(project.slug);
+  }
+  return true;
+}
+
+function getPillarLabel(project: CmsProject, isId: boolean): string {
+  if (SPATIAL_SLUGS.has(project.slug)) {
+    return isId ? "Ruang & Pengalaman" : "Spatial & Experiential";
+  }
+  if (
+    project.category === "Photography" ||
+    project.category === "Videography" ||
+    (project.videoUrls && project.videoUrls.length > 0)
+  ) {
+    return isId ? "Konten & Film" : "Content & Film";
+  }
+  if (
+    project.category === "Corporate Communication" ||
+    project.category === "Editorial & Publication" ||
+    project.category === "Digital Campaign"
+  ) {
+    return isId ? "Keberlanjutan & Korporasi" : "Sustainability & Corporate";
+  }
+  return isId ? "Merek & Identitas" : "Brand & Identity";
 }
 
 export function WorkIndexClient({
   locale = DEFAULT_LOCALE,
 }: WorkIndexClientProps) {
   const dict = getDictionary(locale);
+  const isId = locale === "id";
   const projects = useCmsProjects();
-  const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>(
-    "All"
+  const [activePillar, setActivePillar] = useState<WorkPillarId>("all");
+
+  const pillarTabs: { id: WorkPillarId; label: string }[] = useMemo(
+    () => [
+      { id: "all", label: isId ? "Semua" : "All" },
+      { id: "brand-identity", label: isId ? "Merek & Identitas" : "Brand & Identity" },
+      { id: "content-film", label: isId ? "Konten & Film" : "Content & Film" },
+      {
+        id: "sustainability-corporate",
+        label: isId ? "Keberlanjutan & Korporasi" : "Sustainability & Corporate",
+      },
+      {
+        id: "spatial-experiential",
+        label: isId ? "Ruang & Pengalaman" : "Spatial & Experiential",
+      },
+    ],
+    [isId]
   );
 
-  const filteredProjects =
-    activeCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === activeCategory);
+  const filteredProjects = useMemo(
+    () => projects.filter((project) => matchesPillar(project, activePillar)),
+    [projects, activePillar]
+  );
 
   return (
     <PageShell locale={locale}>
@@ -49,10 +136,10 @@ export function WorkIndexClient({
                 className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5"
               >
                 <p className="text-meta text-ink-muted">
-                  {dict.workPage.eyebrow}
+                  {isId ? "PORTOFOLIO & STUDI KASUS" : "PORTFOLIO & CASE STUDIES"}
                 </p>
                 <span className="border border-border bg-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary">
-                  {dict.workPage.demoBadge}
+                  {isId ? "KARYA NYATA WTK" : "REAL CLIENT WORKS"}
                 </span>
               </motion.div>
 
@@ -68,7 +155,7 @@ export function WorkIndexClient({
                     }}
                     className="text-display-xl text-ink"
                   >
-                    {dict.workPage.title}
+                    {isId ? "KARYA & STUDI KASUS." : "WORKS & CASE STUDIES."}
                   </motion.h1>
                 </div>
                 <motion.div
@@ -81,40 +168,34 @@ export function WorkIndexClient({
                   }}
                   className="lg:col-span-5"
                 >
-                  <p className="text-editorial-lead max-w-[42ch] text-ink-secondary">
-                    {dict.workPage.lead}
-                  </p>
-                  <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-                    {dict.workPage.demoNote}
+                  <p className="text-editorial-lead max-w-[44ch] text-ink-secondary">
+                    {isId
+                      ? "Karya nyata PT Warna Timur Kreasindo dalam membangun identitas merek, film komersial, laporan keberlanjutan, dan ruang pengalaman bagi korporasi serta institusi."
+                      : "Real client engagements across brand architecture, commercial film, sustainability reporting, and experiential spaces—solving strategic communication challenges."}
                   </p>
                 </motion.div>
               </div>
 
-              {/* 6-Category Swiss Filter Bar */}
+              {/* 4 Strategic Pillar Filter Bar */}
               <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
                 <div
                   role="tablist"
-                  aria-label="Filter projects by category"
+                  aria-label="Filter projects by strategic pillar"
                   className="flex flex-wrap items-center gap-2"
                 >
-                  {PROJECT_CATEGORIES.map((category) => {
-                    const isActive = activeCategory === category;
-                    const count =
-                      category === "All"
-                        ? projects.length
-                        : projects.filter((p) => p.category === category).length;
-                    const displayLabel =
-                      category === "All"
-                        ? dict.workPage.allLabel
-                        : dict.workPage.categoryLabels[category];
+                  {pillarTabs.map((tab) => {
+                    const isActive = activePillar === tab.id;
+                    const count = projects.filter((p) =>
+                      matchesPillar(p, tab.id)
+                    ).length;
 
                     return (
                       <button
-                        key={category}
+                        key={tab.id}
                         type="button"
                         role="tab"
                         aria-selected={isActive}
-                        onClick={() => setActiveCategory(category)}
+                        onClick={() => setActivePillar(tab.id)}
                         className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors active:scale-[0.98] ${
                           isActive
                             ? "text-bg"
@@ -132,7 +213,7 @@ export function WorkIndexClient({
                             className="absolute inset-0 rounded-full bg-ink"
                           />
                         ) : null}
-                        <span className="relative z-10">{displayLabel}</span>
+                        <span className="relative z-10">{tab.label}</span>
                         <span
                           className={`relative z-10 ${
                             isActive ? "text-bg/75" : "text-ink-muted"
@@ -155,95 +236,92 @@ export function WorkIndexClient({
             </Container>
           </section>
 
-          {/* Editorial Asymmetric Project Grid */}
+          {/* Clean Uniform 3-Column Editorial Project Grid */}
           <section className="pb-24 md:pb-32 lg:pb-40">
             <Container>
-              <div className="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-y-24">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
                 {filteredProjects.map((project, idx) => {
-                  const isAllView = activeCategory === "All";
-                  const isWide = isAllView && (idx % 4 === 0 || idx % 4 === 3);
-                  const isOffset =
-                    isAllView && (idx % 4 === 1 || idx % 4 === 3);
-
-                  const colSpanClass = isAllView
-                    ? isWide
-                      ? "lg:col-span-7"
-                      : "lg:col-span-5"
-                    : "lg:col-span-6";
-
-                  const aspectClass =
-                    isWide || !isAllView
-                      ? "aspect-[16/10]"
-                      : "aspect-[4/5] max-h-[620px]";
+                  const hasVideo = Boolean(
+                    project.videoUrls && project.videoUrls.length > 0
+                  );
+                  const servicesPreview = (project.deliverables || [])
+                    .slice(0, 3)
+                    .join(" • ");
 
                   return (
                     <Reveal
                       key={project.slug}
-                      delay={0.05 * (idx % 2)}
-                      className={`${colSpanClass} ${isOffset ? "lg:mt-16" : ""}`}
+                      delay={0.04 * (idx % 3)}
+                      className="h-full"
                     >
                       <Link
                         href={`/${locale}/work/${project.slug}`}
                         data-cursor="View"
-                        className="group block focus-visible:outline-none"
+                        className="group flex h-full flex-col justify-between rounded-[24px] border border-border/80 bg-surface-elevated p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-ink/35 hover:shadow-[0_22px_50px_-28px_rgba(17,17,16,0.22)] focus-visible:outline-none"
                       >
-                        <div
-                          className={`relative w-full overflow-hidden rounded-[28px] bg-surface ${aspectClass}`}
-                        >
-                          <EditorialImage
-                            src={project.coverImageUrl}
-                            alt={project.coverAlt || project.title}
-                            fill
-                            priority={idx < 2}
-                            immediate={idx < 2}
-                            sizes={
-                              isWide
-                                ? "(max-width: 1024px) 100vw, 58vw"
-                                : "(max-width: 1024px) 100vw, 45vw"
-                            }
-                            containerClassName="h-full w-full"
-                            imageClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
-                          />
+                        <div>
+                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] bg-surface">
+                            <EditorialImage
+                              src={project.coverImageUrl}
+                              alt={project.coverAlt || project.title}
+                              fill
+                              priority={idx < 3}
+                              immediate={idx < 3}
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                              containerClassName="h-full w-full"
+                              imageClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                            />
 
-                          <div className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/12" />
+                            <div className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/10" />
 
-                          {project.isDemo ? (
-                            <span className="absolute left-4 top-4 z-10 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
-                              DEMO
+                            {hasVideo ? (
+                              <span className="absolute left-3.5 top-3.5 z-10 inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#171717] shadow-md">
+                                <Play className="h-3 w-3 fill-current" />
+                                <span>FILM</span>
+                              </span>
+                            ) : null}
+
+                            <span className="pointer-events-none absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-surface-elevated/95 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink opacity-0 translate-y-2 shadow-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                              <span>
+                                {isId ? "Baca Studi Kasus" : "Read Case Study"}
+                              </span>
+                              <ArrowUpRight className="h-3 w-3" />
                             </span>
-                          ) : null}
+                          </div>
 
-                          <span className="pointer-events-none absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-surface-elevated/95 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink opacity-0 translate-y-2 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                            <span>{dict.workPage.viewCaseStudy}</span>
-                            <ArrowUpRight className="h-3 w-3" />
-                          </span>
-                        </div>
+                          {/* Pillar + Year Row */}
+                          <div className="mt-4 flex items-center justify-between border-b border-border/70 px-1 pb-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+                            <span className="truncate pr-2 text-accent font-semibold">
+                              {getPillarLabel(project, isId)}
+                            </span>
+                            <span className="shrink-0">{project.year}</span>
+                          </div>
 
-                        {/* Metadata Row */}
-                        <div className="editorial-rule-hover mt-5 flex items-center justify-between border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-                          <span>
-                            {project.indexCode} /{" "}
-                            {dict.workPage.categoryLabels[project.category]}
-                          </span>
-                          <span>{project.year}</span>
-                        </div>
-
-                        {/* Title, Client & Summary */}
-                        <div className="mt-4 flex items-start justify-between gap-4">
-                          <div>
-                            <h2 className="text-xl font-medium tracking-[-0.02em] text-ink transition-colors duration-200 group-hover:text-accent sm:text-2xl">
-                              {project.title}
-                            </h2>
-                            <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+                          {/* Client, Project Name & Services Rendered */}
+                          <div className="mt-3.5 px-1">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
                               {project.clientName}
                             </p>
-                            <p className="mt-3 max-w-[50ch] text-sm leading-relaxed text-ink-secondary">
+                            <h2 className="mt-1 line-clamp-2 font-[family-name:var(--font-display)] text-lg font-semibold leading-snug tracking-[-0.02em] text-ink transition-colors duration-200 group-hover:text-accent sm:text-xl">
+                              {project.title}
+                            </h2>
+                            {servicesPreview ? (
+                              <p className="mt-2 line-clamp-1 font-mono text-[10px] tracking-[0.02em] text-ink-muted">
+                                {servicesPreview}
+                              </p>
+                            ) : null}
+                            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-secondary sm:text-sm">
                               {project.summary}
                             </p>
                           </div>
+                        </div>
 
-                          <span className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center border border-border text-ink transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-bg">
-                            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <div className="mt-5 flex items-center justify-between border-t border-border/60 px-1 pt-3">
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink">
+                            {isId ? "Baca Studi Kasus" : "Read Case Study"}
+                          </span>
+                          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-bg text-ink transition-colors duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-[#171717]">
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </span>
                         </div>
                       </Link>

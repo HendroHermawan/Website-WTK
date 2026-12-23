@@ -154,7 +154,7 @@ export function AdminLoginClient({
             <button
               type="submit"
               disabled={!authEnabled || loading}
-              className="inline-flex w-full items-center justify-between rounded-full border border-ink bg-ink px-5 py-3.5 text-sm font-medium text-bg transition-colors hover:bg-accent hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex w-full items-center justify-between rounded-full border border-ink bg-ink px-5 py-3.5 text-sm font-medium text-bg transition-colors hover:border-accent hover:bg-accent hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <span>{loading ? "Memverifikasi..." : "Masuk ke Dashboard"}</span>
               <ArrowRight className="h-4 w-4" />

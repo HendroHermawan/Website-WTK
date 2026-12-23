@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ),
   title: {
-    default: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
+    default: "PT Warna Timur Kreasindo (WTK) — Strategic Creative Agency",
     template: "%s — PT Warna Timur Kreasindo (WTK)",
   },
   description:
-    "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
+    "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences.",
   keywords: [
     "PT Warna Timur Kreasindo",
     "WTK",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
     "Digital Marketing",
   ],
   openGraph: {
-    title: "PT Warna Timur Kreasindo (WTK) — Creative Ideas. Meaningful Impact.",
+    title: "PT Warna Timur Kreasindo (WTK) — Turning Creative Ideas Into Meaningful Impact",
     description:
-      "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
+      "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences.",
     type: "website",
     locale: "en_US",
     siteName: "PT Warna Timur Kreasindo (WTK)",
@@ -66,9 +66,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
+    title: "PT Warna Timur Kreasindo (WTK) — Strategic Creative Agency",
     description:
-      "We transform ideas into meaningful visual experiences through strategy, design, photography, film and creative innovation.",
+      "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences.",
     images: ["/images/wtk/og-share-wtk.jpg"],
   },
 };

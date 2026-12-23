@@ -104,11 +104,11 @@ export function SelectedWorksSection({
 
                 <div className="mt-5 flex items-center justify-between border-t border-border/70 px-1.5 pt-3.5">
                   <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted transition-colors group-hover:text-ink">
-                    {locale === "id" ? "Lihat Detail" : "View Case Study"}
+                    {locale === "id" ? "Baca Studi Kasus" : "Read Case Study"}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-bg text-ink transition-all duration-200 group-hover:border-ink group-hover:bg-accent group-hover:text-[#171717]"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-bg text-ink transition-all duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-[#171717]"
                   >
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
