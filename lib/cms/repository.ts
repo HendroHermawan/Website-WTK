@@ -1,6 +1,6 @@
 import {
   createSupabasePublicClient,
-  createSupabaseServerClient,
+  createSupabaseAdminClient,
 } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { readLocalCmsStore } from "./local-store";
@@ -48,6 +48,7 @@ function mapProjectRow(row: any): CmsProject {
     coverAlt: row.cover_alt ?? "",
     aspect: row.aspect === "4/5" ? "4/5" : "16/10",
     gallery: Array.isArray(row.gallery) ? row.gallery : [],
+    videoUrls: Array.isArray(row.video_urls) ? row.video_urls : [],
     featured: Boolean(row.featured),
     isDemo: Boolean(row.is_demo),
     seoTitle: row.seo_title ?? "",
@@ -66,6 +67,7 @@ function mapServiceRow(row: any): CmsService {
     title: row.title,
     summary: row.summary,
     deliverables: Array.isArray(row.deliverables) ? row.deliverables : [],
+    images: Array.isArray(row.images) ? row.images : [],
     status: row.status === "published" ? "published" : "draft",
     updatedAt: row.updated_at,
   };
@@ -107,6 +109,12 @@ function mapSettingsRow(row: any): CmsSiteSettings {
     seoDefaultDescription: row.seo_default_description,
     seoDefaultOgImage: row.seo_default_og_image,
     canonicalUrl: row.canonical_url,
+    homepage: row.homepage
+      ? {
+          ...DEMO_SITE_SETTINGS.homepage!,
+          ...row.homepage,
+        }
+      : DEMO_SITE_SETTINGS.homepage,
     updatedAt: row.updated_at,
   };
 }
@@ -216,7 +224,7 @@ export async function getAdminSnapshot() {
     };
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = await createSupabaseAdminClient();
   if (!supabase) {
     const local = await readLocalCmsStore();
     return {

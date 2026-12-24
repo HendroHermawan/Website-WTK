@@ -9,6 +9,8 @@ import {
 } from "@/data/projects";
 import { SITE_INFO } from "@/data/homepage";
 import { readLocalCmsStore } from "@/lib/cms/local-store";
+import { getPublicProjects } from "@/lib/cms/repository";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type { CmsProject } from "@/lib/cms/types";
 
 function cmsToCaseStudy(p: CmsProject): CaseStudyProject {
@@ -46,8 +48,9 @@ async function resolveProjectAndNext(
       nextProject: getNextProject(staticProj.slug),
     };
   }
-  const store = await readLocalCmsStore();
-  const published = store.projects.filter((p) => p.status === "published");
+  const published = isSupabaseConfigured()
+    ? await getPublicProjects()
+    : (await readLocalCmsStore()).projects.filter((p) => p.status === "published");
   const idx = published.findIndex((p) => p.slug === slug);
   if (idx < 0) return null;
   const project = cmsToCaseStudy(published[idx]);
@@ -63,10 +66,12 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const store = await readLocalCmsStore();
+  const cmsProjects = isSupabaseConfigured()
+    ? await getPublicProjects()
+    : (await readLocalCmsStore()).projects.filter((p) => p.status === "published");
   const slugs = new Set<string>([
     ...PROJECTS.map((p) => p.slug),
-    ...store.projects.filter((p) => p.status === "published").map((p) => p.slug),
+    ...cmsProjects.map((p) => p.slug),
   ]);
   return Array.from(slugs).map((slug) => ({ slug }));
 }

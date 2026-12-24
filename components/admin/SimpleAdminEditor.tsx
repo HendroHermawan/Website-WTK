@@ -94,7 +94,7 @@ function AdminPhotoBox({
           src={src}
           alt={alt}
           fill
-          unoptimized={src.startsWith("/api/uploads/")}
+          unoptimized={src.startsWith("/api/uploads/") || src.includes(".supabase.co/storage/")}
           sizes={sizes}
           onLoad={(e) => {
             const img = e.currentTarget;
@@ -170,6 +170,9 @@ export function SimpleAdminEditor({
       });
       if (res.ok) {
         notify(`Foto ${label} berhasil diganti & tersimpan!`);
+      } else {
+        const json = await res.json().catch(() => ({}));
+        notify(json.error || "Foto terunggah, tetapi gagal menyimpan perubahan.");
       }
     } finally {
       setBusyId(null);
@@ -554,6 +557,9 @@ export function SimpleAdminEditor({
       });
       if (res.ok) {
         notify("Foto proyek langsung diganti dan tersimpan!");
+      } else {
+        const json = await res.json().catch(() => ({}));
+        notify(json.error || "Foto terunggah, tetapi gagal menyimpan perubahan proyek.");
       }
     } finally {
       setBusyId(null);
@@ -664,6 +670,9 @@ export function SimpleAdminEditor({
       });
       if (res.ok) {
         notify(`${files.length} foto galeri proyek berhasil ditambahkan!`);
+      } else {
+        const json = await res.json().catch(() => ({}));
+        notify(json.error || "Foto terunggah, tetapi gagal menyimpan galeri proyek.");
       }
     } finally {
       setBusyId(null);
@@ -729,6 +738,9 @@ export function SimpleAdminEditor({
       });
       if (res.ok) {
         notify(`${files.length} foto ditambahkan ke layanan "${service.title}"!`);
+      } else {
+        const json = await res.json().catch(() => ({}));
+        notify(json.error || "Foto terunggah, tetapi gagal menyimpan layanan.");
       }
     } finally {
       setBusyId(null);
@@ -827,11 +839,19 @@ export function SimpleAdminEditor({
           <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
             1. Klik <strong>Ganti Foto</strong> langsung di bawah gambar mana saja untuk mengunggah foto baru dari komputer Anda.{" "}
             2. Ubah teks langsung di kotaknya, lalu klik <strong>Simpan</strong>.{" "}
-            3. Setelah selesai, klik ganda{" "}
-            <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-xs text-ink">
-              PUBLISH-TO-ONLINE.bat
-            </code>{" "}
-            untuk menayangkan ke <strong>website-wtk.vercel.app</strong>.
+            {mode === "supabase" ? (
+              <>
+                3. Semua perubahan langsung tersimpan permanen di <strong>Supabase Cloud</strong> dan tayang otomatis di <strong>warnatimur.com</strong>.
+              </>
+            ) : (
+              <>
+                3. Setelah selesai, klik ganda{" "}
+                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-xs text-ink">
+                  PUBLISH-TO-ONLINE.bat
+                </code>{" "}
+                untuk menayangkan ke <strong>warnatimur.com</strong>.
+              </>
+            )}
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
             <a href="#bagian-homepage" className="rounded-full bg-accent px-3.5 py-1.5 font-semibold text-ink hover:bg-accent/85">
@@ -1672,7 +1692,7 @@ export function SimpleAdminEditor({
                               src={g.src}
                               alt={g.alt || project.title}
                               fill
-                              unoptimized={g.src.startsWith("/api/uploads/")}
+                              unoptimized={g.src.startsWith("/api/uploads/") || g.src.includes(".supabase.co/storage/")}
                               sizes="80px"
                               className="object-cover"
                             />

@@ -4,6 +4,8 @@ import { CaseStudyClient } from "@/components/work/CaseStudyClient";
 import { PROJECTS, type CaseStudyProject } from "@/data/projects";
 import { SITE_INFO } from "@/data/homepage";
 import { readLocalCmsStore } from "@/lib/cms/local-store";
+import { getPublicProjects } from "@/lib/cms/repository";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type { CmsProject } from "@/lib/cms/types";
 import { LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import {
@@ -47,8 +49,9 @@ async function resolveProjectAndNext(
       nextProject: getLocalizedNextProject(localized.slug, locale),
     };
   }
-  const store = await readLocalCmsStore();
-  const published = store.projects.filter((p) => p.status === "published");
+  const published = isSupabaseConfigured()
+    ? await getPublicProjects()
+    : (await readLocalCmsStore()).projects.filter((p) => p.status === "published");
   const idx = published.findIndex((p) => p.slug === slug);
   if (idx < 0) return null;
   const project = cmsToCaseStudy(published[idx]);
@@ -64,10 +67,12 @@ interface LocaleCaseStudyPageProps {
 }
 
 export async function generateStaticParams() {
-  const store = await readLocalCmsStore();
+  const cmsProjects = isSupabaseConfigured()
+    ? await getPublicProjects()
+    : (await readLocalCmsStore()).projects.filter((p) => p.status === "published");
   const slugs = new Set<string>([
     ...PROJECTS.map((p) => p.slug),
-    ...store.projects.filter((p) => p.status === "published").map((p) => p.slug),
+    ...cmsProjects.map((p) => p.slug),
   ]);
   return LOCALES.flatMap((locale) =>
     Array.from(slugs).map((slug) => ({

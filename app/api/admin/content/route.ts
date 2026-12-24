@@ -6,8 +6,10 @@ import {
   readLocalCmsStore,
   writeLocalCmsStore,
 } from "@/lib/cms/local-store";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 import {
   projectSchema,
   serviceSchema,
@@ -86,7 +88,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ ok: true, mode: "local", saved, data: item });
       }
 
-      const supabase = await createSupabaseServerClient();
+      const supabase = await createSupabaseAdminClient();
       if (!supabase) {
         return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
       }
@@ -112,6 +114,7 @@ export async function POST(request: Request) {
         cover_alt: d.coverAlt,
         aspect: d.aspect,
         gallery: d.gallery,
+        video_urls: d.videoUrls,
         featured: d.featured,
         is_demo: d.isDemo,
         seo_title: d.seoTitle,
@@ -121,14 +124,18 @@ export async function POST(request: Request) {
       };
 
       const result =
-        d.id && !d.id.startsWith("demo-") && !d.id.startsWith("wtk-")
+        d.id && UUID_RE.test(d.id)
           ? await supabase
               .from("projects")
               .update(dbRow)
               .eq("id", d.id)
               .select()
               .single()
-          : await supabase.from("projects").insert(dbRow).select().single();
+          : await supabase
+              .from("projects")
+              .upsert(dbRow, { onConflict: "slug" })
+              .select()
+              .single();
 
       if (result.error) {
         return NextResponse.json(
@@ -169,7 +176,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ ok: true, mode: "local", saved, data: item });
       }
 
-      const supabase = await createSupabaseServerClient();
+      const supabase = await createSupabaseAdminClient();
       if (!supabase) {
         return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
       }
@@ -181,11 +188,12 @@ export async function POST(request: Request) {
         title: d.title,
         summary: d.summary,
         deliverables: d.deliverables,
+        images: d.images,
         status: d.status,
       };
 
       const result =
-        d.id && !d.id.startsWith("demo-") && !d.id.startsWith("wtk-")
+        d.id && UUID_RE.test(d.id)
           ? await supabase
               .from("services")
               .update(dbRow)
@@ -233,7 +241,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ ok: true, mode: "local", saved, data: item });
       }
 
-      const supabase = await createSupabaseServerClient();
+      const supabase = await createSupabaseAdminClient();
       if (!supabase) {
         return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
       }
@@ -257,7 +265,7 @@ export async function POST(request: Request) {
       };
 
       const result =
-        d.id && !d.id.startsWith("demo-") && !d.id.startsWith("wtk-")
+        d.id && UUID_RE.test(d.id)
           ? await supabase
               .from("journal_articles")
               .update(dbRow)
@@ -266,7 +274,7 @@ export async function POST(request: Request) {
               .single()
           : await supabase
               .from("journal_articles")
-              .insert(dbRow)
+              .upsert(dbRow, { onConflict: "slug" })
               .select()
               .single();
 
@@ -310,7 +318,7 @@ export async function POST(request: Request) {
         });
       }
 
-      const supabase = await createSupabaseServerClient();
+      const supabase = await createSupabaseAdminClient();
       if (!supabase) {
         return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
       }
@@ -333,6 +341,7 @@ export async function POST(request: Request) {
           seo_default_description: d.seoDefaultDescription,
           seo_default_og_image: d.seoDefaultOgImage,
           canonical_url: d.canonicalUrl,
+          homepage: d.homepage ?? null,
         })
         .select()
         .single();
@@ -397,7 +406,7 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: "Unsupported entity." }, { status: 400 });
     }
 
-    const supabase = await createSupabaseServerClient();
+    const supabase = await createSupabaseAdminClient();
     if (!supabase) {
       return NextResponse.json({ error: "DB unavailable" }, { status: 503 });
     }

@@ -3,7 +3,7 @@ import { writeFile, mkdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import { put, del } from "@vercel/blob";
 import { getAdminSession } from "@/lib/cms/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   readLocalCmsStore,
@@ -128,7 +128,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const supabase = await createSupabaseServerClient();
+    const supabase = await createSupabaseAdminClient();
     if (!supabase) {
       return NextResponse.json(
         { error: "Storage unavailable." },
@@ -137,10 +137,11 @@ export async function POST(request: Request) {
     }
 
     const storagePath = `uploads/${fileName}`;
+    const buffer = Buffer.from(await file.arrayBuffer());
 
     const { error: uploadError } = await supabase.storage
       .from("wtk-media")
-      .upload(storagePath, file, {
+      .upload(storagePath, buffer, {
         contentType: file.type,
         upsert: false,
       });
@@ -175,8 +176,11 @@ export async function POST(request: Request) {
       { ok: true, mode: "supabase", data: assetRow },
       { status: 201 }
     );
-  } catch {
-    return NextResponse.json({ error: "Upload failed." }, { status: 400 });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Upload failed." },
+      { status: 500 }
+    );
   }
 }
 
@@ -221,7 +225,7 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ ok: true, mode: "local", deletedId: id });
     }
 
-    const supabase = await createSupabaseServerClient();
+    const supabase = await createSupabaseAdminClient();
     if (!supabase) {
       return NextResponse.json(
         { error: "Storage unavailable" },
