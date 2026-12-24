@@ -203,7 +203,7 @@ export const DEMO_SITE_SETTINGS: CmsSiteSettings = {
   seoDefaultDescription:
     "PT Warna Timur Kreasindo (WTK) is a strategic creative agency transforming strategic vision into compelling stories, identities, and tangible experiences.",
   seoDefaultOgImage: "/api/uploads/1797168230837-dsc04037.jpeg",
-  canonicalUrl: "https://[placeholder-wtk-domain].com",
+  canonicalUrl: "https://warnatimur.com",
   homepage: DEFAULT_HOMEPAGE_CONTENT,
 };
 

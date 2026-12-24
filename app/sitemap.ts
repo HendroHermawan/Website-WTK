@@ -9,6 +9,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const now = new Date();
 
+  const rootRoute: MetadataRoute.Sitemap = [
+    {
+      url: baseUrl,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1,
+      alternates: {
+        languages: {
+          id: `${baseUrl}/id`,
+          en: `${baseUrl}/en`,
+        },
+      },
+    },
+  ];
+
   const homeRoutes: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
     url: `${baseUrl}/${locale}`,
     lastModified: now,
@@ -51,8 +66,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   const staticInternalRoutes: MetadataRoute.Sitemap = [
+    "/work",
     "/studio",
     "/services",
+    "/journal",
+    "/showreel",
     "/contact",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
@@ -61,5 +79,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...homeRoutes, ...workRoutes, ...staticInternalRoutes, ...projectRoutes];
+  return [
+    ...rootRoute,
+    ...homeRoutes,
+    ...workRoutes,
+    ...staticInternalRoutes,
+    ...projectRoutes,
+  ];
 }

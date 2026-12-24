@@ -56,6 +56,9 @@ export default async function LocalizedHomePage({ params }: LocalePageProps) {
     "@type": "Organization",
     name: SITE_INFO.legalName,
     alternateName: SITE_INFO.shortName,
+    url: "https://warnatimur.com",
+    logo: "https://warnatimur.com/images/wtk/logo/wtk-logo-fc.png",
+    sameAs: ["https://www.instagram.com/warnatimur/"],
     description: dict.seo.homeDescription,
   };
 

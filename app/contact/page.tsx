@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Have a good idea? Start a project with PT Warna Timur Kreasindo (WTK).",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

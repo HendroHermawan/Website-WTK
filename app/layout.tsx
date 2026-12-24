@@ -28,7 +28,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://warnatimur.com"
   ),
   title: {
     default: "PT Warna Timur Kreasindo (WTK) — Strategic Creative Agency",
@@ -53,6 +53,7 @@ export const metadata: Metadata = {
     description:
       "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences.",
     type: "website",
+    url: "https://warnatimur.com",
     locale: "en_US",
     siteName: "PT Warna Timur Kreasindo (WTK)",
     images: [

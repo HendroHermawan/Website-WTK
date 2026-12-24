@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Journal",
   description:
     "Thoughts, ideas, and visual culture essays from PT Warna Timur Kreasindo (WTK).",
+  alternates: { canonical: "/journal" },
 };
 
 export default function JournalPage() {

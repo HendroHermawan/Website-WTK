@@ -14,6 +14,19 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    const legacyVercelHosts = [
+      "website-wtk.vercel.app",
+      "website-wtk-wtk5.vercel.app",
+      "website-wtk-git-main-wtk5.vercel.app",
+    ];
+    return legacyVercelHosts.map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host", value: host }],
+      destination: "https://warnatimur.com/:path*",
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {
