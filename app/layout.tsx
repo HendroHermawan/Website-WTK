@@ -39,15 +39,27 @@ export const metadata: Metadata = {
   keywords: [
     "PT Warna Timur Kreasindo",
     "WTK",
-    "Creative Innovation Space",
-    "Creative Studio",
+    "Strategic Creative Agency",
+    "Creative Agency Indonesia",
     "Brand Identity",
-    "Graphic Design",
+    "Content & Production",
+    "Sustainability Report",
+    "Spatial & Experiential Design",
     "Photography",
     "Videography",
-    "Illustration",
-    "Digital Marketing",
   ],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   openGraph: {
     title: "PT Warna Timur Kreasindo (WTK) — Turning Creative Ideas Into Meaningful Impact",
     description:
@@ -61,7 +73,7 @@ export const metadata: Metadata = {
         url: "/images/wtk/og-share-wtk.jpg",
         width: 1200,
         height: 630,
-        alt: "PT Warna Timur Kreasindo (WTK) — Creative Innovation Space",
+        alt: "PT Warna Timur Kreasindo (WTK) — Strategic Creative Agency",
       },
     ],
   },
