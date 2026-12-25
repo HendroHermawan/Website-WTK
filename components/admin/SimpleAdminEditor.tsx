@@ -930,16 +930,14 @@ export function SimpleAdminEditor({
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <Image
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
                           src={item.url}
                           alt={item.alt || `Hero ${idx + 1}`}
-                          fill
-                          unoptimized={item.url.startsWith("/api/uploads/")}
-                          sizes="220px"
-                          className="object-cover"
+                          className="h-full w-full object-cover"
                         />
                       )}
-                      <span className="pointer-events-none absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-full bg-ink/80 px-2 py-0.5 font-mono text-[9px] uppercase text-accent">
+                      <span className="pointer-events-none absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-full bg-[#111110]/85 px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#D9FF45]">
                         {item.type === "video" ? (
                           <>
                             <Film className="h-2.5 w-2.5" />
@@ -954,7 +952,7 @@ export function SimpleAdminEditor({
                           type="button"
                           onClick={() => handleRemoveHeroMedia(idx)}
                           aria-label="Hapus media hero"
-                          className="absolute right-1.5 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-error"
+                          className="absolute right-1.5 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#111110]/85 text-white hover:bg-red-600"
                         >
                           <X className="h-3 w-3" />
                         </button>
