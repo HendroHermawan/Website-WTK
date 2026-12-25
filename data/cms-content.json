@@ -1490,8 +1490,20 @@
       "gallery": [
         {
           "src": "/images/wtk/portfolio/photography-product/02-beauty-product-series.jpg",
-          "alt": "Commercial beauty product studio photography series",
-          "caption": "Beauty & Personal Care Studio Packshot Series",
+          "alt": "Avotte Sweet Peach Pudding Pack advertising campaign photography",
+          "caption": "01 — Avotte Sweet Peach Pudding Pack · Editorial Campaign",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-product/03-beauty-docie-rizette-luxury.jpg",
+          "alt": "D'CIE Skin Revolution 5D & MOEL Rizette Whitening Cream luxury studio photography",
+          "caption": "02 — D'CIE Skin Revolution 5D & MOEL Rizette · Luxury Cosmetic Series",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/photography-product/04-beauty-strawberry-lip-essence.jpg",
+          "alt": "Around Me Strawberry Enriched Lip Essence commercial beauty photography",
+          "caption": "03 — Around Me Strawberry Enriched Lip Essence · Studio Advertising",
           "layout": "full"
         }
       ],
