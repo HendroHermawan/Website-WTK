@@ -24,17 +24,32 @@
 }
 
 html.dark {
-  --color-bg: #141413;
-  --color-surface: #1e1e1c;
-  --color-surface-elevated: #252522;
-  --color-ink: #f7f5ef;
-  --color-ink-secondary: #c9c7bf;
-  --color-ink-muted: #9a988f;
-  --color-border: #32322e;
-  --color-border-strong: #f7f5ef;
+  --color-bg: #0a0a09;
+  --color-surface: #141413;
+  --color-surface-elevated: #191918;
+  --color-ink: #f5f4ef;
+  --color-ink-secondary: #b8b6ae;
+  --color-ink-muted: #8e8c84;
+  --color-border: #262624;
+  --color-border-strong: #f5f4ef;
   --color-accent: #d9ff45;
-  --color-accent-ink: #171717;
+  --color-accent-ink: #111110;
   color-scheme: dark;
+}
+
+/* Warm Stone editorial light band matching the Homepage (#F3F2EE) for balanced dark/light rhythm */
+.theme-stone {
+  --color-bg: #f3f2ee;
+  --color-surface: #e8e6df;
+  --color-surface-elevated: #ffffff;
+  --color-ink: #111110;
+  --color-ink-secondary: #4e4e4a;
+  --color-ink-muted: #706f69;
+  --color-border: #dbd9d0;
+  --color-border-strong: #111110;
+  --color-accent: #d9ff45;
+  --color-accent-ink: #111110;
+  color-scheme: light;
 }
 
 .bg-accent,

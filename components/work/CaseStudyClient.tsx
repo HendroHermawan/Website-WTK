@@ -84,30 +84,30 @@ export function CaseStudyClient({
     <PageShell locale={locale}>
       {({ openInquiry }) => (
         <article>
-          {/* 01 — PROJECT OVERVIEW & HERO */}
-          <header className="pt-[112px] pb-16 md:pt-[136px] md:pb-24">
+          {/* 01 — PROJECT OVERVIEW & HERO (DARK OBSIDIAN BAND MATCHING HOMEPAGE) */}
+          <header className="bg-[#0A0A09] pt-[112px] pb-16 text-white md:pt-[136px] md:pb-24">
             <Container>
               {/* Breadcrumb & DEMO Status */}
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5"
+                className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-5"
               >
                 <Link
-                  href={`/${locale}/services#portfolio`}
-                  className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary transition-colors hover:text-ink"
+                  href={`/${locale}/work`}
+                  className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-white/70 transition-colors hover:text-accent"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
                   <span>{dict.caseStudy.backToWorks}</span>
                 </Link>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-meta text-ink-muted">
+                  <span className="text-meta text-white/55">
                     {dict.caseStudy.caseStudyLabel} {project.index}
                   </span>
                   {project.isDemo ? (
-                    <span className="border border-border bg-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink">
+                    <span className="border border-white/15 bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white">
                       {dict.caseStudy.demoDataBadge}
                     </span>
                   ) : null}
@@ -121,7 +121,7 @@ export function CaseStudyClient({
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.55, delay: 0.04 }}
-                    className="inline-flex rounded-full bg-accent px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink"
+                    className="inline-flex rounded-full bg-accent px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#111110]"
                   >
                     {categoryLabel} — {project.year}
                   </motion.p>
@@ -133,7 +133,7 @@ export function CaseStudyClient({
                       delay: 0.08,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="mt-4 text-display-l text-ink"
+                    className="mt-4 text-display-l text-white"
                   >
                     {project.title}
                   </motion.h1>
@@ -145,7 +145,7 @@ export function CaseStudyClient({
                   transition={{ duration: 0.7, delay: 0.14 }}
                   className="lg:col-span-4"
                 >
-                  <p className="text-base leading-relaxed text-ink-secondary">
+                  <p className="text-base leading-relaxed text-white/75">
                     {project.overview}
                   </p>
                 </motion.div>
@@ -156,47 +156,47 @@ export function CaseStudyClient({
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.2 }}
-                className="mt-12 grid grid-cols-2 gap-6 border-y border-border py-6 md:grid-cols-4"
+                className="mt-12 grid grid-cols-2 gap-6 border-y border-white/12 py-6 md:grid-cols-4"
               >
                 <div>
-                  <p className="text-meta text-ink-muted">
+                  <p className="text-meta text-white/50">
                     {dict.caseStudy.clientLabel}
                   </p>
-                  <p className="mt-2 text-sm font-medium text-ink">
+                  <p className="mt-2 text-sm font-medium text-white">
                     {project.client}
                   </p>
                 </div>
                 <div>
-                  <p className="text-meta text-ink-muted">
+                  <p className="text-meta text-white/50">
                     {dict.caseStudy.categoryLabel}
                   </p>
-                  <p className="mt-2 text-sm font-medium text-ink">
+                  <p className="mt-2 text-sm font-medium text-white">
                     {categoryLabel}
                   </p>
                 </div>
                 <div>
-                  <p className="text-meta text-ink-muted">
+                  <p className="text-meta text-white/50">
                     {dict.caseStudy.sectorLabel}
                   </p>
-                  <p className="mt-2 text-sm font-medium text-ink">
+                  <p className="mt-2 text-sm font-medium text-white">
                     {project.sector}
                   </p>
                 </div>
                 <div>
-                  <p className="text-meta text-ink-muted">
+                  <p className="text-meta text-white/50">
                     {dict.caseStudy.yearLabel}
                   </p>
-                  <p className="mt-2 text-sm font-medium text-ink">
+                  <p className="mt-2 text-sm font-medium text-white">
                     {project.year}
                   </p>
                 </div>
               </motion.div>
 
-              {/* Hero Media with Subtle Parallax & Reveal */}
+              {/* Hero Media — Exact 16:9 Uncropped Framing matching 1600x900 Portfolio Standard */}
               <figure className="mt-10 md:mt-14">
                 <SubtleParallax
-                  offset={20}
-                  className="aspect-[16/10] w-full rounded-[28px] lg:aspect-[21/10]"
+                  offset={12}
+                  className="aspect-[16/9] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#141413] shadow-[0_28px_70px_rgba(0,0,0,0.55)]"
                 >
                   <EditorialImage
                     src={project.coverImage}
@@ -207,6 +207,7 @@ export function CaseStudyClient({
                     delay={0.2}
                     sizes="(max-width: 768px) 100vw, 1344px"
                     containerClassName="h-full w-full"
+                    imageClassName="object-contain bg-[#141413]"
                   />
                 </SubtleParallax>
               </figure>
@@ -286,54 +287,57 @@ export function CaseStudyClient({
             </section>
           ) : null}
 
-          {/* 06 — GALLERY */}
+          {/* 06 — GALLERY (WARM STONE BAND WITH BALANCED ZERO-CROP 16:9 CARDS) */}
           <section
             className={
               galleryFrames.length > 0
-                ? "border-t border-border py-14 md:py-20 lg:py-24"
-                : "py-6 md:py-10"
+                ? "theme-stone bg-bg py-16 text-ink md:py-24"
+                : "theme-stone bg-bg py-10 text-ink md:py-14"
             }
           >
             <Container>
               {galleryFrames.length > 0 ? (
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
                   {galleryFrames.map((frame, idx) => {
-                    const spanClass =
-                      frame.layout === "full"
-                        ? "lg:col-span-12"
-                        : frame.layout === "wide"
-                        ? "lg:col-span-7"
-                        : frame.layout === "narrow"
-                        ? "lg:col-span-5"
-                        : "lg:col-span-6";
+                    const isExplicitFull = frame.layout === "full";
+                    const isLastItem = idx === galleryFrames.length - 1;
+                    // Count how many non-full items precede this item since the last full item
+                    let nonFullRun = 0;
+                    for (let i = idx - 1; i >= 0; i--) {
+                      if (galleryFrames[i].layout === "full") break;
+                      nonFullRun++;
+                    }
+                    // Promote lone trailing card (odd position at end of row) to full width so there is NEVER an empty hole!
+                    const isFullRow =
+                      isExplicitFull ||
+                      galleryFrames.length === 1 ||
+                      (isLastItem && nonFullRun % 2 === 0);
 
-                    const aspectClass =
-                      frame.layout === "full"
-                        ? "aspect-[16/9]"
-                        : frame.layout === "narrow"
-                        ? "aspect-[4/5]"
-                        : "aspect-[16/10]";
+                    const spanClass = isFullRow
+                      ? "lg:col-span-12"
+                      : "lg:col-span-6";
 
                     return (
                       <Reveal
                         key={frame.src + idx}
-                        delay={idx * 0.06}
+                        delay={idx * 0.05}
                         className={spanClass}
                       >
-                        <figure>
+                        <figure className="overflow-hidden rounded-[24px] border border-border/80 bg-surface-elevated p-3 shadow-[0_14px_40px_-24px_rgba(17,17,16,0.16)] sm:p-4">
                           <EditorialImage
                             src={frame.src}
                             alt={frame.alt}
                             fill
                             sizes={
-                              frame.layout === "full"
-                                ? "100vw"
-                                : "(max-width: 1024px) 100vw, 55vw"
+                              isFullRow
+                                ? "(max-width: 1024px) 100vw, 1320px"
+                                : "(max-width: 1024px) 100vw, 640px"
                             }
-                            containerClassName={`w-full rounded-[24px] ${aspectClass}`}
+                            containerClassName="aspect-[16/9] w-full overflow-hidden rounded-[18px] bg-[#ECEAE4]"
+                            imageClassName="object-contain"
                           />
                           {frame.caption ? (
-                            <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+                            <figcaption className="mt-3 px-1 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
                               {frame.caption}
                             </figcaption>
                           ) : null}

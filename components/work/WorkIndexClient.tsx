@@ -126,19 +126,19 @@ export function WorkIndexClient({
     <PageShell locale={locale}>
       {({ openInquiry }) => (
         <>
-          {/* Editorial Page Header */}
-          <section className="pt-[116px] pb-14 md:pt-[140px] md:pb-20">
+          {/* Editorial Page Header (Dark Obsidian Band Matching Homepage) */}
+          <section className="bg-[#0A0A09] pt-[116px] pb-14 text-white md:pt-[140px] md:pb-16">
             <Container>
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5"
+                className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-5"
               >
-                <p className="text-meta text-ink-muted">
+                <p className="text-meta text-accent">
                   {isId ? "PORTOFOLIO & STUDI KASUS" : "PORTFOLIO & CASE STUDIES"}
                 </p>
-                <span className="border border-border bg-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary">
+                <span className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white/75">
                   {isId ? "KARYA NYATA WTK" : "REAL CLIENT WORKS"}
                 </span>
               </motion.div>
@@ -153,7 +153,7 @@ export function WorkIndexClient({
                       delay: 0.06,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="text-display-xl text-ink"
+                    className="text-display-xl text-white"
                   >
                     {isId ? "KARYA & STUDI KASUS." : "WORKS & CASE STUDIES."}
                   </motion.h1>
@@ -168,7 +168,7 @@ export function WorkIndexClient({
                   }}
                   className="lg:col-span-5"
                 >
-                  <p className="text-editorial-lead max-w-[44ch] text-ink-secondary">
+                  <p className="text-editorial-lead max-w-[44ch] text-white/75">
                     {isId
                       ? "Karya nyata PT Warna Timur Kreasindo dalam membangun identitas merek, film komersial, laporan keberlanjutan, dan ruang pengalaman bagi korporasi serta institusi."
                       : "Real client engagements across brand architecture, commercial film, sustainability reporting, and experiential spaces—solving strategic communication challenges."}
@@ -177,7 +177,7 @@ export function WorkIndexClient({
               </div>
 
               {/* 4 Strategic Pillar Filter Bar */}
-              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
+              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6">
                 <div
                   role="tablist"
                   aria-label="Filter projects by strategic pillar"
@@ -196,10 +196,10 @@ export function WorkIndexClient({
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActivePillar(tab.id)}
-                        className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors active:scale-[0.98] ${
+                        className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors active:scale-[0.98] ${
                           isActive
-                            ? "text-bg"
-                            : "bg-surface-elevated text-ink-secondary hover:text-ink"
+                            ? "text-[#111110]"
+                            : "border border-white/15 bg-white/[0.05] text-white/75 hover:border-accent/60 hover:text-white"
                         }`}
                       >
                         {isActive ? (
@@ -210,13 +210,13 @@ export function WorkIndexClient({
                               stiffness: 420,
                               damping: 34,
                             }}
-                            className="absolute inset-0 rounded-full bg-ink"
+                            className="absolute inset-0 rounded-full bg-accent"
                           />
                         ) : null}
                         <span className="relative z-10">{tab.label}</span>
                         <span
                           className={`relative z-10 ${
-                            isActive ? "text-bg/75" : "text-ink-muted"
+                            isActive ? "text-[#111110]/75" : "text-white/50"
                           }`}
                         >
                           ({String(count).padStart(2, "0")})
@@ -226,7 +226,7 @@ export function WorkIndexClient({
                   })}
                 </div>
 
-                <p className="text-meta hidden text-ink-muted xl:block">
+                <p className="text-meta hidden text-white/55 xl:block">
                   {dict.workPage.showingPrefix}{" "}
                   {String(filteredProjects.length).padStart(2, "0")}{" "}
                   {dict.workPage.ofLabel}{" "}
@@ -236,8 +236,8 @@ export function WorkIndexClient({
             </Container>
           </section>
 
-          {/* Clean Uniform 3-Column Editorial Project Grid */}
-          <section className="pb-24 md:pb-32 lg:pb-40">
+          {/* Clean Uniform 3-Column Editorial Project Grid (Warm Stone Band Matching Homepage OUR WORK) */}
+          <section className="theme-stone bg-bg pt-16 pb-24 text-ink md:pt-20 md:pb-32 lg:pb-40">
             <Container>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
                 {filteredProjects.map((project, idx) => {
@@ -260,7 +260,7 @@ export function WorkIndexClient({
                         className="group flex h-full flex-col justify-between rounded-[24px] border border-border/80 bg-surface-elevated p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-ink/35 hover:shadow-[0_22px_50px_-28px_rgba(17,17,16,0.22)] focus-visible:outline-none"
                       >
                         <div>
-                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] bg-surface">
+                          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[18px] bg-[#ECEAE4]">
                             <EditorialImage
                               src={project.coverImageUrl}
                               alt={project.coverAlt || project.title}
@@ -269,7 +269,7 @@ export function WorkIndexClient({
                               immediate={idx < 3}
                               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                               containerClassName="h-full w-full"
-                              imageClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                              imageClassName="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                             />
 
                             <div className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/10" />
@@ -291,10 +291,10 @@ export function WorkIndexClient({
 
                           {/* Pillar + Year Row */}
                           <div className="mt-4 flex items-center justify-between border-b border-border/70 px-1 pb-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
-                            <span className="truncate pr-2 text-accent font-semibold">
+                            <span className="inline-flex max-w-[78%] items-center truncate rounded-full bg-[#111110] px-2.5 py-0.5 font-semibold text-[#D9FF45]">
                               {getPillarLabel(project, isId)}
                             </span>
-                            <span className="shrink-0">{project.year}</span>
+                            <span className="shrink-0 font-semibold text-ink-secondary">{project.year}</span>
                           </div>
 
                           {/* Client, Project Name & Services Rendered */}
@@ -302,7 +302,7 @@ export function WorkIndexClient({
                             <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
                               {project.clientName}
                             </p>
-                            <h2 className="mt-1 line-clamp-2 font-[family-name:var(--font-display)] text-lg font-semibold leading-snug tracking-[-0.02em] text-ink transition-colors duration-200 group-hover:text-accent sm:text-xl">
+                            <h2 className="mt-1 line-clamp-2 font-[family-name:var(--font-display)] text-lg font-semibold leading-snug tracking-[-0.02em] text-ink transition-all duration-200 group-hover:underline group-hover:decoration-[#D9FF45] group-hover:decoration-[3px] group-hover:underline-offset-4 sm:text-xl">
                               {project.title}
                             </h2>
                             {servicesPreview ? (

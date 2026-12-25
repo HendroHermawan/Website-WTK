@@ -697,9 +697,8 @@ export function EchoStudioPreviewClient({
   const [heroPlaying, setHeroPlaying] = useState(true);
   const [soundOn, setSoundOn] = useState(false);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
-  const [activeDiscipline, setActiveDiscipline] = useState<number | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("ALL");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [typedPhraseIdx, setTypedPhraseIdx] = useState(0);
   const [typedCharCount, setTypedCharCount] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -1683,8 +1682,8 @@ export function EchoStudioPreviewClient({
           </div>
         </div>
 
-        {/* Full-Bleed Edge-to-Edge Monochrome Coast Band: Philosophy / WTK Medallion / Disciplines */}
-        <div className="relative w-full overflow-hidden bg-[#0E0E0D] py-16 text-white sm:py-24 lg:py-28">
+        {/* Full-Bleed Edge-to-Edge Monochrome Coast Band: Philosophy / WTK Medallion (Desktop) */}
+        <div className="relative w-full overflow-hidden bg-[#0E0E0D] pt-16 pb-44 text-white sm:pt-24 sm:pb-52 lg:py-28">
           {/* Full-Bleed Monochrome Photographer on Coast Backdrop (CMS-synced) */}
           <Image
             src={hp?.studioImageUrl || "/images/wtk/philosophy-photographer-coast.jpg"}
@@ -1694,13 +1693,13 @@ export function EchoStudioPreviewClient({
             className="pointer-events-none object-cover object-[52%_86%]"
           />
 
-          {/* Clean Even Readability Scrim (uniform vertical scrim on mobile with stronger lower contrast over bright ocean surf; gentle wide lateral scrim on desktop) */}
+          {/* Clean Readability Scrim (uniform vertical scrim on mobile; gentle left-focused scrim on desktop so Philosophy text stays crisp while letting the monochrome coast breathe) */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 lg:hidden"
             style={{
               background:
-                "linear-gradient(180deg, rgba(10,10,9,0.74) 0%, rgba(10,10,9,0.44) 40%, rgba(10,10,9,0.68) 72%, rgba(10,10,9,0.88) 100%)",
+                "linear-gradient(180deg, rgba(10,10,9,0.74) 0%, rgba(10,10,9,0.44) 50%, rgba(10,10,9,0.58) 100%)",
             }}
           />
           <div
@@ -1708,90 +1707,168 @@ export function EchoStudioPreviewClient({
             className="pointer-events-none absolute inset-0 hidden lg:block"
             style={{
               background:
-                "linear-gradient(90deg, rgba(10,10,9,0.82) 0%, rgba(10,10,9,0.56) 28%, rgba(10,10,9,0.32) 44%, rgba(10,10,9,0.32) 56%, rgba(10,10,9,0.58) 72%, rgba(10,10,9,0.86) 100%), linear-gradient(180deg, rgba(10,10,9,0.42) 0%, rgba(10,10,9,0.16) 52%, rgba(10,10,9,0.48) 100%)",
+                "linear-gradient(90deg, rgba(10,10,9,0.84) 0%, rgba(10,10,9,0.62) 38%, rgba(10,10,9,0.28) 65%, rgba(10,10,9,0.22) 100%), linear-gradient(180deg, rgba(10,10,9,0.40) 0%, rgba(10,10,9,0.14) 55%, rgba(10,10,9,0.42) 100%)",
             }}
           />
 
-          <div className="relative z-10 mx-auto grid max-w-[1380px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div className="relative z-10 mx-auto grid max-w-[1380px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             {/* Left: Borderless Editorial Philosophy */}
-            <div className="lg:col-span-4">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9FF45]">
-                {isId ? "FILOSOFI" : "PHILOSOPHY"}
-              </p>
-              <p className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold leading-snug tracking-[-0.015em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-2xl">
+            <div className="lg:col-span-6">
+              <p className="max-w-xl font-[family-name:var(--font-display)] text-2xl font-bold leading-snug tracking-[-0.015em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-3xl">
                 {isId
                   ? "Bukan sekadar vendor teknis — kami adalah mitra kreatif yang menyatukan strategi, estetika, dan eksekusi lapangan."
                   : "More than a production vendor — we unite creative strategy, visual craft, and reliable execution from concept to final delivery."}
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)] sm:text-base">
                 {isId
                   ? "Dari identitas merek hingga pameran berskala nasional, setiap karya dirancang agar relevan secara bisnis, kuat secara visual, dan siap dieksekusi nyata."
                   : "From corporate brand systems to national exhibitions, every project is engineered for commercial clarity, visual longevity, and real-world impact."}
               </p>
             </div>
 
-            {/* Center: Interactive Smoked-Glass WTK Logogram Medallion (framed over the rising sun!) */}
-            <div className="flex justify-center lg:col-span-4">
+            {/* Right: Interactive Smoked-Glass WTK Logogram Medallion (desktop only so mobile keeps the coastal photographer unobstructed) */}
+            <div className="hidden lg:col-span-6 lg:flex lg:justify-center">
               <WtkInteractiveFigureMedallion />
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Right: Borderless Editorial Interactive Disciplines List */}
-            <div className="lg:col-span-4">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9FF45]">
-                {isId ? "DISIPLIN UTAMA" : "DISCIPLINES"}
-              </p>
-              <div className="mt-4 divide-y divide-white/18 border-y border-white/18">
-                {publishedServices.map((srv, idx) => {
-                  const isActive = activeDiscipline === idx;
-                  const idSrv = SERVICE_LOCALE_ID[idx];
-                  const displayTitle = isId && idSrv ? idSrv.title : srv.title;
-                  const displaySummary =
-                    isId && idSrv ? idSrv.summary : srv.summary;
-                  return (
-                    <button
-                      key={srv.id}
-                      type="button"
-                      onClick={() => setActiveDiscipline(isActive ? null : idx)}
-                      className="group flex w-full flex-col py-3.5 text-left transition-colors"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <span
-                          className={`font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-[0.02em] drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)] transition-colors sm:text-base ${
-                            isActive
-                              ? "text-[#D9FF45]"
-                              : "text-white group-hover:text-[#D9FF45]"
-                          }`}
-                        >
-                          {srv.indexCode} · {displayTitle}
-                        </span>
-                        <ArrowUpRight
-                          className={`h-4 w-4 shrink-0 transition-transform ${
-                            isActive
-                              ? "translate-x-0.5 -translate-y-0.5 text-[#D9FF45]"
-                              : "text-white/65 group-hover:text-[#D9FF45]"
-                          }`}
+      {/* =========================================================
+          02 / CAPABILITIES — DARK OBSIDIAN KINETIC BAND
+         ========================================================= */}
+      <section
+        id="capabilities"
+        className="scroll-mt-24 border-t border-white/10 bg-[#0A0A09] py-24 text-white sm:py-32"
+      >
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+          <div className="flex items-center justify-between border-b border-white/12 pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
+            <span>
+              <strong style={{ color: ACCENT }}>02</strong> /{" "}
+              {isId ? "KAPABILITAS" : "CAPABILITIES"}
+            </span>
+            <span>{isId ? "EMPAT PILAR TERPADU" : "CORE DISCIPLINES"}</span>
+          </div>
+
+          {/* 3-Line Kinetic Statement (Echo Signature) */}
+          <div ref={kineticRef} className="space-y-3 py-16 sm:py-24">
+            {(isId
+              ? [
+                  "GAGASAN BERUBAH MENJADI BENTUK.",
+                  "BENTUK BERKEMBANG MENJADI CERITA.",
+                  "CERITA MENCIPTAKAN DAMPAK NYATA.",
+                ]
+              : [
+                  "CONCEPT TRANSFORMS INTO FORM.",
+                  "FORM EVOLVES INTO STORY.",
+                  "STORY CREATES MEANINGFUL IMPACT.",
+                ]
+            ).map((line, i) => (
+              <KineticLine
+                key={line}
+                text={line}
+                index={i}
+                progress={kineticProgress}
+              />
+            ))}
+          </div>
+
+          {/* 4 Sticky Stacking Capabilities Cards (Echo Studio Deck) */}
+          <div className="relative mt-6 space-y-8 border-t border-white/12 pt-14 pb-10">
+            {publishedServices.map((srv, idx) => {
+              const IconComp = [Layers, Camera, Globe, Boxes][idx % 4];
+              const idSrv = SERVICE_LOCALE_ID[idx];
+              const cardSublabel =
+                isId && idSrv
+                  ? idSrv.sublabel
+                  : SERVICE_SUBLABELS_EN[idx % 4];
+              const cardTitle = isId && idSrv ? idSrv.title : srv.title;
+              const cardSummary = isId && idSrv ? idSrv.summary : srv.summary;
+              const cardDeliverables =
+                isId && idSrv
+                  ? idSrv.deliverables
+                  : srv.deliverables.slice(0, 5);
+
+              const stickyTop = 92 + idx * 28;
+              const totalStr = String(publishedServices.length).padStart(2, "0");
+              const numStr = String(idx + 1).padStart(2, "0");
+
+              return (
+                <motion.div
+                  key={srv.id}
+                  initial={{ opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ top: `${stickyTop}px`, zIndex: 10 + idx }}
+                  className="group sticky relative overflow-hidden rounded-[28px] border border-white/12 bg-[#111115] p-7 shadow-[0_-20px_55px_rgba(0,0,0,0.65)] transition-all duration-300 hover:border-[#D9FF45]/60 hover:shadow-[0_-20px_55px_rgba(0,0,0,0.65),0_0_32px_rgba(217,255,69,0.12)] sm:p-10 lg:p-12"
+                >
+                  {/* Giant Subtle Background Watermark Number */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute top-4 right-8 font-[family-name:var(--font-display)] text-[6.5rem] font-bold leading-none tracking-[-0.05em] text-white/[0.04] sm:text-[9.5rem]"
+                  >
+                    {numStr}
+                  </span>
+
+                  <div className="relative z-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
+                    {/* Left Column: Index + Dark Icon Tile */}
+                    <div className="flex items-center gap-6 md:col-span-3 md:flex-col md:items-start md:gap-5">
+                      <span
+                        style={{ color: ACCENT }}
+                        className="font-mono text-xs font-semibold tracking-[0.18em]"
+                      >
+                        {numStr} / {totalStr}
+                      </span>
+                      <div className="flex h-20 w-20 items-center justify-center rounded-[22px] border border-white/10 bg-[#191920] shadow-inner transition-transform duration-300 group-hover:scale-105 sm:h-24 sm:w-24">
+                        <IconComp
+                          style={{ color: ACCENT }}
+                          className="h-9 w-9 sm:h-10 sm:w-10"
+                          strokeWidth={1.7}
                         />
                       </div>
-                      <AnimatePresence initial={false}>
-                        {isActive ? (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.22 }}
-                            className="overflow-hidden"
+                    </div>
+
+                    {/* Right Column: Subtitle, Big Title, Description, Deliverable Pills */}
+                    <div className="md:col-span-9">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
+                            {cardSublabel}
+                          </p>
+                          <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold uppercase leading-[1.08] tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.6rem]">
+                            {cardTitle}
+                          </h3>
+                        </div>
+
+                        <Link
+                          href={`/${lang}/services`}
+                          aria-label={cardTitle}
+                          className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/75 transition-all group-hover:border-[#D9FF45] group-hover:bg-[#D9FF45] group-hover:text-[#111110]"
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+
+                      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
+                        {cardSummary}
+                      </p>
+
+                      <div className="mt-7 flex flex-wrap gap-2.5">
+                        {cardDeliverables.map((del) => (
+                          <span
+                            key={del}
+                            className="rounded-full border border-white/12 bg-[#1A1A22] px-4 py-1.5 font-mono text-[11px] tracking-[0.03em] text-white/80 transition-colors group-hover:border-white/20"
                           >
-                            <p className="mt-2.5 rounded-xl border border-white/12 bg-black/55 px-3.5 py-2.5 text-xs leading-relaxed text-white/92 backdrop-blur-sm sm:text-[13px]">
-                              {displaySummary}
-                            </p>
-                          </motion.div>
-                        ) : null}
-                      </AnimatePresence>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                            {del}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1853,7 +1930,7 @@ export function EchoStudioPreviewClient({
               >
                 <Link
                   href={`/${lang}/work/${project.slug}`}
-                  className="relative block aspect-[16/11] overflow-hidden rounded-[26px] border border-black/8 bg-[#E6E4DD] shadow-[0_12px_36px_rgba(0,0,0,0.06)]"
+                  className="relative block aspect-[16/9] overflow-hidden rounded-[26px] border border-black/8 bg-[#E6E4DD] shadow-[0_12px_36px_rgba(0,0,0,0.06)]"
                 >
                   <Image
                     src={project.coverImageUrl}
@@ -1945,148 +2022,9 @@ export function EchoStudioPreviewClient({
       </section>
 
       {/* =========================================================
-          02 / CAPABILITIES — DARK OBSIDIAN KINETIC BAND
-         ========================================================= */}
-      <section
-        id="capabilities"
-        className="scroll-mt-24 bg-[#0A0A09] py-24 text-white sm:py-32"
-      >
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-          <div className="flex items-center justify-between border-b border-white/12 pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
-            <span>
-              <strong style={{ color: ACCENT }}>02</strong> /{" "}
-              {isId ? "KAPABILITAS" : "CAPABILITIES"}
-            </span>
-            <span>{isId ? "EMPAT PILAR TERPADU" : "CORE DISCIPLINES"}</span>
-          </div>
-
-          {/* 3-Line Kinetic Statement (Echo Signature) */}
-          <div ref={kineticRef} className="space-y-3 py-16 sm:py-24">
-            {(isId
-              ? [
-                  "GAGASAN BERUBAH MENJADI BENTUK.",
-                  "BENTUK BERKEMBANG MENJADI CERITA.",
-                  "CERITA MENCIPTAKAN DAMPAK NYATA.",
-                ]
-              : [
-                  "CONCEPT TRANSFORMS INTO FORM.",
-                  "FORM EVOLVES INTO STORY.",
-                  "STORY CREATES MEANINGFUL IMPACT.",
-                ]
-            ).map((line, i) => (
-              <KineticLine
-                key={line}
-                text={line}
-                index={i}
-                progress={kineticProgress}
-              />
-            ))}
-          </div>
-
-          {/* 4 Sticky Stacking Capabilities Cards (Echo Studio Deck) */}
-          <div className="relative mt-6 space-y-8 border-t border-white/12 pt-14 pb-10">
-            {publishedServices.map((srv, idx) => {
-              const IconComp = [Layers, Camera, Globe, Boxes][idx % 4];
-              const idSrv = SERVICE_LOCALE_ID[idx];
-              const cardSublabel =
-                isId && idSrv
-                  ? idSrv.sublabel
-                  : SERVICE_SUBLABELS_EN[idx % 4];
-              const cardTitle = isId && idSrv ? idSrv.title : srv.title;
-              const cardSummary = isId && idSrv ? idSrv.summary : srv.summary;
-              const cardDeliverables =
-                isId && idSrv
-                  ? idSrv.deliverables
-                  : srv.deliverables.slice(0, 5);
-
-              const stickyTop = 92 + idx * 28;
-              const totalStr = String(publishedServices.length).padStart(2, "0");
-              const numStr = String(idx + 1).padStart(2, "0");
-
-              return (
-                <motion.div
-                  key={srv.id}
-                  initial={{ opacity: 0, y: 32 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ top: `${stickyTop}px`, zIndex: 10 + idx }}
-                  className="group sticky relative overflow-hidden rounded-[28px] border border-white/12 bg-[#111115] p-7 shadow-[0_-20px_55px_rgba(0,0,0,0.65)] transition-all duration-300 hover:border-[#D9FF45]/60 hover:shadow-[0_-20px_55px_rgba(0,0,0,0.65),0_0_32px_rgba(217,255,69,0.12)] sm:p-10 lg:p-12"
-                >
-                  {/* Giant Subtle Background Watermark Number */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none select-none absolute top-4 right-8 font-[family-name:var(--font-display)] text-[6.5rem] font-bold leading-none tracking-[-0.05em] text-white/[0.04] sm:text-[9.5rem]"
-                  >
-                    {numStr}
-                  </span>
-
-                  <div className="relative z-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
-                    {/* Left Column: Red Index + Dark Icon Tile */}
-                    <div className="flex items-center gap-6 md:col-span-3 md:flex-col md:items-start md:gap-5">
-                      <span
-                        style={{ color: ACCENT }}
-                        className="font-mono text-xs font-semibold tracking-[0.18em]"
-                      >
-                        {numStr} / {totalStr}
-                      </span>
-                      <div className="flex h-20 w-20 items-center justify-center rounded-[22px] border border-white/10 bg-[#191920] shadow-inner transition-transform duration-300 group-hover:scale-105 sm:h-24 sm:w-24">
-                        <IconComp
-                          style={{ color: ACCENT }}
-                          className="h-9 w-9 sm:h-10 sm:w-10"
-                          strokeWidth={1.7}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Right Column: Subtitle, Big Title, Description, Deliverable Pills */}
-                    <div className="md:col-span-9">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
-                            {cardSublabel}
-                          </p>
-                          <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold uppercase leading-[1.08] tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.6rem]">
-                            {cardTitle}
-                          </h3>
-                        </div>
-
-                        <Link
-                          href={`/${lang}/services`}
-                          aria-label={cardTitle}
-                          className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/75 transition-all group-hover:border-[#D9FF45] group-hover:bg-[#D9FF45] group-hover:text-[#111110]"
-                        >
-                          <ArrowUpRight className="h-4 w-4" />
-                        </Link>
-                      </div>
-
-                      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-                        {cardSummary}
-                      </p>
-
-                      <div className="mt-7 flex flex-wrap gap-2.5">
-                        {cardDeliverables.map((del) => (
-                          <span
-                            key={del}
-                            className="rounded-full border border-white/12 bg-[#1A1A22] px-4 py-1.5 font-mono text-[11px] tracking-[0.03em] text-white/80 transition-colors group-hover:border-white/20"
-                          >
-                            {del}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
           03 / COLLABORATION MODES (LIGHT STONE BAND)
          ========================================================= */}
-      <section className="bg-[#F3F2EE] py-20 text-[#111110] sm:py-28">
+      <section className="border-t border-black/10 bg-[#F3F2EE] py-20 text-[#111110] sm:py-28">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-black/12 pb-8">
             <div>
@@ -2325,14 +2263,14 @@ export function EchoStudioPreviewClient({
       </section>
 
       {/* =========================================================
-          LEADERSHIP — FOUNDER-LED PRACTICE (DARK OBSIDIAN)
+          LEADERSHIP — EDITORIAL FOUNDER SPREAD (DARK OBSIDIAN)
          ========================================================= */}
-      <section className="border-t border-white/10 bg-[#0A0A09] py-20 text-white sm:py-28">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Left: Tight Editorial 4:5 Portrait of Hendro Hermawan with Ideal Headroom */}
-            <div className="lg:col-span-5">
-              <div className="group relative mx-auto max-w-[400px] overflow-hidden rounded-[28px] border border-white/12 bg-[#111418] shadow-[0_28px_70px_rgba(0,0,0,0.65)] lg:mx-0">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#0A0A09] py-20 text-white sm:py-28">
+        <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left: Compact Clean Editorial Portrait matching Body Copy Height */}
+            <div className="lg:col-span-4">
+              <div className="group relative mx-auto max-w-[310px] overflow-hidden rounded-[22px] bg-[#111418] lg:mx-0">
                 <div className="relative aspect-[4/5] w-full overflow-hidden">
                   <Image
                     src={
@@ -2341,84 +2279,54 @@ export function EchoStudioPreviewClient({
                     }
                     alt={`${hp?.founderName || "Hendro Hermawan"} — ${hp?.founderRole || "Founder & Creative Director"}, PT Warna Timur Kreasindo`}
                     fill
-                    sizes="(max-width: 1024px) 90vw, 400px"
+                    sizes="(max-width: 1024px) 80vw, 310px"
                     className="object-cover object-[50%_26%] scale-[1.16] transition-transform duration-700 ease-out group-hover:scale-[1.20]"
                   />
-                  {/* Subtle bottom vignette blending seamlessly into dark obsidian */}
+                  {/* Subtle bottom vignette blending cleanly into dark obsidian */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A09]/85 via-transparent to-transparent"
                   />
                 </div>
-                <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="font-[family-name:var(--font-display)] text-lg font-bold tracking-[-0.01em] text-white">
-                      {hp?.founderName || "Hendro Hermawan"}
-                    </p>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9FF45]">
-                      {hp?.founderRole || "Founder & Creative Director"}
-                    </p>
-                  </div>
-                  <span className="rounded-full border border-white/20 bg-black/55 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white/80">
-                    WTK
-                  </span>
+                <div className="absolute inset-x-5 bottom-5">
+                  <p className="font-[family-name:var(--font-display)] text-lg font-bold tracking-[-0.015em] text-white">
+                    {hp?.founderName || "Hendro Hermawan"}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9FF45]">
+                    {hp?.founderRole || "Founder & Creative Director"}
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Right: Founder Bio & Principal-Led Credentials */}
-            <div className="lg:col-span-7">
-              <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-5xl">
-                {isId ? "Hai," : "Hi,"}
-              </h2>
+            {/* Right: Magazine-Grade 2-Column Bio Spread */}
+            <div className="lg:col-span-8">
+              <div className="flex items-center gap-4">
+                <span
+                  aria-hidden="true"
+                  className="h-10 w-1 rounded-full bg-[#D9FF45] sm:h-14"
+                />
+                <h2 className="font-[family-name:var(--font-display)] text-5xl font-bold leading-none tracking-[-0.03em] text-white sm:text-7xl">
+                  {isId ? "Hai," : "Hi,"}
+                </h2>
+              </div>
 
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-                {isId
-                  ? hp?.founderBio1Id ||
-                    "Nama saya Hendro Hermawan, seorang pekerja kreatif yang visioner dengan pengalaman lebih dari dua dekade dalam mengubah ide menjadi cerita visual yang memikat. Saya unggul dalam identitas merek, fotografi, serta media cetak dan digital, sekaligus secara konsisten mendorong batas-batas kreativitas."
-                  : hp?.founderBio1En ||
-                    "My name is Hendro Hermawan, a visionary creative practitioner with over two decades of experience transforming ideas into compelling visual stories. I specialize in brand identity, photography, print, and digital media, while consistently pushing creative boundaries."}
-              </p>
+              <div className="mt-9 grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-9">
+                <p className="text-base leading-[1.78] text-white/85">
+                  {isId
+                    ? hp?.founderBio1Id ||
+                      "Nama saya Hendro Hermawan, seorang pekerja kreatif yang visioner dengan pengalaman lebih dari dua dekade dalam mengubah ide menjadi cerita visual yang memikat. Saya unggul dalam identitas merek, fotografi, serta media cetak dan digital, sekaligus secara konsisten mendorong batas-batas kreativitas."
+                    : hp?.founderBio1En ||
+                      "My name is Hendro Hermawan, a visionary creative practitioner with over two decades of experience transforming ideas into compelling visual stories. I specialize in brand identity, photography, print, and digital media, while consistently pushing creative boundaries."}
+                </p>
 
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-                {isId
-                  ? hp?.founderBio2Id ||
-                    "Dengan latar belakang keahlian di bidang arsitektur dan fotografi, saya memadukan kepekaan artistik, keahlian teknis, dan tren desain kontemporer untuk menghadirkan solusi inovatif yang berdampak tinggi, menginspirasi, serta meninggalkan kesan mendalam."
-                  : hp?.founderBio2En ||
-                    "Grounded in architecture and photography, I unite artistic sensibility, technical precision, and contemporary design craft to deliver high-impact, innovative solutions that inspire and leave a lasting impression."}
-              </p>
-
-              <div className="mt-8 grid grid-cols-1 gap-4 border-t border-white/12 pt-7 sm:grid-cols-3">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9FF45]">
-                    {isId ? "01 · KENDALI LANGSUNG" : "01 · DIRECT LEADERSHIP"}
-                  </p>
-                  <p className="mt-1.5 text-sm font-medium text-white/90">
-                    {isId
-                      ? "Arahan kreatif & kualitas dijaga langsung oleh Founder."
-                      : "Strategy and creative direction led hands-on by the Founder."}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9FF45]">
-                    {isId ? "02 · JEJARING SPESIALIS" : "02 · CURATED NETWORK"}
-                  </p>
-                  <p className="mt-1.5 text-sm font-medium text-white/90">
-                    {isId
-                      ? "Kolaborasi talenta senior lintas film, editorial & ruang."
-                      : "Senior specialists across film, ESG editorial & spatial craft."}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9FF45]">
-                    {isId ? "03 · SKALA NASIONAL" : "03 · NATIONWIDE REACH"}
-                  </p>
-                  <p className="mt-1.5 text-sm font-medium text-white/90">
-                    {isId
-                      ? "Dipercaya 36+ korporasi, BUMN & institusi Indonesia."
-                      : "Trusted by 36+ leading corporations & national institutions."}
-                  </p>
-                </div>
+                <p className="text-base leading-[1.78] text-white/85">
+                  {isId
+                    ? hp?.founderBio2Id ||
+                      "Dengan latar belakang keahlian di bidang arsitektur dan fotografi, saya memadukan kepekaan artistik, keahlian teknis, dan tren desain kontemporer untuk menghadirkan solusi inovatif yang berdampak tinggi, menginspirasi, serta meninggalkan kesan mendalam."
+                    : hp?.founderBio2En ||
+                      "Grounded in architecture and photography, I unite artistic sensibility, technical precision, and contemporary design craft to deliver high-impact, innovative solutions that inspire and leave a lasting impression."}
+                </p>
               </div>
             </div>
           </div>
@@ -2464,16 +2372,6 @@ export function EchoStudioPreviewClient({
               >
                 {store.settings.email}
               </a>
-
-              <div className="mt-8 space-y-1.5 text-sm text-white/60">
-                <p>{store.settings.phone}</p>
-                <p className="max-w-md">{store.settings.address}</p>
-                <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/45">
-                  {isId
-                    ? "Senin — Jumat, 09:00 — 17:00 WIB"
-                    : store.settings.operatingHours}
-                </p>
-              </div>
             </div>
 
             {/* Right Split: Echo-Style Minimal Underline Form */}
@@ -2615,69 +2513,71 @@ export function EchoStudioPreviewClient({
             </div>
           </div>
 
-          {/* Bottom Bar: Hybrid Page Links + Socials + Live WIB Clock */}
-          <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
-            <div className="flex flex-wrap items-center gap-6">
-              <Link
-                href={`/${lang}/studio`}
-                className="transition-colors hover:text-[#D9FF45]"
-              >
-                {isId ? "TENTANG" : "ABOUT"}
-              </Link>
-              <Link
-                href={`/${lang}/services`}
-                className="transition-colors hover:text-[#D9FF45]"
-              >
-                {isId ? "LAYANAN" : "SERVICES"}
-              </Link>
-              <Link
-                href={`/${lang}/work`}
-                className="transition-colors hover:text-[#D9FF45]"
-              >
-                {isId ? "KARYA" : "WORKS"}
-              </Link>
-              <Link
-                href={`/${lang}/contact`}
-                className="transition-colors hover:text-[#D9FF45]"
-              >
-                {isId ? "KONTAK" : "CONTACT"}
-              </Link>
-              <a
-                href="https://www.instagram.com/warnatimur/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-white"
-              >
-                INSTAGRAM
-              </a>
-              <a
-                href="https://wa.me/6281384333404"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-white"
-              >
-                WHATSAPP
-              </a>
+          {/* Bottom Bar + Massive Wordmark (wrapped together so BackToTop stops cleanly above LOCAL TIME & WARNA / TIMUR) */}
+          <div id="wtk-footer-wordmark" className="mt-20">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
+              <div className="flex flex-wrap items-center gap-6">
+                <Link
+                  href={`/${lang}/studio`}
+                  className="transition-colors hover:text-[#D9FF45]"
+                >
+                  {isId ? "TENTANG" : "ABOUT"}
+                </Link>
+                <Link
+                  href={`/${lang}/services`}
+                  className="transition-colors hover:text-[#D9FF45]"
+                >
+                  {isId ? "LAYANAN" : "SERVICES"}
+                </Link>
+                <Link
+                  href={`/${lang}/work`}
+                  className="transition-colors hover:text-[#D9FF45]"
+                >
+                  {isId ? "KARYA" : "WORKS"}
+                </Link>
+                <Link
+                  href={`/${lang}/contact`}
+                  className="transition-colors hover:text-[#D9FF45]"
+                >
+                  {isId ? "KONTAK" : "CONTACT"}
+                </Link>
+                <a
+                  href="https://www.instagram.com/warnatimur/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  INSTAGRAM
+                </a>
+                <a
+                  href="https://wa.me/6281384333404"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  WHATSAPP
+                </a>
+              </div>
+              <span>
+                {isId ? "WAKTU LOKAL" : "LOCAL TIME"} / {studioTime}
+              </span>
             </div>
-            <span>
-              {isId ? "WAKTU LOKAL" : "LOCAL TIME"} / {studioTime}
-            </span>
-          </div>
 
-          {/* Massive Edge-to-Edge Footer Wordmark (Echo Signature) */}
-          <div id="wtk-footer-wordmark" className="mt-10 overflow-hidden">
-            <p className="select-none text-center font-[family-name:var(--font-display)] text-[clamp(3rem,12.2vw,11rem)] font-bold uppercase leading-[0.86] tracking-[-0.04em] text-white">
-              WARNA{" "}
-              <span
-                style={{
-                  color: ACCENT,
-                  textShadow: "0 0 42px rgba(217, 255, 69, 0.55)",
-                }}
-              >
-                /
-              </span>{" "}
-              TIMUR
-            </p>
+            {/* Massive Edge-to-Edge Footer Wordmark (Echo Signature) */}
+            <div className="mt-10 overflow-hidden">
+              <p className="select-none text-center font-[family-name:var(--font-display)] text-[clamp(3rem,12.2vw,11rem)] font-bold uppercase leading-[0.86] tracking-[-0.04em] text-white">
+                WARNA{" "}
+                <span
+                  style={{
+                    color: ACCENT,
+                    textShadow: "0 0 42px rgba(217, 255, 69, 0.55)",
+                  }}
+                >
+                  /
+                </span>{" "}
+                TIMUR
+              </p>
+            </div>
           </div>
         </div>
       </footer>

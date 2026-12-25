@@ -54,7 +54,7 @@ export const SITE_INFO = {
   tagline: "Strategic Creative Agency",
   email: "hello@[placeholder-wtk-domain].com",
   phone: "+62 [Placeholder Phone]",
-  location: "[Placeholder Studio Address], Indonesia",
+  location: "Bogor - Indonesia",
   operatingHours: "Mon — Fri, 09:00 — 18:00 WIB",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/warnatimur/" },

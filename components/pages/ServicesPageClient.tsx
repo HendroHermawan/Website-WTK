@@ -48,49 +48,53 @@ export function ServicesPageClient() {
     <PageShell locale={locale}>
       {({ openInquiry }) => (
         <>
-          {/* 01 — INTEGRATED CREATIVE & PRODUCTION PARTNER HEADER */}
-          <section className="pt-[118px] pb-20 md:pt-[142px] md:pb-28">
+          {/* 01 — DARK OBSIDIAN HEADER BAND (MATCHES HOMEPAGE) */}
+          <section className="bg-[#0A0A09] pt-[118px] pb-16 text-white md:pt-[142px] md:pb-24">
             <Container>
               <Reveal>
-                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-4 py-1.5">
-                  <span className="h-2 w-2 rounded-full bg-accent ring-1 ring-ink/25" />
-                  <span className="text-meta text-ink-secondary">
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5">
+                  <span className="h-2 w-2 rounded-full bg-accent" />
+                  <span className="text-meta text-white/80">
                     {isId
                       ? "MITRA KREATIF & PRODUKSI TERINTEGRASI"
                       : "INTEGRATED CREATIVE & PRODUCTION PARTNER"}
                   </span>
                 </div>
 
-                <h1 className="text-display-xl mt-7 max-w-[16ch] text-ink">
+                <h1 className="text-display-xl mt-7 max-w-[16ch] text-white">
                   {isId
                     ? "IDE KREATIF. PENGALAMAN BERMAKNA."
                     : "CREATIVE IDEAS. MEANINGFUL EXPERIENCES."}
                 </h1>
 
                 <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12">
-                  <p className="text-editorial-lead text-ink lg:col-span-7">
+                  <p className="text-editorial-lead text-white lg:col-span-7">
                     {isId
                       ? "Warna Timur Kreasindo adalah mitra produksi kreatif yang berfokus pada komunikasi visual, produksi audiovisual, dan pengalaman merek."
                       : "Warna Timur Kreasindo is a creative production partner specializing in visual communication, audiovisual production, and brand experiences."}
                   </p>
-                  <p className="text-sm leading-relaxed text-ink-secondary sm:text-base lg:col-span-5">
+                  <p className="text-sm leading-relaxed text-white/75 sm:text-base lg:col-span-5">
                     {isId
                       ? "Kami memadukan kreativitas, teknologi, dan pemikiran strategis untuk mengubah gagasan menjadi cerita visual berdampak dan pengalaman bermakna—dari konsep hingga eksekusi akhir."
                       : "We combine creativity, technology, and strategic thinking to transform ideas into impactful visual stories and meaningful experiences. From concept development to final execution, we bring ideas to life."}
                   </p>
                 </div>
 
-                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-accent">
                   {isId
                     ? "Strategi Kreatif · Produksi Visual · Komunikasi Digital · Pengalaman Merek"
                     : "Creative Strategy · Visual Production · Digital Communication · Brand Experiences"}
                 </p>
               </Reveal>
+            </Container>
+          </section>
 
-              {/* 02 — 4-PILLAR INTERACTIVE FILTER BAR */}
+          {/* 02 & 03 — 4-PILLAR INTERACTIVE FILTER & CAPABILITIES GRID (WARM STONE BAND) */}
+          <section className="theme-stone bg-bg py-16 text-ink md:py-24">
+            <Container>
               <div
                 id="portfolio"
-                className="scroll-mt-24 mt-12 border-y border-border py-5"
+                className="scroll-mt-24 border-b border-border pb-6"
               >
                 <div
                   role="tablist"
@@ -102,7 +106,7 @@ export function ServicesPageClient() {
                     role="tab"
                     aria-selected={activePillar === "all"}
                     onClick={() => setActivePillar("all")}
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors active:scale-[0.98] ${
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-left font-mono text-[11px] uppercase tracking-[0.08em] transition-colors active:scale-[0.98] ${
                       activePillar === "all"
                         ? "bg-ink text-bg"
                         : "border border-border bg-surface-elevated text-ink-secondary hover:border-ink hover:text-ink"
@@ -130,7 +134,7 @@ export function ServicesPageClient() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActivePillar(pillar.id)}
-                        className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors active:scale-[0.98] ${
+                        className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-left font-mono text-[11px] uppercase tracking-[0.08em] transition-colors active:scale-[0.98] ${
                           isActive
                             ? "bg-ink text-bg"
                             : "border border-border bg-surface-elevated text-ink-secondary hover:border-ink hover:text-ink"
@@ -276,7 +280,7 @@ export function ServicesPageClient() {
                           </div>
                           <Link
                             href={`/${locale}/work`}
-                            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary transition-colors hover:text-accent"
+                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary transition-colors hover:bg-[#111110] hover:text-[#D9FF45]"
                           >
                             <span>
                               {isId ? "Lihat Semua Karya" : "View All Work"}
@@ -296,7 +300,7 @@ export function ServicesPageClient() {
                                 className="group flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-border/80 bg-surface-elevated p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-ink/40 hover:shadow-[0_20px_50px_-28px_rgba(17,17,16,0.22)]"
                               >
                                 <div>
-                                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-surface">
+                                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] bg-surface">
                                     <Image
                                       src={project.coverImageUrl}
                                       alt={project.coverAlt || project.title}
@@ -315,8 +319,10 @@ export function ServicesPageClient() {
                                     <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
                                       {project.clientName} · {project.sector}
                                     </p>
-                                    <h4 className="mt-1 font-[family-name:var(--font-display)] text-base font-semibold leading-snug tracking-[-0.015em] text-ink transition-colors group-hover:text-accent sm:text-lg">
-                                      {project.title}
+                                    <h4 className="mt-1 font-[family-name:var(--font-display)] text-base font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-lg">
+                                      <span className="inline box-decoration-clone rounded-md px-1.5 py-0.5 -mx-1.5 transition-colors duration-200 group-hover:bg-[#111110] group-hover:text-[#D9FF45]">
+                                        {project.title}
+                                      </span>
                                     </h4>
                                     <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
                                       {project.summary}
@@ -383,8 +389,10 @@ export function ServicesPageClient() {
                               <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
                                 {pillar.title}
                               </p>
-                              <h2 className="mt-1 font-[family-name:var(--font-display)] text-lg font-semibold leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
-                                {service.title}
+                              <h2 className="mt-1 font-[family-name:var(--font-display)] text-lg font-semibold leading-snug tracking-[-0.02em] text-ink">
+                                <span className="inline box-decoration-clone rounded-md px-1.5 py-0.5 -mx-1.5 transition-colors duration-200 group-hover:bg-[#111110] group-hover:text-[#D9FF45]">
+                                  {service.title}
+                                </span>
                               </h2>
                               <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
                                 {service.summary}
@@ -418,8 +426,8 @@ export function ServicesPageClient() {
           {/* 04 — CREATIVE PROCESS */}
           <CreativeApproachSection locale={locale} />
 
-          {/* 05 — COMMERCIAL CLOSING CTA */}
-          <section className="py-20 md:py-28">
+          {/* 05 — COMMERCIAL CLOSING CTA (WARM STONE BAND FRAMING DARK CARD) */}
+          <section className="theme-stone bg-bg py-20 text-ink md:py-28">
             <Container>
               <Reveal>
                 <div className="relative overflow-hidden rounded-[34px] border border-dark-border bg-dark-bg px-6 py-14 text-dark-ink sm:px-12 md:py-20 lg:px-16">

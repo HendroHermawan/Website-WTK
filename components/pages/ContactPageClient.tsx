@@ -114,18 +114,10 @@ export function ContactPageClient() {
                     </div>
                     <div>
                       <p className="font-mono text-[10px] uppercase text-ink-muted">
-                        {isId ? "Alamat Agensi" : "Agency Address"}
+                        {isId ? "Lokasi" : "Location"}
                       </p>
                       <p className="mt-1 leading-relaxed text-ink">
                         {cmsSettings.address}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="font-mono text-[10px] uppercase text-ink-muted">
-                        {isId ? "Jam Operasional" : "Operating Hours"}
-                      </p>
-                      <p className="mt-1 text-ink">
-                        {cmsSettings.operatingHours}
                       </p>
                     </div>
                   </div>
