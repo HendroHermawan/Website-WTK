@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   motion,
   useScroll,
@@ -36,7 +37,7 @@ import { ClientLogoMarquee } from "@/components/ui/ClientLogoMarquee";
 
 type Lang = "id" | "en";
 
-const ACCENT = "#D9381E"; // Timur Vermilion — inspired by WTK emblem & sunrise identity
+const ACCENT = "#D9FF45"; // WTK Signature Electric Yellow — unified with Design 1
 
 const SERVICE_LOCALE_ID = [
   {
@@ -218,10 +219,31 @@ function WtkInteractiveFigureMedallion() {
   });
 
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    let isInView = false;
+    let cachedRect: DOMRect | null = null;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0]?.isIntersecting ?? false;
+        if (isInView) {
+          cachedRect = el.getBoundingClientRect();
+        }
+      },
+      { rootMargin: "120px" }
+    );
+    io.observe(el);
+
+    const refreshRect = () => {
+      if (isInView) cachedRect = el.getBoundingClientRect();
+    };
+
     const onMouseMove = (e: MouseEvent) => {
-      const el = containerRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
+      // Skip completely when medallion is off-screen (e.g., while user is on Hero!)
+      if (!isInView) return;
+      const rect = cachedRect || el.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       const radius = Math.max(window.innerWidth * 0.32, 260);
@@ -237,9 +259,14 @@ function WtkInteractiveFigureMedallion() {
     };
 
     window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("scroll", refreshRect, { passive: true });
+    window.addEventListener("resize", refreshRect, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
     return () => {
+      io.disconnect();
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("scroll", refreshRect);
+      window.removeEventListener("resize", refreshRect);
       document.removeEventListener("mouseleave", onMouseLeave);
     };
   }, [targetX, targetY]);
@@ -281,11 +308,11 @@ function WtkInteractiveFigureMedallion() {
         />
       </motion.svg>
 
-      {/* Circular Medallion Stage — White by default, blooms into WTK Logo Gradient on Hover (Desktop) or Tap (Mobile) */}
+      {/* Circular Smoked-Glass Medallion Stage — lets the sunrise shine through organically, blooms into WTK Brand Gradient on Hover/Tap */}
       <div
-        className={`relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-gradient-to-br from-white via-[#FAF9F5] to-[#ECEAE2] shadow-[0_18px_45px_rgba(17,17,16,0.14)] transition-all duration-500 group-hover:scale-[1.03] group-hover:shadow-[0_24px_60px_rgba(227,38,54,0.32)] sm:h-52 sm:w-52 ${
+        className={`relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-black/30 backdrop-blur-md shadow-[0_24px_65px_rgba(0,0,0,0.48),inset_0_1px_1px_rgba(255,255,255,0.22)] transition-all duration-500 group-hover:scale-[1.03] group-hover:border-[#D9FF45] group-hover:shadow-[0_24px_60px_rgba(217,255,69,0.38)] sm:h-52 sm:w-52 ${
           tappedActive
-            ? "scale-[1.03] shadow-[0_24px_60px_rgba(227,38,54,0.32)]"
+            ? "scale-[1.03] border-[#D9FF45] shadow-[0_24px_60px_rgba(217,255,69,0.38)]"
             : ""
         }`}
       >
@@ -345,7 +372,7 @@ function WtkInteractiveFigureMedallion() {
                 alt="WTK Logogram Body"
                 fill
                 priority
-                className={`object-contain drop-shadow-[0_6px_12px_rgba(217,56,30,0.16)] transition-all duration-500 group-hover:brightness-0 group-hover:invert group-hover:drop-shadow-[0_6px_14px_rgba(0,0,0,0.22)] ${
+                className={`object-contain drop-shadow-[0_6px_12px_rgba(17,17,16,0.16)] transition-all duration-500 group-hover:brightness-0 group-hover:invert group-hover:drop-shadow-[0_6px_14px_rgba(0,0,0,0.22)] ${
                   tappedActive
                     ? "brightness-0 invert drop-shadow-[0_6px_14px_rgba(0,0,0,0.22)]"
                     : ""
@@ -391,96 +418,115 @@ function WtkInteractiveFigureMedallion() {
 
 function EchoCustomCursor() {
   const [enabled, setEnabled] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [hovering, setHovering] = useState(false);
-  const [pressed, setPressed] = useState(false);
-
-  const dotX = useMotionValue(-100);
-  const dotY = useMotionValue(-100);
-  const ringX = useSpring(dotX, { stiffness: 260, damping: 24, mass: 0.45 });
-  const ringY = useSpring(dotY, { stiffness: 260, damping: 24, mass: 0.45 });
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Only enable on fine pointer (mouse/trackpad), never touch devices
     const mq = window.matchMedia("(pointer: fine)");
     if (!mq.matches) return;
     setEnabled(true);
 
-    const onMove = (e: MouseEvent) => {
-      dotX.set(e.clientX);
-      dotY.set(e.clientY);
-      setVisible(true);
+    const state = {
+      tx: -100,
+      ty: -100,
+      rx: -100,
+      ry: -100,
+      visible: false,
+      hovering: false,
+      pressed: false,
+    };
+    let lastTarget: EventTarget | null = null;
+    let rafId = 0;
 
-      const target = e.target as HTMLElement | null;
-      const interactive = target?.closest(
-        "a, button, [role='button'], input, textarea, select, label"
-      );
-      setHovering(Boolean(interactive));
+    const onMove = (e: MouseEvent) => {
+      state.tx = e.clientX;
+      state.ty = e.clientY;
+      state.visible = true;
+
+      if (e.target !== lastTarget) {
+        lastTarget = e.target;
+        const target = e.target as HTMLElement | null;
+        state.hovering = Boolean(
+          target?.closest(
+            "a, button, [role='button'], input, textarea, select, label"
+          )
+        );
+      }
     };
 
-    const onDown = () => setPressed(true);
-    const onUp = () => setPressed(false);
-    const onLeave = () => setVisible(false);
-    const onEnter = () => setVisible(true);
+    const onDown = () => {
+      state.pressed = true;
+    };
+    const onUp = () => {
+      state.pressed = false;
+    };
+    const onLeave = () => {
+      state.visible = false;
+    };
+    const onEnter = () => {
+      state.visible = true;
+    };
 
+    const tick = () => {
+      const dot = dotRef.current;
+      const ring = ringRef.current;
+      if (dot && ring) {
+        state.rx += (state.tx - state.rx) * 0.22;
+        state.ry += (state.ty - state.ry) * 0.22;
+
+        const dotScale = state.pressed ? 0.65 : state.hovering ? 1.4 : 1;
+        const ringScale = state.pressed ? 0.8 : state.hovering ? 1.55 : 1;
+
+        dot.style.opacity = state.visible ? "1" : "0";
+        dot.style.transform = `translate3d(${(state.tx - 5).toFixed(1)}px, ${(state.ty - 5).toFixed(1)}px, 0) scale(${dotScale})`;
+
+        ring.style.opacity = state.visible ? "1" : "0";
+        ring.style.transform = `translate3d(${(state.rx - 18).toFixed(1)}px, ${(state.ry - 18).toFixed(1)}px, 0) scale(${ringScale})`;
+        ring.style.borderColor = state.hovering
+          ? "rgba(217, 255, 69, 0.95)"
+          : "rgba(255, 255, 255, 0.78)";
+        ring.style.backgroundColor = state.hovering
+          ? "rgba(217, 255, 69, 0.14)"
+          : "rgba(255, 255, 255, 0.04)";
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
     window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("mousedown", onDown);
-    window.addEventListener("mouseup", onUp);
+    window.addEventListener("mousedown", onDown, { passive: true });
+    window.addEventListener("mouseup", onUp, { passive: true });
     document.addEventListener("mouseleave", onLeave);
     document.addEventListener("mouseenter", onEnter);
 
     return () => {
+      window.cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);
       document.removeEventListener("mouseleave", onLeave);
       document.removeEventListener("mouseenter", onEnter);
     };
-  }, [dotX, dotY]);
+  }, []);
 
   if (!enabled) return null;
 
   return (
     <>
-      {/* Sharp Timur Vermilion Center Dot */}
-      <motion.div
+      {/* Sharp WTK Yellow Center Dot (Zero-Framer-Motion pure rAF) */}
+      <div
+        ref={dotRef}
         aria-hidden="true"
-        style={{
-          x: dotX,
-          y: dotY,
-          translateX: "-50%",
-          translateY: "-50%",
-          backgroundColor: ACCENT,
-        }}
-        animate={{
-          opacity: visible ? 1 : 0,
-          scale: pressed ? 0.65 : hovering ? 1.35 : 1,
-        }}
-        transition={{ duration: 0.14 }}
-        className="pointer-events-none fixed top-0 left-0 z-[100] h-2 w-2 rounded-full shadow-[0_0_10px_rgba(217,56,30,0.7)]"
+        style={{ backgroundColor: ACCENT, opacity: 0 }}
+        className="pointer-events-none fixed top-0 left-0 z-[100] h-2.5 w-2.5 rounded-full ring-1 ring-black/40 shadow-[0_0_12px_rgba(217,255,69,0.85)] transition-[opacity] duration-150"
       />
 
-      {/* Spring-Trailing Outer Lens Ring */}
-      <motion.div
+      {/* Spring-Trailing Outer Lens Ring (Zero-Framer-Motion pure rAF) */}
+      <div
+        ref={ringRef}
         aria-hidden="true"
-        style={{
-          x: ringX,
-          y: ringY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          opacity: visible ? 1 : 0,
-          scale: pressed ? 0.8 : hovering ? 1.55 : 1,
-          borderColor: hovering
-            ? "rgba(217, 56, 30, 0.85)"
-            : "rgba(255, 255, 255, 0.75)",
-          backgroundColor: hovering
-            ? "rgba(217, 56, 30, 0.10)"
-            : "rgba(255, 255, 255, 0.04)",
-        }}
-        transition={{ duration: 0.18, ease: "easeOut" }}
-        className="pointer-events-none fixed top-0 left-0 z-[99] h-9 w-9 rounded-full border mix-blend-difference backdrop-blur-[1px]"
+        style={{ opacity: 0 }}
+        className="pointer-events-none fixed top-0 left-0 z-[99] h-9 w-9 rounded-full border shadow-[0_0_0_1px_rgba(0,0,0,0.45)] transition-[opacity,border-color,background-color] duration-150"
       />
     </>
   );
@@ -618,8 +664,34 @@ function AtmosphericMistCanvas({
   );
 }
 
-export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
-  const [lang, setLang] = useState<Lang>("id");
+export function EchoStudioPreviewClient({
+  store,
+  initialLocale = "id",
+}: {
+  store: LocalCmsStore;
+  initialLocale?: Lang;
+}) {
+  const pathname = usePathname();
+  const [lang, setLang] = useState<Lang>(initialLocale);
+
+  const handleSwitchLang = (next: Lang) => {
+    if (next === lang) return;
+    setLang(next);
+    if (typeof window !== "undefined") {
+      document.documentElement.lang = next;
+      if (
+        pathname === "/" ||
+        pathname === "/id" ||
+        pathname === "/en" ||
+        window.location.pathname === "/" ||
+        window.location.pathname === "/id" ||
+        window.location.pathname === "/en"
+      ) {
+        const hash = window.location.hash || "";
+        window.history.replaceState(window.history.state, "", `/${next}${hash}`);
+      }
+    }
+  };
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [heroPlaying, setHeroPlaying] = useState(true);
@@ -723,6 +795,124 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
     const [l1 = "", l2 = ""] = visible.split("\n");
     return { l1, l2 };
   }, [typedCharCount, typedPhraseIdx, typewriterPhrases]);
+
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const heroColorVideoRef = useRef<HTMLVideoElement | null>(null);
+  const heroPortalRef = useRef<HTMLDivElement>(null);
+  const heroCounterRef = useRef<HTMLDivElement>(null);
+  const heroRectRef = useRef({ left: 0, top: 0 });
+  const [heroLensVisible, setHeroLensVisible] = useState(false);
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  const [preloadExtraSlides, setPreloadExtraSlides] = useState(false);
+
+  const heroWebpSlides = useMemo(
+    () => [
+      {
+        src: "/videos/hero-slide-1-tenun.webp?v=hd2",
+        alt: "Warna Timur — Perempuan dari Timur",
+        posClass: "object-[56%_8%] sm:object-[center_18%]",
+        durationMs: 6000, // Full 10s seamless loop -> never jumps on any cycle
+        dissolveMs: 2000,
+      },
+      {
+        src: "/videos/hero-slide-2-horse.webp?v=hd1",
+        alt: "Warna Timur — Pacuan Kuda Tradisional Sumbawa",
+        posClass: "object-[54%_40%] sm:object-[center_45%]",
+        durationMs: 4300, // 6.2s clip -> dissolves out cleanly before looping
+        dissolveMs: 1600,
+      },
+      {
+        src: "/videos/hero-slide-3-drink.webp?v=hd1",
+        alt: "Warna Timur — Commercial Product Film",
+        posClass: "object-[64%_50%] sm:object-center",
+        durationMs: 3200, // 4.6s clip -> dissolves out cleanly before looping
+        dissolveMs: 1300,
+      },
+    ],
+    []
+  );
+
+  // Progressive preload slides 2 & 3 after initial paint
+  useEffect(() => {
+    const preloadTimer = window.setTimeout(() => {
+      setPreloadExtraSlides(true);
+    }, 1000);
+    return () => window.clearTimeout(preloadTimer);
+  }, []);
+
+  // Flexible per-slide scheduler (each slide uses its own durationMs & dissolveMs so clips never awkwardly repeat mid-display)
+  useEffect(() => {
+    const current = heroWebpSlides[activeHeroSlide];
+    const timer = window.setTimeout(() => {
+      setActiveHeroSlide((prev) => (prev + 1) % heroWebpSlides.length);
+    }, current.durationMs);
+    return () => window.clearTimeout(timer);
+  }, [activeHeroSlide, heroWebpSlides]);
+  const heroLensRef = useRef({
+    tx: 0,
+    ty: 0,
+    cx: 0,
+    cy: 0,
+    initialized: false,
+  });
+
+  // Soft 510px Feathered Color Reveal Portal on Animated WebP Tenun Hero
+  // Uses <img> Animated WebP instead of <video> MP4 to completely bypass Chrome Windows MPO video-overlay stutter!
+  useEffect(() => {
+    const section = heroSectionRef.current;
+    const portal = heroPortalRef.current;
+    const counter = heroCounterRef.current;
+    if (!section || !portal || !counter) return;
+
+    const PORTAL_RADIUS = 510;
+
+    const syncDimensions = () => {
+      const rect = section.getBoundingClientRect();
+      heroRectRef.current = { left: rect.left, top: rect.top };
+      counter.style.width = `${rect.width}px`;
+      counter.style.height = `${rect.height}px`;
+    };
+    syncDimensions();
+    window.addEventListener("resize", syncDimensions, { passive: true });
+    window.addEventListener("scroll", syncDimensions, { passive: true });
+
+    let rafId = 0;
+
+    const tick = () => {
+      const lens = heroLensRef.current;
+      if (!lens.initialized) {
+        const rect = section.getBoundingClientRect();
+        lens.tx = rect.width * 0.5;
+        lens.ty = rect.height * 0.5;
+        lens.cx = lens.tx;
+        lens.cy = lens.ty;
+        lens.initialized = true;
+        portal.style.transform = `translate3d(${lens.cx - PORTAL_RADIUS}px, ${lens.cy - PORTAL_RADIUS}px, 0)`;
+        counter.style.transform = `translate3d(${PORTAL_RADIUS - lens.cx}px, ${PORTAL_RADIUS - lens.cy}px, 0)`;
+      }
+
+      const dx = lens.tx - lens.cx;
+      const dy = lens.ty - lens.cy;
+      if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) {
+        lens.cx += dx * 0.16;
+        lens.cy += dy * 0.16;
+        const px = lens.cx - PORTAL_RADIUS;
+        const py = lens.cy - PORTAL_RADIUS;
+        portal.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+        counter.style.transform = `translate3d(${(-px).toFixed(1)}px, ${(-py).toFixed(1)}px, 0)`;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", syncDimensions);
+      window.removeEventListener("scroll", syncDimensions);
+    };
+  }, []);
 
   // Live Bogor / Jakarta WIB Studio Clock
   useEffect(() => {
@@ -1064,7 +1254,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#0A0A09] text-[#111110] selection:bg-[#D9381E] selection:text-white">
+    <div className="min-h-screen overflow-x-clip bg-[#0A0A09] text-[#111110] selection:bg-[#D9FF45] selection:text-[#111110]">
       <EchoCustomCursor />
       {/* =========================================================
           FLOATING GLASSMORPHIC PILL NAVBAR (ECHO-INSPIRED)
@@ -1097,7 +1287,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
           {/* Center Glassmorphic Pill Nav — B2B Agency Architecture */}
           <nav
             aria-label="Preview navigation"
-            className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/45 px-2 py-1.5 backdrop-blur-md md:flex"
+            className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/65 px-2 py-1.5 md:flex"
           >
             {[
               { href: "#studio", label: isId ? "TENTANG" : "ABOUT" },
@@ -1119,11 +1309,11 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
             <div
               role="group"
               aria-label={isId ? "Pilih bahasa" : "Select language"}
-              className="inline-flex items-center rounded-full border border-white/20 bg-black/45 p-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] backdrop-blur-md"
+              className="inline-flex items-center rounded-full border border-white/20 bg-black/65 p-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em]"
             >
               <button
                 type="button"
-                onClick={() => setLang("id")}
+                onClick={() => handleSwitchLang("id")}
                 className={`rounded-full px-2.5 py-1 transition-colors ${
                   isId
                     ? "bg-white text-[#111110]"
@@ -1134,7 +1324,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
               </button>
               <button
                 type="button"
-                onClick={() => setLang("en")}
+                onClick={() => handleSwitchLang("en")}
                 className={`rounded-full px-2.5 py-1 transition-colors ${
                   !isId
                     ? "bg-white text-[#111110]"
@@ -1188,7 +1378,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-5 font-[family-name:var(--font-display)] text-2xl font-bold uppercase tracking-[-0.02em] text-white transition-colors hover:text-[#D9381E]"
+                  className="flex items-center justify-between py-5 font-[family-name:var(--font-display)] text-2xl font-bold uppercase tracking-[-0.02em] text-white transition-colors hover:text-[#D9FF45]"
                 >
                   <span>{item.label}</span>
                   <span style={{ color: ACCENT }} className="font-mono text-xs">
@@ -1215,36 +1405,155 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
          ========================================================= */}
       <section
         id="top"
-        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#3B140E] pt-24 pb-8 text-white sm:pt-28 sm:pb-8"
+        ref={heroSectionRef}
+        onMouseEnter={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          heroRectRef.current = { left: rect.left, top: rect.top };
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          heroLensRef.current.tx = x;
+          heroLensRef.current.ty = y;
+          if (!heroLensVisible) {
+            heroLensRef.current.cx = x;
+            heroLensRef.current.cy = y;
+            heroLensRef.current.initialized = true;
+            if (heroPortalRef.current && heroCounterRef.current) {
+              const px = x - 510;
+              const py = y - 510;
+              heroPortalRef.current.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+              heroCounterRef.current.style.transform = `translate3d(${(-px).toFixed(1)}px, ${(-py).toFixed(1)}px, 0)`;
+            }
+          }
+          setHeroLensVisible(true);
+        }}
+        onMouseMove={(e) => {
+          heroLensRef.current.tx = e.clientX - heroRectRef.current.left;
+          heroLensRef.current.ty = e.clientY - heroRectRef.current.top;
+          if (!heroLensVisible) setHeroLensVisible(true);
+        }}
+        onMouseLeave={() => {
+          setHeroLensVisible(false);
+        }}
+        onTouchStart={(e) => {
+          const touch = e.touches[0];
+          if (!touch) return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          heroRectRef.current = { left: rect.left, top: rect.top };
+          const x = touch.clientX - rect.left;
+          const y = touch.clientY - rect.top;
+          heroLensRef.current.tx = x;
+          heroLensRef.current.ty = y;
+          heroLensRef.current.cx = x;
+          heroLensRef.current.cy = y;
+          heroLensRef.current.initialized = true;
+          if (heroPortalRef.current && heroCounterRef.current) {
+            const px = x - 510;
+            const py = y - 510;
+            heroPortalRef.current.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+            heroCounterRef.current.style.transform = `translate3d(${(-px).toFixed(1)}px, ${(-py).toFixed(1)}px, 0)`;
+          }
+          setHeroLensVisible(true);
+        }}
+        onTouchMove={(e) => {
+          const touch = e.touches[0];
+          if (!touch) return;
+          heroLensRef.current.tx = touch.clientX - heroRectRef.current.left;
+          heroLensRef.current.ty = touch.clientY - heroRectRef.current.top;
+        }}
+        onTouchEnd={() => {
+          setHeroLensVisible(false);
+        }}
+        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#0A0A09] pt-24 pb-8 text-white [contain:layout_paint] sm:pt-28 sm:pb-8"
       >
-        {/* Seamless Crimson-Terracotta Atmospheric Headroom Backdrop (especially for tall mobile screens) */}
+        {/* Seamless Atmospheric Backdrop (Pure black #0A0A09 on mobile headroom; subtle obsidian-amber on desktop) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 hidden sm:block"
           style={{
             background:
-              "radial-gradient(ellipse at 32% 18%, rgba(168, 58, 34, 0.72) 0%, rgba(78, 24, 16, 0.92) 48%, rgba(22, 8, 6, 1) 100%)",
+              "radial-gradient(ellipse at 32% 18%, rgba(56, 48, 22, 0.55) 0%, rgba(18, 17, 14, 0.92) 48%, rgba(10, 10, 9, 1) 100%)",
           }}
         />
 
-        {/* Pure Hardware-Accelerated Seamless Google Flow Veo 3.1 Tenun Hero Video
-            On mobile (<sm): shifted smoothly downward with a feathered top alpha mask so her head & eyes sit in the center below the header + copy (instant natural headroom without regenerating the video!) */}
-        <video
-          ref={heroVideoRef}
-          src="/videos/hero-wtk-tenun.mp4?v=flow-dissolve1"
-          poster="/videos/hero-wtk-tenun-poster.jpg"
-          autoPlay
-          loop
-          muted={!soundOn}
-          playsInline
-          preload="auto"
-          className="pointer-events-none absolute inset-x-0 top-[18%] h-[82%] w-full object-cover object-[56%_8%] [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%,black_100%)] sm:inset-0 sm:h-full sm:object-[center_18%] sm:[mask-image:none]"
-        />
+        {/* Instant Monochrome Poster Placeholder (aligned identically with Slide 1 & hidden on Slides 2/3 so no ghost overlay ever appears!) */}
+        {activeHeroSlide === 0 ? (
+          <div className="pointer-events-none absolute inset-x-0 top-[18%] z-0 h-[82%] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%,black_100%)] sm:inset-0 sm:h-full sm:[mask-image:none]">
+            <Image
+              src="/videos/hero-wtk-tenun-poster.jpg"
+              alt="Warna Timur — Perempuan dari Timur"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[56%_8%] grayscale contrast-[1.08] sm:object-[center_18%]"
+            />
+          </div>
+        ) : null}
+
+        {/* Base Layer: 3 Crisp 1024x576 Animated WebP Slides with Flexible Per-Slide Cross-Dissolve */}
+        {heroWebpSlides.map((slide, idx) => {
+          if (idx > 0 && !preloadExtraSlides) return null;
+          const isCurrent = activeHeroSlide === idx;
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              fetchPriority={idx === 0 ? "high" : "low"}
+              style={{
+                transitionDuration: `${slide.dissolveMs}ms`,
+              }}
+              className={`pointer-events-none absolute inset-x-0 top-[18%] z-0 h-[82%] w-full object-cover grayscale contrast-[1.08] [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%,black_100%)] transition-opacity ease-in-out sm:inset-0 sm:h-full sm:[mask-image:none] ${slide.posClass} ${
+                isCurrent ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          );
+        })}
+
+        {/* Top Layer: Soft Feathered 510px Color Reveal Portal (Exact Same 3 WebP URLs -> 100% Locked Sync + Flexible Dissolve!) */}
+        <div
+          ref={heroPortalRef}
+          aria-hidden="true"
+          className={`pointer-events-none absolute top-0 left-0 z-[1] h-[1020px] w-[1020px] overflow-hidden transition-opacity duration-300 ease-out ${
+            heroLensVisible ? "opacity-100" : "opacity-0"
+          }`}
+          style={{
+            maskImage:
+              "radial-gradient(circle 510px at 510px 510px, black 0%, black 38%, rgba(0,0,0,0.45) 70%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(circle 510px at 510px 510px, black 0%, black 38%, rgba(0,0,0,0.45) 70%, transparent 100%)",
+          }}
+        >
+          <div
+            ref={heroCounterRef}
+            className="relative h-full w-full"
+          >
+            {heroWebpSlides.map((slide, idx) => {
+              if (idx > 0 && !preloadExtraSlides) return null;
+              const isCurrent = activeHeroSlide === idx;
+              return (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={`color-${slide.src}`}
+                  src={slide.src}
+                  alt=""
+                  fetchPriority={idx === 0 ? "high" : "low"}
+                  style={{
+                    transitionDuration: `${slide.dissolveMs}ms`,
+                  }}
+                  className={`pointer-events-none absolute inset-x-0 top-[18%] h-[82%] w-full object-cover [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%,black_100%)] transition-opacity ease-in-out sm:inset-0 sm:h-full sm:[mask-image:none] ${slide.posClass} ${
+                    isCurrent ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        </div>
 
         {/* Editorial Readability Gradient (Clear top headroom band + bright unobstructed face + strong bottom for wordmark) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 z-[2]"
           style={{
             background:
               "linear-gradient(180deg, rgba(22,8,6,0.45) 0%, rgba(22,8,6,0.14) 28%, rgba(14,6,5,0.03) 56%, rgba(12,5,4,0.86) 100%), linear-gradient(90deg, rgba(16,6,5,0.44) 0%, rgba(16,6,5,0.05) 48%, rgba(16,6,5,0.14) 100%)",
@@ -1295,7 +1604,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-black/35 px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-[#111110] sm:text-[11px]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-black/55 px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-[#D9FF45] hover:bg-[#D9FF45] hover:text-[#111110] sm:text-[11px]"
             >
               <span>{isId ? "MARI BERKOLABORASI" : "LET’S COLLABORATE"}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1320,52 +1629,17 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                   : "STRATEGIC CREATIVE AGENCY / 2026"}
               </span>
             </p>
-            <div className="inline-flex items-center divide-x divide-white/25 rounded-full border border-white/25 bg-black/35 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/95 backdrop-blur-md">
-              <button
-                type="button"
-                onClick={toggleHeroPlayback}
-                className="inline-flex items-center gap-1.5 pr-3 transition-colors hover:text-white"
-              >
-                {heroPlaying ? (
-                  <>
-                    <Pause className="h-3 w-3" />
-                    <span>{isId ? "JEDA" : "PAUSE"}</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-3 w-3" />
-                    <span>{isId ? "PUTAR" : "PLAY"}</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={toggleHeroSound}
-                className="inline-flex items-center gap-1.5 pl-3 transition-colors hover:text-white"
-              >
-                {soundOn ? (
-                  <>
-                    <Volume2 className="h-3 w-3" />
-                    <span>{isId ? "SUARA AKTIF" : "SOUND ON"}</span>
-                    <span className="ml-0.5 inline-flex items-end gap-[2px] h-2.5">
-                      <span className="w-[2px] bg-white animate-[pulse_0.6s_ease-in-out_infinite] h-2.5" />
-                      <span className="w-[2px] bg-white animate-[pulse_0.45s_ease-in-out_infinite_0.15s] h-1.5" />
-                      <span className="w-[2px] bg-white animate-[pulse_0.55s_ease-in-out_infinite_0.3s] h-2" />
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <VolumeX className="h-3 w-3" />
-                    <span>{isId ? "SUARA MATI" : "SOUND OFF"}</span>
-                  </>
-                )}
-              </button>
-            </div>
           </div>
 
           <h1 className="select-none font-[family-name:var(--font-display)] text-[clamp(2.5rem,11vw,10.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.04em] text-white">
             WARNA{" "}
-            <span style={{ color: ACCENT }} className="inline-block px-1">
+            <span
+              style={{
+                color: ACCENT,
+                textShadow: "0 0 32px rgba(217, 255, 69, 0.45)",
+              }}
+              className="inline-block px-1"
+            >
               /
             </span>{" "}
             TIMUR
@@ -1409,56 +1683,64 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
           </div>
         </div>
 
-        {/* Full-Bleed Edge-to-Edge Eastern Sunrise Band: Philosophy / WTK Medallion / Disciplines */}
-        <div className="relative w-full overflow-hidden bg-[#120E0B] py-16 text-white sm:py-24 lg:py-28">
-          {/* Full-Bleed Eastern Indonesia Sunrise Backdrop */}
+        {/* Full-Bleed Edge-to-Edge Monochrome Coast Band: Philosophy / WTK Medallion / Disciplines */}
+        <div className="relative w-full overflow-hidden bg-[#0E0E0D] py-16 text-white sm:py-24 lg:py-28">
+          {/* Full-Bleed Monochrome Photographer on Coast Backdrop (CMS-synced) */}
           <Image
-            src="/images/wtk/studio-sunrise-bg.jpg"
-            alt="Eastern Indonesia Sunrise — Warna Timur"
+            src={hp?.studioImageUrl || "/images/wtk/philosophy-photographer-coast.jpg"}
+            alt="Creative Practitioner on the Coast — Warna Timur"
             fill
             sizes="100vw"
-            className="pointer-events-none object-cover object-center"
+            className="pointer-events-none object-cover object-[52%_86%]"
           />
 
-          {/* Engineered Dual-Side Readability Scrim (keeps central sunrise glowing behind WTK medallion while giving left & right text crisp contrast) */}
+          {/* Clean Even Readability Scrim (uniform vertical scrim on mobile with stronger lower contrast over bright ocean surf; gentle wide lateral scrim on desktop) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 lg:hidden"
             style={{
               background:
-                "linear-gradient(90deg, rgba(12,10,9,0.82) 0%, rgba(12,10,9,0.50) 34%, rgba(12,10,9,0.18) 50%, rgba(12,10,9,0.54) 66%, rgba(12,10,9,0.86) 100%), linear-gradient(180deg, rgba(12,10,9,0.34) 0%, rgba(12,10,9,0.10) 50%, rgba(12,10,9,0.52) 100%)",
+                "linear-gradient(180deg, rgba(10,10,9,0.74) 0%, rgba(10,10,9,0.44) 40%, rgba(10,10,9,0.68) 72%, rgba(10,10,9,0.88) 100%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden lg:block"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(10,10,9,0.82) 0%, rgba(10,10,9,0.56) 28%, rgba(10,10,9,0.32) 44%, rgba(10,10,9,0.32) 56%, rgba(10,10,9,0.58) 72%, rgba(10,10,9,0.86) 100%), linear-gradient(180deg, rgba(10,10,9,0.42) 0%, rgba(10,10,9,0.16) 52%, rgba(10,10,9,0.48) 100%)",
             }}
           />
 
-          <div className="relative z-10 mx-auto grid max-w-[1380px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-8">
-            {/* Left: Philosophy */}
-            <div className="rounded-2xl border border-white/12 bg-black/28 p-6 backdrop-blur-md lg:col-span-4 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FFB899]">
+          <div className="relative z-10 mx-auto grid max-w-[1380px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+            {/* Left: Borderless Editorial Philosophy */}
+            <div className="lg:col-span-4">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9FF45]">
                 {isId ? "FILOSOFI" : "PHILOSOPHY"}
               </p>
-              <p className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold leading-snug tracking-[-0.015em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)] sm:text-2xl">
+              <p className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold leading-snug tracking-[-0.015em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-2xl">
                 {isId
                   ? "Bukan sekadar vendor teknis — kami adalah mitra kreatif yang menyatukan strategi, estetika, dan eksekusi lapangan."
                   : "More than a production vendor — we unite creative strategy, visual craft, and reliable execution from concept to final delivery."}
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-white/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
+              <p className="mt-4 text-sm leading-relaxed text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
                 {isId
                   ? "Dari identitas merek hingga pameran berskala nasional, setiap karya dirancang agar relevan secara bisnis, kuat secara visual, dan siap dieksekusi nyata."
                   : "From corporate brand systems to national exhibitions, every project is engineered for commercial clarity, visual longevity, and real-world impact."}
               </p>
             </div>
 
-            {/* Center: Interactive Mouse-Reactive WTK Logogram Medallion (framed over the rising sun!) */}
+            {/* Center: Interactive Smoked-Glass WTK Logogram Medallion (framed over the rising sun!) */}
             <div className="flex justify-center lg:col-span-4">
               <WtkInteractiveFigureMedallion />
             </div>
 
-            {/* Right: Interactive Disciplines List */}
-            <div className="rounded-2xl border border-white/15 bg-black/38 p-5 backdrop-blur-md sm:p-6 lg:col-span-4">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FFB899]">
+            {/* Right: Borderless Editorial Interactive Disciplines List */}
+            <div className="lg:col-span-4">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9FF45]">
                 {isId ? "DISIPLIN UTAMA" : "DISCIPLINES"}
               </p>
-              <div className="mt-4 divide-y divide-white/15 border-y border-white/15">
+              <div className="mt-4 divide-y divide-white/18 border-y border-white/18">
                 {publishedServices.map((srv, idx) => {
                   const isActive = activeDiscipline === idx;
                   const idSrv = SERVICE_LOCALE_ID[idx];
@@ -1474,10 +1756,10 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                     >
                       <div className="flex items-center justify-between gap-3">
                         <span
-                          className={`font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-[0.02em] transition-colors sm:text-base ${
+                          className={`font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-[0.02em] drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)] transition-colors sm:text-base ${
                             isActive
-                              ? "text-[#FF8559]"
-                              : "text-white group-hover:text-[#FFB899]"
+                              ? "text-[#D9FF45]"
+                              : "text-white group-hover:text-[#D9FF45]"
                           }`}
                         >
                           {srv.indexCode} · {displayTitle}
@@ -1485,22 +1767,24 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                         <ArrowUpRight
                           className={`h-4 w-4 shrink-0 transition-transform ${
                             isActive
-                              ? "translate-x-0.5 -translate-y-0.5 text-[#FF8559]"
-                              : "text-white/55 group-hover:text-white"
+                              ? "translate-x-0.5 -translate-y-0.5 text-[#D9FF45]"
+                              : "text-white/65 group-hover:text-[#D9FF45]"
                           }`}
                         />
                       </div>
                       <AnimatePresence initial={false}>
                         {isActive ? (
-                          <motion.p
+                          <motion.div
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.22 }}
-                            className="overflow-hidden pt-2 text-xs leading-relaxed text-white/85"
+                            className="overflow-hidden"
                           >
-                            {displaySummary}
-                          </motion.p>
+                            <p className="mt-2.5 rounded-xl border border-white/12 bg-black/55 px-3.5 py-2.5 text-xs leading-relaxed text-white/92 backdrop-blur-sm sm:text-[13px]">
+                              {displaySummary}
+                            </p>
+                          </motion.div>
                         ) : null}
                       </AnimatePresence>
                     </button>
@@ -1522,13 +1806,11 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6 border-b border-black/12 pb-8">
             <div>
-              <p
-                style={{ color: ACCENT }}
-                className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]"
-              >
-                {isId ? "PORTOFOLIO NYATA WTK" : "PORTFOLIO ARCHIVE"}
+              <p className="inline-flex items-center gap-2 rounded-full bg-[#111110] px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D9FF45]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D9FF45]" />
+                <span>{isId ? "PORTOFOLIO NYATA WTK" : "PORTFOLIO ARCHIVE"}</span>
               </p>
-              <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-bold uppercase tracking-[-0.03em] text-[#111110] sm:text-6xl">
+              <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold uppercase tracking-[-0.03em] text-[#111110] sm:text-6xl">
                 {isId ? "KARYA KAMI" : "OUR WORK"}
               </h2>
             </div>
@@ -1541,10 +1823,10 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                     key={pillar.id}
                     type="button"
                     onClick={() => setActiveCategory(pillar.id)}
-                    className={`rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
+                    className={`rounded-full border px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition-all duration-200 ${
                       active
-                        ? "border-[#D9381E] bg-[#D9381E] text-white"
-                        : "border-black/15 bg-white/60 text-black/70 hover:border-black/40 hover:text-black"
+                        ? "border-[#111110] bg-[#D9FF45] text-[#111110] shadow-[0_8px_22px_-6px_rgba(217,255,69,0.7)]"
+                        : "border-black/15 bg-white/70 text-black/75 hover:border-[#111110] hover:bg-[#111110] hover:text-[#D9FF45]"
                     }`}
                   >
                     {pillar.label}
@@ -1588,7 +1870,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                     </span>
                     <div className="flex items-center gap-1.5">
                       {project.videoUrls && project.videoUrls.length > 0 ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#D9381E] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-white shadow">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#D9FF45] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#111110] shadow">
                           <Play className="h-2.5 w-2.5 fill-current" />
                           FILM
                         </span>
@@ -1601,7 +1883,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
 
                   {/* Subtle Hover Action Pill */}
                   <div className="pointer-events-none absolute inset-x-4 bottom-4 flex justify-end opacity-0 transition-all duration-300 group-hover:opacity-100">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#111110] shadow-lg">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D9FF45] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#111110] shadow-lg">
                       {isId ? "BACA STUDI KASUS" : "READ CASE STUDY"}
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
@@ -1610,10 +1892,10 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
 
                 <div className="mt-4 flex items-start justify-between gap-4 px-1">
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-black/50">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-black/55">
                       {project.clientName} · {project.sector}
                     </p>
-                    <h3 className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold tracking-[-0.02em] text-[#111110] transition-colors group-hover:text-[#D9381E] sm:text-2xl">
+                    <h3 className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold tracking-[-0.02em] text-[#111110] transition-all group-hover:underline group-hover:decoration-[#D9FF45] group-hover:decoration-[3px] group-hover:underline-offset-4 sm:text-2xl">
                       <Link href={`/${lang}/work/${project.slug}`}>
                         {project.title}
                       </Link>
@@ -1635,7 +1917,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
           <div className="mt-14 flex justify-center">
             <Link
               href={`/${lang}/work`}
-              className="inline-flex items-center gap-2 rounded-full border border-[#111110] bg-[#111110] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all hover:bg-[#D9381E] hover:border-[#D9381E]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#111110] bg-[#111110] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-200 hover:border-[#111110] hover:bg-[#D9FF45] hover:text-[#111110] hover:shadow-[0_12px_30px_-8px_rgba(217,255,69,0.75)]"
             >
               <span>
                 {isId
@@ -1729,7 +2011,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   style={{ top: `${stickyTop}px`, zIndex: 10 + idx }}
-                  className="group sticky relative overflow-hidden rounded-[28px] border border-white/12 bg-[#111115] p-7 shadow-[0_-20px_55px_rgba(0,0,0,0.65)] transition-colors duration-300 hover:border-[#D9381E]/55 sm:p-10 lg:p-12"
+                  className="group sticky relative overflow-hidden rounded-[28px] border border-white/12 bg-[#111115] p-7 shadow-[0_-20px_55px_rgba(0,0,0,0.65)] transition-all duration-300 hover:border-[#D9FF45]/60 hover:shadow-[0_-20px_55px_rgba(0,0,0,0.65),0_0_32px_rgba(217,255,69,0.12)] sm:p-10 lg:p-12"
                 >
                   {/* Giant Subtle Background Watermark Number */}
                   <span
@@ -1772,7 +2054,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                         <Link
                           href={`/${lang}/services`}
                           aria-label={cardTitle}
-                          className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/75 transition-all group-hover:border-[#D9381E] group-hover:bg-[#D9381E] group-hover:text-white"
+                          className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/75 transition-all group-hover:border-[#D9FF45] group-hover:bg-[#D9FF45] group-hover:text-[#111110]"
                         >
                           <ArrowUpRight className="h-4 w-4" />
                         </Link>
@@ -1808,13 +2090,15 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-black/12 pb-8">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-black/55">
-                <strong style={{ color: ACCENT }}>03</strong> /{" "}
-                {isId ? "MODEL KOLABORASI" : "COLLABORATION MODES"}
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-black/65">
+                <strong className="rounded-full bg-[#111110] px-2.5 py-0.5 text-[#D9FF45]">
+                  03
+                </strong>{" "}
+                / {isId ? "MODEL KOLABORASI" : "COLLABORATION MODES"}
               </p>
-              <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-bold uppercase tracking-[-0.03em] sm:text-5xl">
+              <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold uppercase tracking-[-0.03em] sm:text-5xl">
                 {isId ? "SKEMA " : "PARTNERSHIP "}
-                <span style={{ color: ACCENT }}>
+                <span className="inline-block rounded-xl bg-[#D9FF45] px-3 py-0.5 text-[#111110]">
                   {isId ? "KEMITRAAN" : "ARCHITECTURE"}
                 </span>
               </h2>
@@ -1848,7 +2132,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                     {mode.preferred ? (
                       <span
                         style={{ backgroundColor: ACCENT }}
-                        className="rounded-full px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-white"
+                        className="rounded-full px-3 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#111110]"
                       >
                         {isId ? "REKOMENDASI" : "PREFERRED"}
                       </span>
@@ -1882,10 +2166,15 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                   >
                     {mode.items.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <Check
-                          style={{ color: ACCENT }}
-                          className="mt-0.5 h-4 w-4 shrink-0"
-                        />
+                        <span
+                          className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                            mode.preferred
+                              ? "bg-[#D9FF45] text-[#111110]"
+                              : "bg-[#111110] text-[#D9FF45]"
+                          }`}
+                        >
+                          <Check className="h-2.5 w-2.5 stroke-[3]" />
+                        </span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -1894,10 +2183,10 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
 
                 <a
                   href="#contact"
-                  className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.1em] transition-colors ${
+                  className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.1em] transition-all duration-200 ${
                     mode.preferred
-                      ? "bg-white text-[#111110] hover:bg-[#D9381E] hover:text-white"
-                      : "border border-black/20 text-[#111110] hover:border-[#111110] hover:bg-[#111110] hover:text-white"
+                      ? "bg-[#D9FF45] text-[#111110] hover:bg-white hover:shadow-[0_0_24px_rgba(217,255,69,0.45)]"
+                      : "border border-black/20 text-[#111110] hover:border-[#111110] hover:bg-[#D9FF45] hover:text-[#111110]"
                   }`}
                 >
                   <span>{isId ? "DISKUSIKAN SKEMA INI" : "DISCUSS THIS MODEL"}</span>
@@ -1972,10 +2261,13 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
       <section className="bg-[#F3F2EE] py-20 text-[#111110] sm:py-28">
         <div className="mx-auto max-w-[1100px] px-5 sm:px-8">
           <div className="border-b border-black/12 pb-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-black/55">
-              <strong style={{ color: ACCENT }}>04</strong> / FAQ
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-black/65">
+              <strong className="rounded-full bg-[#111110] px-2.5 py-0.5 text-[#D9FF45]">
+                04
+              </strong>{" "}
+              / FAQ
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold uppercase tracking-[-0.03em] sm:text-5xl">
+            <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold uppercase tracking-[-0.03em] sm:text-5xl">
               {isId ? "PERTANYAAN UMUM" : "COMMON QUESTIONS"}
             </h2>
           </div>
@@ -1988,20 +2280,23 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-start justify-between gap-6 text-left"
+                    className="group flex w-full items-start justify-between gap-6 text-left"
                   >
                     <div>
-                      <p
-                        style={{ color: ACCENT }}
-                        className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]"
-                      >
+                      <p className="inline-block rounded-full bg-[#D9FF45] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111110]">
                         {item.tag}
                       </p>
-                      <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-lg font-bold tracking-[-0.01em] text-[#111110] sm:text-xl">
+                      <h3 className="mt-2 font-[family-name:var(--font-display)] text-lg font-bold tracking-[-0.01em] text-[#111110] sm:text-xl">
                         {item.q}
                       </h3>
                     </div>
-                    <span className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/15 text-[#111110]">
+                    <span
+                      className={`mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                        isOpen
+                          ? "border-[#111110] bg-[#D9FF45] text-[#111110]"
+                          : "border-black/15 text-[#111110] group-hover:border-[#111110] group-hover:bg-[#111110] group-hover:text-[#D9FF45]"
+                      }`}
+                    >
                       {isOpen ? (
                         <Minus className="h-4 w-4" />
                       ) : (
@@ -2030,11 +2325,112 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
       </section>
 
       {/* =========================================================
+          LEADERSHIP — FOUNDER-LED PRACTICE (DARK OBSIDIAN)
+         ========================================================= */}
+      <section className="border-t border-white/10 bg-[#0A0A09] py-20 text-white sm:py-28">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Left: Tight Editorial 4:5 Portrait of Hendro Hermawan with Ideal Headroom */}
+            <div className="lg:col-span-5">
+              <div className="group relative mx-auto max-w-[400px] overflow-hidden rounded-[28px] border border-white/12 bg-[#111418] shadow-[0_28px_70px_rgba(0,0,0,0.65)] lg:mx-0">
+                <div className="relative aspect-[4/5] w-full overflow-hidden">
+                  <Image
+                    src={
+                      hp?.founderImageUrl ||
+                      "/images/wtk/founder-hendro-hermawan.jpg"
+                    }
+                    alt={`${hp?.founderName || "Hendro Hermawan"} — ${hp?.founderRole || "Founder & Creative Director"}, PT Warna Timur Kreasindo`}
+                    fill
+                    sizes="(max-width: 1024px) 90vw, 400px"
+                    className="object-cover object-[50%_26%] scale-[1.16] transition-transform duration-700 ease-out group-hover:scale-[1.20]"
+                  />
+                  {/* Subtle bottom vignette blending seamlessly into dark obsidian */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A09]/85 via-transparent to-transparent"
+                  />
+                </div>
+                <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
+                  <div>
+                    <p className="font-[family-name:var(--font-display)] text-lg font-bold tracking-[-0.01em] text-white">
+                      {hp?.founderName || "Hendro Hermawan"}
+                    </p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9FF45]">
+                      {hp?.founderRole || "Founder & Creative Director"}
+                    </p>
+                  </div>
+                  <span className="rounded-full border border-white/20 bg-black/55 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white/80">
+                    WTK
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Founder Bio & Principal-Led Credentials */}
+            <div className="lg:col-span-7">
+              <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-5xl">
+                {isId ? "Hai," : "Hi,"}
+              </h2>
+
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+                {isId
+                  ? hp?.founderBio1Id ||
+                    "Nama saya Hendro Hermawan, seorang pekerja kreatif yang visioner dengan pengalaman lebih dari dua dekade dalam mengubah ide menjadi cerita visual yang memikat. Saya unggul dalam identitas merek, fotografi, serta media cetak dan digital, sekaligus secara konsisten mendorong batas-batas kreativitas."
+                  : hp?.founderBio1En ||
+                    "My name is Hendro Hermawan, a visionary creative practitioner with over two decades of experience transforming ideas into compelling visual stories. I specialize in brand identity, photography, print, and digital media, while consistently pushing creative boundaries."}
+              </p>
+
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+                {isId
+                  ? hp?.founderBio2Id ||
+                    "Dengan latar belakang keahlian di bidang arsitektur dan fotografi, saya memadukan kepekaan artistik, keahlian teknis, dan tren desain kontemporer untuk menghadirkan solusi inovatif yang berdampak tinggi, menginspirasi, serta meninggalkan kesan mendalam."
+                  : hp?.founderBio2En ||
+                    "Grounded in architecture and photography, I unite artistic sensibility, technical precision, and contemporary design craft to deliver high-impact, innovative solutions that inspire and leave a lasting impression."}
+              </p>
+
+              <div className="mt-8 grid grid-cols-1 gap-4 border-t border-white/12 pt-7 sm:grid-cols-3">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9FF45]">
+                    {isId ? "01 · KENDALI LANGSUNG" : "01 · DIRECT LEADERSHIP"}
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-white/90">
+                    {isId
+                      ? "Arahan kreatif & kualitas dijaga langsung oleh Founder."
+                      : "Strategy and creative direction led hands-on by the Founder."}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9FF45]">
+                    {isId ? "02 · JEJARING SPESIALIS" : "02 · CURATED NETWORK"}
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-white/90">
+                    {isId
+                      ? "Kolaborasi talenta senior lintas film, editorial & ruang."
+                      : "Senior specialists across film, ESG editorial & spatial craft."}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9FF45]">
+                    {isId ? "03 · SKALA NASIONAL" : "03 · NATIONWIDE REACH"}
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-white/90">
+                    {isId
+                      ? "Dipercaya 36+ korporasi, BUMN & institusi Indonesia."
+                      : "Trusted by 36+ leading corporations & national institutions."}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
           05 / CONTACT & MASSIVE FOOTER WORDMARK (DARK OBSIDIAN)
          ========================================================= */}
       <footer
         id="contact"
-        className="scroll-mt-24 bg-[#0A0A09] pt-24 pb-8 text-white sm:pt-32"
+        className="scroll-mt-24 border-t border-white/10 bg-[#0A0A09] pt-24 pb-8 text-white sm:pt-32"
       >
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
@@ -2064,7 +2460,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
 
               <a
                 href={`mailto:${store.settings.email}`}
-                className="mt-8 inline-block border-b-2 border-white/40 pb-1 font-[family-name:var(--font-display)] text-2xl font-medium text-white transition-colors hover:border-[#D9381E] hover:text-[#D9381E] sm:text-3xl"
+                className="mt-8 inline-block border-b-2 border-white/40 pb-1 font-[family-name:var(--font-display)] text-2xl font-medium text-white transition-colors hover:border-[#D9FF45] hover:text-[#D9FF45] sm:text-3xl"
               >
                 {store.settings.email}
               </a>
@@ -2201,7 +2597,7 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2.5 border border-white/35 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-[#D9381E] hover:bg-[#D9381E] disabled:opacity-50"
+                    className="inline-flex items-center gap-2.5 rounded-full border border-[#D9FF45] bg-[#D9FF45] px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111110] transition-all duration-200 hover:bg-white hover:border-white hover:shadow-[0_0_28px_rgba(217,255,69,0.45)] disabled:opacity-50"
                   >
                     <span>
                       {submitting
@@ -2219,9 +2615,33 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
             </div>
           </div>
 
-          {/* Bottom Bar: Socials + Live WIB Clock */}
+          {/* Bottom Bar: Hybrid Page Links + Socials + Live WIB Clock */}
           <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
             <div className="flex flex-wrap items-center gap-6">
+              <Link
+                href={`/${lang}/studio`}
+                className="transition-colors hover:text-[#D9FF45]"
+              >
+                {isId ? "TENTANG" : "ABOUT"}
+              </Link>
+              <Link
+                href={`/${lang}/services`}
+                className="transition-colors hover:text-[#D9FF45]"
+              >
+                {isId ? "LAYANAN" : "SERVICES"}
+              </Link>
+              <Link
+                href={`/${lang}/work`}
+                className="transition-colors hover:text-[#D9FF45]"
+              >
+                {isId ? "KARYA" : "WORKS"}
+              </Link>
+              <Link
+                href={`/${lang}/contact`}
+                className="transition-colors hover:text-[#D9FF45]"
+              >
+                {isId ? "KONTAK" : "CONTACT"}
+              </Link>
               <a
                 href="https://www.instagram.com/warnatimur/"
                 target="_blank"
@@ -2238,9 +2658,6 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
               >
                 WHATSAPP
               </a>
-              <Link href={`/${lang}`} className="transition-colors hover:text-white">
-                {isId ? "KEMBALI KE VERSI SAAT INI" : "BACK TO CURRENT SITE"}
-              </Link>
             </div>
             <span>
               {isId ? "WAKTU LOKAL" : "LOCAL TIME"} / {studioTime}
@@ -2248,13 +2665,13 @@ export function EchoStudioPreviewClient({ store }: { store: LocalCmsStore }) {
           </div>
 
           {/* Massive Edge-to-Edge Footer Wordmark (Echo Signature) */}
-          <div className="mt-10 overflow-hidden">
+          <div id="wtk-footer-wordmark" className="mt-10 overflow-hidden">
             <p className="select-none text-center font-[family-name:var(--font-display)] text-[clamp(3rem,12.2vw,11rem)] font-bold uppercase leading-[0.86] tracking-[-0.04em] text-white">
               WARNA{" "}
               <span
                 style={{
                   color: ACCENT,
-                  textShadow: "0 0 42px rgba(217, 56, 30, 0.55)",
+                  textShadow: "0 0 42px rgba(217, 255, 69, 0.55)",
                 }}
               >
                 /

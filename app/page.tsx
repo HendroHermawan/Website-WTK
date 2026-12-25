@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { HomepageClient } from "@/components/HomepageClient";
+import { EchoStudioPreviewClient } from "@/components/preview/EchoStudioPreviewClient";
+import { readLocalCmsStore } from "@/lib/cms/local-store";
 import { SITE_INFO } from "@/data/homepage";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   alternates: {
@@ -12,7 +15,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const store = await readLocalCmsStore();
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -22,7 +26,7 @@ export default function HomePage() {
     logo: "https://warnatimur.com/images/wtk/logo/wtk-logo-fc.png",
     sameAs: ["https://www.instagram.com/warnatimur/"],
     description:
-      "We transform ideas into compelling visual experiences, brands and communication.",
+      "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences.",
   };
 
   const websiteJsonLd = {
@@ -43,7 +47,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
-      <HomepageClient />
+      <EchoStudioPreviewClient store={store} initialLocale="id" />
     </>
   );
 }

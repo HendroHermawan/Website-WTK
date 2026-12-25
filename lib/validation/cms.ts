@@ -159,6 +159,13 @@ export const homepageContentSchema = z.object({
       })
     )
     .optional(),
+  founderName: z.string().trim().max(120).optional(),
+  founderRole: z.string().trim().max(120).optional(),
+  founderImageUrl: z.string().trim().max(500).optional(),
+  founderBio1Id: z.string().trim().max(1200).optional(),
+  founderBio2Id: z.string().trim().max(1200).optional(),
+  founderBio1En: z.string().trim().max(1200).optional(),
+  founderBio2En: z.string().trim().max(1200).optional(),
   servicesHeadline: z.string().trim().max(160).optional(),
   servicesDescription: z.string().trim().max(500).optional(),
   processHeadline: z.string().trim().max(160).optional(),

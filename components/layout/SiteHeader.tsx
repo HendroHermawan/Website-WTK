@@ -192,6 +192,7 @@ export function SiteHeader({
                 <Link
                   href={idHref}
                   hrefLang="id"
+                  scroll={false}
                   className={`rounded-full px-2.5 py-1 transition-colors ${
                     locale === "id"
                       ? overDark
@@ -207,6 +208,7 @@ export function SiteHeader({
                 <Link
                   href={enHref}
                   hrefLang="en"
+                  scroll={false}
                   className={`rounded-full px-2.5 py-1 transition-colors ${
                     locale === "en"
                       ? overDark
@@ -268,6 +270,7 @@ export function SiteHeader({
               </button>
               <Link
                 href={locale === "id" ? enHref : idHref}
+                scroll={false}
                 onClick={() => setMobileOpen(false)}
                 className={`rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors ${
                   mobileOpen

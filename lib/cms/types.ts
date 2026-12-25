@@ -113,6 +113,13 @@ export interface CmsHomepageContent {
   studioPageImageUrl?: string;
   studioPhilosophyHeading?: string;
   studioPrinciples?: { label: string; value: string }[];
+  founderName?: string;
+  founderRole?: string;
+  founderImageUrl?: string;
+  founderBio1Id?: string;
+  founderBio2Id?: string;
+  founderBio1En?: string;
+  founderBio2En?: string;
   servicesHeadline?: string;
   servicesDescription?: string;
   processHeadline?: string;

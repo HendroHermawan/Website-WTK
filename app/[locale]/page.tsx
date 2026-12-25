@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { HomepageClient } from "@/components/HomepageClient";
+import { EchoStudioPreviewClient } from "@/components/preview/EchoStudioPreviewClient";
+import { readLocalCmsStore } from "@/lib/cms/local-store";
 import { SITE_INFO } from "@/data/homepage";
 import { LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+
+export const dynamic = "force-dynamic";
 
 interface LocalePageProps {
   params: Promise<{ locale: string }>;
@@ -37,7 +40,7 @@ export async function generateMetadata({
       description: dict.seo.homeDescription,
       locale: locale === "id" ? "id_ID" : "en_US",
       type: "website",
-      images: [{ url: "/images/hero-studio.jpg" }],
+      images: [{ url: "/images/wtk/og-share-wtk.jpg" }],
     },
   };
 }
@@ -50,6 +53,7 @@ export default async function LocalizedHomePage({ params }: LocalePageProps) {
 
   const typedLocale: Locale = locale;
   const dict = getDictionary(typedLocale);
+  const store = await readLocalCmsStore();
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -68,7 +72,7 @@ export default async function LocalizedHomePage({ params }: LocalePageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
-      <HomepageClient locale={typedLocale} />
+      <EchoStudioPreviewClient store={store} initialLocale={typedLocale} />
     </>
   );
 }

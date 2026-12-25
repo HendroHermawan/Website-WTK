@@ -145,7 +145,12 @@ export function SimpleAdminEditor({
   };
 
   const handleHomepagePhotoChange = async (
-    field: "heroImageUrl" | "studioImageUrl" | "studioPageImageUrl" | "ctaImageUrl",
+    field:
+      | "heroImageUrl"
+      | "studioImageUrl"
+      | "studioPageImageUrl"
+      | "founderImageUrl"
+      | "ctaImageUrl",
     label: string,
     e: ChangeEvent<HTMLInputElement>
   ) => {
@@ -1200,6 +1205,98 @@ export function SimpleAdminEditor({
                       </div>
                     ))}
                   </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Card B2 — Profil Founder / Principal */}
+            <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
+              <div className="space-y-3 md:col-span-4">
+                <p className="text-meta text-ink-muted">FOTO FOUNDER / PRINCIPAL</p>
+                <AdminPhotoBox
+                  src={
+                    homepage.founderImageUrl ||
+                    "/images/wtk/founder-hendro-hermawan.jpg"
+                  }
+                  alt="Founder WTK"
+                  aspectClass="aspect-[4/5]"
+                  sizes="320px"
+                  recommended="800 × 1000 px (4:5 Portrait)"
+                />
+                <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>
+                    {busyId === "hp-founderImageUrl"
+                      ? "Mengunggah..."
+                      : "Ganti Foto Founder"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    onChange={(e) =>
+                      handleHomepagePhotoChange("founderImageUrl", "Founder", e)
+                    }
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <div className="space-y-3 md:col-span-8">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="text-meta block text-ink-muted">Nama Founder</label>
+                    <input
+                      type="text"
+                      value={homepage.founderName ?? "Hendro Hermawan"}
+                      onChange={(e) => updateHomepageField("founderName", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-meta block text-ink-muted">Jabatan / Peran</label>
+                    <input
+                      type="text"
+                      value={homepage.founderRole ?? "Founder & Creative Director"}
+                      onChange={(e) => updateHomepageField("founderRole", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-meta block text-ink-muted">Bio Paragraf 1 (Indonesia)</label>
+                  <textarea
+                    rows={3}
+                    value={homepage.founderBio1Id ?? ""}
+                    onChange={(e) => updateHomepageField("founderBio1Id", e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="text-meta block text-ink-muted">Bio Paragraf 2 (Indonesia)</label>
+                  <textarea
+                    rows={3}
+                    value={homepage.founderBio2Id ?? ""}
+                    onChange={(e) => updateHomepageField("founderBio2Id", e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="text-meta block text-ink-muted">Bio Paragraph 1 (English)</label>
+                  <textarea
+                    rows={3}
+                    value={homepage.founderBio1En ?? ""}
+                    onChange={(e) => updateHomepageField("founderBio1En", e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="text-meta block text-ink-muted">Bio Paragraph 2 (English)</label>
+                  <textarea
+                    rows={3}
+                    value={homepage.founderBio2En ?? ""}
+                    onChange={(e) => updateHomepageField("founderBio2En", e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                  />
                 </div>
               </div>
             </div>
