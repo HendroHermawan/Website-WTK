@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EchoStudioPreviewClient } from "@/components/preview/EchoStudioPreviewClient";
-import { readLocalCmsStore } from "@/lib/cms/local-store";
+import { getPublicCmsStore } from "@/lib/cms/repository";
 import { SITE_INFO } from "@/data/homepage";
 import { LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -53,7 +53,7 @@ export default async function LocalizedHomePage({ params }: LocalePageProps) {
 
   const typedLocale: Locale = locale;
   const dict = getDictionary(typedLocale);
-  const store = await readLocalCmsStore();
+  const store = await getPublicCmsStore();
 
   const organizationJsonLd = {
     "@context": "https://schema.org",

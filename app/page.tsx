@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EchoStudioPreviewClient } from "@/components/preview/EchoStudioPreviewClient";
-import { readLocalCmsStore } from "@/lib/cms/local-store";
+import { getPublicCmsStore } from "@/lib/cms/repository";
 import { SITE_INFO } from "@/data/homepage";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const store = await readLocalCmsStore();
+  const store = await getPublicCmsStore();
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",

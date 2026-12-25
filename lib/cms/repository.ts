@@ -3,7 +3,7 @@ import {
   createSupabaseAdminClient,
 } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { readLocalCmsStore } from "./local-store";
+import { readLocalCmsStore, type LocalCmsStore } from "./local-store";
 import {
   DEMO_PROJECTS,
   DEMO_SERVICES,
@@ -204,6 +204,31 @@ export async function getPublicSiteSettings(): Promise<CmsSiteSettings> {
 
   if (error || !data) return DEMO_SITE_SETTINGS;
   return mapSettingsRow(data);
+}
+
+/**
+ * Unified public CMS store loader for the Hybrid Homepage:
+ * Reads live Supabase CMS when configured (so /admin edits reflect immediately in production),
+ * and falls back seamlessly to the local CMS store during offline/local dev.
+ */
+export async function getPublicCmsStore(): Promise<LocalCmsStore> {
+  if (!isSupabaseConfigured()) {
+    return readLocalCmsStore();
+  }
+  const [projects, services, journal, settings] = await Promise.all([
+    getPublicProjects(),
+    getPublicServices(),
+    getPublicJournal(),
+    getPublicSiteSettings(),
+  ]);
+  return {
+    projects,
+    services,
+    journal,
+    settings,
+    media: [],
+    inquiries: [],
+  };
 }
 
 /**
