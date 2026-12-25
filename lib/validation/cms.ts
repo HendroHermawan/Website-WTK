@@ -134,6 +134,9 @@ export const homepageContentSchema = z.object({
   heroHeadlineLine1: z.string().trim().min(1).max(120),
   heroHeadlineLine2: z.string().trim().max(120).default(""),
   heroSubheadline: z.string().trim().max(400).default(""),
+  heroHeadlineLine1Id: z.string().trim().max(120).optional(),
+  heroHeadlineLine2Id: z.string().trim().max(120).optional(),
+  heroSubheadlineId: z.string().trim().max(400).optional(),
   heroImageUrl: z.string().trim().min(1),
   heroMedia: z
     .array(
@@ -151,11 +154,27 @@ export const homepageContentSchema = z.object({
   studioImageUrl: z.string().trim().min(1),
   studioPageImageUrl: z.string().trim().max(500).optional(),
   studioPhilosophyHeading: z.string().trim().max(240).optional(),
+  philosophyHeadlineId: z.string().trim().max(400).optional(),
+  philosophyBodyId: z.string().trim().max(800).optional(),
+  philosophyHeadlineEn: z.string().trim().max(400).optional(),
+  philosophyBodyEn: z.string().trim().max(800).optional(),
   studioPrinciples: z
     .array(
       z.object({
         label: z.string().trim().min(1).max(60),
         value: z.string().trim().min(1).max(200),
+      })
+    )
+    .optional(),
+  faqItems: z
+    .array(
+      z.object({
+        tagId: z.string().trim().max(80).default(""),
+        tagEn: z.string().trim().max(80).default(""),
+        qId: z.string().trim().min(1).max(300),
+        qEn: z.string().trim().min(1).max(300),
+        aId: z.string().trim().min(1).max(1200),
+        aEn: z.string().trim().min(1).max(1200),
       })
     )
     .optional(),

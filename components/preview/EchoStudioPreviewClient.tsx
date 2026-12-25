@@ -804,32 +804,55 @@ export function EchoStudioPreviewClient({
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const [preloadExtraSlides, setPreloadExtraSlides] = useState(false);
 
-  const heroWebpSlides = useMemo(
-    () => [
+  const heroWebpSlides = useMemo(() => {
+    const defaultSlides = [
       {
         src: "/videos/hero-slide-1-tenun.webp?v=hd2",
         alt: "Warna Timur — Perempuan dari Timur",
         posClass: "object-[56%_8%] sm:object-[center_18%]",
-        durationMs: 6000, // Full 10s seamless loop -> never jumps on any cycle
+        durationMs: 6000,
         dissolveMs: 2000,
       },
       {
         src: "/videos/hero-slide-2-horse.webp?v=hd1",
         alt: "Warna Timur — Pacuan Kuda Tradisional Sumbawa",
         posClass: "object-[54%_40%] sm:object-[center_45%]",
-        durationMs: 4300, // 6.2s clip -> dissolves out cleanly before looping
+        durationMs: 4300,
         dissolveMs: 1600,
       },
       {
         src: "/videos/hero-slide-3-drink.webp?v=hd1",
         alt: "Warna Timur — Commercial Product Film",
         posClass: "object-[64%_50%] sm:object-center",
-        durationMs: 3200, // 4.6s clip -> dissolves out cleanly before looping
+        durationMs: 3200,
         dissolveMs: 1300,
       },
-    ],
-    []
-  );
+    ];
+
+    const cmsHeroMedia = hp?.heroMedia?.filter((m) => m.url && m.url.trim().length > 0);
+    if (!cmsHeroMedia || cmsHeroMedia.length === 0) return defaultSlides;
+
+    return cmsHeroMedia.map((item) => {
+      const cleanUrl = item.url.trim();
+      const matched = defaultSlides.find(
+        (d) => d.src.split("?")[0] === cleanUrl.split("?")[0]
+      );
+      if (matched) {
+        return {
+          ...matched,
+          src: cleanUrl,
+          alt: item.alt || matched.alt,
+        };
+      }
+      return {
+        src: cleanUrl,
+        alt: item.alt || "PT Warna Timur Kreasindo",
+        posClass: "object-center",
+        durationMs: 5200,
+        dissolveMs: 1600,
+      };
+    });
+  }, [hp?.heroMedia]);
 
   // Progressive preload slides 2 & 3 after initial paint
   useEffect(() => {
@@ -1120,51 +1143,60 @@ export function EchoStudioPreviewClient({
         },
       ];
 
-  const faqs = isId
-    ? [
-        {
-          tag: "LAYANAN & RUANG LINGKUP",
-          q: "Apa saja bidang pekerjaan utama PT Warna Timur Kreasindo (WTK)?",
-          a: "WTK menangani empat pilar strategis terpadu: Merek & Identitas, Konten & Produksi, Komunikasi Korporasi & Keberlanjutan (ESG/Annual Report), serta Desain Ruang & Pengalaman.",
-        },
-        {
-          tag: "SEKTOR KLIEN",
-          q: "Apakah WTK berpengalaman menangani perusahaan korporasi, tambang, dan institusi pemerintah?",
-          a: "Ya. Selama ini kami dipercaya oleh lebih dari 36 perusahaan dan institusi nasional maupun multinasional, mulai dari perbankan (Bank Indonesia, BRI, BNI), pertambangan & energi (STM, STG, Vale, BUMA, PT Masmindo), hingga instansi pemerintah dan properti.",
-        },
-        {
-          tag: "JANGKAUAN PRODUKSI",
-          q: "Apakah WTK dapat melayani produksi dan peliputan di luar Jabodetabek?",
-          a: "Tentu. Agensi kami berbasis di Bogor–Jakarta dan tim produksi kami rutin bertugas di berbagai wilayah Indonesia—termasuk proyek lapangan di Sumbawa, Sulawesi, Kalimantan, hingga Kepulauan Riau.",
-        },
-        {
-          tag: "ALUR KERJA",
-          q: "Bagaimana cara memulai diskusi proyek atau meminta penawaran?",
-          a: "Anda cukup mengisi formulir di bagian bawah halaman ini atau menghubungi kami langsung melalui WhatsApp/email resmi hello@warnatimur.com. Tim kami akan menjadwalkan sesi briefing awal dan menyiapkan proposal terstruktur.",
-        },
-      ]
-    : [
-        {
-          tag: "SERVICES & SCOPE",
-          q: "What are PT Warna Timur Kreasindo’s core capabilities?",
-          a: "WTK operates across four strategic pillars: Brand & Identity, Content & Production, Corporate & Sustainability Communication (ESG/Annual Reports), and Spatial & Experiential Design.",
-        },
-        {
-          tag: "CLIENT SECTORS",
-          q: "Does WTK work with enterprise, industrial, mining, and government institutions?",
-          a: "Yes. We have partnered with 36+ leading organizations across banking (Bank Indonesia, BRI, BNI), mining & energy (STM, STG, Vale, BUMA, PT Masmindo), government institutions, and commercial hospitality.",
-        },
-        {
-          tag: "PRODUCTION COVERAGE",
-          q: "Can WTK handle on-site production outside Jakarta and Bogor?",
-          a: "Absolutely. While our agency is based in Bogor–Jakarta, our production crews regularly deploy across Indonesia—including remote industrial sites in Sumbawa, Sulawesi, Kalimantan, and the Riau Islands.",
-        },
-        {
-          tag: "GETTING STARTED",
-          q: "How do we initiate a project or request a tailored proposal?",
-          a: "Submit your brief using the contact form below or reach us directly at hello@warnatimur.com / WhatsApp. Our team will follow up to schedule an initial discovery session and prepare a structured proposal.",
-        },
-      ];
+  const faqs = useMemo(() => {
+    if (hp?.faqItems && hp.faqItems.length > 0) {
+      return hp.faqItems.map((item) => ({
+        tag: isId ? item.tagId || item.tagEn : item.tagEn || item.tagId,
+        q: isId ? item.qId || item.qEn : item.qEn || item.qId,
+        a: isId ? item.aId || item.aEn : item.aEn || item.aId,
+      }));
+    }
+    return isId
+      ? [
+          {
+            tag: "LAYANAN & RUANG LINGKUP",
+            q: "Apa saja bidang pekerjaan utama PT Warna Timur Kreasindo (WTK)?",
+            a: "WTK menangani empat pilar strategis terpadu: Merek & Identitas, Konten & Produksi, Komunikasi Korporasi & Keberlanjutan (ESG/Annual Report), serta Desain Ruang & Pengalaman.",
+          },
+          {
+            tag: "SEKTOR KLIEN",
+            q: "Apakah WTK berpengalaman menangani perusahaan korporasi, tambang, dan institusi pemerintah?",
+            a: "Ya. Selama ini kami dipercaya oleh lebih dari 36 perusahaan dan institusi nasional maupun multinasional, mulai dari perbankan (Bank Indonesia, BRI, BNI), pertambangan & energi (STM, STG, Vale, BUMA, PT Masmindo), hingga instansi pemerintah dan properti.",
+          },
+          {
+            tag: "JANGKAUAN PRODUKSI",
+            q: "Apakah WTK dapat melayani produksi dan peliputan di luar Jabodetabek?",
+            a: "Tentu. Agensi kami berbasis di Bogor–Jakarta dan tim produksi kami rutin bertugas di berbagai wilayah Indonesia—termasuk proyek lapangan di Sumbawa, Sulawesi, Kalimantan, hingga Kepulauan Riau.",
+          },
+          {
+            tag: "ALUR KERJA",
+            q: "Bagaimana cara memulai diskusi proyek atau meminta penawaran?",
+            a: "Anda cukup mengisi formulir di bagian bawah halaman ini atau menghubungi kami langsung melalui WhatsApp/email resmi hello@warnatimur.com. Tim kami akan menjadwalkan sesi briefing awal dan menyiapkan proposal terstruktur.",
+          },
+        ]
+      : [
+          {
+            tag: "SERVICES & SCOPE",
+            q: "What are PT Warna Timur Kreasindo’s core capabilities?",
+            a: "WTK operates across four strategic pillars: Brand & Identity, Content & Production, Corporate & Sustainability Communication (ESG/Annual Reports), and Spatial & Experiential Design.",
+          },
+          {
+            tag: "CLIENT SECTORS",
+            q: "Does WTK work with enterprise, industrial, mining, and government institutions?",
+            a: "Yes. We have partnered with 36+ leading organizations across banking (Bank Indonesia, BRI, BNI), mining & energy (STM, STG, Vale, BUMA, PT Masmindo), government institutions, and commercial hospitality.",
+          },
+          {
+            tag: "PRODUCTION COVERAGE",
+            q: "Can WTK handle on-site production outside Jakarta and Bogor?",
+            a: "Absolutely. While our agency is based in Bogor–Jakarta, our production crews regularly deploy across Indonesia—including remote industrial sites in Sumbawa, Sulawesi, Kalimantan, and the Riau Islands.",
+          },
+          {
+            tag: "GETTING STARTED",
+            q: "How do we initiate a project or request a tailored proposal?",
+            a: "Submit your brief using the contact form below or reach us directly at hello@warnatimur.com / WhatsApp. Our team will follow up to schedule an initial discovery session and prepare a structured proposal.",
+          },
+        ];
+  }, [hp?.faqItems, isId]);
 
   const heroImg = "/images/wtk/hero-tenun-wtk.jpg";
 
@@ -1570,20 +1602,30 @@ export function EchoStudioPreviewClient({
             <p className="font-[family-name:var(--font-display)] text-lg font-bold uppercase leading-[1.15] tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-[26px]">
               {isId ? (
                 <>
-                  <span className="block">MENGUBAH GAGASAN KREATIF</span>
-                  <span className="block">MENJADI DAMPAK NYATA.</span>
+                  <span className="block">
+                    {hp?.heroHeadlineLine1Id || "MENGUBAH GAGASAN KREATIF"}
+                  </span>
+                  <span className="block">
+                    {hp?.heroHeadlineLine2Id || "MENJADI DAMPAK NYATA."}
+                  </span>
                 </>
               ) : (
                 <>
-                  <span className="block">TURNING CREATIVE IDEAS</span>
-                  <span className="block">INTO MEANINGFUL IMPACT.</span>
+                  <span className="block">
+                    {hp?.heroHeadlineLine1 || "TURNING CREATIVE IDEAS"}
+                  </span>
+                  <span className="block">
+                    {hp?.heroHeadlineLine2 || "INTO MEANINGFUL IMPACT."}
+                  </span>
                 </>
               )}
             </p>
             <p className="mt-3 max-w-[40ch] text-pretty text-[14px] font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-[15px]">
               {isId
-                ? "Kami bermitra dengan brand, korporasi, dan organisasi untuk mengubah visi strategis menjadi cerita, identitas, dan pengalaman nyata yang berdampak."
-                : "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences."}
+                ? hp?.heroSubheadlineId ||
+                  "Kami bermitra dengan brand, korporasi, dan organisasi untuk mengubah visi strategis menjadi cerita, identitas, dan pengalaman nyata yang berdampak."
+                : hp?.heroSubheadline ||
+                  "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences."}
             </p>
           </motion.div>
 
@@ -1716,13 +1758,17 @@ export function EchoStudioPreviewClient({
             <div className="lg:col-span-6">
               <p className="max-w-xl font-[family-name:var(--font-display)] text-2xl font-bold leading-snug tracking-[-0.015em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-3xl">
                 {isId
-                  ? "Bukan sekadar vendor teknis — kami adalah mitra kreatif yang menyatukan strategi, estetika, dan eksekusi lapangan."
-                  : "More than a production vendor — we unite creative strategy, visual craft, and reliable execution from concept to final delivery."}
+                  ? hp?.philosophyHeadlineId ||
+                    "Bukan sekadar vendor teknis — kami adalah mitra kreatif yang menyatukan strategi, estetika, dan eksekusi lapangan."
+                  : hp?.philosophyHeadlineEn ||
+                    "More than a production vendor — we unite creative strategy, visual craft, and reliable execution from concept to final delivery."}
               </p>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)] sm:text-base">
                 {isId
-                  ? "Dari identitas merek hingga pameran berskala nasional, setiap karya dirancang agar relevan secara bisnis, kuat secara visual, dan siap dieksekusi nyata."
-                  : "From corporate brand systems to national exhibitions, every project is engineered for commercial clarity, visual longevity, and real-world impact."}
+                  ? hp?.philosophyBodyId ||
+                    "Dari identitas merek hingga pameran berskala nasional, setiap karya dirancang agar relevan secara bisnis, kuat secara visual, dan siap dieksekusi nyata."
+                  : hp?.philosophyBodyEn ||
+                    "From corporate brand systems to national exhibitions, every project is engineered for commercial clarity, visual longevity, and real-world impact."}
               </p>
             </div>
 

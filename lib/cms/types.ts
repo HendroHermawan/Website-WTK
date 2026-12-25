@@ -98,11 +98,23 @@ export interface CmsProcessStep {
   description: string;
 }
 
+export interface CmsFaqItem {
+  tagId: string;
+  tagEn: string;
+  qId: string;
+  qEn: string;
+  aId: string;
+  aEn: string;
+}
+
 export interface CmsHomepageContent {
   heroEyebrow: string;
   heroHeadlineLine1: string;
   heroHeadlineLine2: string;
   heroSubheadline: string;
+  heroHeadlineLine1Id?: string;
+  heroHeadlineLine2Id?: string;
+  heroSubheadlineId?: string;
   heroImageUrl: string;
   heroMedia?: CmsHeroMediaItem[];
   studioHeadlineLine1: string;
@@ -112,7 +124,12 @@ export interface CmsHomepageContent {
   studioImageUrl: string;
   studioPageImageUrl?: string;
   studioPhilosophyHeading?: string;
+  philosophyHeadlineId?: string;
+  philosophyBodyId?: string;
+  philosophyHeadlineEn?: string;
+  philosophyBodyEn?: string;
   studioPrinciples?: { label: string; value: string }[];
+  faqItems?: CmsFaqItem[];
   founderName?: string;
   founderRole?: string;
   founderImageUrl?: string;

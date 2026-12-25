@@ -1837,37 +1837,25 @@
       "heroHeadlineLine1": "TURNING CREATIVE IDEAS",
       "heroHeadlineLine2": "INTO MEANINGFUL IMPACT.",
       "heroSubheadline": "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences.",
-      "heroImageUrl": "/api/uploads/1797168230837-dsc04037.jpeg",
+      "heroHeadlineLine1Id": "MENGUBAH GAGASAN KREATIF",
+      "heroHeadlineLine2Id": "MENJADI DAMPAK NYATA.",
+      "heroSubheadlineId": "Kami bermitra dengan brand, korporasi, dan organisasi untuk mengubah visi strategis menjadi cerita, identitas, dan pengalaman nyata yang berdampak.",
+      "heroImageUrl": "/videos/hero-slide-1-tenun.webp?v=hd2",
       "heroMedia": [
         {
-          "url": "/api/uploads/1797168230837-dsc04037.jpeg",
+          "url": "/videos/hero-slide-1-tenun.webp?v=hd2",
           "type": "image",
-          "alt": "DSC04037"
+          "alt": "Warna Timur — Perempuan dari Timur"
         },
         {
-          "url": "/api/uploads/1797168249820-img_2286.jpg",
+          "url": "/videos/hero-slide-2-horse.webp?v=hd1",
           "type": "image",
-          "alt": "IMG_2286"
+          "alt": "Warna Timur — Pacuan Kuda Tradisional Sumbawa"
         },
         {
-          "url": "/api/uploads/1797168264529-img_3753.jpeg",
+          "url": "/videos/hero-slide-3-drink.webp?v=hd1",
           "type": "image",
-          "alt": "IMG_3753"
-        },
-        {
-          "url": "/api/uploads/1797230953911-1920x1080-01.jpg",
-          "type": "image",
-          "alt": "1920x1080 01"
-        },
-        {
-          "url": "/api/uploads/1797231400121-1920x1080-02.jpg",
-          "type": "image",
-          "alt": "1920x1080 02"
-        },
-        {
-          "url": "/api/uploads/1797232697802-1920x1080-04.jpg",
-          "type": "image",
-          "alt": "1920x1080 04"
+          "alt": "Warna Timur — Commercial Product Film"
         }
       ],
       "studioHeadlineLine1": "STRATEGIC THINKING.",
@@ -1877,6 +1865,44 @@
       "studioImageUrl": "/images/wtk/philosophy-photographer-coast.jpg",
       "studioPageImageUrl": "/api/uploads/1797169351301-1920x820_01.jpg",
       "studioPhilosophyHeading": "Where strategic clarity meets expressive art direction.",
+      "philosophyHeadlineId": "Bukan sekadar vendor teknis — kami adalah mitra kreatif yang menyatukan strategi, estetika, dan eksekusi lapangan.",
+      "philosophyBodyId": "Dari identitas merek hingga pameran berskala nasional, setiap karya dirancang agar relevan secara bisnis, kuat secara visual, dan siap dieksekusi nyata.",
+      "philosophyHeadlineEn": "More than a production vendor — we unite creative strategy, visual craft, and reliable execution from concept to final delivery.",
+      "philosophyBodyEn": "From corporate brand systems to national exhibitions, every project is engineered for commercial clarity, visual longevity, and real-world impact.",
+      "faqItems": [
+        {
+          "tagId": "LAYANAN & RUANG LINGKUP",
+          "tagEn": "SERVICES & SCOPE",
+          "qId": "Apa saja bidang pekerjaan utama PT Warna Timur Kreasindo (WTK)?",
+          "qEn": "What are PT Warna Timur Kreasindo's core capabilities?",
+          "aId": "WTK menangani empat pilar strategis terpadu: Merek & Identitas, Konten & Produksi, Komunikasi Korporasi & Keberlanjutan (ESG/Annual Report), serta Desain Ruang & Pengalaman.",
+          "aEn": "WTK operates across four strategic pillars: Brand & Identity, Content & Production, Corporate & Sustainability Communication (ESG/Annual Reports), and Spatial & Experiential Design."
+        },
+        {
+          "tagId": "SEKTOR KLIEN",
+          "tagEn": "CLIENT SECTORS",
+          "qId": "Apakah WTK berpengalaman menangani perusahaan korporasi, tambang, dan institusi pemerintah?",
+          "qEn": "Does WTK work with enterprise, industrial, mining, and government institutions?",
+          "aId": "Ya. Selama ini kami dipercaya oleh lebih dari 36 perusahaan dan institusi nasional maupun multinasional, mulai dari perbankan (Bank Indonesia, BRI, BNI), pertambangan & energi (STM, STG, Vale, BUMA, PT Masmindo), hingga instansi pemerintah dan properti.",
+          "aEn": "Yes. We have partnered with 36+ leading organizations across banking (Bank Indonesia, BRI, BNI), mining & energy (STM, STG, Vale, BUMA, PT Masmindo), government institutions, and commercial hospitality."
+        },
+        {
+          "tagId": "JANGKAUAN PRODUKSI",
+          "tagEn": "PRODUCTION COVERAGE",
+          "qId": "Apakah WTK dapat melayani produksi dan peliputan di luar Jabodetabek?",
+          "qEn": "Can WTK handle on-site production outside Jakarta and Bogor?",
+          "aId": "Tentu. Agensi kami berbasis di Bogor–Jakarta dan tim produksi kami rutin bertugas di berbagai wilayah Indonesia—termasuk proyek lapangan di Sumbawa, Sulawesi, Kalimantan, hingga Kepulauan Riau.",
+          "aEn": "Absolutely. While our agency is based in Bogor–Jakarta, our production crews regularly deploy across Indonesia—including remote industrial sites in Sumbawa, Sulawesi, Kalimantan, and the Riau Islands."
+        },
+        {
+          "tagId": "ALUR KERJA",
+          "tagEn": "GETTING STARTED",
+          "qId": "Bagaimana cara memulai diskusi proyek atau meminta penawaran?",
+          "qEn": "How do we initiate a project or request a tailored proposal?",
+          "aId": "Anda cukup mengisi formulir di bagian bawah halaman ini atau menghubungi kami langsung melalui WhatsApp/email resmi hello@warnatimur.com. Tim kami akan menjadwalkan sesi briefing awal dan menyiapkan proposal terstruktur.",
+          "aEn": "Submit your brief using the contact form below or reach us directly at hello@warnatimur.com / WhatsApp. Our team will follow up to schedule an initial discovery session and prepare a structured proposal."
+        }
+      ],
       "founderName": "Hendro Hermawan",
       "founderRole": "Founder & Creative Director",
       "founderImageUrl": "/images/wtk/founder-hendro-hermawan.jpg",

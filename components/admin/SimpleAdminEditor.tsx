@@ -1006,7 +1006,7 @@ export function SimpleAdminEditor({
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="text-meta block text-ink-muted">Judul Besar Baris 1</label>
+                    <label className="text-meta block text-ink-muted">Judul Besar Baris 1 (EN)</label>
                     <input
                       type="text"
                       value={homepage.heroHeadlineLine1}
@@ -1015,7 +1015,7 @@ export function SimpleAdminEditor({
                     />
                   </div>
                   <div>
-                    <label className="text-meta block text-ink-muted">Judul Besar Baris 2</label>
+                    <label className="text-meta block text-ink-muted">Judul Besar Baris 2 (EN)</label>
                     <input
                       type="text"
                       value={homepage.heroHeadlineLine2}
@@ -1025,11 +1025,43 @@ export function SimpleAdminEditor({
                   </div>
                 </div>
                 <div>
-                  <label className="text-meta block text-ink-muted">Subjudul / Deskripsi Hero</label>
+                  <label className="text-meta block text-ink-muted">Subjudul / Deskripsi Hero (EN)</label>
                   <textarea
-                    rows={3}
+                    rows={2}
                     value={homepage.heroSubheadline}
                     onChange={(e) => updateHomepageField("heroSubheadline", e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                  />
+                </div>
+                <div className="grid grid-cols-1 gap-3 border-t border-border/70 pt-3 sm:grid-cols-2">
+                  <div>
+                    <label className="text-meta block text-ink-muted">Judul Besar Baris 1 (ID)</label>
+                    <input
+                      type="text"
+                      value={homepage.heroHeadlineLine1Id ?? "MENGUBAH GAGASAN KREATIF"}
+                      onChange={(e) => updateHomepageField("heroHeadlineLine1Id", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-meta block text-ink-muted">Judul Besar Baris 2 (ID)</label>
+                    <input
+                      type="text"
+                      value={homepage.heroHeadlineLine2Id ?? "MENJADI DAMPAK NYATA."}
+                      onChange={(e) => updateHomepageField("heroHeadlineLine2Id", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-meta block text-ink-muted">Subjudul / Deskripsi Hero (ID)</label>
+                  <textarea
+                    rows={2}
+                    value={
+                      homepage.heroSubheadlineId ??
+                      "Kami bermitra dengan brand, korporasi, dan organisasi untuk mengubah visi strategis menjadi cerita, identitas, dan pengalaman nyata yang berdampak."
+                    }
+                    onChange={(e) => updateHomepageField("heroSubheadlineId", e.target.value)}
                     className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
                   />
                 </div>
@@ -1039,18 +1071,18 @@ export function SimpleAdminEditor({
             {/* Card B — Studio Introduction */}
             <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
               <div className="space-y-3 md:col-span-4">
-                <p className="text-meta text-ink-muted">FOTO TENTANG STUDIO</p>
+                <p className="text-meta text-ink-muted">FOTO LATAR FILOSOFI (MONOKROM PANTAI)</p>
                 <AdminPhotoBox
                   src={homepage.studioImageUrl}
-                  alt="Studio WTK"
-                  aspectClass="aspect-[16/11]"
+                  alt="Latar Filosofi WTK"
+                  aspectClass="aspect-[16/9]"
                   sizes="320px"
-                  recommended="1600 × 1100 px (16:11 Landscape)"
+                  recommended="1600 × 900 px (16:9 Landscape)"
                 />
                 <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
                   <Upload className="h-3.5 w-3.5" />
                   <span>
-                    {busyId === "hp-studioImageUrl" ? "Mengunggah..." : "Ganti Foto Studio"}
+                    {busyId === "hp-studioImageUrl" ? "Mengunggah..." : "Ganti Foto Latar Filosofi"}
                   </span>
                   <input
                     type="file"
@@ -1301,6 +1333,195 @@ export function SimpleAdminEditor({
               </div>
             </div>
 
+            {/* Card B3 — Filosofi Band (Halaman Utama) & FAQ (Pertanyaan Umum) */}
+            <div className="space-y-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:p-6">
+              <div>
+                <p className="text-meta text-ink-muted">TEKS FILOSOFI HALAMAN UTAMA (ID &amp; EN)</p>
+                <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+                  <div>
+                    <label className="text-meta block text-ink-muted">Judul Filosofi (Indonesia)</label>
+                    <textarea
+                      rows={2}
+                      value={
+                        homepage.philosophyHeadlineId ??
+                        "Bukan sekadar vendor teknis — kami adalah mitra kreatif yang menyatukan strategi, estetika, dan eksekusi lapangan."
+                      }
+                      onChange={(e) => updateHomepageField("philosophyHeadlineId", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-meta block text-ink-muted">Philosophy Headline (English)</label>
+                    <textarea
+                      rows={2}
+                      value={
+                        homepage.philosophyHeadlineEn ??
+                        "More than a production vendor — we unite creative strategy, visual craft, and reliable execution from concept to final delivery."
+                      }
+                      onChange={(e) => updateHomepageField("philosophyHeadlineEn", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-meta block text-ink-muted">Isi Filosofi (Indonesia)</label>
+                    <textarea
+                      rows={2}
+                      value={
+                        homepage.philosophyBodyId ??
+                        "Dari identitas merek hingga pameran berskala nasional, setiap karya dirancang agar relevan secara bisnis, kuat secara visual, dan siap dieksekusi nyata."
+                      }
+                      onChange={(e) => updateHomepageField("philosophyBodyId", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-meta block text-ink-muted">Philosophy Body (English)</label>
+                    <textarea
+                      rows={2}
+                      value={
+                        homepage.philosophyBodyEn ??
+                        "From corporate brand systems to national exhibitions, every project is engineered for commercial clarity, visual longevity, and real-world impact."
+                      }
+                      onChange={(e) => updateHomepageField("philosophyBodyEn", e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-t border-border/70 pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-meta text-ink-muted">FAQ / PERTANYAAN UMUM (HALAMAN UTAMA)</p>
+                    <p className="mt-0.5 text-xs text-ink-secondary">
+                      Tambah, ubah, atau hapus pertanyaan yang tampil di bagian FAQ halaman utama.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const current = homepage.faqItems ?? [];
+                      updateHomepageField("faqItems", [
+                        ...current,
+                        {
+                          tagId: "UMUM",
+                          tagEn: "GENERAL",
+                          qId: "Pertanyaan baru...",
+                          qEn: "New question...",
+                          aId: "Jawaban...",
+                          aEn: "Answer...",
+                        },
+                      ]);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-mono text-[11px] font-semibold uppercase text-[#111110]"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Tambah FAQ</span>
+                  </button>
+                </div>
+
+                <div className="mt-4 space-y-4">
+                  {(homepage.faqItems ?? []).map((faq, fIdx, allFaqs) => (
+                    <div
+                      key={fIdx}
+                      className="space-y-3 rounded-2xl border border-border bg-bg p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-semibold uppercase text-ink-muted">
+                          FAQ #{String(fIdx + 1).padStart(2, "0")}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = allFaqs.filter((_, i) => i !== fIdx);
+                            updateHomepageField("faqItems", next);
+                          }}
+                          className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11px] text-ink-muted hover:border-red-500 hover:text-red-500"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                          <span>Hapus</span>
+                        </button>
+                      </div>
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        <input
+                          type="text"
+                          value={faq.tagId}
+                          onChange={(e) => {
+                            const next = allFaqs.map((item, i) =>
+                              i === fIdx ? { ...item, tagId: e.target.value } : item
+                            );
+                            updateHomepageField("faqItems", next);
+                          }}
+                          placeholder="Label Kategori (ID)"
+                          className="w-full rounded-xl border border-border bg-surface-elevated px-3 py-1.5 font-mono text-xs uppercase"
+                        />
+                        <input
+                          type="text"
+                          value={faq.tagEn}
+                          onChange={(e) => {
+                            const next = allFaqs.map((item, i) =>
+                              i === fIdx ? { ...item, tagEn: e.target.value } : item
+                            );
+                            updateHomepageField("faqItems", next);
+                          }}
+                          placeholder="Category Tag (EN)"
+                          className="w-full rounded-xl border border-border bg-surface-elevated px-3 py-1.5 font-mono text-xs uppercase"
+                        />
+                        <input
+                          type="text"
+                          value={faq.qId}
+                          onChange={(e) => {
+                            const next = allFaqs.map((item, i) =>
+                              i === fIdx ? { ...item, qId: e.target.value } : item
+                            );
+                            updateHomepageField("faqItems", next);
+                          }}
+                          placeholder="Pertanyaan (Indonesia)"
+                          className="w-full rounded-xl border border-border bg-surface-elevated px-3 py-2 text-sm font-semibold"
+                        />
+                        <input
+                          type="text"
+                          value={faq.qEn}
+                          onChange={(e) => {
+                            const next = allFaqs.map((item, i) =>
+                              i === fIdx ? { ...item, qEn: e.target.value } : item
+                            );
+                            updateHomepageField("faqItems", next);
+                          }}
+                          placeholder="Question (English)"
+                          className="w-full rounded-xl border border-border bg-surface-elevated px-3 py-2 text-sm font-semibold"
+                        />
+                        <textarea
+                          rows={2}
+                          value={faq.aId}
+                          onChange={(e) => {
+                            const next = allFaqs.map((item, i) =>
+                              i === fIdx ? { ...item, aId: e.target.value } : item
+                            );
+                            updateHomepageField("faqItems", next);
+                          }}
+                          placeholder="Jawaban (Indonesia)"
+                          className="w-full rounded-xl border border-border bg-surface-elevated p-2.5 text-xs"
+                        />
+                        <textarea
+                          rows={2}
+                          value={faq.aEn}
+                          onChange={(e) => {
+                            const next = allFaqs.map((item, i) =>
+                              i === fIdx ? { ...item, aEn: e.target.value } : item
+                            );
+                            updateHomepageField("faqItems", next);
+                          }}
+                          placeholder="Answer (English)"
+                          className="w-full rounded-xl border border-border bg-surface-elevated p-2.5 text-xs"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             {/* Card C — Dark CTA Banner */}
             <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
               <div className="space-y-3 md:col-span-4">
@@ -1311,7 +1532,7 @@ export function SimpleAdminEditor({
                   aspectClass="aspect-[16/10]"
                   bgClass="bg-dark-bg"
                   sizes="320px"
-                  recommended="1600 × 1000 px (16:10 Landscape)"
+                  recommended="1600 × 900 px (16:9 Landscape)"
                 />
                 <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
                   <Upload className="h-3.5 w-3.5" />
@@ -1645,7 +1866,7 @@ export function SimpleAdminEditor({
                     src={project.coverImageUrl}
                     alt={project.title}
                     aspectClass="aspect-[16/10]"
-                    recommended="1600 × 1000 px (16:10 Landscape)"
+                    recommended="1600 × 900 px (16:9 Landscape)"
                   />
                   <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
                     <Upload className="h-3.5 w-3.5" />
@@ -1757,7 +1978,7 @@ export function SimpleAdminEditor({
                           Foto Galeri Tambahan ({project.gallery.length})
                         </span>
                         <span className="font-mono text-[10px] text-ink-secondary">
-                          Ukuran ideal: 1600 × 1000 px atau 1200 × 900 px (Maks. 5 MB/foto)
+                          Ukuran ideal: 1600 × 900 px (16:9 Landscape · Maks. 5 MB/foto)
                         </span>
                       </div>
                       <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold text-ink hover:bg-accent/90">
