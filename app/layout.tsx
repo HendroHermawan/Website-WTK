@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <BackToTopButton />
           </MotionProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
