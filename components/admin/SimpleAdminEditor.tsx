@@ -9,6 +9,10 @@ import {
   Plus,
   Trash2,
   ArrowUpRight,
+  ArrowUp,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
   Check,
   Download,
   X,
@@ -38,6 +42,14 @@ interface SimpleAdminEditorProps {
 const CATEGORIES = PROJECT_CATEGORIES.filter(
   (c): c is ProjectCategory => c !== "All"
 );
+
+function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
+  if (to < 0 || to >= list.length || from === to) return [...list];
+  const next = [...list];
+  const [moved] = next.splice(from, 1);
+  next.splice(to, 0, moved);
+  return next;
+}
 
 function ImageSizeNote({
   recommended,
@@ -287,6 +299,23 @@ export function SimpleAdminEditor({
       notify("Urutan logo klien diperbarui & tersimpan!");
     }
   };
+
+  const handleMoveClientLogo = async (index: number, dir: -1 | 1) => {
+    const target = index + dir;
+    if (target < 0 || target >= clientLogos.length) return;
+    const nextClients = moveItem(clientLogos, index, target);
+    const nextSettings: CmsSiteSettings = {
+      ...settings,
+      homepage: { ...homepage, clients: nextClients },
+    };
+    setSettings(nextSettings);
+    const res = await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+    });
+    if (res.ok) notify("Urutan logo klien diperbarui & tersimpan!");
+  };
   const heroMediaList: CmsHeroMediaItem[] =
     homepage.heroMedia && homepage.heroMedia.length > 0
       ? homepage.heroMedia
@@ -365,6 +394,27 @@ export function SimpleAdminEditor({
     notify("Media Hero dihapus.");
   };
 
+  const handleMoveHeroMedia = async (index: number, dir: -1 | 1) => {
+    const target = index + dir;
+    if (target < 0 || target >= heroMediaList.length) return;
+    const nextMedia = moveItem(heroMediaList, index, target);
+    const nextSettings: CmsSiteSettings = {
+      ...settings,
+      homepage: {
+        ...homepage,
+        heroImageUrl: nextMedia[0]?.url || DEFAULT_HOMEPAGE_CONTENT.heroImageUrl,
+        heroMedia: nextMedia,
+      },
+    };
+    setSettings(nextSettings);
+    const res = await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+    });
+    if (res.ok) notify("Urutan slide Hero diperbarui & tersimpan!");
+  };
+
   const [projects, setProjects] = useState<CmsProject[]>(initialProjects);
   const [services, setServices] = useState<CmsService[]>(initialServices);
   const [ytDrafts, setYtDrafts] = useState<Record<string, string>>({});
@@ -436,6 +486,23 @@ export function SimpleAdminEditor({
     }
   };
 
+  const handleMoveShowreelVideo = async (index: number, dir: -1 | 1) => {
+    const target = index + dir;
+    if (target < 0 || target >= showreelVideos.length) return;
+    const nextVideos = moveItem(showreelVideos, index, target);
+    const nextSettings: CmsSiteSettings = {
+      ...settings,
+      homepage: { ...homepage, showreelVideos: nextVideos },
+    };
+    setSettings(nextSettings);
+    const res = await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+    });
+    if (res.ok) notify("Urutan video Showreel diperbarui & tersimpan!");
+  };
+
   const handleAddProjectVideo = async (project: CmsProject) => {
     const raw = (ytDrafts[project.id] ?? "").trim();
     if (!raw) {
@@ -481,6 +548,25 @@ export function SimpleAdminEditor({
     } finally {
       setBusyId(null);
     }
+  };
+
+  const handleMoveProjectVideo = async (
+    project: CmsProject,
+    index: number,
+    dir: -1 | 1
+  ) => {
+    const urls = project.videoUrls ?? [];
+    const target = index + dir;
+    if (target < 0 || target >= urls.length) return;
+    const nextUrls = moveItem(urls, index, target);
+    const updated: CmsProject = { ...project, videoUrls: nextUrls };
+    updateProjectField(project.id, "videoUrls", nextUrls);
+    const res = await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "project", payload: updated }),
+    });
+    if (res.ok) notify("Urutan video YouTube diperbarui & tersimpan!");
   };
 
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -698,6 +784,103 @@ export function SimpleAdminEditor({
       body: JSON.stringify({ entity: "project", payload: updated }),
     });
     notify("Foto galeri dihapus.");
+  };
+
+  const handleMoveProject = async (index: number, dir: -1 | 1) => {
+    const target = index + dir;
+    if (target < 0 || target >= projects.length) return;
+    const reordered = moveItem(projects, index, target).map((p, i) => ({
+      ...p,
+      sortOrder: i + 1,
+      indexCode: String(i + 1).padStart(2, "0"),
+    }));
+    setProjects(reordered);
+    setBusyId(`move-proj-${reordered[target].id}`);
+    try {
+      await Promise.all([
+        fetch("/api/admin/content", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ entity: "project", payload: reordered[index] }),
+        }),
+        fetch("/api/admin/content", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ entity: "project", payload: reordered[target] }),
+        }),
+      ]);
+      notify("Urutan proyek diperbarui & tersimpan!");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleMoveProjectGalleryPhoto = async (
+    project: CmsProject,
+    index: number,
+    dir: -1 | 1
+  ) => {
+    const target = index + dir;
+    if (target < 0 || target >= project.gallery.length) return;
+    const nextGallery = moveItem(project.gallery, index, target);
+    const updated = { ...project, gallery: nextGallery };
+    updateProjectField(project.id, "gallery", nextGallery);
+    const res = await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "project", payload: updated }),
+    });
+    if (res.ok) notify("Urutan foto galeri diperbarui & tersimpan!");
+  };
+
+  const handleMoveService = async (index: number, dir: -1 | 1) => {
+    const target = index + dir;
+    if (target < 0 || target >= services.length) return;
+    const reordered = moveItem(services, index, target).map((s, i) => ({
+      ...s,
+      sortOrder: i + 1,
+      indexCode: String(i + 1).padStart(2, "0"),
+    }));
+    setServices(reordered);
+    setBusyId(`move-svc-${reordered[target].id}`);
+    try {
+      await Promise.all([
+        fetch("/api/admin/content", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ entity: "service", payload: reordered[index] }),
+        }),
+        fetch("/api/admin/content", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ entity: "service", payload: reordered[target] }),
+        }),
+      ]);
+      notify("Urutan layanan diperbarui & tersimpan!");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleMoveServicePhoto = async (
+    service: CmsService,
+    photoIndex: number,
+    dir: -1 | 1
+  ) => {
+    const imgs = service.images ?? [];
+    const target = photoIndex + dir;
+    if (target < 0 || target >= imgs.length) return;
+    const nextImages = moveItem(imgs, photoIndex, target);
+    const updated: CmsService = { ...service, images: nextImages };
+    setServices((prev) =>
+      prev.map((s) => (s.id === service.id ? updated : s))
+    );
+    const res = await fetch("/api/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity: "service", payload: updated }),
+    });
+    if (res.ok) notify("Urutan foto layanan diperbarui & tersimpan!");
   };
 
   // --- SERVICE HANDLERS ---
@@ -948,14 +1131,36 @@ export function SimpleAdminEditor({
                         )}
                       </span>
                       {heroMediaList.length > 1 ? (
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveHeroMedia(idx)}
-                          aria-label="Hapus media hero"
-                          className="absolute right-1.5 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#111110]/85 text-white hover:bg-red-600"
-                        >
-                          <X className="h-3 w-3" />
-                        </button>
+                        <div className="absolute right-1.5 top-1.5 flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleMoveHeroMedia(idx, -1)}
+                            disabled={idx === 0}
+                            aria-label="Geser slide hero ke kiri"
+                            title="Geser ke kiri"
+                            className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#111110]/85 text-white hover:bg-[#D9FF45] hover:text-[#111110] disabled:opacity-35"
+                          >
+                            <ArrowLeft className="h-3 w-3" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleMoveHeroMedia(idx, 1)}
+                            disabled={idx === heroMediaList.length - 1}
+                            aria-label="Geser slide hero ke kanan"
+                            title="Geser ke kanan"
+                            className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#111110]/85 text-white hover:bg-[#D9FF45] hover:text-[#111110] disabled:opacity-35"
+                          >
+                            <ArrowRight className="h-3 w-3" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveHeroMedia(idx)}
+                            aria-label="Hapus media hero"
+                            className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#111110]/85 text-white hover:bg-red-600"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </div>
                       ) : null}
                     </div>
                   ))}
@@ -1204,6 +1409,41 @@ export function SimpleAdminEditor({
                         key={pIdx}
                         className="space-y-1.5 rounded-xl border border-border bg-bg p-2.5"
                       >
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="font-mono text-[10px] text-ink-muted">
+                            #{pIdx + 1}
+                          </span>
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              disabled={pIdx === 0}
+                              onClick={() =>
+                                updateHomepageField(
+                                  "studioPrinciples",
+                                  moveItem(allPillars, pIdx, pIdx - 1)
+                                )
+                              }
+                              aria-label="Geser prinsip ke kiri"
+                              className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                            >
+                              <ArrowLeft className="h-2.5 w-2.5" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={pIdx === allPillars.length - 1}
+                              onClick={() =>
+                                updateHomepageField(
+                                  "studioPrinciples",
+                                  moveItem(allPillars, pIdx, pIdx + 1)
+                                )
+                              }
+                              aria-label="Geser prinsip ke kanan"
+                              className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                            >
+                              <ArrowRight className="h-2.5 w-2.5" />
+                            </button>
+                          </div>
+                        </div>
                         <input
                           type="text"
                           value={pillar.label}
@@ -1428,17 +1668,49 @@ export function SimpleAdminEditor({
                         <span className="font-mono text-[11px] font-semibold uppercase text-ink-muted">
                           FAQ #{String(fIdx + 1).padStart(2, "0")}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const next = allFaqs.filter((_, i) => i !== fIdx);
-                            updateHomepageField("faqItems", next);
-                          }}
-                          className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11px] text-ink-muted hover:border-red-500 hover:text-red-500"
-                        >
-                          <Trash2 className="h-3 w-3" />
-                          <span>Hapus</span>
-                        </button>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            disabled={fIdx === 0}
+                            onClick={() =>
+                              updateHomepageField(
+                                "faqItems",
+                                moveItem(allFaqs, fIdx, fIdx - 1)
+                              )
+                            }
+                            aria-label="Geser FAQ ke atas"
+                            title="Geser ke atas"
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                          >
+                            <ArrowUp className="h-3 w-3" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={fIdx === allFaqs.length - 1}
+                            onClick={() =>
+                              updateHomepageField(
+                                "faqItems",
+                                moveItem(allFaqs, fIdx, fIdx + 1)
+                              )
+                            }
+                            aria-label="Geser FAQ ke bawah"
+                            title="Geser ke bawah"
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                          >
+                            <ArrowDown className="h-3 w-3" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const next = allFaqs.filter((_, i) => i !== fIdx);
+                              updateHomepageField("faqItems", next);
+                            }}
+                            className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11px] text-ink-muted hover:border-red-500 hover:text-red-500"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                            <span>Hapus</span>
+                          </button>
+                        </div>
                       </div>
                       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         <input
@@ -1644,14 +1916,34 @@ export function SimpleAdminEditor({
                     >
                       <GripVertical className="h-3 w-3" />
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveClientLogo(idx)}
-                      aria-label={`Hapus logo ${client.name}`}
-                      className="absolute right-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-error"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
+                    <div className="absolute right-2 top-2 flex items-center gap-1">
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => handleMoveClientLogo(idx, -1)}
+                        aria-label={`Geser logo ${client.name} ke kiri`}
+                        className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-accent hover:text-ink disabled:opacity-30"
+                      >
+                        <ArrowLeft className="h-3 w-3" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === clientLogos.length - 1}
+                        onClick={() => handleMoveClientLogo(idx, 1)}
+                        aria-label={`Geser logo ${client.name} ke kanan`}
+                        className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-accent hover:text-ink disabled:opacity-30"
+                      >
+                        <ArrowRight className="h-3 w-3" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveClientLogo(idx)}
+                        aria-label={`Hapus logo ${client.name}`}
+                        className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-error"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
                     <div className="flex h-14 items-center justify-center rounded-xl bg-white px-3 py-2">
                       <Image
                         src={client.logo}
@@ -1853,13 +2145,45 @@ export function SimpleAdminEditor({
           </div>
 
           <div className="space-y-6">
-            {projects.map((project) => (
+            {projects.map((project, pIdx) => (
               <div
                 key={project.id}
                 className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6"
               >
                 {/* Kiri: Preview Foto + Tombol Ganti Foto Langsung */}
                 <div className="space-y-3 md:col-span-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#111110]">
+                      #{String(pIdx + 1).padStart(2, "0")}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={pIdx === 0 || busyId === `move-proj-${project.id}`}
+                        onClick={() => handleMoveProject(pIdx, -1)}
+                        aria-label="Geser proyek ke atas"
+                        title="Pindah ke atas"
+                        className="inline-flex items-center gap-1 rounded-full border border-border bg-bg px-2.5 py-1 font-mono text-[10px] text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                      >
+                        <ArrowUp className="h-3 w-3" />
+                        <span>Naik</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={
+                          pIdx === projects.length - 1 ||
+                          busyId === `move-proj-${project.id}`
+                        }
+                        onClick={() => handleMoveProject(pIdx, 1)}
+                        aria-label="Geser proyek ke bawah"
+                        title="Pindah ke bawah"
+                        className="inline-flex items-center gap-1 rounded-full border border-border bg-bg px-2.5 py-1 font-mono text-[10px] text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                      >
+                        <ArrowDown className="h-3 w-3" />
+                        <span>Turun</span>
+                      </button>
+                    </div>
+                  </div>
                   <AdminPhotoBox
                     src={project.coverImageUrl}
                     alt={project.title}
@@ -2012,6 +2336,30 @@ export function SimpleAdminEditor({
                               sizes="80px"
                               className="object-cover"
                             />
+                            <div className="absolute inset-x-1 bottom-1 flex items-center justify-between gap-0.5">
+                              <button
+                                type="button"
+                                disabled={gIdx === 0}
+                                onClick={() =>
+                                  handleMoveProjectGalleryPhoto(project, gIdx, -1)
+                                }
+                                aria-label="Geser foto galeri ke kiri"
+                                className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-ink/85 text-bg hover:bg-accent hover:text-ink disabled:opacity-30"
+                              >
+                                <ArrowLeft className="h-2.5 w-2.5" />
+                              </button>
+                              <button
+                                type="button"
+                                disabled={gIdx === project.gallery.length - 1}
+                                onClick={() =>
+                                  handleMoveProjectGalleryPhoto(project, gIdx, 1)
+                                }
+                                aria-label="Geser foto galeri ke kanan"
+                                className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-ink/85 text-bg hover:bg-accent hover:text-ink disabled:opacity-30"
+                              >
+                                <ArrowRight className="h-2.5 w-2.5" />
+                              </button>
+                            </div>
                             <button
                               type="button"
                               onClick={() =>
@@ -2086,16 +2434,40 @@ export function SimpleAdminEditor({
                             <span className="truncate font-mono text-[11px] text-ink">
                               {vIdx + 1}. {url}
                             </span>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleRemoveProjectVideo(project, vIdx)
-                              }
-                              aria-label="Hapus link YouTube"
-                              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-error"
-                            >
-                              <X className="h-3 w-3" />
-                            </button>
+                            <div className="flex shrink-0 items-center gap-1">
+                              <button
+                                type="button"
+                                disabled={vIdx === 0}
+                                onClick={() =>
+                                  handleMoveProjectVideo(project, vIdx, -1)
+                                }
+                                aria-label="Geser video ke atas"
+                                className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                              >
+                                <ArrowUp className="h-3 w-3" />
+                              </button>
+                              <button
+                                type="button"
+                                disabled={vIdx === (project.videoUrls ?? []).length - 1}
+                                onClick={() =>
+                                  handleMoveProjectVideo(project, vIdx, 1)
+                                }
+                                aria-label="Geser video ke bawah"
+                                className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                              >
+                                <ArrowDown className="h-3 w-3" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleRemoveProjectVideo(project, vIdx)
+                                }
+                                aria-label="Hapus link YouTube"
+                                className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink/80 text-bg hover:bg-error"
+                              >
+                                <X className="h-3 w-3" />
+                              </button>
+                            </div>
                           </div>
                         ))}
                       </div>
@@ -2222,17 +2594,40 @@ export function SimpleAdminEditor({
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {services.map((svc) => {
+            {services.map((svc, sIdx) => {
               const svcImages = svc.images ?? [];
               return (
                 <div
                   key={svc.id}
                   className="space-y-4 rounded-[26px] border border-border bg-surface-elevated p-5"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
-                      {svc.indexCode}
-                    </span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                        {svc.indexCode}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={sIdx === 0 || busyId === `move-svc-${svc.id}`}
+                        onClick={() => handleMoveService(sIdx, -1)}
+                        aria-label="Geser layanan ke sebelumnya"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border bg-bg text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                      >
+                        <ArrowLeft className="h-3 w-3" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={
+                          sIdx === services.length - 1 ||
+                          busyId === `move-svc-${svc.id}`
+                        }
+                        onClick={() => handleMoveService(sIdx, 1)}
+                        aria-label="Geser layanan ke berikutnya"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border bg-bg text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                      >
+                        <ArrowRight className="h-3 w-3" />
+                      </button>
+                    </div>
                     <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-ink bg-bg px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
                       <Plus className="h-3.5 w-3.5" />
                       <span>
@@ -2268,6 +2663,26 @@ export function SimpleAdminEditor({
                           sizes="160px"
                           className="object-cover"
                         />
+                        <div className="absolute inset-x-1.5 bottom-1.5 flex items-center justify-between gap-1">
+                          <button
+                            type="button"
+                            disabled={idx === 0}
+                            onClick={() => handleMoveServicePhoto(svc, idx, -1)}
+                            aria-label="Geser foto layanan ke kiri"
+                            className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink/85 text-bg hover:bg-accent hover:text-ink disabled:opacity-30"
+                          >
+                            <ArrowLeft className="h-2.5 w-2.5" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={idx === svcImages.length - 1}
+                            onClick={() => handleMoveServicePhoto(svc, idx, 1)}
+                            aria-label="Geser foto layanan ke kanan"
+                            className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink/85 text-bg hover:bg-accent hover:text-ink disabled:opacity-30"
+                          >
+                            <ArrowRight className="h-2.5 w-2.5" />
+                          </button>
+                        </div>
                         <button
                           type="button"
                           onClick={() => handleRemoveServicePhoto(svc, idx)}
@@ -2497,15 +2912,35 @@ export function SimpleAdminEditor({
                         {v.url}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveShowreelVideo(idx)}
-                      aria-label={`Hapus video ${v.title}`}
-                      className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs text-ink-muted hover:border-error hover:text-error"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                      <span>Hapus</span>
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => handleMoveShowreelVideo(idx, -1)}
+                        aria-label={`Geser video ${v.title} ke atas`}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                      >
+                        <ArrowUp className="h-3 w-3" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === showreelVideos.length - 1}
+                        onClick={() => handleMoveShowreelVideo(idx, 1)}
+                        aria-label={`Geser video ${v.title} ke bawah`}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                      >
+                        <ArrowDown className="h-3 w-3" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveShowreelVideo(idx)}
+                        aria-label={`Hapus video ${v.title}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs text-ink-muted hover:border-error hover:text-error"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                        <span>Hapus</span>
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -2613,6 +3048,40 @@ export function SimpleAdminEditor({
                     <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
                       {step.index}
                     </span>
+                    <button
+                      type="button"
+                      disabled={idx === 0}
+                      onClick={() => {
+                        const reordered = moveItem(allSteps, idx, idx - 1).map(
+                          (s, i) => ({
+                            ...s,
+                            index: String(i + 1).padStart(2, "0"),
+                          })
+                        );
+                        updateHomepageField("processSteps", reordered);
+                      }}
+                      aria-label="Geser tahap ke kiri"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                    >
+                      <ArrowLeft className="h-3 w-3" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === allSteps.length - 1}
+                      onClick={() => {
+                        const reordered = moveItem(allSteps, idx, idx + 1).map(
+                          (s, i) => ({
+                            ...s,
+                            index: String(i + 1).padStart(2, "0"),
+                          })
+                        );
+                        updateHomepageField("processSteps", reordered);
+                      }}
+                      aria-label="Geser tahap ke kanan"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                    >
+                      <ArrowRight className="h-3 w-3" />
+                    </button>
                     <input
                       type="text"
                       value={step.phase}
