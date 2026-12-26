@@ -8,6 +8,15 @@ import {
   isPasswordAuthConfigured,
   verifyAdminPassword,
 } from "@/lib/cms/auth";
+import {
+  checkRateLimit,
+  getClientIp,
+  recordRateLimitHit,
+  resetRateLimit,
+} from "@/lib/security/rate-limit";
+
+const LOGIN_MAX_ATTEMPTS = 5;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 
 const supabaseLoginSchema = z.object({
   email: z.string().trim().email("Valid email is required"),
@@ -15,6 +24,22 @@ const supabaseLoginSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const rateKey = `admin-login:${getClientIp(request)}`;
+  const rate = checkRateLimit(rateKey, LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW_MS);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error: `Terlalu banyak percobaan login. Silakan coba lagi dalam ${Math.ceil(
+          rate.retryAfterSeconds / 60
+        )} menit.`,
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      }
+    );
+  }
+
   try {
     const body = await request.json();
 
@@ -22,12 +47,14 @@ export async function POST(request: Request) {
     if (isPasswordAuthConfigured()) {
       const password = String(body?.password ?? "");
       if (!verifyAdminPassword(password)) {
+        recordRateLimitHit(rateKey, LOGIN_WINDOW_MS);
         return NextResponse.json(
           { error: "Password admin salah. Silakan coba lagi." },
           { status: 401 }
         );
       }
 
+      resetRateLimit(rateKey);
       const token = createPasswordSessionToken();
       const res = NextResponse.json({
         ok: true,
@@ -77,6 +104,7 @@ export async function POST(request: Request) {
     });
 
     if (error || !data.user) {
+      recordRateLimitHit(rateKey, LOGIN_WINDOW_MS);
       return NextResponse.json(
         { error: "Invalid email or password." },
         { status: 401 }
@@ -90,6 +118,7 @@ export async function POST(request: Request) {
       .maybeSingle();
 
     if (!adminRow) {
+      recordRateLimitHit(rateKey, LOGIN_WINDOW_MS);
       await supabase.auth.signOut();
       return NextResponse.json(
         {
@@ -100,6 +129,7 @@ export async function POST(request: Request) {
       );
     }
 
+    resetRateLimit(rateKey);
     return NextResponse.json({
       ok: true,
       email: data.user.email,

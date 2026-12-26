@@ -7,6 +7,14 @@ import {
   readLocalCmsStore,
   writeLocalCmsStore,
 } from "@/lib/cms/local-store";
+import {
+  checkRateLimit,
+  getClientIp,
+  recordRateLimitHit,
+} from "@/lib/security/rate-limit";
+
+const INQUIRY_MAX_SUBMISSIONS = 5;
+const INQUIRY_WINDOW_MS = 60 * 60 * 1000; // 1 hour
 
 function escapeHtml(text: string): string {
   return text
@@ -93,6 +101,21 @@ async function sendInquiryEmail(data: {
 }
 
 export async function POST(request: Request) {
+  const rateKey = `inquiry:${getClientIp(request)}`;
+  const rate = checkRateLimit(rateKey, INQUIRY_MAX_SUBMISSIONS, INQUIRY_WINDOW_MS);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error:
+          "Terlalu banyak permintaan dalam waktu singkat. Silakan coba lagi nanti atau hubungi kami via WhatsApp.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      }
+    );
+  }
+
   try {
     const body = await request.json();
     const parsed = inquirySchema.safeParse(body);
@@ -115,6 +138,8 @@ export async function POST(request: Request) {
     if (parsed.data.website && parsed.data.website.length > 0) {
       return NextResponse.json({ ok: true, mode: "filtered" }, { status: 200 });
     }
+
+    recordRateLimitHit(rateKey, INQUIRY_WINDOW_MS);
 
     // 1. Send email notification via Hostinger SMTP (when SMTP_PASS is configured)
     let emailSent = false;
