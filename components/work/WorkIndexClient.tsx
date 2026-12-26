@@ -12,6 +12,12 @@ import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizeCmsProject } from "@/lib/i18n/project-translations-id";
+import {
+  getCuratedProjectsForPillar,
+  getPrimaryPillarLabel,
+  matchesWorkPillar,
+  type WorkPillarKey,
+} from "@/lib/cms/work-curation";
 import { useCmsProjects } from "@/components/cms/CmsLiveProvider";
 import type { CmsProject } from "@/lib/cms/types";
 
@@ -19,79 +25,7 @@ interface WorkIndexClientProps {
   locale?: Locale;
 }
 
-type WorkPillarId =
-  | "all"
-  | "brand-identity"
-  | "content-film"
-  | "sustainability-corporate"
-  | "spatial-experiential";
-
-const SPATIAL_SLUGS = new Set([
-  "vale-base-metals-exhibition-booth-2025",
-  "hm-sampoerna-corporate-ramadan-gathering",
-  "bni-loyalty-golf-tournament",
-  "aspgi-golf-superintendent-seminar-identity",
-  "erfina-kencana-regency-exhibition-booth",
-  "royal-hotel-bogor-lounge-bar-spatial",
-  "omron-robotics-event-backwall",
-  "samdhana-institute-jambore-nusantara",
-  "hospitality-wood-brass-sign-system",
-  "pt-yasunli-palm-hill-golf-cart-branding",
-  "birdie-exhibition-booth-commercial-photography",
-]);
-
-function matchesPillar(project: CmsProject, pillar: WorkPillarId): boolean {
-  if (pillar === "all") return true;
-  if (pillar === "brand-identity") {
-    return (
-      project.category === "Branding & Identity" ||
-      project.slug.includes("corporate-identity") ||
-      project.slug.includes("brand-identity")
-    );
-  }
-  if (pillar === "content-film") {
-    return (
-      project.category === "Photography" ||
-      project.category === "Videography" ||
-      Boolean(project.videoUrls && project.videoUrls.length > 0) ||
-      project.slug.includes("pisangnoona")
-    );
-  }
-  if (pillar === "sustainability-corporate") {
-    return (
-      project.category === "Corporate Communication" ||
-      project.category === "Editorial & Publication" ||
-      project.category === "Digital Campaign" ||
-      project.slug.includes("sustainability") ||
-      project.slug.includes("calendar")
-    );
-  }
-  if (pillar === "spatial-experiential") {
-    return SPATIAL_SLUGS.has(project.slug);
-  }
-  return true;
-}
-
-function getPillarLabel(project: CmsProject, isId: boolean): string {
-  if (SPATIAL_SLUGS.has(project.slug)) {
-    return isId ? "Ruang & Pengalaman" : "Spatial & Experiential";
-  }
-  if (
-    project.category === "Photography" ||
-    project.category === "Videography" ||
-    (project.videoUrls && project.videoUrls.length > 0)
-  ) {
-    return isId ? "Konten & Film" : "Content & Film";
-  }
-  if (
-    project.category === "Corporate Communication" ||
-    project.category === "Editorial & Publication" ||
-    project.category === "Digital Campaign"
-  ) {
-    return isId ? "Keberlanjutan & Korporasi" : "Sustainability & Corporate";
-  }
-  return isId ? "Merek & Identitas" : "Brand & Identity";
-}
+type WorkPillarId = WorkPillarKey;
 
 export function WorkIndexClient({
   locale = DEFAULT_LOCALE,
@@ -123,7 +57,7 @@ export function WorkIndexClient({
   );
 
   const filteredProjects = useMemo(
-    () => projects.filter((project) => matchesPillar(project, activePillar)),
+    () => getCuratedProjectsForPillar(projects, activePillar),
     [projects, activePillar]
   );
 
@@ -191,7 +125,7 @@ export function WorkIndexClient({
                   {pillarTabs.map((tab) => {
                     const isActive = activePillar === tab.id;
                     const count = projects.filter((p) =>
-                      matchesPillar(p, tab.id)
+                      matchesWorkPillar(p, tab.id)
                     ).length;
 
                     return (
@@ -297,7 +231,7 @@ export function WorkIndexClient({
                           {/* Pillar + Year Row */}
                           <div className="mt-4 flex items-center justify-between border-b border-border/70 px-1 pb-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
                             <span className="inline-flex max-w-[78%] items-center truncate rounded-full bg-[#111110] px-2.5 py-0.5 font-semibold text-[#D9FF45]">
-                              {getPillarLabel(project, isId)}
+                              {getPrimaryPillarLabel(project, isId)}
                             </span>
                             <span className="shrink-0 font-semibold text-ink-secondary">{project.year}</span>
                           </div>

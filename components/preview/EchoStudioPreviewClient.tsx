@@ -33,6 +33,10 @@ import {
   X,
 } from "lucide-react";
 import type { LocalCmsStore } from "@/lib/cms/local-store";
+import {
+  getCuratedProjectsForPillar,
+  type WorkPillarKey,
+} from "@/lib/cms/work-curation";
 import { localizeCmsProject } from "@/lib/i18n/project-translations-id";
 import { ClientLogoMarquee } from "@/components/ui/ClientLogoMarquee";
 
@@ -1062,64 +1066,9 @@ export function EchoStudioPreviewClient({
   );
 
   const displayedProjects = useMemo(() => {
-    const spatialSlugs = new Set([
-      "vale-base-metals-exhibition-booth-2025",
-      "hm-sampoerna-corporate-ramadan-gathering",
-      "bni-loyalty-golf-tournament",
-      "aspgi-golf-superintendent-seminar-identity",
-      "erfina-kencana-regency-exhibition-booth",
-      "royal-hotel-bogor-lounge-bar-spatial",
-      "omron-robotics-event-backwall",
-      "samdhana-institute-jambore-nusantara",
-      "hospitality-wood-brass-sign-system",
-      "pt-yasunli-palm-hill-golf-cart-branding",
-      "birdie-exhibition-booth-commercial-photography",
-    ]);
-
-    const filtered =
-      activeCategory === "ALL"
-        ? publishedProjects
-        : publishedProjects.filter((p) => {
-            if (activeCategory === "brand-identity") {
-              return (
-                p.category === "Branding & Identity" ||
-                p.slug.includes("corporate-identity") ||
-                p.slug.includes("brand-identity")
-              );
-            }
-            if (activeCategory === "content-film") {
-              return (
-                p.category === "Photography" ||
-                p.category === "Videography" ||
-                Boolean(p.videoUrls && p.videoUrls.length > 0) ||
-                p.slug.includes("pisangnoona")
-              );
-            }
-            if (activeCategory === "sustainability-corporate") {
-              return (
-                p.category === "Corporate Communication" ||
-                p.category === "Editorial & Publication" ||
-                p.category === "Digital Campaign" ||
-                p.slug.includes("sustainability") ||
-                p.slug.includes("annual") ||
-                p.slug.includes("calendar") ||
-                p.slug.includes("company-profile")
-              );
-            }
-            if (activeCategory === "spatial-experiential") {
-              return (
-                spatialSlugs.has(p.slug) ||
-                p.slug.includes("booth") ||
-                p.slug.includes("spatial") ||
-                p.slug.includes("sign-system") ||
-                p.slug.includes("backwall") ||
-                p.slug.includes("gathering") ||
-                p.slug.includes("jambore")
-              );
-            }
-            return true;
-          });
-    return filtered.slice(0, 6);
+    const pillarKey: WorkPillarKey =
+      activeCategory === "ALL" ? "all" : (activeCategory as WorkPillarKey);
+    return getCuratedProjectsForPillar(publishedProjects, pillarKey).slice(0, 6);
   }, [publishedProjects, activeCategory]);
 
   const collaborationModes = isId
