@@ -970,6 +970,67 @@ export function EchoStudioPreviewClient({
     offset: ["start 0.85", "end 0.4"],
   });
 
+  // Depth-of-field progressive blur & gentle recede on sticky Capabilities cards as the next card slides over
+  const capStackRefs = useRef<(HTMLDivElement | null)[]>([]);
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateCardBlur = () => {
+      rafId = 0;
+      const cards = capStackRefs.current;
+      for (let i = 0; i < cards.length; i++) {
+        const wrapper = cards[i];
+        if (!wrapper) continue;
+        const inner = wrapper.firstElementChild as HTMLElement | null;
+        if (!inner) continue;
+
+        const nextWrapper = cards[i + 1];
+        if (!nextWrapper) {
+          inner.style.filter = "none";
+          inner.style.transform = "scale(1)";
+          inner.style.opacity = "1";
+          continue;
+        }
+
+        const rect = wrapper.getBoundingClientRect();
+        const nextRect = nextWrapper.getBoundingClientRect();
+        const height = Math.max(rect.height, 1);
+        const overlap = Math.min(
+          1,
+          Math.max(0, (rect.bottom - nextRect.top) / (height * 0.85))
+        );
+
+        if (overlap > 0.01) {
+          const blurPx = (overlap * 6.5).toFixed(2);
+          const scale = (1 - overlap * 0.055).toFixed(4);
+          const opacity = (1 - overlap * 0.45).toFixed(3);
+          inner.style.filter = `blur(${blurPx}px)`;
+          inner.style.transform = `scale(${scale})`;
+          inner.style.opacity = opacity;
+        } else {
+          inner.style.filter = "none";
+          inner.style.transform = "scale(1)";
+          inner.style.opacity = "1";
+        }
+      }
+    };
+
+    const onScrollOrResize = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateCardBlur);
+      }
+    };
+
+    updateCardBlur();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
+  }, [publishedServices.length]);
+
   const manifestoText = isId
     ? "KAMI MERANCANG SISTEM VISUAL DI MANA STRATEGI MEREK, FILM, KOMUNIKASI KORPORASI, DAN DESAIN RUANG MENYATU MENJADI PENGALAMAN YANG BERMAKNA."
     : "WE ARCHITECT VISUAL SYSTEMS WHERE BRAND STRATEGY, CINEMATIC PRODUCTION, CORPORATE COMMUNICATION, AND SPATIAL DESIGN CONVERGE INTO MEANINGFUL EXPERIENCES.";
@@ -1840,15 +1901,21 @@ export function EchoStudioPreviewClient({
               const numStr = String(idx + 1).padStart(2, "0");
 
               return (
-                <motion.div
+                <div
                   key={srv.id}
-                  initial={{ opacity: 0, y: 32 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  ref={(el) => {
+                    capStackRefs.current[idx] = el;
+                  }}
                   style={{ top: `${stickyTop}px`, zIndex: 10 + idx }}
-                  className="group sticky relative overflow-hidden rounded-[28px] border border-white/12 bg-[#111115] p-7 shadow-[0_-20px_55px_rgba(0,0,0,0.65)] transition-all duration-300 hover:border-[#D9FF45]/60 hover:shadow-[0_-20px_55px_rgba(0,0,0,0.65),0_0_32px_rgba(217,255,69,0.12)] sm:p-10 lg:p-12"
+                  className="sticky"
                 >
+                  <motion.div
+                    initial={{ opacity: 0, y: 32 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="group relative origin-top overflow-hidden rounded-[28px] border border-white/12 bg-[#111115] p-7 shadow-[0_-20px_55px_rgba(0,0,0,0.65)] transition-[border-color,box-shadow] duration-300 will-change-[transform,filter,opacity] hover:border-[#D9FF45]/60 hover:shadow-[0_-20px_55px_rgba(0,0,0,0.65),0_0_32px_rgba(217,255,69,0.12)] sm:p-10 lg:p-12"
+                  >
                   {/* Giant Subtle Background Watermark Number */}
                   <span
                     aria-hidden="true"
@@ -1912,7 +1979,8 @@ export function EchoStudioPreviewClient({
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                  </motion.div>
+                </div>
               );
             })}
           </div>
