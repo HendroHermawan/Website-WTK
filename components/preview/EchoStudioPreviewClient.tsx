@@ -33,6 +33,7 @@ import {
   X,
 } from "lucide-react";
 import type { LocalCmsStore } from "@/lib/cms/local-store";
+import { localizeCmsProject } from "@/lib/i18n/project-translations-id";
 import { ClientLogoMarquee } from "@/components/ui/ClientLogoMarquee";
 
 type Lang = "id" | "en";
@@ -2029,7 +2030,9 @@ export function EchoStudioPreviewClient({
 
           {/* 2-Column Editorial Rounded Cards (Echo Studio Style) */}
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {displayedProjects.map((project, idx) => (
+            {displayedProjects.map((rawProject, idx) => {
+              const project = localizeCmsProject(rawProject, lang);
+              return (
               <motion.article
                 key={project.id}
                 initial={{ opacity: 0, y: 24 }}
@@ -2102,7 +2105,8 @@ export function EchoStudioPreviewClient({
                   </span>
                 </div>
               </motion.article>
-            ))}
+              );
+            })}
           </div>
 
           <div className="mt-14 flex justify-center">

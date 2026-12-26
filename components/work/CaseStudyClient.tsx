@@ -11,6 +11,7 @@ import { SubtleParallax } from "@/components/motion/SubtleParallax";
 import type { CaseStudyProject } from "@/data/projects";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { localizeCaseStudyProject } from "@/lib/i18n/project-translations-id";
 import { useCmsProjects } from "@/components/cms/CmsLiveProvider";
 
 function extractYouTubeId(url: string): string | null {
@@ -52,7 +53,7 @@ export function CaseStudyClient({
   const cmsProjects = useCmsProjects();
   const cmsMatch = cmsProjects.find((p) => p.slug === initialProject.slug);
 
-  const project: CaseStudyProject = cmsMatch
+  const rawProject: CaseStudyProject = cmsMatch
     ? {
         ...initialProject,
         title: cmsMatch.title || initialProject.title,
@@ -60,6 +61,8 @@ export function CaseStudyClient({
         year: cmsMatch.year || initialProject.year,
         category: cmsMatch.category || initialProject.category,
         summary: cmsMatch.summary || initialProject.summary,
+        overview: cmsMatch.overview || initialProject.overview,
+        sector: cmsMatch.sector || initialProject.sector,
         coverImage: cmsMatch.coverImageUrl || initialProject.coverImage,
         gallery:
           cmsMatch.gallery && cmsMatch.gallery.length > 0
@@ -67,6 +70,8 @@ export function CaseStudyClient({
             : initialProject.gallery,
       }
     : initialProject;
+  const project = localizeCaseStudyProject(rawProject, locale);
+  const localizedNextProject = localizeCaseStudyProject(nextProject, locale);
 
   const videoUrls = cmsMatch?.videoUrls ?? [];
   const normalizedCover = (project.coverImage || "").trim();
@@ -223,7 +228,11 @@ export function CaseStudyClient({
                     <div>
                       <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-accent">
                         <Film className="h-3.5 w-3.5" />
-                        <span>VIDEO SHOWREEL &amp; FILM SAMPLES</span>
+                        <span>
+                          {locale === "id"
+                            ? "SHOWREEL VIDEO & SAMPEL FILM"
+                            : "VIDEO SHOWREEL & FILM SAMPLES"}
+                        </span>
                       </p>
                       <h2 className="mt-3 text-editorial-h2 text-dark-ink">
                         {locale === "id"
@@ -391,7 +400,7 @@ export function CaseStudyClient({
                     {nextCategoryLabel}
                   </p>
                   <h2 className="mt-4 text-display-l text-dark-ink transition-colors group-hover:text-dark-muted">
-                    {nextProject.title}
+                    {localizedNextProject.title}
                   </h2>
                   <p className="mt-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-dark-ink">
                     <span>{dict.caseStudy.exploreNext}</span>

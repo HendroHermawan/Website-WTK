@@ -11,6 +11,7 @@ import { EditorialImage } from "@/components/motion/EditorialImage";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { localizeCmsProject } from "@/lib/i18n/project-translations-id";
 import { useCmsProjects } from "@/components/cms/CmsLiveProvider";
 import type { CmsProject } from "@/lib/cms/types";
 
@@ -97,7 +98,11 @@ export function WorkIndexClient({
 }: WorkIndexClientProps) {
   const dict = getDictionary(locale);
   const isId = locale === "id";
-  const projects = useCmsProjects();
+  const rawProjects = useCmsProjects();
+  const projects = useMemo(
+    () => rawProjects.map((p) => localizeCmsProject(p, locale)),
+    [rawProjects, locale]
+  );
   const [activePillar, setActivePillar] = useState<WorkPillarId>("all");
 
   const pillarTabs: { id: WorkPillarId; label: string }[] = useMemo(

@@ -20,9 +20,27 @@ export function StudioPageClient() {
   const dict = getDictionary(locale);
   const hp = useCmsHomepage();
 
-  const studioTitle = [hp.studioHeadlineLine1, hp.studioHeadlineLine2]
-    .filter(Boolean)
-    .join(" ");
+  const isId = locale === "id";
+  const studioTitle = isId
+    ? dict.studioIntro.headlineLines.join(" ")
+    : [hp.studioHeadlineLine1, hp.studioHeadlineLine2]
+        .filter(Boolean)
+        .join(" ");
+  const studioLeadText = isId
+    ? dict.studioIntro.lead
+    : hp.studioLead || dict.studioIntro.lead;
+  const studioPhilosophyText = isId
+    ? "Ketika kejelasan strategis bertemu arahan artistik yang ekspresif."
+    : hp.studioPhilosophyHeading ||
+      "Where strategic clarity meets expressive art direction.";
+  const studioBodyText = isId
+    ? dict.studioIntro.body
+    : hp.studioBody || dict.studioIntro.body;
+  const studioPrinciplesList = isId
+    ? dict.studioIntro.principles
+    : hp.studioPrinciples && hp.studioPrinciples.length > 0
+      ? hp.studioPrinciples
+      : dict.studioIntro.principles;
   const studioBannerImg =
     hp.studioPageImageUrl || hp.studioImageUrl || "/images/studio-about.jpg";
   const clients =
@@ -48,7 +66,7 @@ export function StudioPageClient() {
                   {studioTitle || "A CREATIVE SPACE FOR BOLD IDEAS."}
                 </h1>
                 <p className="text-editorial-lead mt-6 max-w-[54ch] text-white/75">
-                  {hp.studioLead || dict.studioIntro.lead}
+                  {studioLeadText}
                 </p>
               </Reveal>
 
@@ -80,19 +98,15 @@ export function StudioPageClient() {
                     {locale === "id" ? "01 / FILOSOFI" : "01 / PHILOSOPHY"}
                   </p>
                   <h2 className="text-editorial-h2 mt-3 text-ink">
-                    {hp.studioPhilosophyHeading ||
-                      "Where strategic clarity meets expressive art direction."}
+                    {studioPhilosophyText}
                   </h2>
                 </div>
                 <div className="space-y-5 lg:col-span-7">
                   <p className="text-base leading-relaxed text-ink-secondary">
-                    {hp.studioBody || dict.studioIntro.body}
+                    {studioBodyText}
                   </p>
                   <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-3">
-                    {(hp.studioPrinciples && hp.studioPrinciples.length > 0
-                      ? hp.studioPrinciples
-                      : dict.studioIntro.principles
-                    ).map((p, idx) => (
+                    {studioPrinciplesList.map((p, idx) => (
                       <div
                         key={`${p.label}-${idx}`}
                         className="rounded-2xl border border-border bg-surface-elevated p-5 shadow-xs"
