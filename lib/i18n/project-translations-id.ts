@@ -516,11 +516,12 @@ export const PROJECT_ID_TRANSLATIONS: Record<string, ProjectIdTranslation> = {
       "Produksi Pracetak Siap Cetak",
     ],
     galleryCaptions: {
-      0: "01 — Seri Akademik Utama: The TOEFL® Test Guidebook",
-      1: "02 — Jenjang Usia Dini: TK STARS (6 Volume) & SD Kids EFK (7 Volume)",
-      2: "03 — Pendidikan Menengah: SMP (9 Volume) & SMA GESS (12 Volume)",
-      3: "04 — Dewasa & Profesional: English for Active Communication EAC (8 Volume)",
-      4: "05 — Arsitektur Sistem Kurikulum 49 Volume, Halaman Isi TOEFL® & Aset Ilustrasi",
+      0: "01 — Jajaran Lengkap Kurikulum 49 Volume di 6 Jenjang Pendidikan",
+      1: "02 — Seri Akademik Utama: The TOEFL® Test Guidebook",
+      2: "03 — Jenjang Usia Dini: TK STARS (6 Volume) & SD Kids EFK (7 Volume)",
+      3: "04 — Pendidikan Menengah: SMP (9 Volume) & SMA GESS (12 Volume)",
+      4: "05 — Dewasa & Profesional: English for Active Communication EAC (8 Volume)",
+      5: "06 — Arsitektur Sistem Kurikulum 49 Volume, Halaman Isi TOEFL® & Aset Ilustrasi",
     },
   },
 };

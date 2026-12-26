@@ -1727,38 +1727,44 @@
         "Academic Interior Layout & Diagrams",
         "Print-Ready Prepress Production"
       ],
-      "coverImageUrl": "/images/wtk/portfolio/elti-gramedia/01-elti-toefl-flagship.jpg",
-      "coverAlt": "ELTI Gramedia The TOEFL Test Guidebook closed and open interior spread mockup",
+      "coverImageUrl": "/images/wtk/portfolio/elti-gramedia/05-elti-full-collection.jpg",
+      "coverAlt": "Complete 6-tier ELTI Gramedia English curriculum book collection on travertine and oak table",
       "aspect": "16/10",
       "gallery": [
         {
+          "src": "/images/wtk/portfolio/elti-gramedia/05-elti-full-collection.jpg",
+          "alt": "Complete 6-tier ELTI Gramedia English learning book collection lineup",
+          "caption": "01 — Complete 49-Volume Curriculum Lineup Across 6 Educational Tiers",
+          "layout": "full"
+        },
+        {
           "src": "/images/wtk/portfolio/elti-gramedia/01-elti-toefl-flagship.jpg",
           "alt": "ELTI Gramedia The TOEFL Test Guidebook studio photograph",
-          "caption": "01 — Flagship Academic Series: The TOEFL® Test Guidebook",
-          "layout": "full"
+          "caption": "02 — Flagship Academic Series: The TOEFL® Test Guidebook",
+          "layout": "half"
         },
         {
           "src": "/images/wtk/portfolio/elti-gramedia/02-elti-early-learners.jpg",
           "alt": "ELTI Gramedia STARS Kindergarten and Communicative English for Kids books",
-          "caption": "02 — Early Learners: Kindergarten STARS (6 Vols) & Primary Kids EFK (7 Vols)",
+          "caption": "03 — Early Learners: Kindergarten STARS (6 Vols) & Primary Kids EFK (7 Vols)",
           "layout": "half"
         },
         {
           "src": "/images/wtk/portfolio/elti-gramedia/03-elti-secondary-teens.jpg",
           "alt": "ELTI Gramedia Junior High SMP and Senior High SMA GESS English textbooks",
-          "caption": "03 — Secondary Education: Junior High SMP (9 Vols) & Senior High GESS (12 Vols)",
+          "caption": "04 — Secondary Education: Junior High SMP (9 Vols) & Senior High GESS (12 Vols)",
           "layout": "half"
         },
         {
           "src": "/images/wtk/portfolio/elti-gramedia/04-elti-adult-eac.jpg",
           "alt": "ELTI Gramedia English for Active Communication Adult series",
-          "caption": "04 — Adult & Professional: English for Active Communication EAC (8 Vols)",
-          "layout": "full"
+          "caption": "05 — Adult & Professional: English for Active Communication EAC (8 Vols)",
+          "layout": "half"
         },
         {
           "src": "/images/wtk/portfolio/elti-gramedia/06-elti-curriculum-system-assets.jpg",
           "alt": "ELTI Gramedia 49-volume curriculum cover architecture, TOEFL spreads, and bespoke illustration assets",
-          "caption": "05 — 49-Volume Curriculum System Architecture, TOEFL® Spreads & Bespoke Assets",
+          "caption": "06 — 49-Volume Curriculum System Architecture, TOEFL® Spreads & Bespoke Assets",
           "layout": "full"
         }
       ],
@@ -1767,7 +1773,7 @@
       "isDemo": false,
       "seoTitle": "ELTI Gramedia — 49-Volume English Curriculum Publishing System | PT Warna Timur Kreasindo",
       "seoDescription": "End-to-end cover architecture, bespoke illustrations, and editorial layout for ELTI Gramedia 49-volume English learning series from Kindergarten to TOEFL®.",
-      "seoOgImage": "/images/wtk/portfolio/elti-gramedia/01-elti-toefl-flagship.jpg",
+      "seoOgImage": "/images/wtk/portfolio/elti-gramedia/05-elti-full-collection.jpg",
       "status": "published",
       "updatedAt": "2026-12-26T05:20:00.000Z"
     }
