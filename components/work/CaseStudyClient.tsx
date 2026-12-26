@@ -128,7 +128,7 @@ export function CaseStudyClient({
                     transition={{ duration: 0.55, delay: 0.04 }}
                     className="inline-flex rounded-full bg-accent px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#111110]"
                   >
-                    {categoryLabel} — {project.year}
+                    {categoryLabel}
                   </motion.p>
                   <motion.h1
                     initial={{ opacity: 0, y: 20 }}
@@ -161,7 +161,7 @@ export function CaseStudyClient({
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.2 }}
-                className="mt-12 grid grid-cols-2 gap-6 border-y border-white/12 py-6 md:grid-cols-4"
+                className="mt-12 grid grid-cols-1 gap-6 border-y border-white/12 py-6 sm:grid-cols-3"
               >
                 <div>
                   <p className="text-meta text-white/50">
@@ -185,14 +185,6 @@ export function CaseStudyClient({
                   </p>
                   <p className="mt-2 text-sm font-medium text-white">
                     {project.sector}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-meta text-white/50">
-                    {dict.caseStudy.yearLabel}
-                  </p>
-                  <p className="mt-2 text-sm font-medium text-white">
-                    {project.year}
                   </p>
                 </div>
               </motion.div>

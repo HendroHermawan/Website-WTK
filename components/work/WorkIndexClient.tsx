@@ -228,12 +228,11 @@ export function WorkIndexClient({
                             </span>
                           </div>
 
-                          {/* Pillar + Year Row */}
+                          {/* Pillar Row */}
                           <div className="mt-4 flex items-center justify-between border-b border-border/70 px-1 pb-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
-                            <span className="inline-flex max-w-[78%] items-center truncate rounded-full bg-[#111110] px-2.5 py-0.5 font-semibold text-[#D9FF45]">
+                            <span className="inline-flex max-w-full items-center truncate rounded-full bg-[#111110] px-2.5 py-0.5 font-semibold text-[#D9FF45]">
                               {getPrimaryPillarLabel(project, isId)}
                             </span>
-                            <span className="shrink-0 font-semibold text-ink-secondary">{project.year}</span>
                           </div>
 
                           {/* Client, Project Name & Services Rendered */}

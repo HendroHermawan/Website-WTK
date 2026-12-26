@@ -82,9 +82,6 @@ export function SelectedWorksSection({
                       <span className="rounded-full bg-white/92 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#171717] backdrop-blur-sm">
                         {dict.workPage.categoryLabels[project.category]}
                       </span>
-                      <span className="rounded-full bg-[#171717]/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-white backdrop-blur-md">
-                        {project.year}
-                      </span>
                     </div>
                   </div>
 

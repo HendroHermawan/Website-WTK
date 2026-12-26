@@ -2025,9 +2025,6 @@ export function EchoStudioPreviewClient({
                           FILM
                         </span>
                       ) : null}
-                      <span className="rounded-full border border-white/25 bg-black/45 px-3 py-1 font-mono text-[10px] tracking-[0.1em] text-white backdrop-blur-md">
-                        {project.year}
-                      </span>
                     </div>
                   </div>
 

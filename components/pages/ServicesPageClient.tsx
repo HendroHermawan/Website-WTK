@@ -311,9 +311,6 @@ export function ServicesPageClient() {
                                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                                     />
-                                    <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-0.5 font-mono text-[10px] text-white backdrop-blur-md">
-                                      {project.year}
-                                    </span>
                                   </div>
                                   <div className="px-1 pt-4">
                                     <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">

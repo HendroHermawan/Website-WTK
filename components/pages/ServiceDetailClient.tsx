@@ -281,7 +281,6 @@ export function ServiceDetailClient({
                         <div className="mt-5 px-1 pb-1">
                           <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
                             <span>{project.clientName}</span>
-                            <span>{project.year}</span>
                           </div>
                           <div className="mt-2 flex items-start justify-between gap-4">
                             <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-[-0.02em] text-ink group-hover:underline">
