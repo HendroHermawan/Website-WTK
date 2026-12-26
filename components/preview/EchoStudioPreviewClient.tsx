@@ -828,6 +828,13 @@ export function EchoStudioPreviewClient({
         durationMs: 3200,
         dissolveMs: 1300,
       },
+      {
+        src: "/videos/hero-slide-4-papua.webp?v=hd1",
+        alt: "Warna Timur — Jiwa dari Timur",
+        posClass: "object-[center_18%] sm:object-[center_20%]",
+        durationMs: 6500,
+        dissolveMs: 1800,
+      },
     ];
 
     const cmsHeroMedia = hp?.heroMedia?.filter((m) => m.url && m.url.trim().length > 0);
