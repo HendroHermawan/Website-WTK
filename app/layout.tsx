@@ -37,18 +37,22 @@ export const metadata: Metadata = {
     template: "%s — PT Warna Timur Kreasindo (WTK)",
   },
   description:
-    "We partner with brands, corporations, and organizations to transform strategic vision into compelling stories, identities, and tangible experiences.",
+    "PT Warna Timur Kreasindo (WTK) — Agensi kreatif strategis di Bogor & Jakarta untuk corporate branding, laporan keberlanjutan (ESG & Annual Report), produksi film korporasi, fotografi industri, buku & kalender korporasi, serta desain booth pameran & ruang.",
   keywords: [
     "PT Warna Timur Kreasindo",
     "WTK",
-    "Strategic Creative Agency",
-    "Creative Agency Indonesia",
+    "Strategic Creative Agency Indonesia",
+    "Agensi Kreatif Jakarta Bogor",
+    "Jasa Corporate Branding Indonesia",
+    "Jasa Pembuatan Sustainability Report ESG",
+    "Jasa Desain Annual Report Perusahaan",
+    "Jasa Video Company Profile & Film Korporasi",
+    "Jasa Fotografi Industri & Pertambangan",
+    "Jasa Desain Booth Pameran & Exhibition",
+    "Jasa Desain Kalender Perusahaan & Buku Kurikulum",
+    "Jasa Environmental Graphics & Interior Kantor",
     "Brand Identity",
-    "Content & Production",
-    "Sustainability Report",
     "Spatial & Experiential Design",
-    "Photography",
-    "Videography",
   ],
   icons: {
     icon: [
@@ -91,6 +95,114 @@ export const metadata: Metadata = {
 const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-87GY501Y6H";
 
+const SITE_STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://warnatimur.com/#organization",
+      name: "PT Warna Timur Kreasindo",
+      alternateName: ["WTK", "Warna Timur", "Warna Timur Kreasindo"],
+      url: "https://warnatimur.com",
+      logo: "https://warnatimur.com/favicon-192x192.png",
+      image: "https://warnatimur.com/images/wtk/og-share-wtk.jpg",
+      description:
+        "Strategic creative agency in Indonesia partnering with corporations, BUMN, mining & energy leaders, banks, and institutions across Brand & Identity, Content & Film Production, Corporate & Sustainability Communication (ESG/Annual Reports), and Spatial & Experiential Design.",
+      email: "hello@warnatimur.com",
+      telephone: "+62-813-8433-3404",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bogor",
+        addressRegion: "Jawa Barat",
+        addressCountry: "ID",
+      },
+      areaServed: [
+        { "@type": "Country", name: "Indonesia" },
+        { "@type": "City", name: "Jakarta" },
+        { "@type": "City", name: "Bogor" },
+      ],
+      founder: {
+        "@type": "Person",
+        name: "Hendro Hermawan",
+        jobTitle: "Founder & Creative Director",
+      },
+      sameAs: ["https://www.instagram.com/warnatimur/"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Strategic Creative Agency Services",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Brand & Identity Systems",
+              description:
+                "Corporate brand strategy, logo & visual identity systems, brand guidelines, executive stationery, and operational fleet branding.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Content & Film Production",
+              description:
+                "Corporate & commercial films, industrial & mining field documentary photography, and commercial product advertising photography.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Corporate & Sustainability Communication (ESG & Publishing)",
+              description:
+                "Sustainability Reports (ESG), Annual Reports, corporate calendars, institutional key visuals, and multi-volume educational book publishing.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Spatial & Experiential Design",
+              description:
+                "Trade exhibition booths & pavilions, office interior environmental graphics, hospitality lounges, and architectural wayfinding signage.",
+            },
+          },
+        ],
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://warnatimur.com/#faq",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Apa saja layanan utama PT Warna Timur Kreasindo (WTK)?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "WTK beroperasi dalam empat pilar strategis: Merek & Identitas (Corporate Branding), Konten & Produksi (Film Korporasi & Fotografi Industri/Komersial), Komunikasi Korporasi & Keberlanjutan (Sustainability Report ESG, Annual Report, Buku & Kalender Korporasi), serta Desain Ruang & Pengalaman (Booth Pameran, Interior Kantor & Wayfinding).",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Apakah WTK berpengalaman menangani korporasi, BUMN, perbankan, dan perusahaan pertambangan?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Ya. WTK telah dipercaya oleh lebih dari 36 perusahaan dan institusi terkemuka termasuk Bank Indonesia, BRI, BNI Asset Management, Vale Base Metals, PT Sumbawa Timur Mining, PT Sumbawa Timur Geothermal, PT Masmindo Dwi Area, PT HM Sampoerna Tbk., ELTI Gramedia, OMRON, PDAM Tirta Pakuan, dan Perumda Pasar Pakuan Jaya.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Apakah WTK dapat menangani produksi lapangan di luar Jakarta dan Bogor?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Ya. Meski berbasis di Bogor–Jakarta, tim produksi WTK rutin bertugas ke berbagai lokasi industri dan proyek di seluruh Indonesia termasuk Sumbawa, Sulawesi, Kalimantan, dan wilayah Indonesia Timur.",
+          },
+        },
+      ],
+    },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -112,6 +224,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </MotionProvider>
         </ThemeProvider>
         <Analytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(SITE_STRUCTURED_DATA),
+          }}
+        />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
