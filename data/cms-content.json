@@ -1654,6 +1654,122 @@
       "seoOgImage": "/images/wtk/portfolio/birdie/01-birdie-exhibition-booth-real.jpg",
       "status": "published",
       "updatedAt": "2026-12-23T06:27:24.078Z"
+    },
+    {
+      "id": "054e028f-605a-48cc-822a-c0e75f6c0a9c",
+      "slug": "elti-gramedia-english-curriculum-books",
+      "indexCode": "27",
+      "sortOrder": 27,
+      "title": "ELTI Gramedia — 49-Volume English Curriculum Publishing System",
+      "clientName": "ELTI Gramedia",
+      "sector": "Education & Academic Publishing",
+      "category": "Editorial & Publication",
+      "year": "2025",
+      "summary": "End-to-end cover architecture, bespoke character illustration, color-coded progression system, and academic editorial layout across 49 English learning volumes from Kindergarten to TOEFL® Preparation.",
+      "overview": "PT Warna Timur Kreasindo partnered with ELTI Gramedia to architect and produce a unified 49-volume English learning book series spanning seven distinct educational tiers — Kindergarten (STARS), Early Childhood (EC), Primary Kids (EFK), Junior High (SLTP), Senior High (GESS), Adult Active Communication (EAC), and the flagship TOEFL® Test Guidebook.",
+      "backgroundChallenge": [
+        "Designing a multi-year national curriculum of 49 books requires balancing age-appropriate visual engagement with unmistakable institutional consistency under the ELTI Gramedia umbrella.",
+        "Each educational tier needed a clear visual progression — transitioning naturally from playful, character-driven illustrations for early learners to disciplined academic typography, structured CEFR scoring tables, and grammatical diagrams for adult and TOEFL® learners."
+      ],
+      "creativeStrategy": {
+        "headline": "One cohesive publishing architecture scaling from Kindergarten to TOEFL®.",
+        "points": [
+          "Established a 7-tier color-coding and spine identification system enabling instant level recognition across bookshelves and classrooms.",
+          "Created bespoke illustrated worlds, characters, and landmark assets for early-age and primary tiers while elevating typography and grid hierarchy for secondary and adult tiers.",
+          "Engineered print-ready editorial interiors featuring clear section dividers, structured assessment tables, and high-readability academic diagrams."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Visual exploration mapped the full learner journey — pairing vibrant illustrated storytelling for Kindergarten and Primary levels with clean Swiss-inspired editorial grids for Senior High, Adult, and TOEFL® preparation.",
+        "pillars": [
+          {
+            "label": "7-Tier Cover System",
+            "detail": "Unified ELTI brand masthead, color-coded spines, and progressive age-appropriate art direction across 49 volumes."
+          },
+          {
+            "label": "Bespoke Illustration Assets",
+            "detail": "Custom character mascots, playful scenes, and architectural landmarks crafted specifically for young English learners."
+          },
+          {
+            "label": "Academic Editorial Craft",
+            "detail": "Structured TOEFL® interior layouts, CEFR scoring tables, section dividers, and visual grammar diagrams."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/elti-gramedia/06-elti-curriculum-system-assets.jpg",
+            "alt": "ELTI Gramedia 49-volume English curriculum cover system, TOEFL spreads, and bespoke illustration assets",
+            "caption": "Curriculum Cover Architecture, TOEFL® Interior Spreads & Bespoke Illustration Assets"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered 49 complete print-ready textbook volumes and reusable illustration asset libraries ready for nationwide distribution across ELTI Gramedia learning centers.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "ELTI Gramedia"
+          },
+          {
+            "label": "Scale",
+            "value": "49 Volumes / 7 Educational Tiers"
+          },
+          {
+            "label": "Scope",
+            "value": "Cover System, Illustration & Editorial Layout"
+          }
+        ]
+      },
+      "deliverables": [
+        "49-Volume Cover Architecture",
+        "7-Tier Color & Spine Coding System",
+        "Bespoke Character & Landmark Illustrations",
+        "Academic Interior Layout & Diagrams",
+        "Print-Ready Prepress Production"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/elti-gramedia/01-elti-toefl-flagship.jpg",
+      "coverAlt": "ELTI Gramedia The TOEFL Test Guidebook closed and open interior spread mockup",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/elti-gramedia/01-elti-toefl-flagship.jpg",
+          "alt": "ELTI Gramedia The TOEFL Test Guidebook studio photograph",
+          "caption": "01 — Flagship Academic Series: The TOEFL® Test Guidebook",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/elti-gramedia/02-elti-early-learners.jpg",
+          "alt": "ELTI Gramedia STARS Kindergarten and Communicative English for Kids books",
+          "caption": "02 — Early Learners: Kindergarten STARS (6 Vols) & Primary Kids EFK (7 Vols)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/elti-gramedia/03-elti-secondary-teens.jpg",
+          "alt": "ELTI Gramedia Junior High SMP and Senior High SMA GESS English textbooks",
+          "caption": "03 — Secondary Education: Junior High SMP (9 Vols) & Senior High GESS (12 Vols)",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/elti-gramedia/04-elti-adult-eac.jpg",
+          "alt": "ELTI Gramedia English for Active Communication Adult series",
+          "caption": "04 — Adult & Professional: English for Active Communication EAC (8 Vols)",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/elti-gramedia/06-elti-curriculum-system-assets.jpg",
+          "alt": "ELTI Gramedia 49-volume curriculum cover architecture, TOEFL spreads, and bespoke illustration assets",
+          "caption": "05 — 49-Volume Curriculum System Architecture, TOEFL® Spreads & Bespoke Assets",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": false,
+      "isDemo": false,
+      "seoTitle": "ELTI Gramedia — 49-Volume English Curriculum Publishing System | PT Warna Timur Kreasindo",
+      "seoDescription": "End-to-end cover architecture, bespoke illustrations, and editorial layout for ELTI Gramedia 49-volume English learning series from Kindergarten to TOEFL®.",
+      "seoOgImage": "/images/wtk/portfolio/elti-gramedia/01-elti-toefl-flagship.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-26T05:20:00.000Z"
     }
   ],
   "services": [
