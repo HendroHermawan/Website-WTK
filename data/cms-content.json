@@ -1776,6 +1776,115 @@
       "seoOgImage": "/images/wtk/portfolio/elti-gramedia/05-elti-full-collection.jpg",
       "status": "published",
       "updatedAt": "2026-12-26T05:20:00.000Z"
+    },
+    {
+      "id": "wtk-project-stm-cal-2027",
+      "slug": "stm-stg-cultural-heritage-desk-calendar-2027",
+      "indexCode": "28",
+      "sortOrder": 28,
+      "title": "PT Sumbawa Timur Mining & Geothermal — 2027 Cultural Heritage Desk Calendar",
+      "clientName": "PT Sumbawa Timur Mining & PT Sumbawa Timur Geothermal",
+      "sector": "Mining, Renewable Energy & Corporate Publication",
+      "category": "Editorial & Publication",
+      "year": "2026",
+      "summary": "Bespoke A5 portrait spiral-bound 2027 corporate desk calendar celebrating Dompu cultural heritage (Khazanah Bumi Nggahi Rawi Pahu) through 12 custom indigo-and-gold woodcut illustrations.",
+      "overview": "PT Warna Timur Kreasindo designed and illustrated the 2027 joint corporate desk calendar for PT Sumbawa Timur Mining (STM) and PT Sumbawa Timur Geothermal (STG) — honoring the living cultural heritage, culinary traditions, and natural landmarks of Dompu Regency through 12 bespoke indigo-ink and golden-sun illustrations.",
+      "backgroundChallenge": [
+        "Corporate year-end calendars for leading mining and geothermal enterprises must go beyond functional date grids to express authentic respect for the host region and local communities.",
+        "WTK was commissioned to unite STM and STG under a refined editorial publication celebrating twelve iconic Dompu traditions — from Pacoa Jara and Muna Paa weaving to Mount Tambora and Lakey Beach."
+      ],
+      "creativeStrategy": {
+        "headline": "Celebrating Dompu heritage through tactile indigo-and-gold woodcut craft.",
+        "points": [
+          "Developed a cohesive 12-month woodcut-inspired indigo ink illustration language accented with a signature golden sun motif representing warmth, heritage, and renewable energy.",
+          "Engineered a clean A5 portrait dual-sided spiral tent calendar pairing full-bleed cultural storytelling on the front with a crisp, spacious monthly calendar grid on the reverse.",
+          "Prepared print-ready prepress artwork with linen-wrapped tent stand specifications and matte art-paper finish for executive desks."
+        ]
+      },
+      "visualExploration": {
+        "summary": "Visual exploration balanced traditional engraving detail with contemporary minimalist whitespace so each monthly artwork reads like a collectible mini-print.",
+        "pillars": [
+          {
+            "label": "12 Bespoke Illustrations",
+            "detail": "Custom indigo-and-gold linework depicting Pacoa Jara, Timbu Dahi, Rimpu, Manca Baleba, Palumara, Mpaa Gantao, Muna Paa, Kareku Kandei, Tambora, Sambal Doco, Pantai Lakey, and Gasing."
+          },
+          {
+            "label": "Dual-Sided Functionality",
+            "detail": "Editorial artwork display on one side paired with clean Indonesian holiday dates and note space on the reverse."
+          },
+          {
+            "label": "Executive Print Craft",
+            "detail": "A5 portrait white wire-o spiral binding with sturdy white linen-wrapped tent base."
+          }
+        ],
+        "images": [
+          {
+            "src": "/images/wtk/portfolio/stm-calendar-2027/04-stm-cal2027-12month-system.jpg",
+            "alt": "STM & STG 2027 Desk Calendar 12-month cultural illustration system",
+            "caption": "Complete 12-Month Cultural Heritage Illustration System"
+          }
+        ]
+      },
+      "finalOutcome": {
+        "summary": "Delivered a complete 26-page print-ready 2027 corporate desk calendar celebrating Dompu cultural pride for STM and STG stakeholders nationwide.",
+        "highlights": [
+          {
+            "label": "Client",
+            "value": "STM & STG"
+          },
+          {
+            "label": "Format",
+            "value": "A5 Portrait Spiral Tent (26 Pages)"
+          },
+          {
+            "label": "Scope",
+            "value": "Editorial Concept, 12 Custom Illustrations & Prepress"
+          }
+        ]
+      },
+      "deliverables": [
+        "A5 Portrait Spiral Desk Calendar (26 Pages)",
+        "12 Bespoke Indigo-Gold Cultural Illustrations",
+        "Bilingual Cultural Storytelling & Editorial Layout",
+        "Print-Ready Prepress & Packaging Specification"
+      ],
+      "coverImageUrl": "/images/wtk/portfolio/stm-calendar-2027/01-stm-cal2027-cover.jpg",
+      "coverAlt": "PT Sumbawa Timur Mining and Geothermal 2027 Cultural Heritage Desk Calendar cover mockup",
+      "aspect": "16/10",
+      "gallery": [
+        {
+          "src": "/images/wtk/portfolio/stm-calendar-2027/01-stm-cal2027-cover.jpg",
+          "alt": "STM & STG 2027 Desk Calendar executive desk cover view",
+          "caption": "01 — Cover 2027: Khazanah Bumi Nggahi Rawi Pahu (Executive Desk View)",
+          "layout": "full"
+        },
+        {
+          "src": "/images/wtk/portfolio/stm-calendar-2027/02-stm-cal2027-pacoa-januari.jpg",
+          "alt": "STM & STG 2027 Desk Calendar dual-sided Pacoa Jara illustration and January 2027 grid",
+          "caption": "02 — Dual-Sided Editorial Layout: Pacoa Jara Illustration & January 2027 Grid",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/stm-calendar-2027/03-stm-cal2027-tambora-lakey.jpg",
+          "alt": "STM & STG 2027 Desk Calendar Mount Tambora and Lakey Beach cultural spreads",
+          "caption": "03 — Dompu Natural Landmarks: Mount Tambora & Lakey Beach Illustrations",
+          "layout": "half"
+        },
+        {
+          "src": "/images/wtk/portfolio/stm-calendar-2027/04-stm-cal2027-12month-system.jpg",
+          "alt": "Complete 12-month indigo-gold cultural illustration system for STM & STG 2027 Desk Calendar",
+          "caption": "04 — Complete 12-Month Cultural Heritage Editorial System (26 Pages)",
+          "layout": "full"
+        }
+      ],
+      "videoUrls": [],
+      "featured": true,
+      "isDemo": false,
+      "seoTitle": "PT Sumbawa Timur Mining & Geothermal — 2027 Cultural Heritage Desk Calendar | WTK",
+      "seoDescription": "Bespoke A5 portrait 2027 corporate desk calendar celebrating Dompu cultural heritage through 12 custom indigo-and-gold woodcut illustrations for STM & STG.",
+      "seoOgImage": "/images/wtk/portfolio/stm-calendar-2027/01-stm-cal2027-cover.jpg",
+      "status": "published",
+      "updatedAt": "2026-12-26T07:12:00.000Z"
     }
   ],
   "services": [

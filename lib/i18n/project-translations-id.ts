@@ -524,6 +524,26 @@ export const PROJECT_ID_TRANSLATIONS: Record<string, ProjectIdTranslation> = {
       5: "06 — Arsitektur Sistem Kurikulum 49 Volume, Halaman Isi TOEFL® & Aset Ilustrasi",
     },
   },
+  "stm-stg-cultural-heritage-desk-calendar-2027": {
+    title: "PT Sumbawa Timur Mining & Geothermal — Kalender Meja Budaya 2027",
+    sector: "Pertambangan, Energi Terbarukan & Publikasi Korporasi",
+    summary:
+      "Kalender meja korporasi 2027 format A5 potret jilid spiral yang mengangkat Khazanah Bumi Nggahi Rawi Pahu (Dompu) melalui 12 ilustrasi garis indigo dan aksen matahari emas khusus.",
+    overview:
+      "PT Warna Timur Kreasindo merancang dan mengilustrasikan kalender meja korporasi 2027 untuk PT Sumbawa Timur Mining (STM) dan PT Sumbawa Timur Geothermal (STG) — merayakan kekayaan budaya, tradisi kuliner, serta bentang alam Kabupaten Dompu melalui 12 karya ilustrasi tinta indigo dan matahari emas.",
+    deliverables: [
+      "Kalender Meja Spiral A5 Potret (26 Halaman)",
+      "12 Ilustrasi Budaya Indigo-Emas Khusus",
+      "Narasi Budaya & Tata Letak Editorial",
+      "Spesifikasi Pracetak & Produksi Cetak",
+    ],
+    galleryCaptions: {
+      0: "01 — Sampul 2027: Khazanah Bumi Nggahi Rawi Pahu (Tampilan Meja Eksekutif)",
+      1: "02 — Tata Letak Dua Sisi: Ilustrasi Pacoa Jara & Grid Kalender Januari 2027",
+      2: "03 — Ikon Alam Dompu: Ilustrasi Gunung Tambora & Pantai Lakey",
+      3: "04 — Sistem Editorial Budaya 12 Bulan Lengkap (26 Halaman)",
+    },
+  },
 };
 
 function localizeGallery(
