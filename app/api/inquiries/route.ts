@@ -100,6 +100,53 @@ async function sendInquiryEmail(data: {
   return true;
 }
 
+async function sendTelegramInquiryNotification(data: {
+  fullName: string;
+  email: string;
+  company: string;
+  services: string[];
+  projectBrief: string;
+}): Promise<boolean> {
+  const token = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
+  const chatId = (process.env.TELEGRAM_CHAT_ID || "").trim();
+  if (!token || !chatId) return false;
+
+  const servicesText =
+    data.services.length > 0 ? data.services.map(escapeHtml).join(", ") : "-";
+  const briefSnippet = escapeHtml(
+    data.projectBrief.length > 900
+      ? `${data.projectBrief.slice(0, 900)}...`
+      : data.projectBrief
+  );
+
+  const text = [
+    "<b>📩 PROJECT BRIEF BARU — warnatimur.com</b>",
+    "",
+    `<b>Nama:</b> ${escapeHtml(data.fullName)}`,
+    `<b>Perusahaan:</b> ${escapeHtml(data.company || "-")}`,
+    `<b>Email:</b> ${escapeHtml(data.email)}`,
+    `<b>Layanan:</b> ${servicesText}`,
+    "",
+    `<b>Ringkasan Proyek:</b>`,
+    briefSnippet,
+  ].join("\n");
+
+  const res = await fetch(
+    `https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        parse_mode: "HTML",
+      }),
+      signal: AbortSignal.timeout(8000),
+    }
+  );
+  return res.ok;
+}
+
 export async function POST(request: Request) {
   const rateKey = `inquiry:${getClientIp(request)}`;
   const rate = checkRateLimit(rateKey, INQUIRY_MAX_SUBMISSIONS, INQUIRY_WINDOW_MS);
@@ -141,18 +188,35 @@ export async function POST(request: Request) {
 
     recordRateLimitHit(rateKey, INQUIRY_WINDOW_MS);
 
-    // 1. Send email notification via Hostinger SMTP (when SMTP_PASS is configured)
+    // 1. Send email notification via Hostinger SMTP & Telegram alert in parallel
     let emailSent = false;
-    try {
-      emailSent = await sendInquiryEmail({
+    let telegramSent = false;
+    const [emailResult, telegramResult] = await Promise.allSettled([
+      sendInquiryEmail({
         fullName: parsed.data.fullName,
         email: parsed.data.email,
         company: parsed.data.company,
         services: parsed.data.services,
         projectBrief: parsed.data.projectBrief,
-      });
-    } catch (err) {
-      console.error("SMTP inquiry email failed:", err);
+      }),
+      sendTelegramInquiryNotification({
+        fullName: parsed.data.fullName,
+        email: parsed.data.email,
+        company: parsed.data.company,
+        services: parsed.data.services,
+        projectBrief: parsed.data.projectBrief,
+      }),
+    ]);
+
+    if (emailResult.status === "fulfilled") {
+      emailSent = emailResult.value;
+    } else {
+      console.error("SMTP inquiry email failed:", emailResult.reason);
+    }
+    if (telegramResult.status === "fulfilled") {
+      telegramSent = telegramResult.value;
+    } else {
+      console.error("Telegram inquiry alert failed:", telegramResult.reason);
     }
 
     // 2. Save to Supabase or Local/Blob CMS store
@@ -205,7 +269,7 @@ export async function POST(request: Request) {
       status: "new",
     });
 
-    if (error && !emailSent) {
+    if (error && !emailSent && !telegramSent) {
       return NextResponse.json(
         { error: "Failed to save inquiry to database." },
         { status: 500 }
@@ -213,7 +277,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json(
-      { ok: true, mode: "supabase", emailSent },
+      { ok: true, mode: "supabase", emailSent, telegramSent },
       { status: 201 }
     );
   } catch {
