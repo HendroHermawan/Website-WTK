@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import { WtkConciergeWidget } from "@/components/ui/WtkConciergeWidget";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -230,7 +229,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider>
           <MotionProvider>
             {children}
-            <WtkConciergeWidget />
             <BackToTopButton />
           </MotionProvider>
         </ThemeProvider>
