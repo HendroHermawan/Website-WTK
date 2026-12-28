@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "wtk-morning-digest": {
+      "schedule": "0 8 * * 1-5",
+      "timezone": "Asia/Jakarta",
+      "path": "/api/cron/morning-digest",
+      "requestMethod": "GET"
+    },
+    "wtk-b2b-radar": {
+      "schedule": "0 9 * * 1,4",
+      "timezone": "Asia/Jakarta",
+      "path": "/api/cron/b2b-radar",
+      "requestMethod": "GET"
+    }
+  }
+}
