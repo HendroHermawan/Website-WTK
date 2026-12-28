@@ -39,10 +39,13 @@ async function callGeminiDirect(
   }));
 
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
       body: JSON.stringify({
         system_instruction: {
           parts: [
@@ -54,10 +57,10 @@ async function callGeminiDirect(
         contents,
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 450,
+          maxOutputTokens: 500,
         },
       }),
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(15000),
     }
   );
 
