@@ -2334,72 +2334,90 @@ export function EchoStudioPreviewClient({
       </section>
 
       {/* =========================================================
-          LEADERSHIP — EDITORIAL FOUNDER SPREAD (DARK OBSIDIAN)
+          LEADERSHIP & CREATIVE TEAM — BALANCED 2-COLUMN SPREAD (DARK OBSIDIAN)
          ========================================================= */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#0A0A09] py-20 text-white sm:py-28">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#0A0A09] py-20 text-white sm:py-24">
         <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left: Compact Clean Editorial Portrait matching Body Copy Height */}
-            <div className="lg:col-span-4">
-              <div className="group relative mx-auto max-w-[310px] overflow-hidden rounded-[22px] bg-[#111418] lg:mx-0">
-                <div className="relative aspect-[4/5] w-full overflow-hidden">
-                  <Image
-                    src={
-                      hp?.founderImageUrl ||
-                      "/images/wtk/founder-hendro-hermawan.jpg"
-                    }
-                    alt={`${hp?.founderName || "Hendro Hermawan"} — ${hp?.founderRole || "Founder & Creative Director"}, PT Warna Timur Kreasindo`}
-                    fill
-                    sizes="(max-width: 1024px) 80vw, 310px"
-                    className="object-cover object-[50%_26%] scale-[1.16] transition-transform duration-700 ease-out group-hover:scale-[1.20]"
-                  />
-                  {/* Subtle bottom vignette blending cleanly into dark obsidian */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A09]/85 via-transparent to-transparent"
-                  />
-                </div>
-                <div className="absolute inset-x-5 bottom-5">
-                  <p className="font-[family-name:var(--font-display)] text-lg font-bold tracking-[-0.015em] text-white">
-                    {hp?.founderName || "Hendro Hermawan"}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9FF45]">
-                    {hp?.founderRole || "Founder & Creative Director"}
-                  </p>
-                </div>
-              </div>
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D9FF45]">
+                {isId ? "KEPEMIMPINAN & TIM INTI" : "LEADERSHIP & CORE TEAM"}
+              </p>
+              <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
+                {isId
+                  ? "Para kreator di balik setiap karya."
+                  : "The minds behind the craft."}
+              </h2>
             </div>
+          </div>
 
-            {/* Right: Magazine-Grade 2-Column Bio Spread */}
-            <div className="lg:col-span-8">
-              <div className="flex items-center gap-4">
-                <span
-                  aria-hidden="true"
-                  className="h-10 w-1 rounded-full bg-[#D9FF45] sm:h-14"
-                />
-                <h2 className="font-[family-name:var(--font-display)] text-5xl font-bold leading-none tracking-[-0.03em] text-white sm:text-7xl">
-                  {isId ? "Hai," : "Hi,"}
-                </h2>
-              </div>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
+            {[
+              {
+                name: hp?.founderName || "Hendro Hermawan",
+                role: hp?.founderRole || "Founder & Creative Director",
+                imageUrl:
+                  hp?.founderImageUrl ||
+                  "/images/wtk/founder-hendro-hermawan.jpg",
+                imageClass:
+                  "object-cover object-[50%_24%] scale-[1.12] transition-transform duration-700 ease-out group-hover:scale-[1.16]",
+                bio1: isId
+                  ? hp?.founderBio1Id ||
+                    "Nama saya Hendro Hermawan, Founder & Creative Director dengan pengalaman lebih dari dua dekade dalam mengubah ide menjadi cerita visual yang memikat. Saya unggul dalam identitas merek, fotografi, serta media cetak dan digital, dengan pendekatan yang terukur sekaligus mendorong batas-batas kreativitas."
+                  : hp?.founderBio1En ||
+                    "I’m Hendro Hermawan, a Founder & Creative Director with over two decades of experience transforming ideas into compelling visual stories. I specialize in brand identity, photography, and print and digital media, consistently pushing creative boundaries with strategic clarity.",
+                bio2: isId
+                  ? hp?.founderBio2Id ||
+                    "Dengan latar belakang keahlian di bidang arsitektur dan fotografi, saya memadukan kepekaan artistik, keahlian teknis, dan konteks desain kontemporer untuk menghadirkan solusi visual yang berdampak tinggi, relevan, dan meninggalkan kesan yang kuat."
+                  : hp?.founderBio2En ||
+                    "With a background in architecture and photography, I blend artistic sensibility, technical expertise, and contemporary design to deliver high-impact visual solutions that resonate and endure.",
+              },
+              {
+                name: "Arif Wicaksono",
+                role: "Creative Technologist & Audio-Visual Artist",
+                imageUrl: "/images/wtk/team-arif-wicaksono.jpg",
+                imageClass:
+                  "object-cover object-[50%_18%] transition-transform duration-700 ease-out group-hover:scale-[1.04]",
+                bio1: isId
+                  ? "Nama saya Arif Wicaksono, Creative Technologist & Audio-Visual Artist dengan pengalaman lebih dari dua dekade di industri kreatif. Saya merangkai ilustrasi, musik, motion graphic, dan Augmented Reality menjadi pengalaman yang mengajak audiens melihat, mendengar, dan menjelajah, dengan rekam jejak pameran di tingkat nasional maupun internasional."
+                  : "I’m Arif Wicaksono, a Creative Technologist & Audio-Visual Artist with over two decades of experience in the creative industry. I weave illustration, music, motion graphics, and Augmented Reality into immersive experiences that invite audiences to see, listen, and explore, with works exhibited nationally and internationally.",
+                bio2: isId
+                  ? "Berbekal pendidikan Desain Komunikasi Visual di Institut Seni Indonesia Yogyakarta, saya memadukan kepekaan artistik dengan teknologi. Perjalanan saya mencakup motion graphic untuk opera musikal Garin Nugroho serta aset visual untuk siaran nasional Hari Kemerdekaan 2021. Bagi saya, teknologi adalah cara baru untuk menghidupkan cerita."
+                  : "With a background in Visual Communication Design from the Indonesian Institute of the Arts, Yogyakarta, I bring artistic sensibility and technology together. My journey includes motion graphics for a Garin Nugroho musical opera and visual assets for the 2021 Independence Day national broadcast. To me, technology is a new way to bring stories to life.",
+              },
+            ].map((member) => (
+              <article
+                key={member.name}
+                className="group flex flex-col justify-between rounded-[24px] border border-white/10 bg-[#121211] p-6 sm:p-8"
+              >
+                <div>
+                  <div className="flex items-center gap-5 sm:gap-6">
+                    <div className="relative aspect-[4/5] w-[112px] shrink-0 overflow-hidden rounded-[16px] border border-white/10 bg-[#181A1D] sm:w-[136px] md:w-[148px]">
+                      <Image
+                        src={member.imageUrl}
+                        alt={`${member.name} — ${member.role}, PT Warna Timur Kreasindo`}
+                        fill
+                        sizes="(max-width: 640px) 112px, 148px"
+                        className={member.imageClass}
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold leading-tight tracking-[-0.02em] text-white sm:text-[26px]">
+                        {member.name}
+                      </h3>
+                      <p className="mt-2 inline-block rounded-full bg-[#D9FF45] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.09em] text-[#111110]">
+                        {member.role}
+                      </p>
+                    </div>
+                  </div>
 
-              <div className="mt-9 grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-9">
-                <p className="text-base leading-[1.78] text-white/85">
-                  {isId
-                    ? hp?.founderBio1Id ||
-                      "Nama saya Hendro Hermawan, seorang pekerja kreatif yang visioner dengan pengalaman lebih dari dua dekade dalam mengubah ide menjadi cerita visual yang memikat. Saya unggul dalam identitas merek, fotografi, serta media cetak dan digital, sekaligus secara konsisten mendorong batas-batas kreativitas."
-                    : hp?.founderBio1En ||
-                      "My name is Hendro Hermawan, a visionary creative practitioner with over two decades of experience transforming ideas into compelling visual stories. I specialize in brand identity, photography, print, and digital media, while consistently pushing creative boundaries."}
-                </p>
-
-                <p className="text-base leading-[1.78] text-white/85">
-                  {isId
-                    ? hp?.founderBio2Id ||
-                      "Dengan latar belakang keahlian di bidang arsitektur dan fotografi, saya memadukan kepekaan artistik, keahlian teknis, dan tren desain kontemporer untuk menghadirkan solusi inovatif yang berdampak tinggi, menginspirasi, serta meninggalkan kesan mendalam."
-                    : hp?.founderBio2En ||
-                      "Grounded in architecture and photography, I unite artistic sensibility, technical precision, and contemporary design craft to deliver high-impact, innovative solutions that inspire and leave a lasting impression."}
-                </p>
-              </div>
-            </div>
+                  <div className="mt-6 space-y-4 border-t border-white/10 pt-6 text-[15px] leading-[1.75] text-white/82">
+                    <p>{member.bio1}</p>
+                    <p>{member.bio2}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

@@ -123,52 +123,89 @@ export function StudioPageClient() {
             </Container>
           </section>
 
-          {/* 02 — FOUNDER & PRINCIPAL LEADERSHIP (DARK OBSIDIAN BAND) */}
-          <section className="border-t border-white/10 bg-[#0A0A09] py-20 text-white md:py-28">
+          {/* 02 — FOUNDER & CORE LEADERSHIP TEAM (DARK OBSIDIAN BAND) */}
+          <section className="border-t border-white/10 bg-[#0A0A09] py-20 text-white md:py-24">
             <Container>
-              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                <Reveal className="lg:col-span-5">
-                  <div className="relative mx-auto max-w-[380px] overflow-hidden rounded-[26px] border border-white/12 bg-[#111418] shadow-[0_24px_60px_rgba(0,0,0,0.55)] lg:mx-0">
-                    <div className="relative aspect-[4/5] w-full overflow-hidden">
-                      <EditorialImage
-                        src={
-                          hp.founderImageUrl ||
-                          "/images/wtk/founder-hendro-hermawan.jpg"
-                        }
-                        alt={`${hp.founderName || "Hendro Hermawan"} — ${hp.founderRole || "Founder & Creative Director"}`}
-                        fill
-                        sizes="(max-width: 1024px) 90vw, 380px"
-                        containerClassName="h-full w-full"
-                        imageClassName="object-cover object-[50%_26%] scale-[1.16]"
-                      />
-                    </div>
-                  </div>
-                </Reveal>
+              <div className="mb-12 border-b border-white/10 pb-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                  {locale === "id"
+                    ? "02 / KEPEMIMPINAN & TIM INTI"
+                    : "02 / LEADERSHIP & CORE TEAM"}
+                </p>
+                <h2 className="text-editorial-h2 mt-2 text-white">
+                  {locale === "id"
+                    ? "Para kreator di balik setiap karya."
+                    : "The minds behind the craft."}
+                </h2>
+              </div>
 
-                <Reveal delay={0.08} className="lg:col-span-7">
-                  <h2 className="text-editorial-h2 text-white">
-                    {hp.founderName || "Hendro Hermawan"}
-                  </h2>
-                  <p className="mt-1.5 inline-block rounded-full bg-accent px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#111110]">
-                    {hp.founderRole || "Founder & Creative Director"}
-                  </p>
-                  <p className="mt-6 max-w-[56ch] text-base leading-relaxed text-white/85">
-                    {locale === "id"
-                      ? hp.founderBio1Id
-                        ? `Hai, ${hp.founderBio1Id.charAt(0).toLowerCase()}${hp.founderBio1Id.slice(1)}`
-                        : "Hai, nama saya Hendro Hermawan, seorang pekerja kreatif yang visioner dengan pengalaman lebih dari dua dekade dalam mengubah ide menjadi cerita visual yang memikat. Saya unggul dalam identitas merek, fotografi, serta media cetak dan digital, sekaligus secara konsisten mendorong batas-batas kreativitas."
-                      : hp.founderBio1En
-                        ? `Hi, ${hp.founderBio1En.charAt(0).toLowerCase()}${hp.founderBio1En.slice(1)}`
-                        : "Hi, my name is Hendro Hermawan, a visionary creative practitioner with over two decades of experience transforming ideas into compelling visual stories. I specialize in brand identity, photography, print, and digital media, while consistently pushing creative boundaries."}
-                  </p>
-                  <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-white/85">
-                    {locale === "id"
-                      ? hp.founderBio2Id ||
-                        "Dengan latar belakang keahlian di bidang arsitektur dan fotografi, saya memadukan kepekaan artistik, keahlian teknis, dan tren desain kontemporer untuk menghadirkan solusi inovatif yang berdampak tinggi, menginspirasi, serta meninggalkan kesan mendalam."
-                      : hp.founderBio2En ||
-                        "Grounded in architecture and photography, I unite artistic sensibility, technical precision, and contemporary design craft to deliver high-impact, innovative solutions that inspire and leave a lasting impression."}
-                  </p>
-                </Reveal>
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
+                {[
+                  {
+                    name: hp.founderName || "Hendro Hermawan",
+                    role: hp.founderRole || "Founder & Creative Director",
+                    imageUrl:
+                      hp.founderImageUrl ||
+                      "/images/wtk/founder-hendro-hermawan.jpg",
+                    imageClass: "object-cover object-[50%_24%] scale-[1.12]",
+                    bio1:
+                      locale === "id"
+                        ? hp.founderBio1Id ||
+                          "Nama saya Hendro Hermawan, Founder & Creative Director dengan pengalaman lebih dari dua dekade dalam mengubah ide menjadi cerita visual yang memikat. Saya unggul dalam identitas merek, fotografi, serta media cetak dan digital, dengan pendekatan yang terukur sekaligus mendorong batas-batas kreativitas."
+                        : hp.founderBio1En ||
+                          "I’m Hendro Hermawan, a Founder & Creative Director with over two decades of experience transforming ideas into compelling visual stories. I specialize in brand identity, photography, and print and digital media, consistently pushing creative boundaries with strategic clarity.",
+                    bio2:
+                      locale === "id"
+                        ? hp.founderBio2Id ||
+                          "Dengan latar belakang keahlian di bidang arsitektur dan fotografi, saya memadukan kepekaan artistik, keahlian teknis, dan konteks desain kontemporer untuk menghadirkan solusi visual yang berdampak tinggi, relevan, dan meninggalkan kesan yang kuat."
+                        : hp.founderBio2En ||
+                          "With a background in architecture and photography, I blend artistic sensibility, technical expertise, and contemporary design to deliver high-impact visual solutions that resonate and endure.",
+                  },
+                  {
+                    name: "Arif Wicaksono",
+                    role: "Creative Technologist & Audio-Visual Artist",
+                    imageUrl: "/images/wtk/team-arif-wicaksono.jpg",
+                    imageClass: "object-cover object-[50%_18%]",
+                    bio1:
+                      locale === "id"
+                        ? "Nama saya Arif Wicaksono, Creative Technologist & Audio-Visual Artist dengan pengalaman lebih dari dua dekade di industri kreatif. Saya merangkai ilustrasi, musik, motion graphic, dan Augmented Reality menjadi pengalaman yang mengajak audiens melihat, mendengar, dan menjelajah, dengan rekam jejak pameran di tingkat nasional maupun internasional."
+                        : "I’m Arif Wicaksono, a Creative Technologist & Audio-Visual Artist with over two decades of experience in the creative industry. I weave illustration, music, motion graphics, and Augmented Reality into immersive experiences that invite audiences to see, listen, and explore, with works exhibited nationally and internationally.",
+                    bio2:
+                      locale === "id"
+                        ? "Berbekal pendidikan Desain Komunikasi Visual di Institut Seni Indonesia Yogyakarta, saya memadukan kepekaan artistik dengan teknologi. Perjalanan saya mencakup motion graphic untuk opera musikal Garin Nugroho serta aset visual untuk siaran nasional Hari Kemerdekaan 2021. Bagi saya, teknologi adalah cara baru untuk menghidupkan cerita."
+                        : "With a background in Visual Communication Design from the Indonesian Institute of the Arts, Yogyakarta, I bring artistic sensibility and technology together. My journey includes motion graphics for a Garin Nugroho musical opera and visual assets for the 2021 Independence Day national broadcast. To me, technology is a new way to bring stories to life.",
+                  },
+                ].map((member, idx) => (
+                  <Reveal key={member.name} delay={idx * 0.08}>
+                    <article className="flex h-full flex-col rounded-[24px] border border-white/10 bg-[#121211] p-6 sm:p-8">
+                      <div className="flex items-center gap-5 sm:gap-6">
+                        <div className="relative aspect-[4/5] w-[112px] shrink-0 overflow-hidden rounded-[16px] border border-white/12 bg-[#181A1D] sm:w-[136px] md:w-[148px]">
+                          <EditorialImage
+                            src={member.imageUrl}
+                            alt={`${member.name} — ${member.role}`}
+                            fill
+                            sizes="(max-width: 640px) 112px, 148px"
+                            containerClassName="h-full w-full"
+                            imageClassName={member.imageClass}
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold leading-tight tracking-[-0.02em] text-white sm:text-[26px]">
+                            {member.name}
+                          </h3>
+                          <p className="mt-2 inline-block rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.09em] text-[#111110]">
+                            {member.role}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-6 space-y-4 border-t border-white/10 pt-6 text-[15px] leading-relaxed text-white/85">
+                        <p>{member.bio1}</p>
+                        <p>{member.bio2}</p>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
               </div>
             </Container>
           </section>
