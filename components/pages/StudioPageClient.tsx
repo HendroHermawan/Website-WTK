@@ -177,29 +177,29 @@ export function StudioPageClient() {
                   },
                 ].map((member, idx) => (
                   <Reveal key={member.name} delay={idx * 0.08}>
-                    <article className="flex h-full flex-col rounded-[24px] border border-white/10 bg-[#121211] p-6 sm:p-8">
-                      <div className="flex items-center gap-5 sm:gap-6">
-                        <div className="relative aspect-[4/5] w-[112px] shrink-0 overflow-hidden rounded-[16px] border border-white/12 bg-[#181A1D] sm:w-[136px] md:w-[148px]">
+                    <article className="flex h-full flex-col rounded-[22px] border border-white/10 bg-[#121211] p-5 sm:p-7">
+                      <div className="flex items-center gap-4 sm:gap-6">
+                        <div className="relative aspect-[4/5] w-[88px] shrink-0 overflow-hidden rounded-[14px] border border-white/12 bg-[#181A1D] sm:w-[120px] md:w-[136px]">
                           <EditorialImage
                             src={member.imageUrl}
                             alt={`${member.name} — ${member.role}`}
                             fill
-                            sizes="(max-width: 640px) 112px, 148px"
+                            sizes="(max-width: 640px) 88px, 136px"
                             containerClassName="h-full w-full"
                             imageClassName={member.imageClass}
                           />
                         </div>
-                        <div className="min-w-0">
-                          <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold leading-tight tracking-[-0.02em] text-white sm:text-[26px]">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-[family-name:var(--font-display)] text-xl font-bold leading-snug tracking-[-0.02em] text-white sm:text-2xl">
                             {member.name}
                           </h3>
-                          <p className="mt-2 inline-block rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.09em] text-[#111110]">
+                          <p className="mt-1.5 font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-[0.1em] text-accent sm:text-[11px]">
                             {member.role}
                           </p>
                         </div>
                       </div>
 
-                      <div className="mt-6 space-y-4 border-t border-white/10 pt-6 text-[15px] leading-relaxed text-white/85">
+                      <div className="mt-5 space-y-3.5 border-t border-white/10 pt-5 text-[14px] leading-relaxed text-white/85 sm:mt-6 sm:space-y-4 sm:pt-6 sm:text-[15px]">
                         <p>{member.bio1}</p>
                         <p>{member.bio2}</p>
                       </div>
