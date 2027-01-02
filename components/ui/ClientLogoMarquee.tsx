@@ -29,21 +29,32 @@ function MarqueeRow({
             : "wtk-marquee-track-right gap-4"
         }
       >
-        {looped.map((client, idx) => (
-          <div
-            key={`${client.name}-${idx}`}
-            className={`flex ${cardHeightClass} w-[170px] shrink-0 items-center justify-center rounded-2xl border border-black/[0.07] bg-white px-2.5 py-1.5 shadow-[0_2px_10px_rgba(17,17,16,0.03)] transition-transform duration-200 hover:scale-[1.03] sm:w-[200px]`}
-          >
-            <Image
-              src={client.logo}
-              alt={client.name}
-              width={200}
-              height={80}
-              unoptimized={client.logo.startsWith("/api/uploads/")}
-              className="h-full w-full object-contain"
-            />
-          </div>
-        ))}
+        {looped.map((client, idx) => {
+          const logoScale =
+            typeof client.scale === "number" && Number.isFinite(client.scale)
+              ? Math.max(0.5, Math.min(2.2, client.scale))
+              : 1;
+          return (
+            <div
+              key={`${client.name}-${idx}`}
+              className={`flex ${cardHeightClass} w-[170px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-black/[0.07] bg-white px-2.5 py-1.5 shadow-[0_2px_10px_rgba(17,17,16,0.03)] transition-transform duration-200 hover:scale-[1.03] sm:w-[200px]`}
+            >
+              <Image
+                src={client.logo}
+                alt={client.name}
+                width={200}
+                height={80}
+                unoptimized={client.logo.startsWith("/api/uploads/")}
+                className="h-full w-full object-contain transition-transform duration-200"
+                style={
+                  Math.abs(logoScale - 1) > 0.005
+                    ? { transform: `scale(${logoScale})` }
+                    : undefined
+                }
+              />
+            </div>
+          );
+        })}
       </div>
     </div>
   );

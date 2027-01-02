@@ -77,6 +77,7 @@ export interface CmsJournalArticle {
 export interface CmsClientLogo {
   name: string;
   logo: string;
+  scale?: number; // 0.5..2.2 (default 1.0 = 100%)
 }
 
 export interface CmsHeroMediaItem {

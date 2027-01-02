@@ -303,6 +303,33 @@ export function SimpleAdminEditor({
     updateHomepageField("clients", nextClients);
   };
 
+  const handleScaleClientLogo = (
+    index: number,
+    rawScale: number,
+    persistNow = false
+  ) => {
+    const clamped = Math.round(Math.max(0.5, Math.min(2.2, rawScale)) * 100) / 100;
+    const nextClients = clientLogos.map((c, i) =>
+      i === index
+        ? { ...c, scale: Math.abs(clamped - 1) < 0.005 ? undefined : clamped }
+        : c
+    );
+    const nextSettings: CmsSiteSettings = {
+      ...settings,
+      homepage: { ...homepage, clients: nextClients },
+    };
+    setSettings(nextSettings);
+    if (persistNow) {
+      void fetch("/api/admin/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entity: "settings", payload: nextSettings }),
+      }).then((res) => {
+        if (res.ok) notify(`Ukuran logo disimpan (${Math.round(clamped * 100)}%).`);
+      });
+    }
+  };
+
   const [draggedClientIdx, setDraggedClientIdx] = useState<number | null>(null);
   const [dragOverClientIdx, setDragOverClientIdx] = useState<number | null>(null);
 
@@ -2163,11 +2190,22 @@ export function SimpleAdminEditor({
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-                {clientLogos.map((client, idx) => (
+                {clientLogos.map((client, idx) => {
+                  const logoScale =
+                    typeof client.scale === "number" && Number.isFinite(client.scale)
+                      ? Math.max(0.5, Math.min(2.2, client.scale))
+                      : 1;
+                  return (
                   <div
                     key={`${client.logo}-${idx}`}
                     draggable
-                    onDragStart={() => setDraggedClientIdx(idx)}
+                    onDragStart={(e) => {
+                      if ((e.target as HTMLElement).closest("input,button")) {
+                        e.preventDefault();
+                        return;
+                      }
+                      setDraggedClientIdx(idx);
+                    }}
                     onDragOver={(e) => {
                       e.preventDefault();
                       setDragOverClientIdx(idx);
@@ -2191,11 +2229,11 @@ export function SimpleAdminEditor({
                   >
                     <span
                       title="Tarik untuk memindahkan posisi"
-                      className="absolute left-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-surface text-ink-muted"
+                      className="absolute left-2 top-2 z-10 inline-flex h-5 w-5 items-center justify-center rounded-full bg-surface text-ink-muted"
                     >
                       <GripVertical className="h-3 w-3" />
                     </span>
-                    <div className="absolute right-2 top-2 flex items-center gap-1">
+                    <div className="absolute right-2 top-2 z-10 flex items-center gap-1">
                       <button
                         type="button"
                         disabled={idx === 0}
@@ -2223,15 +2261,81 @@ export function SimpleAdminEditor({
                         <X className="h-3 w-3" />
                       </button>
                     </div>
-                    <div className="flex h-14 items-center justify-center rounded-xl bg-white px-3 py-2">
+                    <div className="flex h-16 items-center justify-center overflow-hidden rounded-xl bg-white px-3 py-2">
                       <Image
                         src={client.logo}
                         alt={client.name}
-                        width={110}
-                        height={36}
+                        width={160}
+                        height={64}
                         unoptimized={client.logo.startsWith("/api/uploads/")}
-                        className="max-h-9 w-auto object-contain"
+                        className="h-full w-full object-contain transition-transform duration-150"
+                        style={
+                          Math.abs(logoScale - 1) > 0.005
+                            ? { transform: `scale(${logoScale})` }
+                            : undefined
+                        }
                       />
+                    </div>
+                    {/* Kontrol Perbesar / Perkecil Ukuran Logo */}
+                    <div
+                      draggable={false}
+                      onMouseDown={(e) => e.stopPropagation()}
+                      className="flex items-center gap-1.5 rounded-lg border border-border/70 bg-surface-elevated px-2 py-1"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => handleScaleClientLogo(idx, logoScale - 0.1, true)}
+                        disabled={logoScale <= 0.5}
+                        title="Perkecil logo (-10%)"
+                        aria-label={`Perkecil logo ${client.name}`}
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-surface text-xs font-bold text-ink hover:bg-accent hover:text-bg disabled:opacity-30"
+                      >
+                        −
+                      </button>
+                      <input
+                        type="range"
+                        min={0.5}
+                        max={2.2}
+                        step={0.05}
+                        value={logoScale}
+                        onChange={(e) =>
+                          handleScaleClientLogo(idx, parseFloat(e.target.value), false)
+                        }
+                        onMouseUp={(e) =>
+                          handleScaleClientLogo(
+                            idx,
+                            parseFloat((e.target as HTMLInputElement).value),
+                            true
+                          )
+                        }
+                        onTouchEnd={(e) =>
+                          handleScaleClientLogo(
+                            idx,
+                            parseFloat((e.target as HTMLInputElement).value),
+                            true
+                          )
+                        }
+                        aria-label={`Ukuran logo ${client.name}`}
+                        className="h-1.5 w-full min-w-0 cursor-pointer accent-accent"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleScaleClientLogo(idx, logoScale + 0.1, true)}
+                        disabled={logoScale >= 2.2}
+                        title="Perbesar logo (+10%)"
+                        aria-label={`Perbesar logo ${client.name}`}
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-surface text-xs font-bold text-ink hover:bg-accent hover:text-bg disabled:opacity-30"
+                      >
+                        +
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleScaleClientLogo(idx, 1, true)}
+                        title="Klik untuk reset ke 100%"
+                        className="w-9 shrink-0 text-right font-mono text-[10px] text-ink-secondary hover:text-ink"
+                      >
+                        {Math.round(logoScale * 100)}%
+                      </button>
                     </div>
                     <input
                       type="text"
@@ -2241,7 +2345,8 @@ export function SimpleAdminEditor({
                       className="w-full rounded-lg border border-border bg-surface-elevated px-2.5 py-1 text-center text-[11px] font-medium text-ink"
                     />
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
