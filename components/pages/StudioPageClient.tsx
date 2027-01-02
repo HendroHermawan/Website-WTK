@@ -147,7 +147,7 @@ export function StudioPageClient() {
                     imageUrl:
                       hp.founderImageUrl ||
                       "/images/wtk/founder-hendro-hermawan.jpg",
-                    imageClass: "object-cover object-[50%_24%] scale-[1.12]",
+                    imageClass: "object-cover object-top",
                     bio1:
                       locale === "id"
                         ? hp.founderBio1Id ||
@@ -165,7 +165,7 @@ export function StudioPageClient() {
                     name: "Arif Wicaksono",
                     role: "Creative Technologist & Audio-Visual Artist",
                     imageUrl: "/images/wtk/team-arif-wicaksono.jpg",
-                    imageClass: "object-cover object-[50%_18%]",
+                    imageClass: "object-cover object-top",
                     bio1:
                       locale === "id"
                         ? "Nama saya Arif Wicaksono, Creative Technologist & Audio-Visual Artist dengan pengalaman lebih dari dua dekade di industri kreatif. Saya merangkai ilustrasi, musik, motion graphic, dan Augmented Reality menjadi pengalaman yang mengajak audiens melihat, mendengar, dan menjelajah, dengan rekam jejak pameran di tingkat nasional maupun internasional."

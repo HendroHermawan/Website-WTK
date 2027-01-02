@@ -2360,7 +2360,7 @@ export function EchoStudioPreviewClient({
                   hp?.founderImageUrl ||
                   "/images/wtk/founder-hendro-hermawan.jpg",
                 imageClass:
-                  "object-cover object-[50%_24%] scale-[1.12] transition-transform duration-700 ease-out group-hover:scale-[1.16]",
+                  "object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]",
                 bio1: isId
                   ? hp?.founderBio1Id ||
                     "Nama saya Hendro Hermawan, Founder & Creative Director dengan pengalaman lebih dari dua dekade dalam mengubah ide menjadi cerita visual yang memikat. Saya unggul dalam identitas merek, fotografi, serta media cetak dan digital, dengan pendekatan yang terukur sekaligus mendorong batas-batas kreativitas."
