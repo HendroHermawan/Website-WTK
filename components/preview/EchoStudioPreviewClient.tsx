@@ -2334,11 +2334,11 @@ export function EchoStudioPreviewClient({
       </section>
 
       {/* =========================================================
-          LEADERSHIP & CREATIVE TEAM — BALANCED 2-COLUMN SPREAD (DARK OBSIDIAN)
+          LEADERSHIP & CREATIVE TEAM — BALANCED 3-COLUMN SPREAD (DARK OBSIDIAN)
          ========================================================= */}
       <section className="relative overflow-hidden border-t border-white/10 bg-[#0A0A09] py-20 text-white sm:py-24">
         <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6 sm:mb-12">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D9FF45]">
                 {isId ? "KEPEMIMPINAN & TIM INTI" : "LEADERSHIP & CORE TEAM"}
@@ -2351,7 +2351,7 @@ export function EchoStudioPreviewClient({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-7">
             {[
               {
                 name: hp?.founderName || "Hendro Hermawan",
@@ -2359,8 +2359,6 @@ export function EchoStudioPreviewClient({
                 imageUrl:
                   hp?.founderImageUrl ||
                   "/images/wtk/founder-hendro-hermawan.jpg",
-                imageClass:
-                  "object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]",
                 bio1: isId
                   ? hp?.founderBio1Id ||
                     "Nama saya Hendro Hermawan, Founder & Creative Director dengan pengalaman lebih dari dua dekade dalam mengubah ide menjadi cerita visual yang memikat. Saya unggul dalam identitas merek, fotografi, serta media cetak dan digital, dengan pendekatan yang terukur sekaligus mendorong batas-batas kreativitas."
@@ -2376,8 +2374,6 @@ export function EchoStudioPreviewClient({
                 name: "Arif Wicaksono",
                 role: "Creative Technologist & Audio-Visual Artist",
                 imageUrl: "/images/wtk/team-arif-wicaksono.jpg",
-                imageClass:
-                  "object-cover object-[50%_18%] transition-transform duration-700 ease-out group-hover:scale-[1.04]",
                 bio1: isId
                   ? "Nama saya Arif Wicaksono, Creative Technologist & Audio-Visual Artist dengan pengalaman lebih dari dua dekade di industri kreatif. Saya merangkai ilustrasi, musik, motion graphic, dan Augmented Reality menjadi pengalaman yang mengajak audiens melihat, mendengar, dan menjelajah, dengan rekam jejak pameran di tingkat nasional maupun internasional."
                   : "I’m Arif Wicaksono, a Creative Technologist & Audio-Visual Artist with over two decades of experience in the creative industry. I weave illustration, music, motion graphics, and Augmented Reality into immersive experiences that invite audiences to see, listen, and explore, with works exhibited nationally and internationally.",
@@ -2385,36 +2381,45 @@ export function EchoStudioPreviewClient({
                   ? "Berbekal pendidikan Desain Komunikasi Visual di Institut Seni Indonesia Yogyakarta, saya memadukan kepekaan artistik dengan teknologi. Perjalanan saya mencakup motion graphic untuk opera musikal Garin Nugroho serta aset visual untuk siaran nasional Hari Kemerdekaan 2021. Bagi saya, teknologi adalah cara baru untuk menghidupkan cerita."
                   : "With a background in Visual Communication Design from the Indonesian Institute of the Arts, Yogyakarta, I bring artistic sensibility and technology together. My journey includes motion graphics for a Garin Nugroho musical opera and visual assets for the 2021 Independence Day national broadcast. To me, technology is a new way to bring stories to life.",
               },
+              {
+                name: "Ry. Maulana",
+                role: "Director & Narrative Strategist",
+                imageUrl: "/images/wtk/team-ry-maulana.jpg",
+                bio1: isId
+                  ? "Nama saya Ry. Maulana, Director & Narrative Strategist yang berkarya lintas disiplin antara seni pertunjukan dan sinema. Saya merangkai gagasan menjadi strategi narasi, naskah, dan penyutradaraan yang tidak hanya kuat secara visual, tetapi juga mampu menghidupkan emosi serta membangun kedalaman cerita di setiap karya."
+                  : "I’m Ry. Maulana, a Director & Narrative Strategist working across disciplines, bridging performing arts and cinema. I translate ideas into narrative strategies, scripts, and direction that are not only visually compelling, but also emotionally resonant and rich in depth.",
+                bio2: isId
+                  ? "Di luar produksi komersial dan sinema, saya aktif menggeluti jurnal seni tradisi sebagai dokumentaris. Perpaduan kepekaan panggung, disiplin sinematik, dan pendekatan dokumenter ini menjadi fondasi saya dalam menangkap realitas serta merawat cerita-cerita budaya agar tetap relevan, jujur, dan membekas bagi audiens masa kini."
+                  : "Beyond commercial production and cinema, I actively engage with traditional arts journals as a documentarian. This blend of stage sensibility, cinematic discipline, and documentary rigor shapes how I capture reality and preserve cultural stories—keeping them honest, relevant, and lasting for contemporary audiences.",
+              },
             ].map((member) => (
               <article
                 key={member.name}
-                className="group flex flex-col justify-between rounded-[22px] border border-white/10 bg-[#121211] p-5 sm:p-7"
+                className="group flex h-full flex-col rounded-[22px] border border-white/10 bg-[#121211] p-5 sm:p-6 xl:p-7"
               >
-                <div>
-                  <div className="flex items-center gap-4 sm:gap-6">
-                    <div className="relative aspect-[4/5] w-[88px] shrink-0 overflow-hidden rounded-[14px] border border-white/10 bg-[#181A1D] sm:w-[120px] md:w-[136px]">
-                      <Image
-                        src={member.imageUrl}
-                        alt={`${member.name} — ${member.role}, PT Warna Timur Kreasindo`}
-                        fill
-                        sizes="(max-width: 640px) 88px, 136px"
-                        className={member.imageClass}
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="font-[family-name:var(--font-display)] text-xl font-bold leading-snug tracking-[-0.02em] text-white sm:text-2xl">
-                        {member.name}
-                      </h3>
-                      <p className="mt-1.5 font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-[0.1em] text-[#D9FF45] sm:text-[11px]">
-                        {member.role}
-                      </p>
-                    </div>
+                <div className="flex items-center gap-4">
+                  <div className="relative aspect-[4/5] w-[84px] shrink-0 overflow-hidden rounded-[14px] border border-white/12 bg-[#161616] sm:w-[96px] lg:w-[88px] xl:w-[100px]">
+                    <Image
+                      src={member.imageUrl}
+                      alt={`${member.name} — ${member.role}, PT Warna Timur Kreasindo`}
+                      fill
+                      sizes="(max-width: 640px) 84px, 100px"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
                   </div>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-[family-name:var(--font-display)] text-xl font-bold leading-snug tracking-[-0.02em] text-white xl:text-[22px]">
+                      {member.name}
+                    </h3>
+                    <p className="mt-1 font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-[0.09em] text-[#D9FF45]">
+                      {member.role}
+                    </p>
+                  </div>
+                </div>
 
-                  <div className="mt-5 space-y-3.5 border-t border-white/10 pt-5 text-[14px] leading-[1.75] text-white/82 sm:mt-6 sm:space-y-4 sm:pt-6 sm:text-[15px]">
-                    <p>{member.bio1}</p>
-                    <p>{member.bio2}</p>
-                  </div>
+                <div className="mt-5 space-y-3.5 border-t border-white/10 pt-5 text-[14px] leading-[1.72] text-white/82">
+                  <p>{member.bio1}</p>
+                  <p>{member.bio2}</p>
                 </div>
               </article>
             ))}

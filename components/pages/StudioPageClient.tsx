@@ -126,7 +126,7 @@ export function StudioPageClient() {
           {/* 02 — FOUNDER & CORE LEADERSHIP TEAM (DARK OBSIDIAN BAND) */}
           <section className="border-t border-white/10 bg-[#0A0A09] py-20 text-white md:py-24">
             <Container>
-              <div className="mb-12 border-b border-white/10 pb-6">
+              <div className="mb-10 border-b border-white/10 pb-6 sm:mb-12">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
                   {locale === "id"
                     ? "02 / KEPEMIMPINAN & TIM INTI"
@@ -139,7 +139,7 @@ export function StudioPageClient() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-7">
                 {[
                   {
                     name: hp.founderName || "Hendro Hermawan",
@@ -147,7 +147,6 @@ export function StudioPageClient() {
                     imageUrl:
                       hp.founderImageUrl ||
                       "/images/wtk/founder-hendro-hermawan.jpg",
-                    imageClass: "object-cover object-top",
                     bio1:
                       locale === "id"
                         ? hp.founderBio1Id ||
@@ -165,7 +164,6 @@ export function StudioPageClient() {
                     name: "Arif Wicaksono",
                     role: "Creative Technologist & Audio-Visual Artist",
                     imageUrl: "/images/wtk/team-arif-wicaksono.jpg",
-                    imageClass: "object-cover object-top",
                     bio1:
                       locale === "id"
                         ? "Nama saya Arif Wicaksono, Creative Technologist & Audio-Visual Artist dengan pengalaman lebih dari dua dekade di industri kreatif. Saya merangkai ilustrasi, musik, motion graphic, dan Augmented Reality menjadi pengalaman yang mengajak audiens melihat, mendengar, dan menjelajah, dengan rekam jejak pameran di tingkat nasional maupun internasional."
@@ -175,31 +173,44 @@ export function StudioPageClient() {
                         ? "Berbekal pendidikan Desain Komunikasi Visual di Institut Seni Indonesia Yogyakarta, saya memadukan kepekaan artistik dengan teknologi. Perjalanan saya mencakup motion graphic untuk opera musikal Garin Nugroho serta aset visual untuk siaran nasional Hari Kemerdekaan 2021. Bagi saya, teknologi adalah cara baru untuk menghidupkan cerita."
                         : "With a background in Visual Communication Design from the Indonesian Institute of the Arts, Yogyakarta, I bring artistic sensibility and technology together. My journey includes motion graphics for a Garin Nugroho musical opera and visual assets for the 2021 Independence Day national broadcast. To me, technology is a new way to bring stories to life.",
                   },
+                  {
+                    name: "Ry. Maulana",
+                    role: "Director & Narrative Strategist",
+                    imageUrl: "/images/wtk/team-ry-maulana.jpg",
+                    bio1:
+                      locale === "id"
+                        ? "Nama saya Ry. Maulana, Director & Narrative Strategist yang berkarya lintas disiplin antara seni pertunjukan dan sinema. Saya merangkai gagasan menjadi strategi narasi, naskah, dan penyutradaraan yang tidak hanya kuat secara visual, tetapi juga mampu menghidupkan emosi serta membangun kedalaman cerita di setiap karya."
+                        : "I’m Ry. Maulana, a Director & Narrative Strategist working across disciplines, bridging performing arts and cinema. I translate ideas into narrative strategies, scripts, and direction that are not only visually compelling, but also emotionally resonant and rich in depth.",
+                    bio2:
+                      locale === "id"
+                        ? "Di luar produksi komersial dan sinema, saya aktif menggeluti jurnal seni tradisi sebagai dokumentaris. Perpaduan kepekaan panggung, disiplin sinematik, dan pendekatan dokumenter ini menjadi fondasi saya dalam menangkap realitas serta merawat cerita-cerita budaya agar tetap relevan, jujur, dan membekas bagi audiens masa kini."
+                        : "Beyond commercial production and cinema, I actively engage with traditional arts journals as a documentarian. This blend of stage sensibility, cinematic discipline, and documentary rigor shapes how I capture reality and preserve cultural stories—keeping them honest, relevant, and lasting for contemporary audiences.",
+                  },
                 ].map((member, idx) => (
                   <Reveal key={member.name} delay={idx * 0.08}>
-                    <article className="flex h-full flex-col rounded-[22px] border border-white/10 bg-[#121211] p-5 sm:p-7">
-                      <div className="flex items-center gap-4 sm:gap-6">
-                        <div className="relative aspect-[4/5] w-[88px] shrink-0 overflow-hidden rounded-[14px] border border-white/12 bg-[#181A1D] sm:w-[120px] md:w-[136px]">
+                    <article className="flex h-full flex-col rounded-[22px] border border-white/10 bg-[#121211] p-5 sm:p-6 xl:p-7">
+                      <div className="flex items-center gap-4">
+                        <div className="relative aspect-[4/5] w-[84px] shrink-0 overflow-hidden rounded-[14px] border border-white/12 bg-[#161616] sm:w-[96px] lg:w-[88px] xl:w-[100px]">
                           <EditorialImage
                             src={member.imageUrl}
                             alt={`${member.name} — ${member.role}`}
                             fill
-                            sizes="(max-width: 640px) 88px, 136px"
+                            sizes="(max-width: 640px) 84px, 100px"
                             containerClassName="h-full w-full"
-                            imageClassName={member.imageClass}
+                            imageClassName="object-cover object-top"
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h3 className="font-[family-name:var(--font-display)] text-xl font-bold leading-snug tracking-[-0.02em] text-white sm:text-2xl">
+                          <h3 className="font-[family-name:var(--font-display)] text-xl font-bold leading-snug tracking-[-0.02em] text-white xl:text-[22px]">
                             {member.name}
                           </h3>
-                          <p className="mt-1.5 font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-[0.1em] text-accent sm:text-[11px]">
+                          <p className="mt-1 font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-[0.09em] text-accent">
                             {member.role}
                           </p>
                         </div>
                       </div>
 
-                      <div className="mt-5 space-y-3.5 border-t border-white/10 pt-5 text-[14px] leading-relaxed text-white/85 sm:mt-6 sm:space-y-4 sm:pt-6 sm:text-[15px]">
+                      <div className="mt-5 space-y-3.5 border-t border-white/10 pt-5 text-[14px] leading-[1.72] text-white/85">
                         <p>{member.bio1}</p>
                         <p>{member.bio2}</p>
                       </div>
