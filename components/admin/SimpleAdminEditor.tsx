@@ -18,9 +18,13 @@ import {
   X,
   Film,
   GripVertical,
+  SlidersHorizontal,
 } from "lucide-react";
 import { PROJECT_CATEGORIES, type ProjectCategory } from "@/data/projects";
+import { DEFAULT_TEAM_MEMBERS } from "@/data/team";
 import { DEFAULT_HOMEPAGE_CONTENT } from "@/lib/cms/demo-data";
+import { parseImageFrame } from "@/lib/media/image-frame";
+import { ImageFocalEditorModal } from "@/components/admin/ImageFocalEditorModal";
 import type {
   CmsProject,
   CmsService,
@@ -28,6 +32,7 @@ import type {
   CmsSiteSettings,
   CmsHomepageContent,
   CmsHeroMediaItem,
+  CmsTeamMember,
   PublishStatus,
 } from "@/lib/cms/types";
 
@@ -87,6 +92,7 @@ function AdminPhotoBox({
   bgClass = "bg-surface",
   sizes = "(max-width: 768px) 100vw, 320px",
   recommended,
+  onEditFrame,
 }: {
   src: string;
   alt: string;
@@ -94,8 +100,10 @@ function AdminPhotoBox({
   bgClass?: string;
   sizes?: string;
   recommended: string;
+  onEditFrame?: () => void;
 }) {
   const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
+  const parsed = parseImageFrame(src);
 
   return (
     <div className="space-y-2">
@@ -103,11 +111,15 @@ function AdminPhotoBox({
         className={`relative ${aspectClass} w-full overflow-hidden rounded-2xl ${bgClass}`}
       >
         <Image
-          src={src}
+          src={parsed.src}
           alt={alt}
           fill
-          unoptimized={src.startsWith("/api/uploads/") || src.includes(".supabase.co/storage/")}
+          unoptimized={
+            parsed.src.startsWith("/api/uploads/") ||
+            parsed.src.includes(".supabase.co/storage/")
+          }
           sizes={sizes}
+          style={parsed.style}
           onLoad={(e) => {
             const img = e.currentTarget;
             if (img.naturalWidth && img.naturalHeight) {
@@ -121,6 +133,22 @@ function AdminPhotoBox({
             {dims.w} × {dims.h} px
           </span>
         ) : null}
+        {parsed.hasCustomFrame ? (
+          <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-[#111110]/85 px-2 py-0.5 font-mono text-[9px] font-semibold text-[#D9FF45] backdrop-blur-sm">
+            {Math.round(parsed.frame.zoom * 100)}%
+          </span>
+        ) : null}
+        {onEditFrame ? (
+          <button
+            type="button"
+            onClick={onEditFrame}
+            title="Perbesar, perkecil & geser posisi foto"
+            className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#111110]/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#D9FF45] backdrop-blur-sm transition-colors hover:bg-[#D9FF45] hover:text-[#111110]"
+          >
+            <SlidersHorizontal className="h-3 w-3" />
+            <span>Zoom &amp; Geser</span>
+          </button>
+        ) : null}
       </div>
       <ImageSizeNote recommended={recommended} actual={dims} />
     </div>
@@ -133,6 +161,13 @@ export function SimpleAdminEditor({
   initialServices,
   initialSettings,
 }: SimpleAdminEditorProps) {
+  const [focalEditor, setFocalEditor] = useState<{
+    imageUrl: string;
+    title: string;
+    aspectClass: string;
+    onSave: (nextUrl: string) => void;
+  } | null>(null);
+
   const [settings, setSettings] = useState<CmsSiteSettings>({
     ...initialSettings,
     homepage: {
@@ -1115,11 +1150,38 @@ export function SimpleAdminEditor({
                       ) : (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
-                          src={item.url}
+                          src={parseImageFrame(item.url).src}
                           alt={item.alt || `Hero ${idx + 1}`}
+                          style={parseImageFrame(item.url).style}
                           className="h-full w-full object-cover"
                         />
                       )}
+                      {item.type !== "video" ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setFocalEditor({
+                              imageUrl: item.url,
+                              title: `Hero Slide ${idx + 1}`,
+                              aspectClass: "aspect-[16/9]",
+                              onSave: (nextUrl) => {
+                                const nextMedia = heroMediaList.map((m, i) =>
+                                  i === idx ? { ...m, url: nextUrl } : m
+                                );
+                                updateHomepageField("heroMedia", nextMedia);
+                                if (idx === 0) {
+                                  updateHomepageField("heroImageUrl", nextUrl);
+                                }
+                              },
+                            })
+                          }
+                          title="Zoom & Geser Slide Hero"
+                          className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded-full bg-[#111110]/85 px-2 py-0.5 font-mono text-[9px] font-semibold text-[#D9FF45] hover:bg-[#D9FF45] hover:text-[#111110]"
+                        >
+                          <SlidersHorizontal className="h-2.5 w-2.5" />
+                          <span>Zoom</span>
+                        </button>
+                      ) : null}
                       <span className="pointer-events-none absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-full bg-[#111110]/85 px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#D9FF45]">
                         {item.type === "video" ? (
                           <>
@@ -1281,6 +1343,15 @@ export function SimpleAdminEditor({
                   aspectClass="aspect-[16/9]"
                   sizes="320px"
                   recommended="1600 × 900 px (16:9 Landscape)"
+                  onEditFrame={() =>
+                    setFocalEditor({
+                      imageUrl: homepage.studioImageUrl,
+                      title: "Foto Latar Filosofi",
+                      aspectClass: "aspect-[16/9]",
+                      onSave: (nextUrl) =>
+                        updateHomepageField("studioImageUrl", nextUrl),
+                    })
+                  }
                 />
                 <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
                   <Upload className="h-3.5 w-3.5" />
@@ -1305,6 +1376,16 @@ export function SimpleAdminEditor({
                     aspectClass="aspect-[21/9]"
                     sizes="320px"
                     recommended="1920 × 820 px (21:9 Wide)"
+                    onEditFrame={() =>
+                      setFocalEditor({
+                        imageUrl:
+                          homepage.studioPageImageUrl || "/images/studio-about.jpg",
+                        title: "Foto Banner Halaman /studio",
+                        aspectClass: "aspect-[16/9]",
+                        onSave: (nextUrl) =>
+                          updateHomepageField("studioPageImageUrl", nextUrl),
+                      })
+                    }
                   />
                   <label className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
                     <Upload className="h-3.5 w-3.5" />
@@ -1479,97 +1560,286 @@ export function SimpleAdminEditor({
               </div>
             </div>
 
-            {/* Card B2 — Profil Founder / Principal */}
-            <div className="grid grid-cols-1 gap-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:grid-cols-12 md:p-6">
-              <div className="space-y-3 md:col-span-4">
-                <p className="text-meta text-ink-muted">FOTO FOUNDER / PRINCIPAL</p>
-                <AdminPhotoBox
-                  src={
-                    homepage.founderImageUrl ||
-                    "/images/wtk/founder-hendro-hermawan.jpg"
-                  }
-                  alt="Founder WTK"
-                  aspectClass="aspect-[4/5]"
-                  sizes="320px"
-                  recommended="800 × 1000 px (4:5 Portrait)"
-                />
-                <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
-                  <Upload className="h-3.5 w-3.5" />
-                  <span>
-                    {busyId === "hp-founderImageUrl"
-                      ? "Mengunggah..."
-                      : "Ganti Foto Founder"}
-                  </span>
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,image/avif"
-                    onChange={(e) =>
-                      handleHomepagePhotoChange("founderImageUrl", "Founder", e)
-                    }
-                    className="hidden"
-                  />
-                </label>
-              </div>
+            {/* Card B2 — Tim Inti & Kepemimpinan (Hendro, Arif, Ry. Maulana + Tambah/Urutkan/Zoom) */}
+            {(() => {
+              const teamList: CmsTeamMember[] =
+                homepage.teamMembers && homepage.teamMembers.length > 0
+                  ? homepage.teamMembers
+                  : DEFAULT_TEAM_MEMBERS.map((m, i) =>
+                      i === 0
+                        ? {
+                            ...m,
+                            name: homepage.founderName || m.name,
+                            role: homepage.founderRole || m.role,
+                            imageUrl: homepage.founderImageUrl || m.imageUrl,
+                            bio1Id: homepage.founderBio1Id || m.bio1Id,
+                            bio2Id: homepage.founderBio2Id || m.bio2Id,
+                            bio1En: homepage.founderBio1En || m.bio1En,
+                            bio2En: homepage.founderBio2En || m.bio2En,
+                          }
+                        : m
+                    );
 
-              <div className="space-y-3 md:col-span-8">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className="text-meta block text-ink-muted">Nama Founder</label>
-                    <input
-                      type="text"
-                      value={homepage.founderName ?? "Hendro Hermawan"}
-                      onChange={(e) => updateHomepageField("founderName", e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
-                    />
+              const saveTeamList = (next: CmsTeamMember[]) => {
+                updateHomepageField("teamMembers", next);
+                if (next[0]) {
+                  updateHomepageField("founderName", next[0].name);
+                  updateHomepageField("founderRole", next[0].role);
+                  updateHomepageField("founderImageUrl", next[0].imageUrl);
+                  updateHomepageField("founderBio1Id", next[0].bio1Id);
+                  updateHomepageField("founderBio2Id", next[0].bio2Id);
+                  updateHomepageField("founderBio1En", next[0].bio1En);
+                  updateHomepageField("founderBio2En", next[0].bio2En);
+                }
+              };
+
+              const updateMember = (
+                idx: number,
+                patch: Partial<CmsTeamMember>
+              ) => {
+                const next = teamList.map((m, i) =>
+                  i === idx ? { ...m, ...patch } : m
+                );
+                saveTeamList(next);
+              };
+
+              const moveMember = (idx: number, dir: -1 | 1) => {
+                const target = idx + dir;
+                if (target < 0 || target >= teamList.length) return;
+                const next = [...teamList];
+                const [moved] = next.splice(idx, 1);
+                next.splice(target, 0, moved);
+                saveTeamList(next);
+              };
+
+              const uploadMemberPhoto = async (
+                idx: number,
+                e: ChangeEvent<HTMLInputElement>
+              ) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (!file) return;
+                setBusyId(`team-photo-${idx}`);
+                try {
+                  const newUrl = await uploadImageFile(
+                    file,
+                    teamList[idx]?.name || "Tim WTK"
+                  );
+                  if (!newUrl) return;
+                  updateMember(idx, { imageUrl: newUrl });
+                  notify("Foto anggota tim diperbarui! Klik Simpan Halaman Utama.");
+                } catch (err) {
+                  notify(
+                    err instanceof Error ? err.message : "Gagal unggah foto tim."
+                  );
+                } finally {
+                  setBusyId(null);
+                }
+              };
+
+              return (
+                <div className="space-y-5 rounded-[26px] border border-border bg-surface-elevated p-5 md:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-meta text-ink-muted">
+                        TIM INTI &amp; KEPEMIMPINAN ({teamList.length} ORANG)
+                      </p>
+                      <p className="mt-1 text-xs text-ink-muted">
+                        Ganti foto, atur zoom/geser posisi, ubah bio ID/EN, atau geser urutan tampil di Homepage &amp; halaman /studio.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        saveTeamList([
+                          ...teamList,
+                          {
+                            id: `team-${Date.now()}`,
+                            name: "Anggota Tim Baru",
+                            role: "Creative Specialist",
+                            imageUrl: "/images/wtk/founder-hendro-hermawan.jpg",
+                            bio1Id: "",
+                            bio2Id: "",
+                            bio1En: "",
+                            bio2En: "",
+                          },
+                        ])
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-bg hover:bg-ink/90"
+                    >
+                      <Plus className="h-3.5 w-3.5 text-accent" />
+                      <span>Tambah Anggota Tim</span>
+                    </button>
                   </div>
-                  <div>
-                    <label className="text-meta block text-ink-muted">Jabatan / Peran</label>
-                    <input
-                      type="text"
-                      value={homepage.founderRole ?? "Founder & Creative Director"}
-                      onChange={(e) => updateHomepageField("founderRole", e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
-                    />
+
+                  <div className="space-y-6">
+                    {teamList.map((member, mIdx) => (
+                      <div
+                        key={member.id + mIdx}
+                        className="grid grid-cols-1 gap-6 rounded-2xl border border-border/80 bg-bg/50 p-4 md:grid-cols-12 md:p-5"
+                      >
+                        <div className="space-y-3 md:col-span-4">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
+                              #{mIdx + 1} · {member.name || "Tim"}
+                            </span>
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                disabled={mIdx === 0}
+                                onClick={() => moveMember(mIdx, -1)}
+                                title="Geser naik"
+                                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                              >
+                                <ArrowUp className="h-3 w-3" />
+                              </button>
+                              <button
+                                type="button"
+                                disabled={mIdx === teamList.length - 1}
+                                onClick={() => moveMember(mIdx, 1)}
+                                title="Geser turun"
+                                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border text-ink-muted hover:border-ink hover:text-ink disabled:opacity-30"
+                              >
+                                <ArrowDown className="h-3 w-3" />
+                              </button>
+                              {teamList.length > 1 ? (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    saveTeamList(
+                                      teamList.filter((_, i) => i !== mIdx)
+                                    )
+                                  }
+                                  title="Hapus anggota tim"
+                                  className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border text-ink-muted hover:border-error hover:text-error"
+                                >
+                                  <Trash2 className="h-3 w-3" />
+                                </button>
+                              ) : null}
+                            </div>
+                          </div>
+
+                          <AdminPhotoBox
+                            src={member.imageUrl}
+                            alt={member.name}
+                            aspectClass="aspect-[4/5]"
+                            sizes="280px"
+                            recommended="960 × 1200 px (4:5 Portrait)"
+                            onEditFrame={() =>
+                              setFocalEditor({
+                                imageUrl: member.imageUrl,
+                                title: `Zoom & Posisi — ${member.name}`,
+                                aspectClass: "aspect-[4/5]",
+                                onSave: (nextUrl) =>
+                                  updateMember(mIdx, { imageUrl: nextUrl }),
+                              })
+                            }
+                          />
+
+                          <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
+                            <Upload className="h-3.5 w-3.5" />
+                            <span>
+                              {busyId === `team-photo-${mIdx}`
+                                ? "Mengunggah..."
+                                : `Ganti Foto ${member.name.split(" ")[0]}`}
+                            </span>
+                            <input
+                              type="file"
+                              accept="image/jpeg,image/png,image/webp,image/avif"
+                              onChange={(e) => uploadMemberPhoto(mIdx, e)}
+                              className="hidden"
+                            />
+                          </label>
+                        </div>
+
+                        <div className="space-y-3 md:col-span-8">
+                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <div>
+                              <label className="text-meta block text-ink-muted">
+                                Nama Lengkap
+                              </label>
+                              <input
+                                type="text"
+                                value={member.name}
+                                onChange={(e) =>
+                                  updateMember(mIdx, { name: e.target.value })
+                                }
+                                className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-meta block text-ink-muted">
+                                Jabatan / Peran
+                              </label>
+                              <input
+                                type="text"
+                                value={member.role}
+                                onChange={(e) =>
+                                  updateMember(mIdx, { role: e.target.value })
+                                }
+                                className="mt-1 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm font-semibold"
+                              />
+                            </div>
+                          </div>
+                          <div>
+                            <label className="text-meta block text-ink-muted">
+                              Bio Paragraf 1 (Indonesia)
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={member.bio1Id}
+                              onChange={(e) =>
+                                updateMember(mIdx, { bio1Id: e.target.value })
+                              }
+                              className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-xs leading-relaxed"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-meta block text-ink-muted">
+                              Bio Paragraf 2 (Indonesia)
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={member.bio2Id}
+                              onChange={(e) =>
+                                updateMember(mIdx, { bio2Id: e.target.value })
+                              }
+                              className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-xs leading-relaxed"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-meta block text-ink-muted">
+                              Bio Paragraph 1 (English)
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={member.bio1En}
+                              onChange={(e) =>
+                                updateMember(mIdx, { bio1En: e.target.value })
+                              }
+                              className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-xs leading-relaxed"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-meta block text-ink-muted">
+                              Bio Paragraph 2 (English)
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={member.bio2En}
+                              onChange={(e) =>
+                                updateMember(mIdx, { bio2En: e.target.value })
+                              }
+                              className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-xs leading-relaxed"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-                <div>
-                  <label className="text-meta block text-ink-muted">Bio Paragraf 1 (Indonesia)</label>
-                  <textarea
-                    rows={3}
-                    value={homepage.founderBio1Id ?? ""}
-                    onChange={(e) => updateHomepageField("founderBio1Id", e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="text-meta block text-ink-muted">Bio Paragraf 2 (Indonesia)</label>
-                  <textarea
-                    rows={3}
-                    value={homepage.founderBio2Id ?? ""}
-                    onChange={(e) => updateHomepageField("founderBio2Id", e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="text-meta block text-ink-muted">Bio Paragraph 1 (English)</label>
-                  <textarea
-                    rows={3}
-                    value={homepage.founderBio1En ?? ""}
-                    onChange={(e) => updateHomepageField("founderBio1En", e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="text-meta block text-ink-muted">Bio Paragraph 2 (English)</label>
-                  <textarea
-                    rows={3}
-                    value={homepage.founderBio2En ?? ""}
-                    onChange={(e) => updateHomepageField("founderBio2En", e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-border bg-bg p-3 text-sm"
-                  />
-                </div>
-              </div>
-            </div>
+              );
+            })()}
 
             {/* Card B3 — Filosofi Band (Halaman Utama) & FAQ (Pertanyaan Umum) */}
             <div className="space-y-6 rounded-[26px] border border-border bg-surface-elevated p-5 md:p-6">
@@ -1803,6 +2073,15 @@ export function SimpleAdminEditor({
                   bgClass="bg-dark-bg"
                   sizes="320px"
                   recommended="1600 × 900 px (16:9 Landscape)"
+                  onEditFrame={() =>
+                    setFocalEditor({
+                      imageUrl: homepage.ctaImageUrl,
+                      title: "Foto Banner Ajakan (CTA)",
+                      aspectClass: "aspect-[16/10]",
+                      onSave: (nextUrl) =>
+                        updateHomepageField("ctaImageUrl", nextUrl),
+                    })
+                  }
                 />
                 <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-accent">
                   <Upload className="h-3.5 w-3.5" />
@@ -2189,6 +2468,15 @@ export function SimpleAdminEditor({
                     alt={project.title}
                     aspectClass="aspect-[16/10]"
                     recommended="1600 × 900 px (16:9 Landscape)"
+                    onEditFrame={() =>
+                      setFocalEditor({
+                        imageUrl: project.coverImageUrl,
+                        title: `Foto Sampul — ${project.title}`,
+                        aspectClass: "aspect-[16/10]",
+                        onSave: (nextUrl) =>
+                          updateProjectField(project.id, "coverImageUrl", nextUrl),
+                      })
+                    }
                   />
                   <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-ink bg-bg px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
                     <Upload className="h-3.5 w-3.5" />
@@ -2329,13 +2617,45 @@ export function SimpleAdminEditor({
                             className="relative h-14 w-20 overflow-hidden rounded-lg border border-border bg-surface"
                           >
                             <Image
-                              src={g.src}
+                              src={parseImageFrame(g.src).src}
                               alt={g.alt || project.title}
                               fill
-                              unoptimized={g.src.startsWith("/api/uploads/") || g.src.includes(".supabase.co/storage/")}
+                              unoptimized={
+                                parseImageFrame(g.src).src.startsWith("/api/uploads/") ||
+                                parseImageFrame(g.src).src.includes(".supabase.co/storage/")
+                              }
+                              style={parseImageFrame(g.src).style}
                               sizes="80px"
                               className="object-cover"
                             />
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setFocalEditor({
+                                  imageUrl: g.src,
+                                  title: `Foto Galeri #${gIdx + 1} — ${project.title}`,
+                                  aspectClass: "aspect-[16/10]",
+                                  onSave: (nextUrl) => {
+                                    const nextGallery = project.gallery.map(
+                                      (item, idx2) =>
+                                        idx2 === gIdx
+                                          ? { ...item, src: nextUrl }
+                                          : item
+                                    );
+                                    updateProjectField(
+                                      project.id,
+                                      "gallery",
+                                      nextGallery
+                                    );
+                                  },
+                                })
+                              }
+                              aria-label="Zoom & geser foto galeri"
+                              title="Zoom & Geser"
+                              className="absolute left-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#111110]/85 text-[#D9FF45] hover:bg-[#D9FF45] hover:text-[#111110]"
+                            >
+                              <SlidersHorizontal className="h-2.5 w-2.5" />
+                            </button>
                             <div className="absolute inset-x-1 bottom-1 flex items-center justify-between gap-0.5">
                               <button
                                 type="button"
@@ -3122,6 +3442,20 @@ export function SimpleAdminEditor({
           </div>
         </section>
       </main>
+
+      <ImageFocalEditorModal
+        open={Boolean(focalEditor)}
+        imageUrl={focalEditor?.imageUrl ?? ""}
+        title={focalEditor?.title}
+        aspectClass={focalEditor?.aspectClass}
+        onClose={() => setFocalEditor(null)}
+        onSave={(nextUrl) => {
+          focalEditor?.onSave(nextUrl);
+          notify(
+            "Posisi & zoom foto diterapkan! Jangan lupa klik tombol Simpan."
+          );
+        }}
+      />
     </div>
   );
 }

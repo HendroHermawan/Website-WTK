@@ -185,6 +185,20 @@ export const homepageContentSchema = z.object({
   founderBio2Id: z.string().trim().max(1200).optional(),
   founderBio1En: z.string().trim().max(1200).optional(),
   founderBio2En: z.string().trim().max(1200).optional(),
+  teamMembers: z
+    .array(
+      z.object({
+        id: z.string().trim().min(1).max(80),
+        name: z.string().trim().min(1).max(120),
+        role: z.string().trim().max(160).default(""),
+        imageUrl: z.string().trim().min(1),
+        bio1Id: z.string().trim().max(1200).default(""),
+        bio2Id: z.string().trim().max(1200).default(""),
+        bio1En: z.string().trim().max(1200).default(""),
+        bio2En: z.string().trim().max(1200).default(""),
+      })
+    )
+    .optional(),
   servicesHeadline: z.string().trim().max(160).optional(),
   servicesDescription: z.string().trim().max(500).optional(),
   processHeadline: z.string().trim().max(160).optional(),

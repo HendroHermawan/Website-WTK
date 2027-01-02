@@ -107,6 +107,17 @@ export interface CmsFaqItem {
   aEn: string;
 }
 
+export interface CmsTeamMember {
+  id: string;
+  name: string;
+  role: string;
+  imageUrl: string;
+  bio1Id: string;
+  bio2Id: string;
+  bio1En: string;
+  bio2En: string;
+}
+
 export interface CmsHomepageContent {
   heroEyebrow: string;
   heroHeadlineLine1: string;
@@ -137,6 +148,7 @@ export interface CmsHomepageContent {
   founderBio2Id?: string;
   founderBio1En?: string;
   founderBio2En?: string;
+  teamMembers?: CmsTeamMember[];
   servicesHeadline?: string;
   servicesDescription?: string;
   processHeadline?: string;

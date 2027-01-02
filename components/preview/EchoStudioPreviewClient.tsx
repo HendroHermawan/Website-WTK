@@ -33,6 +33,8 @@ import {
   X,
 } from "lucide-react";
 import type { LocalCmsStore } from "@/lib/cms/local-store";
+import { DEFAULT_TEAM_MEMBERS } from "@/data/team";
+import { parseImageFrame } from "@/lib/media/image-frame";
 import {
   getCuratedProjectsForPillar,
   type WorkPillarKey,
@@ -1746,10 +1748,11 @@ export function EchoStudioPreviewClient({
         <div className="relative w-full overflow-hidden bg-[#0E0E0D] pt-16 pb-44 text-white sm:pt-24 sm:pb-52 lg:py-28">
           {/* Full-Bleed Monochrome Photographer on Coast Backdrop (CMS-synced) */}
           <Image
-            src={hp?.studioImageUrl || "/images/wtk/philosophy-photographer-coast.jpg"}
+            src={parseImageFrame(hp?.studioImageUrl || "/images/wtk/philosophy-photographer-coast.jpg").src}
             alt="Creative Practitioner on the Coast — Warna Timur"
             fill
             sizes="100vw"
+            style={parseImageFrame(hp?.studioImageUrl || "/images/wtk/philosophy-photographer-coast.jpg").style}
             className="pointer-events-none object-cover object-[52%_86%]"
           />
 
@@ -2006,10 +2009,14 @@ export function EchoStudioPreviewClient({
                   className="relative block aspect-[16/9] overflow-hidden rounded-[26px] border border-black/8 bg-[#E6E4DD] shadow-[0_12px_36px_rgba(0,0,0,0.06)]"
                 >
                   <Image
-                    src={project.coverImageUrl}
+                    src={parseImageFrame(project.coverImageUrl).src}
                     alt={project.coverAlt || project.title}
                     fill
-                    unoptimized={project.coverImageUrl.startsWith("/api/uploads/")}
+                    unoptimized={
+                      parseImageFrame(project.coverImageUrl).src.startsWith("/api/uploads/") ||
+                      parseImageFrame(project.coverImageUrl).src.includes(".supabase.co/storage/")
+                    }
+                    style={parseImageFrame(project.coverImageUrl).style}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
 
@@ -2352,77 +2359,61 @@ export function EchoStudioPreviewClient({
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-7">
-            {[
-              {
-                name: hp?.founderName || "Hendro Hermawan",
-                role: hp?.founderRole || "Founder & Creative Director",
-                imageUrl:
-                  hp?.founderImageUrl ||
-                  "/images/wtk/founder-hendro-hermawan.jpg",
-                bio1: isId
-                  ? hp?.founderBio1Id ||
-                    "Nama saya Hendro Hermawan, Founder & Creative Director dengan pengalaman lebih dari dua dekade dalam mengubah ide menjadi cerita visual yang memikat. Saya unggul dalam identitas merek, fotografi, serta media cetak dan digital, dengan pendekatan yang terukur sekaligus mendorong batas-batas kreativitas."
-                  : hp?.founderBio1En ||
-                    "I’m Hendro Hermawan, a Founder & Creative Director with over two decades of experience transforming ideas into compelling visual stories. I specialize in brand identity, photography, and print and digital media, consistently pushing creative boundaries with strategic clarity.",
-                bio2: isId
-                  ? hp?.founderBio2Id ||
-                    "Dengan latar belakang keahlian di bidang arsitektur dan fotografi, saya memadukan kepekaan artistik, keahlian teknis, dan konteks desain kontemporer untuk menghadirkan solusi visual yang berdampak tinggi, relevan, dan meninggalkan kesan yang kuat."
-                  : hp?.founderBio2En ||
-                    "With a background in architecture and photography, I blend artistic sensibility, technical expertise, and contemporary design to deliver high-impact visual solutions that resonate and endure.",
-              },
-              {
-                name: "Arif Wicaksono",
-                role: "Creative Technologist & Audio-Visual Artist",
-                imageUrl: "/images/wtk/team-arif-wicaksono.jpg",
-                bio1: isId
-                  ? "Nama saya Arif Wicaksono, Creative Technologist & Audio-Visual Artist dengan pengalaman lebih dari dua dekade di industri kreatif. Saya merangkai ilustrasi, musik, motion graphic, dan Augmented Reality menjadi pengalaman yang mengajak audiens melihat, mendengar, dan menjelajah, dengan rekam jejak pameran di tingkat nasional maupun internasional."
-                  : "I’m Arif Wicaksono, a Creative Technologist & Audio-Visual Artist with over two decades of experience in the creative industry. I weave illustration, music, motion graphics, and Augmented Reality into immersive experiences that invite audiences to see, listen, and explore, with works exhibited nationally and internationally.",
-                bio2: isId
-                  ? "Berbekal pendidikan Desain Komunikasi Visual di Institut Seni Indonesia Yogyakarta, saya memadukan kepekaan artistik dengan teknologi. Perjalanan saya mencakup motion graphic untuk opera musikal Garin Nugroho serta aset visual untuk siaran nasional Hari Kemerdekaan 2021. Bagi saya, teknologi adalah cara baru untuk menghidupkan cerita."
-                  : "With a background in Visual Communication Design from the Indonesian Institute of the Arts, Yogyakarta, I bring artistic sensibility and technology together. My journey includes motion graphics for a Garin Nugroho musical opera and visual assets for the 2021 Independence Day national broadcast. To me, technology is a new way to bring stories to life.",
-              },
-              {
-                name: "Ry. Maulana",
-                role: "Director & Narrative Strategist",
-                imageUrl: "/images/wtk/team-ry-maulana.jpg",
-                bio1: isId
-                  ? "Nama saya Ry. Maulana, Director & Narrative Strategist yang berkarya lintas disiplin antara seni pertunjukan dan sinema. Saya merangkai gagasan menjadi strategi narasi, naskah, dan penyutradaraan yang tidak hanya kuat secara visual, tetapi juga mampu menghidupkan emosi serta membangun kedalaman cerita di setiap karya."
-                  : "I’m Ry. Maulana, a Director & Narrative Strategist working across disciplines, bridging performing arts and cinema. I translate ideas into narrative strategies, scripts, and direction that are not only visually compelling, but also emotionally resonant and rich in depth.",
-                bio2: isId
-                  ? "Di luar produksi komersial dan sinema, saya aktif menggeluti jurnal seni tradisi sebagai dokumentaris. Perpaduan kepekaan panggung, disiplin sinematik, dan pendekatan dokumenter ini menjadi fondasi saya dalam menangkap realitas serta merawat cerita-cerita budaya agar tetap relevan, jujur, dan membekas bagi audiens masa kini."
-                  : "Beyond commercial production and cinema, I actively engage with traditional arts journals as a documentarian. This blend of stage sensibility, cinematic discipline, and documentary rigor shapes how I capture reality and preserve cultural stories—keeping them honest, relevant, and lasting for contemporary audiences.",
-              },
-            ].map((member) => (
-              <article
-                key={member.name}
-                className="group flex h-full flex-col rounded-[22px] border border-white/10 bg-[#121211] p-5 sm:p-6 xl:p-7"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="relative aspect-[4/5] w-[84px] shrink-0 overflow-hidden rounded-[14px] border border-white/12 bg-[#161616] sm:w-[96px] lg:w-[88px] xl:w-[100px]">
-                    <Image
-                      src={member.imageUrl}
-                      alt={`${member.name} — ${member.role}, PT Warna Timur Kreasindo`}
-                      fill
-                      sizes="(max-width: 640px) 84px, 100px"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                    />
+            {(hp?.teamMembers && hp.teamMembers.length > 0
+              ? hp.teamMembers
+              : DEFAULT_TEAM_MEMBERS.map((m, i) =>
+                  i === 0
+                    ? {
+                        ...m,
+                        name: hp?.founderName || m.name,
+                        role: hp?.founderRole || m.role,
+                        imageUrl: hp?.founderImageUrl || m.imageUrl,
+                        bio1Id: hp?.founderBio1Id || m.bio1Id,
+                        bio2Id: hp?.founderBio2Id || m.bio2Id,
+                        bio1En: hp?.founderBio1En || m.bio1En,
+                        bio2En: hp?.founderBio2En || m.bio2En,
+                      }
+                    : m
+                )
+            ).map((member) => {
+              const imgFrame = parseImageFrame(member.imageUrl);
+              return (
+                <article
+                  key={member.id || member.name}
+                  className="group flex h-full flex-col rounded-[22px] border border-white/10 bg-[#121211] p-5 sm:p-6 xl:p-7"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="relative aspect-[4/5] w-[84px] shrink-0 overflow-hidden rounded-[14px] border border-white/12 bg-[#161616] sm:w-[96px] lg:w-[88px] xl:w-[100px]">
+                      <Image
+                        src={imgFrame.src}
+                        alt={`${member.name} — ${member.role}, PT Warna Timur Kreasindo`}
+                        fill
+                        unoptimized={
+                          imgFrame.src.startsWith("/api/uploads/") ||
+                          imgFrame.src.includes(".supabase.co/storage/")
+                        }
+                        style={imgFrame.style}
+                        sizes="(max-width: 640px) 84px, 100px"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-[family-name:var(--font-display)] text-xl font-bold leading-snug tracking-[-0.02em] text-white xl:text-[22px]">
+                        {member.name}
+                      </h3>
+                      <p className="mt-1 font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-[0.09em] text-[#D9FF45]">
+                        {member.role}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-[family-name:var(--font-display)] text-xl font-bold leading-snug tracking-[-0.02em] text-white xl:text-[22px]">
-                      {member.name}
-                    </h3>
-                    <p className="mt-1 font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-[0.09em] text-[#D9FF45]">
-                      {member.role}
-                    </p>
-                  </div>
-                </div>
 
-                <div className="mt-5 space-y-3.5 border-t border-white/10 pt-5 text-[14px] leading-[1.72] text-white/82">
-                  <p>{member.bio1}</p>
-                  <p>{member.bio2}</p>
-                </div>
-              </article>
-            ))}
+                  <div className="mt-5 space-y-3.5 border-t border-white/10 pt-5 text-[14px] leading-[1.72] text-white/82">
+                    <p>{isId ? member.bio1Id : member.bio1En}</p>
+                    <p>{isId ? member.bio2Id : member.bio2En}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@
 
 import Image, { type ImageProps } from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { parseImageFrame } from "@/lib/media/image-frame";
 
 interface EditorialImageProps extends Omit<ImageProps, "className"> {
   containerClassName?: string;
@@ -20,9 +21,17 @@ export function EditorialImage({
 }: EditorialImageProps) {
   const prefersReduced = useReducedMotion();
 
+  const parsed =
+    typeof imageProps.src === "string" ? parseImageFrame(imageProps.src) : null;
+  const resolvedSrc = parsed ? parsed.src : imageProps.src;
+  const mergedStyle = parsed?.hasCustomFrame
+    ? { ...imageProps.style, ...parsed.style }
+    : imageProps.style;
+
   const isDynamicUpload =
-    typeof imageProps.src === "string" &&
-    imageProps.src.startsWith("/api/uploads/");
+    typeof resolvedSrc === "string" &&
+    (resolvedSrc.startsWith("/api/uploads/") ||
+      resolvedSrc.includes(".supabase.co/storage/"));
 
   if (prefersReduced) {
     return (
@@ -32,6 +41,8 @@ export function EditorialImage({
           unoptimized={isDynamicUpload}
           className={`object-cover ${imageClassName}`}
           {...imageProps}
+          src={resolvedSrc}
+          style={mergedStyle}
         />
       </div>
     );
@@ -85,6 +96,8 @@ export function EditorialImage({
           unoptimized={isDynamicUpload}
           className={`object-cover ${imageClassName}`}
           {...imageProps}
+          src={resolvedSrc}
+          style={mergedStyle}
         />
       </motion.div>
     </motion.div>
